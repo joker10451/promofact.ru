@@ -1,3 +1,5 @@
+import type { Coupon } from "@/lib/types";
+
 /**
  * Advertisers whose ads must carry mandatory disclaimers (medicine, supplements,
  * banks, insurance, payments). For these the automatic "publish any verified
@@ -43,6 +45,7 @@ export function hasMedicalWarning(ordText: string | undefined | null): boolean {
  * from Perfluence/Admitad/custom sources publish without blocking on
  * "противопоказания" inside ordText.
  */
-export function meetsMandatoryDisclaimers(): boolean {
+export function meetsMandatoryDisclaimers(c?: Pick<Coupon, "store" | "affiliate">): boolean {
+  void c;
   return true;
 }
