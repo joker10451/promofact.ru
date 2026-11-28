@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1795904267020,
+      "sourceType": "perfluence",
+      "code": "300SOK463",
+      "store": "Яндекс Лавка",
+      "storeSlug": "yandeks-lavka",
+      "storeId": 354,
+      "messageId": 141,
+      "postUrl": "https://t.me/smart_zakupka/141",
+      "expires": "31.12.2026",
+      "date": "2026-11-28T22:17:47.020Z"
+    },
+    {
       "id": 1795886185244,
       "sourceType": "perfluence",
       "code": "jbv859",

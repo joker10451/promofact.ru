@@ -212,5 +212,18 @@
       "jbv859"
     ],
     "url": "https://promofact.ru/store/yandeks-tsvety"
+  },
+  {
+    "messageId": 141,
+    "store": "yandeks-lavka",
+    "storeName": "Яндекс Лавка",
+    "storeId": 354,
+    "date": "2026-11-28T22:17:47.020Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "300SOK463"
+    ],
+    "url": "https://promofact.ru/store/yandeks-lavka"
   }
 ]
