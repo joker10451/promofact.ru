@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1795886185244,
+      "sourceType": "perfluence",
+      "code": "jbv859",
+      "store": "Яндекс Цветы",
+      "storeSlug": "yandeks-tsvety",
+      "storeId": 3750,
+      "messageId": 140,
+      "postUrl": "https://t.me/smart_zakupka/140",
+      "expires": "29.11.2026",
+      "date": "2026-11-28T17:16:25.244Z"
+    },
+    {
       "id": 1795822986417,
       "sourceType": "perfluence",
       "code": "pfnn153513",
@@ -324,7 +336,9 @@
       "link": "https://pyaterochka.prfl.me/smart_zakupka/tatilo?erid=2Ranyng8Q3m",
       "erid": "2Ranyng8Q3m",
       "date": "2026-10-29T15:03:57.404Z",
-      "messageId": 91
+      "messageId": 91,
+      "deleted": true,
+      "deletedAt": "2026-11-28T17:13:01.810Z"
     }
   ]
 }

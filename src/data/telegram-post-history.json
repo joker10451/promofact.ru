@@ -199,5 +199,18 @@
       "pfnn153513"
     ],
     "url": "https://promofact.ru/store/sunlight"
+  },
+  {
+    "messageId": 140,
+    "store": "yandeks-tsvety",
+    "storeName": "Яндекс Цветы",
+    "storeId": 3750,
+    "date": "2026-11-28T17:16:25.245Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "jbv859"
+    ],
+    "url": "https://promofact.ru/store/yandeks-tsvety"
   }
 ]
