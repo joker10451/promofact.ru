@@ -269,10 +269,11 @@ export function refineOffer(
     if (certMatch) {
       const certAmt = Number(certMatch[1].replace(/\s/g, "")).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
       giftTitle = `Сертификат ${certAmt} ₽`;
-    } else if (/фреш\s*ролл/i.test(title) || /ролл\s+с\s+креветкой/i.test(title) || /ролл\s+с\s+креветкой/i.test(terms)) {
-      giftTitle = "Ролл с креветкой и авокадо в подарок";
     } else if (/ролл/i.test(title) || /ролл/i.test(terms)) {
-      giftTitle = "Ролл в подарок";
+      // Preserve the actual roll: a shrimp roll is not necessarily the avocado variant.
+      const namedRoll = title.match(/((?:фреш\s+|запеч[её]нный\s+|горячий\s+)?ролл(?:\s+[^.!?\n]{1,100}?)?)\s+в\s+подарок/iu)?.[1]
+        || terms.match(/((?:фреш\s+|запеч[её]нный\s+|горячий\s+)?ролл(?:\s+[^.!?\n]{1,100}?)?)\s+в\s+подарок/iu)?.[1];
+      giftTitle = namedRoll ? `${namedRoll.charAt(0).toUpperCase()}${namedRoll.slice(1)} в подарок` : "Ролл в подарок";
     } else if (/50\s*фото/i.test(title) || /50\s*фото/i.test(terms)) {
       giftTitle = "50 фото в подарок";
     } else if (/фото/i.test(title) || /фото/i.test(terms)) {
@@ -287,7 +288,7 @@ export function refineOffer(
     const condition = firstPurchaseMin
       ? `после первой покупки от ${Number(firstPurchaseMin[1].replace(/\s/g, "")).toLocaleString("ru-RU").replace(/\u00a0/g, " ")} ₽`
       : minOrder
-      ? `При заказе от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`
+      ? `${isFirstOrder ? "На первый заказ" : "При заказе"} от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`
       : isFirstOrder
       ? "на первый заказ"
       : isNoCode ? "подарок по условиям акции на сайте" : "по промокоду при оформлении заказа";

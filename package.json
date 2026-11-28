@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:revenue-recovery": "node --loader ./scripts/ts-loader.mjs scripts/test-perfluence-offer-eligibility.mjs && node --loader ./scripts/ts-loader.mjs scripts/test-catalog-grouping.mjs && node --loader ./scripts/ts-loader.mjs scripts/test-recovery-priority.mjs",
     "test:trust": "node --loader ./scripts/ts-loader.mjs scripts/test-trust-boundaries.mjs",
     "test:geo-indexing": "node --loader ./scripts/ts-loader.mjs scripts/test-geo-indexing.mjs",
     "dev": "next dev",

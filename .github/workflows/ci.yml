@@ -35,6 +35,9 @@ jobs:
       - name: Unit & Regression Tests
         run: npm test
 
+      - name: Revenue recovery eligibility and catalog order
+        run: npm run test:revenue-recovery
+
       - name: Article covers
         run: npm run test:article-cover
 

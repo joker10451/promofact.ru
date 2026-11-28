@@ -335,6 +335,19 @@ export function parsePayload(payloadJson: string): Coupon[] {
       fallbackPromoId += 1;
       let customerTypeLabel: string | null = null;
       const combinedText = `${p.name || ""} ${p.comment || ""} ${p.promo_terms || ""} ${p.terms || ""}`.toLowerCase();
+      // The widget's repeat_order flag can contradict its own explicit restrictions.
+      // A first-order offer must not become usable by returning customers because of that flag.
+      const orderNoun = "(?:заказ[а-яё]*|покупк[а-яё]*|бронировани[а-яё]*)";
+      const firstOrdinal = "(?:перв(?:ый|ого|ому|ым|ом|ую|ой|ая|ое)|1\\s*[-‑–—]?\\s*(?:й|ый|го|ого|му|ому|м|ом|ю|ую|я|ая|ой)?)";
+      const firstOrderMentions = combinedText.matchAll(new RegExp(`(?:^|[^а-яё0-9])${firstOrdinal}\\s+${orderNoun}`, "giu"));
+      const explicitFirstOrder = [...firstOrderMentions].some((mention) => {
+        const prefix = combinedText.slice(0, mention.index).trimEnd();
+        // A purchase-history requirement or exclusion is not first-order eligibility.
+        return !/(?:после|кроме|исключая|без)\s*$/iu.test(prefix) &&
+          !/не\s+(?:действует|распространяется|применяется|доступ[а-яё]*)[^.!?]{0,40}\s(?:на|для|при)\s*$/iu.test(prefix);
+      });
+      const mixedOrderTypes = new RegExp(`${firstOrdinal}\\s+(?:(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*)\\s+${orderNoun}|${orderNoun}\\s+(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*))`, "iu").test(combinedText);
+      const negatedFirstOrder = new RegExp(`не\\s+(?:только\\s+)?(?:на\\s+)?${firstOrdinal}\\s+${orderNoun}`, "iu").test(combinedText);
       // Missing repeat_order is unknown, never proof of a first-order-only offer.
       const hasRepeatOrderFlag = p.repeat_order !== undefined && p.repeat_order !== null && String(p.repeat_order).trim() !== "";
       if (
@@ -346,6 +359,8 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Не заказывали >1 года";
       } else if (combinedText.includes("обедомани")) {
         customerTypeLabel = "Обедомания (12–16ч)";
+      } else if (explicitFirstOrder && !mixedOrderTypes && !negatedFirstOrder) {
+        customerTypeLabel = "1-й заказ";
       } else if (hasRepeatOrderFlag && !bool(p.repeat_order)) {
         customerTypeLabel = "1-й заказ";
       } else if (hasRepeatOrderFlag) {
@@ -359,7 +374,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         terms: stripHtml(p.promo_terms || p.terms) || null,
         expires: isoDate(p.date || p.expires),
         isHit: bool(p.is_hit),
-        isUniversal: bool(p.is_universal),
+        isUniversal: customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
         isFirstOrderOnly: customerTypeLabel === "1-й заказ",
         customerTypeLabel,
         region: regionStr(p.region_promo ?? p.region),
@@ -926,7 +941,7 @@ const getCachedBaseSourceBuckets = unstable_cache(
   fetchBaseSourceBuckets,
   [
     "promofact",
-    "base-source-buckets-no-custom-v6-periodic",
+    "base-source-buckets-no-custom-v7-explicit-eligibility",
     syncMeta.lastSuccessSync || "initial",
     process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
   ],
