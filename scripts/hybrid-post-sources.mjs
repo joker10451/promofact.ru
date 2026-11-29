@@ -98,6 +98,13 @@ const BANK_DISPLAY_NAMES = {
   "otp-bank": "ОТП Банк",
   "t-bank": "Т-Банк",
   "alfa-bank": "Альфа-Банк",
+  vtb: "ВТБ",
+  uralsib: "Банк Уралсиб",
+  renessans: "Ренессанс Банк",
+  sovcombank: "Совкомбанк Халва",
+  "mts-dengi": "МТС Деньги",
+  tochka: "Точка Банк",
+  bystrodengi: "Быстроденьги",
 };
 
 const PAUSED_ARTICLE_SLUGS = new Set([
@@ -429,8 +436,17 @@ export function buildPampaduCandidates(history, nowMs = Date.now(), { force = fa
       .filter(Boolean)
       .join("\n");
 
+    const monthYearLabel = new Intl.DateTimeFormat("ru-RU", {
+      month: "long",
+      year: "numeric",
+      timeZone: "Europe/Moscow",
+    })
+      .format(new Date(nowMs))
+      .replace(/\s*г\.?$/i, "")
+      .trim();
+
     const text = [
-      `💳 <b>Лучшие карты с длинным льготным периодом и кэшбэком (ноябрь 2026)</b>`,
+      `💳 <b>Лучшие карты с длинным льготным периодом и кэшбэком (${escapeHtml(monthYearLabel)})</b>`,
       ``,
       `Собрали 4 проверенных предложения без скрытых комиссий, которые подходят под крупные покупки и распродажи:`,
       ``,
@@ -494,19 +510,33 @@ export function buildPampaduCandidates(history, nowMs = Date.now(), { force = fa
     const siteStoreUrl = `${SITE_URL}/store/${o.storeSlug}`;
     const tgSiteStoreUrl = withUtm(siteStoreUrl, "telegram", "social", o.storeSlug);
 
+    const isRko = o.productType === "rko";
+    const isLoan = o.productType === "loan";
+    const emoji = isRko ? "💼" : isLoan ? "💰" : "💳";
+    const questionLine = isRko
+      ? `💬 <i>Уже открывали расчётный счёт в ${escapeHtml(bankName)} для ИП или ООО? Делитесь опытом 👇</i>`
+      : isLoan
+        ? `💬 <i>Оформляли онлайн-предложение ${escapeHtml(bankName)}? Делитесь опытом в комментариях 👇</i>`
+        : `💬 <i>Пользуетесь картой ${escapeHtml(bankName)} для кэшбэка на доставку? Делитесь опытом в комментариях 👇</i>`;
+    const ctaActionLabel = isRko
+      ? `Открыть счёт в ${escapeHtml(bankName)} →`
+      : isLoan
+        ? `Оформить в ${escapeHtml(bankName)} →`
+        : `Оформить карту ${escapeHtml(bankName)} →`;
+
     const bodyPart = [
-      `💳 <b>${escapeHtml(o.bonusName)}</b>`,
+      `${emoji} <b>${escapeHtml(o.bonusName)}</b>`,
       ``,
       escapeHtml(o.terms),
       bullets.length ? `\n${bullets.join("\n")}` : null,
       ``,
-      `💬 <i>Пользуетесь картой ${escapeHtml(bankName)} для кэшбэка на доставку? Делитесь опытом в комментариях 👇</i>`,
+      questionLine,
     ]
       .filter((line) => line !== null)
       .join("\n");
 
     const footerPart = [
-      `👉 <a href="${o.link}">Оформить карту ${escapeHtml(bankName)} →</a>`,
+      `👉 <a href="${o.link}">${ctaActionLabel}</a>`,
       `🌐 <a href="${tgSiteStoreUrl}">Все предложения ${escapeHtml(bankName)}</a>`,
       ``,
       `⚖️ <i>${escapeHtml(o.ordText)}</i>`,
@@ -521,11 +551,11 @@ export function buildPampaduCandidates(history, nowMs = Date.now(), { force = fa
         mode: "editorial",
         storeName: bankName,
         code: "",
-        ctaLabel: "Условия банковской карты",
+        ctaLabel: isRko ? "Условия РКО" : isLoan ? "Условия предложения" : "Условия банковской карты",
         ctaHint: o.serviceFee ? `Обслуживание: ${o.serviceFee}` : "Онлайн-оформление за пару минут",
-        ctaPill: o.productType === "credit" ? "0% период →" : "Кэшбэк 0 ₽ →",
+        ctaPill: isRko ? "РКО 0 ₽ →" : isLoan ? "Оформить →" : o.productType === "credit" ? "0% период →" : "Кэшбэк 0 ₽ →",
         bonus: o.bonusName,
-        badgeText: "💳 ВЫГОДНАЯ КАРТА",
+        badgeText: isRko ? "💼 РКО ДЛЯ БИЗНЕСА" : isLoan ? "💰 БЫСТРОЕ ОФОРМЛЕНИЕ" : "💳 ВЫГОДНАЯ КАРТА",
       },
       storeSlug: o.storeSlug,
       storeName: bankName,

@@ -324,6 +324,20 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
         topic: "Как легально сочетать промокоды магазинов с банковским кэшбэком и льготным периодом до 120 дней в 2026 году",
         focus: "all",
       },
+      {
+        slug: "karta-halva-i-kreditki-120-dnej-sravnenie-2026",
+        slugPrefix: "karta-halva-i-kreditki",
+        keywords: ["халва", "уралсиб", "втб"],
+        topic: "Сравнение карт 2026: Уралсиб 120 дней, ВТБ до 200 дней, Ренессанс 115 дней и рассрочка Халва",
+        focus: "all",
+      },
+      {
+        slug: "rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026",
+        slugPrefix: "rko-dlya-ip",
+        keywords: ["рко", "расчётный счёт"],
+        topic: "Как ИП и ООО открыть расчётный счёт (РКО) с бесплатным стартом и кэшбэком на остаток в 2026 году",
+        focus: "rko",
+      },
     ];
     const isAngleCovered = (a) =>
       existingSlugs.has(a.slug) ||
@@ -345,12 +359,12 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
       suggestedSlug: picked.slug,
       primaryStoreSlug: "finansy-i-karty",
       targetStores: [...new Set((usedOffers.length ? usedOffers : pampaduOffers).map((o) => o.storeSlug))],
-      ctaDefault: { text: "Сравнить карты и кэшбэк →", href: "/collections/finansy-i-karty" },
+      ctaDefault: { text: "Сравнить карты и кэшбэк →", href: "/category/finansy" },
       factsBlock: [
         `Тема статьи: ${picked.topic}`,
         `Проверенные финансовые продукты партнёров на promofact.ru:`,
         ...bankLines,
-        `Раздел подборки на сайте: /collections/finansy-i-karty.`,
+        `Раздел подборки на сайте: /category/finansy.`,
       ].join("\n"),
       angleHint: `Напиши практический финансовый разбор с конкретными цифрами и расчётами на реальных корзинах (например, заказ на 5 000 ₽ или покупка техники на 35 000 ₽). Объясни нюансы грейс-периода (когда снимать наличные нельзя, почему важно вносить минимальный платёж вовремя и как работает кэшбэк от оплаченной суммы). Без рекламы кредитных рисков, максимально объективно и полезно для читателя Дзена и Поиска.`,
     };
