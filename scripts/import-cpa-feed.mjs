@@ -440,18 +440,38 @@ async function main() {
         widget_subscribers_codes_count: 0,
         widget_subscriber_codes: [],
       })),
-      ...(camp.links.length > 0
-        ? [
-            {
-              links_for_subscribers: camp.links,
-              landing: [],
-              promocodes: [],
-              has_widget_subscribers_promo: false,
-              widget_subscribers_codes_count: 0,
-              widget_subscriber_codes: [],
-            },
-          ]
-        : []),
+      ...camp.links.map((l) => ({
+        links_for_subscribers: [l],
+        landing: [],
+        promocodes: [
+          {
+            project_id: syntheticId,
+            code: "",
+            is_barcode: false,
+            image: "",
+            comment: l.landing_terms || l.title,
+            date: l.date_end || "",
+            group: "",
+            is_hit: false,
+            is_hiting: false,
+            bonus_id: l.id,
+            is_universal: true,
+            name: l.title,
+            promo_terms: l.landing_terms || l.title,
+            region_promo: ["RU"],
+            repeat_order: null,
+            post_id: l.id,
+            ord_marker: l.erid || "",
+            ord_custom_text: camp.legal || "",
+            discount: null,
+            btn_text: null,
+            link: l.link,
+          },
+        ],
+        has_widget_subscribers_promo: false,
+        widget_subscribers_codes_count: 0,
+        widget_subscriber_codes: [],
+      })),
     ];
 
     suppById.set(String(syntheticId), {
