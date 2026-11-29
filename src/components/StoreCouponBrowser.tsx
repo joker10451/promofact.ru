@@ -7,6 +7,7 @@ import type { CatalogCoupon } from "@/lib/catalogCoupon";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 import { getStoreHeadlineOfferCounts, formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
+import { isRealPromoCode } from "@/lib/dedupe";
 
 interface StoreCouponBrowserProps {
   coupons: CatalogCoupon[];
@@ -83,6 +84,22 @@ export default function StoreCouponBrowser({
     return coupons.filter((c) => isCouponActive(c.promocode.expires, clientNow));
   }, [coupons, clientNow]);
 
+  const withCodeCoupons = useMemo(
+    () => activeCoupons.filter((c) => isRealPromoCode(c.promocode.code)),
+    [activeCoupons],
+  );
+  const dealsOnlyCoupons = useMemo(
+    () => activeCoupons.filter((c) => !isRealPromoCode(c.promocode.code)),
+    [activeCoupons],
+  );
+  const deliveryCoupons = useMemo(
+    () =>
+      activeCoupons.filter((c) =>
+        /бесплатн\w*\s+достав|доставк/i.test(`${c.promocode.bonusName || ""} ${c.promocode.terms || ""}`),
+      ),
+    [activeCoupons],
+  );
+
   const firstOrderCoupons = useMemo(
     () => activeCoupons.filter((c) => getCouponAudience(c.promocode) === "first-order"),
     [activeCoupons],
@@ -107,10 +124,16 @@ export default function StoreCouponBrowser({
 
   const filteredCoupons = useMemo(() => {
     switch (activeFilter) {
+      case "with-code":
+        return withCodeCoupons;
+      case "deals-only":
+        return dealsOnlyCoupons;
       case "first-order":
         return firstOrderCoupons;
       case "repeat-order":
         return repeatOrderCoupons;
+      case "delivery":
+        return deliveryCoupons;
       case "universal":
         return universalCoupons;
       case "unknown":
@@ -118,7 +141,17 @@ export default function StoreCouponBrowser({
       default:
         return activeCoupons;
     }
-  }, [activeFilter, activeCoupons, firstOrderCoupons, repeatOrderCoupons, universalCoupons, unknownCoupons]);
+  }, [
+    activeFilter,
+    activeCoupons,
+    withCodeCoupons,
+    dealsOnlyCoupons,
+    firstOrderCoupons,
+    repeatOrderCoupons,
+    deliveryCoupons,
+    universalCoupons,
+    unknownCoupons,
+  ]);
 
   return (
     <>
@@ -126,8 +159,11 @@ export default function StoreCouponBrowser({
         <StoreIntentTabs
           activeTab={activeFilter}
           allCount={activeCoupons.length}
+          withCodeCount={withCodeCoupons.length}
+          dealsOnlyCount={dealsOnlyCoupons.length}
           firstCount={firstOrderCoupons.length}
           repeatCount={repeatOrderCoupons.length}
+          deliveryCount={deliveryCoupons.length}
           universalCount={universalCoupons.length}
           unknownCount={unknownCoupons.length}
           onTabChange={handleFilterChange}

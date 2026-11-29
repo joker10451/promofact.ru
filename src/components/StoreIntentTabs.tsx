@@ -1,12 +1,23 @@
 import Icon from "@/components/Icon";
 
-export type IntentFilter = "all" | "first-order" | "repeat-order" | "universal" | "unknown";
+export type IntentFilter =
+  | "all"
+  | "with-code"
+  | "deals-only"
+  | "first-order"
+  | "repeat-order"
+  | "delivery"
+  | "universal"
+  | "unknown";
 
 interface StoreIntentTabsProps {
   activeTab: IntentFilter;
   allCount: number;
+  withCodeCount: number;
+  dealsOnlyCount: number;
   firstCount: number;
   repeatCount: number;
+  deliveryCount: number;
   universalCount: number;
   unknownCount: number;
   onTabChange: (tab: IntentFilter) => void;
@@ -15,14 +26,17 @@ interface StoreIntentTabsProps {
 export default function StoreIntentTabs({
   activeTab,
   allCount,
+  withCodeCount,
+  dealsOnlyCount,
   firstCount,
   repeatCount,
+  deliveryCount,
   universalCount,
   unknownCount,
   onTabChange,
 }: StoreIntentTabsProps) {
   // Filters that cannot narrow the list only push the first coupon below the fold.
-  const canNarrow = [firstCount, repeatCount, universalCount, unknownCount]
+  const canNarrow = [withCodeCount, dealsOnlyCount, firstCount, repeatCount, deliveryCount, universalCount, unknownCount]
     .some((n) => n > 0 && n < allCount);
   if (!canNarrow && activeTab === "all") return null;
 
@@ -52,6 +66,54 @@ export default function StoreIntentTabs({
           {allCount}
         </span>
       </button>
+
+      {/* 1b. С промокодом */}
+      {withCodeCount > 0 && withCodeCount < allCount && (
+        <button
+          type="button"
+          aria-pressed={activeTab === "with-code"}
+          onClick={() => onTabChange("with-code")}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
+            activeTab === "with-code"
+              ? "bg-red text-white font-extrabold shadow-xs"
+              : "border border-line bg-white text-ink/70 hover:border-red hover:text-red"
+          }`}
+        >
+          <Icon name="tag" size={14} />
+          <span>С промокодом</span>
+          <span
+            className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+              activeTab === "with-code" ? "bg-white/20 text-white" : "bg-paper text-ink/60"
+            }`}
+          >
+            {withCodeCount}
+          </span>
+        </button>
+      )}
+
+      {/* 1c. Акции без кода */}
+      {dealsOnlyCount > 0 && dealsOnlyCount < allCount && (
+        <button
+          type="button"
+          aria-pressed={activeTab === "deals-only"}
+          onClick={() => onTabChange("deals-only")}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
+            activeTab === "deals-only"
+              ? "bg-ink text-white font-extrabold shadow-xs"
+              : "border border-line bg-white text-ink/70 hover:border-ink hover:text-ink"
+          }`}
+        >
+          <Icon name="percent" size={14} />
+          <span>Акции без кода</span>
+          <span
+            className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+              activeTab === "deals-only" ? "bg-white/20 text-white" : "bg-paper text-ink/60"
+            }`}
+          >
+            {dealsOnlyCount}
+          </span>
+        </button>
+      )}
 
       {/* 2. Повторные заказы */}
       {repeatCount > 0 && (
@@ -97,6 +159,30 @@ export default function StoreIntentTabs({
             }`}
           >
             {firstCount}
+          </span>
+        </button>
+      )}
+
+      {/* Доставка */}
+      {deliveryCount > 0 && deliveryCount < allCount && (
+        <button
+          type="button"
+          aria-pressed={activeTab === "delivery"}
+          onClick={() => onTabChange("delivery")}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
+            activeTab === "delivery"
+              ? "bg-mint-dark text-white font-extrabold shadow-xs"
+              : "border border-line bg-white text-ink/70 hover:border-mint-dark hover:text-mint-dark"
+          }`}
+        >
+          <Icon name="truck" size={14} />
+          <span>Доставка</span>
+          <span
+            className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+              activeTab === "delivery" ? "bg-white/20 text-white" : "bg-paper text-ink/60"
+            }`}
+          >
+            {deliveryCount}
           </span>
         </button>
       )}
