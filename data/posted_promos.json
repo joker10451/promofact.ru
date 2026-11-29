@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1795990694178,
+      "sourceType": "perfluence",
+      "code": "leam99",
+      "store": "Elementaree",
+      "storeSlug": "elementaree",
+      "storeId": 1102,
+      "messageId": 144,
+      "postUrl": "https://t.me/smart_zakupka/144",
+      "expires": "31.12.2026",
+      "date": "2026-11-29T22:18:14.178Z"
+    },
+    {
       "id": 1795972473478,
       "sourceType": "digest",
       "code": "digest-repeat-orders",
@@ -43,7 +55,9 @@
       "messageId": 140,
       "postUrl": "https://t.me/smart_zakupka/140",
       "expires": "29.11.2026",
-      "date": "2026-11-28T17:16:25.244Z"
+      "date": "2026-11-28T17:16:25.244Z",
+      "deleted": true,
+      "deletedAt": "2026-11-29T22:15:41.564Z"
     },
     {
       "id": 1795822986417,

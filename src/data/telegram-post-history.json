@@ -235,5 +235,18 @@
     "sourceType": "digest",
     "codes": [],
     "url": "https://promofact.ru/collections/povtornyy-zakaz"
+  },
+  {
+    "messageId": 144,
+    "store": "elementaree",
+    "storeName": "Elementaree",
+    "storeId": 1102,
+    "date": "2026-11-29T22:18:14.179Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "leam99"
+    ],
+    "url": "https://promofact.ru/store/elementaree"
   }
 ]
