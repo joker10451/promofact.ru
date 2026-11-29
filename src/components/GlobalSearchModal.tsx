@@ -23,18 +23,25 @@ interface SearchCoupon {
   storeSlug: string;
   storeLogo: string | null;
   isHit: boolean;
+  isNoCode?: boolean;
+}
+
+interface SearchCategory {
+  name: string;
+  slug: string;
+  couponCount: number;
 }
 
 const POPULAR_SEARCH_TAGS = [
-  "Тануки",
-  "Яндекс Афиша",
-  "Подружка",
+  "ВТБ",
+  "Халва",
+  "120 дней без %",
+  "РКО",
   "Пятёрочка",
-  "SUNLIGHT",
   "Золотое Яблоко",
-  "Отелло",
-  "Кинопоиск",
-  "СберЗдоровье",
+  "Тануки",
+  "Доставка продуктов",
+  "SUNLIGHT",
 ];
 
 export default function GlobalSearchModal() {
@@ -42,6 +49,7 @@ export default function GlobalSearchModal() {
   const [query, setQuery] = useState("");
   const [stores, setStores] = useState<SearchStore[]>([]);
   const [coupons, setCoupons] = useState<SearchCoupon[]>([]);
+  const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -180,14 +188,16 @@ export default function GlobalSearchModal() {
           if (latestQueryRef.current !== q) return;
           const foundStores = data.stores || [];
           const foundCoupons = data.coupons || [];
+          const foundCategories = data.categories || [];
           setStores(foundStores);
           setCoupons(foundCoupons);
+          setCategories(foundCategories);
           setLoading(false);
           setSelectedIndex(0);
           // Безопасная аналитика: передаем только факт наличия результатов, без сырого query
           ymReachGoal("search_used", {
             source: "global_modal",
-            has_results: foundStores.length > 0 || foundCoupons.length > 0,
+            has_results: foundStores.length > 0 || foundCoupons.length > 0 || foundCategories.length > 0,
             stores_count: foundStores.length,
             coupons_count: foundCoupons.length,
           });
@@ -206,6 +216,7 @@ export default function GlobalSearchModal() {
 
   const allResults = [
     ...stores.map((s) => ({ type: "store" as const, data: s })),
+    ...categories.map((cat) => ({ type: "category" as const, data: cat })),
     ...coupons.map((c) => ({ type: "coupon" as const, data: c })),
   ];
 
@@ -216,6 +227,8 @@ export default function GlobalSearchModal() {
     if (item.type === "store") {
       ymReachGoal("search_store_click", { store: item.data.slug });
       router.push(`/store/${item.data.slug}`);
+    } else if (item.type === "category") {
+      router.push(`/category/${item.data.slug}`);
     } else {
       ymReachGoal("search_coupon_click", { store: item.data.storeSlug });
       router.push(`/store/${item.data.storeSlug}`);
@@ -263,7 +276,7 @@ export default function GlobalSearchModal() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Магазин, бренд или промокод (например, SUNLIGHT, Самокат)..."
+            placeholder="Магазин, банк, категория или условие (ВТБ, Халва, 120 дней, РКО)..."
             className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-ink/40 outline-none"
           />
           {query ? (
@@ -447,6 +460,43 @@ export default function GlobalSearchModal() {
             </div>
           )}
 
+          {/* Секция категорий */}
+          {categories.length > 0 && (
+            <div>
+              <div className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/40">
+                Категории
+              </div>
+              <div className="mt-1 space-y-1">
+                {categories.map((cat, idx) => {
+                  const realIdx = stores.length + idx;
+                  const isSelected = selectedIndex === realIdx;
+                  return (
+                    <Link
+                      key={cat.slug}
+                      href={`/category/${cat.slug}`}
+                      onClick={closeSearch}
+                      className={`flex cursor-pointer items-center justify-between rounded-2xl p-2.5 sm:px-3 sm:py-2.5 transition-all ${
+                        isSelected ? "bg-red/10 border border-red/30" : "hover:bg-paper"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-paper border border-line text-ink/60">
+                          <Icon name="tag" size={14} />
+                        </span>
+                        <span className="font-display text-sm font-bold text-ink truncate">
+                          {cat.name}
+                        </span>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-paper border border-line px-2 py-0.5 text-[11px] font-bold text-ink/70">
+                        {cat.couponCount}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Секция промокодов */}
           {coupons.length > 0 && (
             <div>
@@ -455,7 +505,7 @@ export default function GlobalSearchModal() {
               </div>
               <div className="mt-1 space-y-1">
                 {coupons.map((c, idx) => {
-                  const realIdx = stores.length + idx;
+                  const realIdx = stores.length + categories.length + idx;
                   const isSelected = selectedIndex === realIdx;
                   return (
                     <Link
@@ -477,9 +527,15 @@ export default function GlobalSearchModal() {
                           {c.bonusName}
                         </div>
                       </div>
-                      <span className="shrink-0 rounded-xl bg-paper border border-dashed border-ink/20 px-2.5 py-1 font-mono text-xs font-bold text-red">
-                        {c.code}
-                      </span>
+                      {c.isNoCode ? (
+                        <span className="shrink-0 rounded-xl bg-mint/20 border border-mint-dark/20 px-2.5 py-1 text-[11px] font-extrabold text-mint-dark">
+                          По ссылке
+                        </span>
+                      ) : (
+                        <span className="shrink-0 rounded-xl bg-paper border border-dashed border-ink/20 px-2.5 py-1 font-mono text-xs font-bold text-red">
+                          {c.code}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
