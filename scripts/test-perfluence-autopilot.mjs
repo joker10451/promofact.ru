@@ -120,15 +120,15 @@ const cronBytes = fs.readFileSync("scripts/vps-autopilot-cron.sh", "utf8");
 assert.equal(cronBytes.includes("\r\n"), false, "vps-autopilot-cron.sh must use LF line endings for Ubuntu bash");
 assert.ok(WEBSITE_ACCOUNT_ID === "3074542" && TELEGRAM_ACCOUNT_ID === "3066585");
 
-// 7. Paused publisher stores (3077 Netprint) are blocked across both accounts & TG backlog cap constant
-assert.equal(resolveStoreSlug(3077, "Netprint"), "netprint");
-assert.equal(isProjectAllowed(3077, "Netprint", WEBSITE_ACCOUNT_ID), false);
-assert.equal(isProjectAllowed(3077, "Netprint", TELEGRAM_ACCOUNT_ID), false);
+// 7. Paused publisher stores (1409 WinLab) are blocked across both accounts & TG backlog cap constant
+assert.equal(resolveStoreSlug(1409, "WinLab"), "winlab");
 assert.equal(isProjectAllowed(1409, "WinLab", WEBSITE_ACCOUNT_ID), false);
+assert.equal(isProjectAllowed(1409, "WinLab", TELEGRAM_ACCOUNT_ID), false);
+assert.equal(isProjectAllowed(3077, "Netprint", WEBSITE_ACCOUNT_ID), true);
 assert.equal(isProjectAllowed(3611, "Мегамаркет СРА", WEBSITE_ACCOUNT_ID), true);
 assert.equal(MAX_SCHEDULED_TG_BACKLOG, 3);
 
-// 8. runPerfluenceAutopilotCycle returns scheduledPosts, skips paused 3077 Netprint, and enforces MAX_SCHEDULED_TG_BACKLOG
+// 8. runPerfluenceAutopilotCycle returns scheduledPosts, skips paused 1409 WinLab, and enforces MAX_SCHEDULED_TG_BACKLOG
 const prevSessionB64 = process.env.PERFLUENCE_SESSION_B64;
 const prevSessionDeployed = process.env.PERFLUENCE_SESSION_B64_DEPLOYED;
 const origFetchAutopilot = globalThis.fetch;
@@ -149,7 +149,7 @@ try {
           '<div class="post-tile-widget"><a href="/posts/update/9001">Edit</a><a href="/project/2233">Яндекс Плюс</a><span title="Аккаунт smart_zakupka"></span></div>',
           '<div class="post-tile-widget"><a href="/posts/update/9002">Edit</a><a href="/project/1483">Ситидрайв</a><span title="Аккаунт smart_zakupka"></span></div>',
           '<div class="post-tile-widget"><a href="/posts/update/9003">Edit</a><a href="/project/4328">Перекрёсток Доставка</a><span title="Аккаунт smart_zakupka"></span></div>',
-          '<div class="post-tile-widget"><a href="/posts/update/17495987">Edit</a><a href="/project/3077">Netprint</a><span title="Аккаунт promofact.ru"></span></div>',
+          '<div class="post-tile-widget"><a href="/posts/update/17464165">Edit</a><a href="/project/1409">WinLab</a><span title="Аккаунт promofact.ru"></span></div>',
         ].join(""),
         { status: 200 },
       );
@@ -159,14 +159,14 @@ try {
     if (u.includes("https://mock.widget/data")) return new Response(JSON.stringify({ data: [] }), { status: 200 });
     if (u.includes("/notifications/block")) return new Response(JSON.stringify({ data: [] }), { status: 200 });
     if (u.includes("/projects/my?page=1")) {
-      return new Response('<a href="/project/3077">Netprint</a><a href="/project/3611">Мегамаркет</a>', { status: 200 });
+      return new Response('<a href="/project/1409">WinLab</a><a href="/project/3611">Мегамаркет</a>', { status: 200 });
     }
     if (u.includes("/projects")) return new Response("<html></html>", { status: 200 });
-    if (u.includes("/project/3077/accounts")) {
+    if (u.includes("/project/1409/accounts")) {
       return new Response(
-        `<title>Проект "Netprint"</title>
-         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=3077&amp;landing_id=1&amp;accountId=3066585">Получить промокод</a></div>
-         <div id="pb-tile-3074542">Аккаунт одобрен promofact.ru <a href="/blogger/posts/create-publication?projectId=3077&amp;landing_id=2&amp;accountId=3074542">Получить промокод</a></div>`,
+        `<title>Проект "WinLab"</title>
+         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=1409&amp;landing_id=1&amp;accountId=3066585">Получить промокод</a></div>
+         <div id="pb-tile-3074542">Аккаунт одобрен promofact.ru <a href="/blogger/posts/create-publication?projectId=1409&amp;landing_id=2&amp;accountId=3074542">Получить промокод</a></div>`,
         { status: 200 },
       );
     }
@@ -196,10 +196,10 @@ try {
     enableTelegramCleanup: false,
   });
   assert.equal(cycle.scheduledPosts.length, 4);
-  assert.equal(activatedHrefs.some((h) => h.includes("projectId=3077")), false, "paused 3077 Netprint must never activate");
+  assert.equal(activatedHrefs.some((h) => h.includes("projectId=1409")), false, "paused 1409 WinLab must never activate");
   assert.equal(activatedHrefs.some((h) => h.includes(`accountId=${TELEGRAM_ACCOUNT_ID}`)), false, "non-hot TG activation must be gated when scheduledTgCount >= MAX_SCHEDULED_TG_BACKLOG");
   assert.equal(activatedHrefs.some((h) => h.includes("projectId=3611") && h.includes(`accountId=${WEBSITE_ACCOUNT_ID}`)), true, "eligible website landing activates normally");
-  assert.equal(reportedLinks.some((u) => u.includes("/store/netprint")), false, "paused 3077 Netprint must not be verified/reported");
+  assert.equal(reportedLinks.some((u) => u.includes("/store/winlab")), false, "paused 1409 WinLab must not be verified/reported");
 } finally {
   globalThis.fetch = origFetchAutopilot;
   if (prevSessionB64 === undefined) delete process.env.PERFLUENCE_SESSION_B64;
