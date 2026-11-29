@@ -392,10 +392,10 @@ export default function CouponTicket({
     // растягивало её шире экрана телефона (горизонтальный скролл страницы).
     <article
       id={`coupon-${coupon.id}`}
-      className="group relative flex min-w-0 self-start flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-200 hover:border-ink/30 scroll-mt-24 sm:p-5"
+      className="group relative flex h-full min-w-0 flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-200 hover:border-ink/30 scroll-mt-24 sm:p-5"
     >
       {/* 1. Верхняя строка: Логотип + Название + Бейджи */}
-      <div>
+      <div className="flex-1">
         <div className="space-y-3">
           {/* Название всегда получает ширину карточки: бейджи не могут его сжимать.
               На странице самого магазина шапка повторяла H1 в каждой карточке — там её нет. */}
@@ -468,13 +468,13 @@ export default function CouponTicket({
               )}
               {nbspMoney(offer.discount)}
             </span>
-            {offer.discount.length <= 12 && offer.condition && (
+            {offer.discount.length <= 12 && offer.condition && offer.condition.length <= 18 && (
               <span className="min-w-0 text-sm font-semibold leading-snug text-ink/75 line-clamp-2">
                 {nbspMoney(offer.condition)}
               </span>
             )}
           </p>
-          {offer.discount.length > 12 && offer.condition && (
+          {(offer.discount.length > 12 || (offer.condition && offer.condition.length > 18)) && offer.condition && (
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/75 line-clamp-3">
               {nbspMoney(offer.condition)}
             </p>

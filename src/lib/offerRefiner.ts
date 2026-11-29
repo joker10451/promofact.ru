@@ -392,13 +392,13 @@ export function refineOffer(
   }
 
   // 5. Фиксированные скидки в рублях (исключаем десятичные курсы вида 1,5 ₽)
-  const titleNoDec = title.replace(/\d+[,.]\d+\s*(?:₽|р\b|руб\.?|рублей|рубля)/gi, "");
-  const termsNoDec = terms.replace(/\d+[,.]\d+\s*(?:₽|р\b|руб\.?|рублей|рубля)/gi, "");
+  const titleNoDec = title.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\b)/gi, "");
+  const termsNoDec = terms.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\b)/gi, "");
   const rubMatch =
-    titleNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|р\b|руб\.?|рублей|рубля)/i) ||
-    titleNoDec.match(/(\d+[\s\d]*)\s*(?:₽|р\b|руб\.?|рублей|рубля)/i) ||
-    termsNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|р\b|руб\.?|рублей|рубля)/i) ||
-    termsNoDec.match(/(\d+[\s\d]*)\s*(?:₽|р\b|руб\.?|рублей|рубля)/i);
+    titleNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
+    titleNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
+    termsNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
+    termsNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i);
 
   // "за 1 ₽" is a price of a subscription/trial, not a saving of 1 ₽.
   const oneRublePrice = /(?:за|по цене)\s*1\s*(?:₽|руб)/iu.test(combined) &&
@@ -513,7 +513,7 @@ function cleanConditionText(raw: string, matchedPart?: string): string {
     .replace(/^(?:на\s+)?спеццен[аы](?![а-яё])/i, "на товары по спеццене")
     // Убираем остаточные знаки препинания, точки и тире в начале строки
     .replace(/^[.,:;!?\s\-–—/|•·*]+/g, "")
-    .replace(/^(?:скидка|минус|до)(?:[\s,.:;!?-]|$)/gi, "")
+    .replace(/^(?:скидка|минус|до|лей|ля)(?:[\s,.:;!?-]|$)/gi, "")
     .replace(/\(\s*\)/g, "") // удаление пустых скобок ()
     .replace(/не суммируется с другими акциями.*$/i, "")
     .replace(/скидка\s+\d+\s*(rub|руб|₽)/gi, "")
