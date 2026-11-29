@@ -66,7 +66,7 @@ export default async function Header() {
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-line shadow-xs">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         {/* Логотип */}
-        <div className="flex items-center gap-3 lg:gap-8">
+        <div className="flex min-w-0 items-center gap-3 lg:gap-4 xl:gap-7">
           <Link
             href="/"
             className="group flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight sm:text-xl shrink-0 text-ink"
@@ -90,7 +90,7 @@ export default async function Header() {
           <MegaMenu groups={groups} />
           <MobileCatalogMenu groups={groups} seasonal={seasonal} />
 
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-bold text-ink/70">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-sm font-bold text-ink/70">
             {nav.map((item) => (
               <Link
                 key={item.href}
