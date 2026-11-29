@@ -134,7 +134,7 @@ const callSites = [
   { file: "src/components/CouponGrid.tsx", count: 2, placement: "home_catalog" },
   { file: "src/components/StoreCouponBrowser.tsx", count: 1, placement: "store_coupon" },
   { file: "src/app/sovety/[slug]/page.tsx", count: 2, placement: "article_coupon" },
-  { file: "src/app/category/[slug]/page.tsx", count: 1, placement: "category_coupon" },
+  { file: "src/components/CategoryCouponBrowser.tsx", count: 1, placement: "category_coupon" },
   { file: "src/app/collections/[slug]/page.tsx", count: 1, placement: "collection_coupon" },
   { file: "src/app/gorod/[slug]/page.tsx", count: 1, placement: "geo_city_coupon" },
   { file: "src/app/gorod/[slug]/[category]/page.tsx", count: 1, placement: "geo_category_coupon" },

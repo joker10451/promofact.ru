@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CouponTicket from "@/components/CouponTicket";
+import CategoryCouponBrowser from "@/components/CategoryCouponBrowser";
 import FinanceComparisonHub from "@/components/FinanceComparisonHub";
 import JsonLd from "@/components/JsonLd";
 import OtherCategories from "@/components/OtherCategories";
@@ -293,17 +293,11 @@ export default async function CategoryPage({
             />
           )}
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {list.map((coupon) => (
-              <CouponTicket
-                key={`${coupon.id}-${coupon.promocode.code}`}
-                coupon={coupon}
-                placement="category_coupon"
-                proofCount={uses.usesByCode.get(coupon.promocode.code) ?? 0}
-                storeProofCount={uses.usesByStore.get(coupon.store.id) ?? 0}
-              />
-            ))}
-          </div>
+          <CategoryCouponBrowser
+            coupons={list}
+            proofsByCode={Object.fromEntries(uses.usesByCode)}
+            proofsByStore={Object.fromEntries(uses.usesByStore)}
+          />
 
           <YandexAdBlock
             blockId={process.env.NEXT_PUBLIC_YANDEX_CATEGORY_AD_ID || ""}
