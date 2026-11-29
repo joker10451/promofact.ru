@@ -392,13 +392,13 @@ export function refineOffer(
   }
 
   // 5. Фиксированные скидки в рублях (исключаем десятичные курсы вида 1,5 ₽)
-  const titleNoDec = title.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\b)/gi, "");
-  const termsNoDec = terms.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\b)/gi, "");
+  const titleNoDec = title.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/gi, "");
+  const termsNoDec = terms.replace(/\d+[,.]\d+\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/gi, "");
   const rubMatch =
-    titleNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
-    titleNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
-    termsNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i) ||
-    termsNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\b)/i);
+    titleNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/i) ||
+    titleNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/i) ||
+    termsNoDec.match(/(?:скидка|минус)\s*(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/i) ||
+    termsNoDec.match(/(\d+[\s\d]*)\s*(?:₽|рублей|рубля|руб\.?|р\.?(?![а-яёa-z]))/i);
 
   // "за 1 ₽" is a price of a subscription/trial, not a saving of 1 ₽.
   const oneRublePrice = /(?:за|по цене)\s*1\s*(?:₽|руб)/iu.test(combined) &&
