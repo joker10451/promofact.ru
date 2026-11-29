@@ -225,5 +225,15 @@
       "300SOK463"
     ],
     "url": "https://promofact.ru/store/yandeks-lavka"
+  },
+  {
+    "messageId": 143,
+    "store": "digest-repeat-orders",
+    "storeName": "Промокоды на повторный заказ: подборка для постоянных покупа",
+    "date": "2026-11-29T17:14:33.479Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "digest",
+    "codes": [],
+    "url": "https://promofact.ru/collections/povtornyy-zakaz"
   }
 ]

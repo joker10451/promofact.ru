@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1795972473478,
+      "sourceType": "digest",
+      "code": "digest-repeat-orders",
+      "store": "Промокоды на повторный заказ: подборка для постоянных покупа",
+      "storeSlug": "digest-repeat-orders",
+      "messageId": 143,
+      "postUrl": "https://t.me/smart_zakupka/143",
+      "expires": null,
+      "date": "2026-11-29T17:14:33.478Z"
+    },
+    {
       "id": 1795904267020,
       "sourceType": "perfluence",
       "code": "300SOK463",
