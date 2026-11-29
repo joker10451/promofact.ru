@@ -352,6 +352,7 @@ export default function CouponTicket({
       setExpiredAttempt(true);
       return;
     }
+    trackCouponStat("open");
     prepareNativeAffiliateLink(e.currentTarget);
     // An analytics goal counts click intent, not confirmed partner attribution.
     handleAffiliateClick();
@@ -716,29 +717,39 @@ export default function CouponTicket({
             </a>
           </div>
         ) : (
-          <div className="space-y-2">
-            <div className="px-1 text-center text-[11px] font-semibold text-ink/60">
-              {offer.missingCodeClaim
-                ? "В описании упомянут промокод, но код не указан — уточните условия"
-                : store.slug === "avito-puteshestviya" ? "Предложение по ссылке — проверьте способ получения скидки в Авито" : "Акция без кода — ознакомьтесь с условиями у магазина"}
+          <div className="space-y-2.5">
+            <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-ink/20 bg-paper/60 px-3 py-2.5 text-left">
+              <div className="flex items-center gap-2 min-w-0">
+                <Icon name="percent" size={15} className="shrink-0 text-mint-dark" />
+                <span className="truncate text-xs font-bold text-ink/80">
+                  {offer.missingCodeClaim
+                    ? "Уточните код на странице магазина"
+                    : store.slug === "avito-puteshestviya"
+                      ? "Проверьте скидку в Авито"
+                      : "Промокод не нужен"}
+                </span>
+              </div>
+              <span className="shrink-0 rounded-md bg-mint/15 px-2 py-0.5 text-[10px] font-bold text-mint-dark">
+                По ссылке
+              </span>
             </div>
             <a
               href={outgoingUrl}
               target="_blank"
               rel="noopener sponsored nofollow"
               onClick={handleDirectCtaClick}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-ink hover:bg-red text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4 shadow-xs"
             >
-              <span>{store.slug === "avito-puteshestviya" ? "Проверить скидку в Авито →" : "Перейти к предложению →"}</span>
+              <span>{store.slug === "avito-puteshestviya" ? "Проверить скидку в Авито →" : "Перейти к акции →"}</span>
             </a>
           </div>
         )}
 
-        {/* Интерактивный фидбек: Код сработал? (не показываем для банковских карт без кода) */}
+        {/* Интерактивный фидбек: Код/акция сработала? (не показываем для банковских карт без кода) */}
         {!isFinanceOffer && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5 text-[11px] text-ink/70">
           <div className="flex items-center gap-2">
-            <span className="font-medium">Код сработал?</span>
+            <span className="font-medium">{offer.isNoCode || !promocode.code ? "Акция работает?" : "Код сработал?"}</span>
             {liveStats && liveStats.opensToday > 0 && (
               <span className="text-[10px] font-semibold text-mint-dark">
                 · Открыли сегодня: {liveStats.opensToday}
