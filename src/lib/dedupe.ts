@@ -94,6 +94,36 @@ function couponKey(c: Coupon): string {
   return `${c.store.slug}::deal::${link}::${erid}::${offerId}::${bonus}`;
 }
 
+function isTelegramChannelLink(c: Coupon): boolean {
+  const link = `${c.affiliate?.link || ""} ${c.affiliate?.landingLink || ""}`;
+  return /\/smart_zakupka\//i.test(link);
+}
+
+function isSitePlacementLink(c: Coupon): boolean {
+  const link = `${c.affiliate?.link || ""} ${c.affiliate?.landingLink || ""}`;
+  return /\/sites\//i.test(link);
+}
+
+function channelPlacementRank(c: Coupon): number {
+  if (isSitePlacementLink(c)) return 0;
+  if (isTelegramChannelLink(c)) return 2;
+  return 1;
+}
+
+/**
+ * Ключ для отсечения дублей, когда Perfluence выдаёт два разных промокода
+ * с идентичными условиями: один под /sites/... и второй под /smart_zakupka/...
+ */
+function sameConditionChannelKey(c: Coupon): string | null {
+  if (!isRealPromoCode(c.promocode?.code)) return null;
+  if (!isSitePlacementLink(c) && !isTelegramChannelLink(c)) return null;
+  const bonus = (c.promocode?.bonusName || "").trim().toLowerCase().replace(/\s+/g, " ");
+  if (!bonus) return null;
+  const firstOnly = c.promocode?.isFirstOrderOnly ? "1" : "0";
+  const expiresDay = (c.promocode?.expires || "").trim().slice(0, 10).toLowerCase();
+  return `${c.store.slug}::${bonus}::${firstOnly}::${expiresDay}`;
+}
+
 /**
  * Возвращает купоны без дублей: при коллизии остаётся версия из источника
  * с более высоким приоритетом. Порядок внутри источника сохраняется.
@@ -117,19 +147,25 @@ export function dedupeCoupons(buckets: SourceBucket[]): {
   // обходом SOURCE_PRIORITY, поэтому внутри магазина побеждает custom/supabase.
 
   const seen = new Set<string>();
+  const seenSameCondition = new Set<string>();
   const coupons: Coupon[] = [];
   const droppedBySource: Partial<Record<CouponSource, number>> = {};
 
   for (const source of SOURCE_PRIORITY) {
-    for (const c of bySource.get(source) ?? []) {
+    const list = [...(bySource.get(source) ?? [])].sort(
+      (a, b) => channelPlacementRank(a) - channelPlacementRank(b),
+    );
+    for (const c of list) {
       const key = couponKey(c);
+      const condKey = sameConditionChannelKey(c);
 
-      if (seen.has(key)) {
+      if (seen.has(key) || (condKey && seenSameCondition.has(condKey))) {
         droppedBySource[source] = (droppedBySource[source] ?? 0) + 1;
         continue;
       }
 
       seen.add(key);
+      if (condKey) seenSameCondition.add(condKey);
       coupons.push(c);
     }
   }
