@@ -28,6 +28,21 @@ export function isPampaduPartnerLink(link: string): boolean {
   }
 }
 
+export function isGetBloggerPartnerLink(link: string): boolean {
+  try {
+    const url = new URL(link);
+    return (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      (url.hostname === "gtblg.ru" || url.hostname.endsWith(".gtblg.ru"))
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Fail-closed validation ONLY for the automatically imported Perfluence widget.
  * Editorial placements have their own approved-link gates. A merchant's
