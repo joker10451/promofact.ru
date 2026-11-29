@@ -131,7 +131,7 @@ function loadRuntimeOverdueErids(): Set<string> {
       const parsed = JSON.parse(fs.readFileSync(RUNTIME_OVERDUE_CACHE_PATH, "utf8"));
       if (Array.isArray(parsed)) {
         for (const item of parsed) {
-          if (typeof item === "string" && item.trim().length >= 6) {
+          if (typeof item === "string" && item.trim().length >= 6 && !item.includes("AUTOTEST")) {
             set.add(item.trim());
           }
         }
@@ -158,7 +158,8 @@ export function addRuntimeOverdueErids(erids: Iterable<string>): number {
   }
   if (added > 0) {
     try {
-      fs.writeFileSync(RUNTIME_OVERDUE_CACHE_PATH, JSON.stringify([...RUNTIME_OVERDUE_ERIDS]), "utf8");
+      const persistable = [...RUNTIME_OVERDUE_ERIDS].filter((e) => !e.includes("AUTOTEST"));
+      fs.writeFileSync(RUNTIME_OVERDUE_CACHE_PATH, JSON.stringify(persistable), "utf8");
     } catch {
       // Ignore read-only tmpfs errors.
     }
