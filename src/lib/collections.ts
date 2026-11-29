@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import { isRealPromoCode } from "@/lib/dedupe";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 import { withoutForbiddenTanukiCoPromotion, withoutForbiddenFloristBeautyCoPromotion, withoutForbiddenGroceryCoPromotion, withoutForbiddenSberAnalizyCreditCardCoPromotion } from "@/lib/publisherPlacementRules";
 
@@ -394,6 +395,40 @@ export const COLLECTIONS: Collection[] = [
         text,
       );
     },
+  },
+  {
+    slug: "akcii-bez-promokoda",
+    name: "Акции и скидки без промокода",
+    emoji: "⚡",
+    description: "Распродажи, спеццены и автоматические скидки по ссылке без ввода промокода: экономия применяется сразу на странице магазина или в корзине.",
+    buyerTips: [
+      "По таким предложениям не нужно копировать код — достаточно перейти по кнопке «Перейти к акции» на страницу подборки или товара со скидкой.",
+      "Сравнивайте итоговую цену в корзине и уточняйте минимальную сумму заказа или города, в которых действует акция.",
+      "Часть акций суммируется с кэшбэком по банковским картам и бонусными программами самих магазинов.",
+    ],
+    faq: [
+      {
+        q: "Как работает скидка по акции без промокода?",
+        a: "При переходе по партнёрской ссылке вы попадаете на страницу распродажи или акционного товара, где сниженная цена либо подарок уже применены автоматически.",
+      },
+      {
+        q: "Нужно ли вводить какой-то код при оформлении заказа?",
+        a: "Нет, для предложений с меткой «По ссылке» ввод промокода в корзине не требуется.",
+      },
+      {
+        q: "Почему у некоторых магазинов много акций без кода?",
+        a: "Крупные ритейлеры и сервисы часто снижают цены напрямую на отдельные бренды, категории или подборки товаров в рамках сезонных распродаж.",
+      },
+    ],
+    relatedArticles: [
+      { text: "Промокоды на повторный заказ", href: "/collections/povtornyy-zakaz" },
+      { text: "Каталог всех предложений", href: "/catalog" },
+      { text: "Карты с кэшбэком 2026", href: "/category/finansy" },
+    ],
+    filter: (c) =>
+      c.promocode.group !== "pampadu" &&
+      !c.promocode.isBarcode &&
+      !isRealPromoCode(c.promocode.code),
   },
 ];
 
