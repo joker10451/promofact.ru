@@ -8,6 +8,7 @@ import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 import { getStoreHeadlineOfferCounts, formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
 import { isRealPromoCode } from "@/lib/dedupe";
+import SuggestCouponModal from "@/components/SuggestCouponModal";
 
 interface StoreCouponBrowserProps {
   coupons: CatalogCoupon[];
@@ -242,6 +243,12 @@ export default function StoreCouponBrowser({
               </button>
             </div>
           )}
+          <div className="mt-6 flex justify-center">
+            <SuggestCouponModal
+              storeName={storeName}
+              storeSlug={coupons[0]?.store.slug || ""}
+            />
+          </div>
         </div>
       )}
     </>
