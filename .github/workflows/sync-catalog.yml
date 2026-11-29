@@ -61,6 +61,18 @@ jobs:
             echo "ℹ️ ADMITAD_XML_FEED_URL не задан; используется текущий supplemental-projects.json"
           fi
 
+      - name: Import Adv.Cake & GetBlogger feeds (optional)
+        env:
+          ADVCAKE_FEED_URL: ${{ secrets.ADVCAKE_FEED_URL }}
+          GETBLOGGER_FEED_URL: ${{ secrets.GETBLOGGER_FEED_URL }}
+        run: |
+          if [ -n "$ADVCAKE_FEED_URL" ]; then
+            node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL"
+          fi
+          if [ -n "$GETBLOGGER_FEED_URL" ]; then
+            node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL"
+          fi
+
       # 3. Синхронизация каталога
       - name: Sync partner catalog
         id: sync_catalog
