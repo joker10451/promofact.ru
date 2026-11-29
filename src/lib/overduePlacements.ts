@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import type { Coupon } from "@/lib/types";
 import dynamicOverdueFeed from "@/data/dynamic-overdue-erids.json";
 
@@ -113,7 +116,35 @@ const DYNAMIC_OVERDUE_ERIDS = new Set<string>(
     ? (dynamicOverdueFeed as { erids: unknown[] }).erids.filter((e): e is string => typeof e === "string" && e.length >= 6)
     : [],
 );
-const RUNTIME_OVERDUE_ERIDS = new Set<string>();
+const RUNTIME_OVERDUE_CACHE_PATH = path.join(os.tmpdir(), "promofact-runtime-overdue-erids.json");
+const globalForOverdue = globalThis as typeof globalThis & {
+  __promofactRuntimeOverdueErids?: Set<string>;
+};
+
+function loadRuntimeOverdueErids(): Set<string> {
+  if (globalForOverdue.__promofactRuntimeOverdueErids) {
+    return globalForOverdue.__promofactRuntimeOverdueErids;
+  }
+  const set = new Set<string>();
+  try {
+    if (fs.existsSync(RUNTIME_OVERDUE_CACHE_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(RUNTIME_OVERDUE_CACHE_PATH, "utf8"));
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (typeof item === "string" && item.trim().length >= 6) {
+            set.add(item.trim());
+          }
+        }
+      }
+    }
+  } catch {
+    // Ignore cache read failures; live autopilot will repopulate in memory.
+  }
+  globalForOverdue.__promofactRuntimeOverdueErids = set;
+  return set;
+}
+
+const RUNTIME_OVERDUE_ERIDS = loadRuntimeOverdueErids();
 
 /** Register 30-day overdue ERIDs discovered live on VPS without waiting for git rebuild. */
 export function addRuntimeOverdueErids(erids: Iterable<string>): number {
@@ -123,6 +154,13 @@ export function addRuntimeOverdueErids(erids: Iterable<string>): number {
     if (clean.length >= 6 && !OVERDUE_PLACEMENT_ERIDS.has(clean) && !DYNAMIC_OVERDUE_ERIDS.has(clean) && !RUNTIME_OVERDUE_ERIDS.has(clean)) {
       RUNTIME_OVERDUE_ERIDS.add(clean);
       added++;
+    }
+  }
+  if (added > 0) {
+    try {
+      fs.writeFileSync(RUNTIME_OVERDUE_CACHE_PATH, JSON.stringify([...RUNTIME_OVERDUE_ERIDS]), "utf8");
+    } catch {
+      // Ignore read-only tmpfs errors.
     }
   }
   return added;

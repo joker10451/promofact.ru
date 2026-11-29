@@ -50,15 +50,23 @@ async function notifyAdminSummary(report: AutopilotReport, dryRun: boolean) {
 
   const appliedOk = report.appliedRequests.filter((r) => r.ok);
   const activatedOk = report.activatedLandings.filter((a) => a.ok);
-  const actionsTotal =
+  const nonOverdueActions =
     appliedOk.length +
     activatedOk.length +
     report.reportedSitePosts.length +
-    report.deletedTelegramMessageIds.length +
-    report.addedOverdueEridsCount;
+    report.deletedTelegramMessageIds.length;
+  const actionsTotal = nonOverdueActions + report.addedOverdueEridsCount;
 
   // Не шлём пустые или однотипные уведомления каждые 20 минут, пока отчёты просто ждут планового скриншота в GitHub Actions.
   if (actionsTotal === 0) return;
+
+  // Если за цикл только скрылись просроченные ERID без других действий, не повторяем одинаковый алерт.
+  if (nonOverdueActions === 0 && report.addedOverdueEridsCount > 0) {
+    const g = globalThis as typeof globalThis & { __promofactLastOverdueSig?: string };
+    const sig = [...report.discoveredOverdueErids].sort().join(",");
+    if (g.__promofactLastOverdueSig === sig) return;
+    g.__promofactLastOverdueSig = sig;
+  }
 
   const lines = [
     "🤖 <b>PromoFact Автопилот (VPS)</b>",
