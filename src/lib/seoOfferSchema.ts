@@ -43,3 +43,26 @@ export function getOfferSchema(storeName: string, href: string, offer: OfferSche
     },
   };
 }
+
+export function getStoreAggregateOfferSchema(
+  storeName: string,
+  pageUrl: string,
+  coupons: OfferSchemaInput[],
+  verifiedLogo?: string | null,
+): Record<string, unknown> | null {
+  if (!coupons || coupons.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "AggregateOffer",
+    url: pageUrl,
+    priceCurrency: "RUB",
+    lowPrice: 0,
+    offerCount: coupons.length,
+    seller: {
+      "@type": "Organization",
+      name: storeName,
+      ...(verifiedLogo ? { logo: verifiedLogo } : {}),
+    },
+    offers: coupons.slice(0, 20).map((c) => getOfferSchema(storeName, pageUrl, c, verifiedLogo)),
+  };
+}
