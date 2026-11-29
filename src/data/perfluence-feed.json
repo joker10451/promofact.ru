@@ -21197,33 +21197,7 @@
             }
           ],
           "landing": [],
-          "promocodes": [
-            {
-              "project_id": 11738,
-              "code": "FOXFORD5",
-              "is_barcode": false,
-              "image": "",
-              "comment": "по всем предметам, суммируется с акциями на сайте. Промик действует до 31.12.2026",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 896269,
-              "is_universal": false,
-              "name": "Скидка 5%, только на первые оплаты, действует на курсы, курсы в группе, занятия с репетитором.",
-              "promo_terms": "по всем предметам, суммируется с акциями на сайте. Промик действует до 31.12.2026",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 896269,
-              "ord_marker": "2bL9aMPo2e49hMef4rqyD7ZdwA",
-              "ord_custom_text": "",
-              "discount": "5%",
-              "btn_text": null,
-              "link": "https://bednari.com/g/0zcosuwfr4c7dde8999cf339406e2f/?i=3&erid=2bL9aMPo2e49hMef4rqyD7ZdwA"
-            }
-          ],
+          "promocodes": [],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []

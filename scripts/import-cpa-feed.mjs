@@ -257,6 +257,102 @@ export function parseCpaFeed(rawText, options = {}) {
   return Array.from(buckets.values());
 }
 
+async function fetchWithRetry(url) {
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    "Accept-Language": "ru-RU,ru;q=0.9",
+  };
+  let res = await fetch(url, { headers });
+  if (res.status === 503) {
+    await new Promise((r) => setTimeout(r, 1500));
+    res = await fetch(url, { headers });
+  }
+  return res;
+}
+
+async function fetchAndParseGetbloggerPromoSite(baseUrl) {
+  const res = await fetchWithRetry(baseUrl);
+  if (!res.ok) throw new Error(`HTTP ${res.status} при загрузке promo.getblogger.ru`);
+  const indexHtml = await res.text();
+
+  const brandIds = Array.from(new Set([...indexHtml.matchAll(/\?brands=(\d+)/g)].map((m) => m[1])));
+  const buckets = [];
+  const baseObj = new URL(baseUrl);
+
+  for (const bid of brandIds) {
+    const brandUrl = `${baseObj.origin}${baseObj.pathname}?brands=${bid}`;
+    const bRes = await fetchWithRetry(brandUrl);
+    if (!bRes.ok) continue;
+    const html = await bRes.text();
+
+    // Извлекаем имя бренда из <title> или заголовка секции
+    const hTitle = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "";
+    const brandNameRaw = decodeXml(hTitle.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+
+    const promocodes = [];
+    const links = [];
+
+    for (const blockMatch of html.matchAll(/<div class="actions-grid-item">([\s\S]*?)(?=<div class="actions-grid-item">|<\/main>|<footer|$)/gi)) {
+      const block = blockMatch[1];
+      const titleRaw = (block.match(/<h4[^>]*actions-grid-item__title[^>]*>([\s\S]*?)<\/h4>/i) || [])[1] || "";
+      const title = decodeXml(titleRaw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+      const code = (block.match(/data-clipboard-text="([^"]+)"/i) || [])[1] || "";
+      const link = (block.match(/href="(https?:\/\/gtblg\.ru\/[^"]+)"/i) || [])[1] || "";
+      const offerId = (block.match(/data-ym-offer-id="(\d+)"/i) || [])[1] || String(stableNumericHash(`${bid}:${title}:${code}`));
+
+      if (!title || !link) continue;
+      const cleanBrand = brandNameRaw || title.split(/[—–-]/)[0].trim() || `Brand #${bid}`;
+
+      if (code) {
+        promocodes.push({
+          project_id: Number(bid),
+          code: code.trim(),
+          is_barcode: false,
+          image: "",
+          comment: title,
+          date: "",
+          group: "",
+          is_hit: false,
+          is_hiting: false,
+          bonus_id: Number(offerId),
+          is_universal: false,
+          name: title,
+          promo_terms: title,
+          region_promo: ["RU"],
+          repeat_order: null,
+          post_id: Number(offerId),
+          ord_marker: "",
+          ord_custom_text: "",
+          discount: null,
+          btn_text: null,
+          link,
+        });
+      } else {
+        links.push({
+          id: Number(offerId),
+          title,
+          link,
+          landing_terms: title,
+        });
+      }
+
+      if (!buckets.some((b) => b.campaignId === bid)) {
+        buckets.push({
+          source: "getblogger",
+          campaignId: bid,
+          campaignName: cleanBrand,
+          site: "",
+          logo: "",
+          legal: "",
+          promocodes,
+          links,
+        });
+      }
+    }
+  }
+  return buckets;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const srcIdx = args.indexOf("--source");
@@ -280,16 +376,20 @@ async function main() {
     process.exit(1);
   }
 
-  let rawText = "";
-  if (feedFile) {
-    rawText = fs.readFileSync(path.resolve(feedFile), "utf8");
+  let parsed = [];
+  if (!feedFile && feedUrl.includes("promo.getblogger.ru")) {
+    parsed = await fetchAndParseGetbloggerPromoSite(feedUrl);
   } else {
-    const res = await fetch(feedUrl, { headers: { "User-Agent": "PromoFact-CPAImporter/1.0" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} при загрузке фида (${source})`);
-    rawText = await res.text();
+    let rawText = "";
+    if (feedFile) {
+      rawText = fs.readFileSync(path.resolve(feedFile), "utf8");
+    } else {
+      const res = await fetch(feedUrl, { headers: { "User-Agent": "PromoFact-CPAImporter/1.0" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status} при загрузке фида (${source})`);
+      rawText = await res.text();
+    }
+    parsed = parseCpaFeed(rawText, { source });
   }
-
-  const parsed = parseCpaFeed(rawText, { source });
   const perfluencePath = path.resolve("src/data/perfluence-feed.json");
   const suppPath = path.resolve("src/data/supplemental-projects.json");
 

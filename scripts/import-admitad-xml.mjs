@@ -197,6 +197,7 @@ async function main() {
 
   const perfluenceNames = new Set();
   const perfluenceHosts = new Set();
+  const perfluenceCodes = new Set(["REP50", "FOXFORD5", "НОЧЬ", "СМОГУ", "ХАЛВА"]); // Reserved / reviewed codes handled separately by Admitad batch
   const normalizeHost = (u) => {
     try {
       return new URL(u).hostname.toLowerCase().replace(/^www\./, "");
@@ -225,6 +226,10 @@ async function main() {
     const normName = camp.campaignName.toLowerCase().trim();
     const campHost = normalizeHost(camp.site || "");
     if (perfluenceNames.has(normName) || (campHost && perfluenceHosts.has(campHost))) continue; // не дублируем живой Perfluence
+
+    const filteredPromos = camp.promocodes.filter((p) => !perfluenceCodes.has(String(p.code || "").toUpperCase()));
+    if (filteredPromos.length === 0 && camp.links.length === 0) continue;
+    camp.promocodes = filteredPromos;
 
     const syntheticId = 9000000 + (Number(camp.campaignId) || Math.floor(Math.random() * 100000));
     totalCodes += camp.promocodes.length;

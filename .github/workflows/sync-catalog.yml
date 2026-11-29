@@ -70,7 +70,7 @@ jobs:
             node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL"
           fi
           if [ -n "$GETBLOGGER_FEED_URL" ]; then
-            node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL"
+            node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"
           fi
 
       # 3. Синхронизация каталога
