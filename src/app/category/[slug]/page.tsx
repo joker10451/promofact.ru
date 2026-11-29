@@ -5,11 +5,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CouponTicket from "@/components/CouponTicket";
+import FinanceComparisonHub from "@/components/FinanceComparisonHub";
 import JsonLd from "@/components/JsonLd";
 import OtherCategories from "@/components/OtherCategories";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import StoreLogo from "@/components/StoreLogo";
 import YandexAdBlock from "@/components/YandexAdBlock";
+import { getFinanceComparisonCards } from "@/lib/pampaduCards";
 import { getCategories, getCoupons, getUsesStats } from "@/lib/perfluence";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { plural } from "@/lib/format";
@@ -283,6 +285,13 @@ export default async function CategoryPage({
               </div>
             )}
           </div>
+
+          {cat.slug === "finansy" && (
+            <FinanceComparisonHub
+              cards={getFinanceComparisonCards()}
+              pageType="category"
+            />
+          )}
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {list.map((coupon) => (
