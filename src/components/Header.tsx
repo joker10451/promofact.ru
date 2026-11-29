@@ -127,7 +127,7 @@ export default async function Header() {
 
           <Link
             href="/catalog#catalog"
-            className="hidden sm:flex lg:hidden xl:flex items-center gap-1.5 rounded-lg bg-red px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-bold text-white hover:bg-red-dark transition-colors whitespace-nowrap"
+            className="hidden sm:flex lg:hidden 2xl:flex items-center gap-1.5 rounded-lg bg-red px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-bold text-white hover:bg-red-dark transition-colors whitespace-nowrap"
           >
             <span>Все купоны →</span>
           </Link>
