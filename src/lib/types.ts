@@ -15,7 +15,7 @@ export interface Promocode {
   group: string | null;
   /** Преимущества банковских/финансовых продуктов без промокода (Pampadu). */
   highlights?: string[];
-  productType?: "credit" | "debit" | "installment";
+  productType?: "credit" | "debit" | "installment" | "rko" | "loan";
 }
 
 export interface Store {

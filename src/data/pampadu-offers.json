@@ -367,6 +367,84 @@
       "landingLink": "https://trk.ppdu.ru/click/ztM9itw3?erid=2SDnjcn1xtJ",
       "ordMarker": "2SDnjcn1xtJ",
       "ordText": "Реклама. ПАО «МТС» / АО «ЭКСИ-Банк» erid: 2SDnjcn1xtJ"
+    },
+    {
+      "id": 99101001,
+      "oid": 1010,
+      "productType": "loan",
+      "cpaRub": 7536,
+      "storeSlug": "sovcombank",
+      "activeBloggers": 2400,
+      "code": "SOVCOMPROGRESS",
+      "bonusName": "Кредит наличными «Прогресс» в Совкомбанке: от 30 000 ₽ день в день без справок",
+      "terms": "Потребительский кредит на сумму от 30 000 ₽ (для ИП от 100 000 до 50 000 000 ₽ на срок 3–60 мес.). Ставка от 14,9% (ПСК 13,883%–20,901%), без подтверждения дохода, получение день в день. Оценивайте свои финансовые возможности и риски.",
+      "highlights": [
+        "Сумма от 30 000 ₽ без подтверждения дохода",
+        "Одобрение и выдача день в день",
+        "Срок кредитования до 60 месяцев"
+      ],
+      "graceDays": "Кредит наличными",
+      "limitLabel": "От 30 000 ₽",
+      "cashbackLabel": "От 14,9% (ПСК 13,88–20,9%)",
+      "serviceFee": "0 ₽ оформление",
+      "expires": "2026-12-31",
+      "customerTypeLabel": "Кредит наличными",
+      "link": "https://trk.ppdu.ru/click?uid=263585&oid=1010&erid=2SDnjeMqnDY&siteId=30575",
+      "landingLink": "https://trk.ppdu.ru/click/a25GhTKT?erid=2SDnjeMqnDY&siteId=30575",
+      "ordMarker": "2SDnjeMqnDY",
+      "ordText": "Реклама 0+. ПАО «Совкомбанк», ИНН 4401116480, КПП 440101001 erid: 2SDnjeMqnDY"
+    },
+    {
+      "id": 99110201,
+      "oid": 1102,
+      "productType": "rko",
+      "cpaRub": 7500,
+      "storeSlug": "tochka",
+      "activeBloggers": 1650,
+      "code": "TOCHKARKO",
+      "bonusName": "Расчётный счёт для ИП и ООО в Точка Банке: 0 ₽ старт и скидка 80% на 3 месяца",
+      "terms": "Бесплатное открытие расчётного счёта для ИП и ООО, тариф «Ноль» за 0 ₽ или скидка 80% на первые 3 месяца обслуживания. Возврат до 7% годовых на остаток кэшбэком, переводы физлицам до 1 000 000 ₽/мес бесплатно и бесплатные бизнес-карты.",
+      "highlights": [
+        "Открытие РКО за 0 ₽ и скидка 80% на 3 месяца",
+        "Возврат до 7% на остаток и бесплатные бизнес-карты",
+        "Переводы физлицам до 1 000 000 ₽/мес без комиссии"
+      ],
+      "graceDays": "РКО для ИП и ООО",
+      "limitLabel": "До 1 млн ₽ физлицам 0%",
+      "cashbackLabel": "До 7% на остаток",
+      "serviceFee": "0 ₽ старт / −80%",
+      "expires": "2026-12-31",
+      "customerTypeLabel": "Для бизнеса (РКО)",
+      "link": "https://trk.ppdu.ru/click?uid=263585&oid=1102&erid=2SDnjdABGBD&siteId=30575",
+      "landingLink": "https://trk.ppdu.ru/click/krI733KY?erid=2SDnjdABGBD",
+      "ordMarker": "2SDnjdABGBD",
+      "ordText": "Реклама. АО «Точка» erid: 2SDnjdABGBD"
+    },
+    {
+      "id": 99183901,
+      "oid": 1839,
+      "productType": "loan",
+      "cpaRub": 4368,
+      "storeSlug": "bystrodengi",
+      "activeBloggers": 1120,
+      "code": "BYSTRODENGI0",
+      "bonusName": "Первый заём под 0% в Быстроденьги: от 3 000 до 100 000 ₽ онлайн на карту",
+      "terms": "Сумма займа от 3 000 до 100 000 ₽ на срок до 180 дней. Ставка 0% для новых клиентов (0,8% в день при повторном обращении), досрочное погашение в любой момент, возраст 18–75 лет.",
+      "highlights": [
+        "0% для новых клиентов при возврате в срок",
+        "Сумма от 3 000 до 100 000 ₽ на срок до 180 дней",
+        "Моментальное решение и досрочное погашение"
+      ],
+      "graceDays": "Первый заём 0%",
+      "limitLabel": "До 100 000 ₽",
+      "cashbackLabel": "Срок до 180 дней",
+      "serviceFee": "0% новым",
+      "expires": "2026-12-31",
+      "customerTypeLabel": "Онлайн-заём",
+      "link": "https://trk.ppdu.ru/click?uid=263585&oid=1839&erid=2SDnjeVLMFy&siteId=30575",
+      "landingLink": "https://trk.ppdu.ru/click/YZxpedcY?erid=2SDnjeVLMFy&siteId=30575",
+      "ordMarker": "2SDnjeVLMFy",
+      "ordText": "Реклама. ООО МФК «Быстроденьги» erid: 2SDnjeVLMFy"
     }
   ]
 }

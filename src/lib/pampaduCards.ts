@@ -20,7 +20,12 @@ export function getFinanceComparisonCards(now = Date.now()): FinanceComparisonCa
         logo: meta?.logo ?? null,
         site: meta?.site ?? "#",
         productType:
-          o.productType === "debit" || o.productType === "installment" ? o.productType : "credit",
+          o.productType === "debit" ||
+          o.productType === "installment" ||
+          o.productType === "rko" ||
+          o.productType === "loan"
+            ? o.productType
+            : "credit",
         bonusName: o.bonusName,
         graceDays: o.graceDays || "Условия банка",
         limitLabel: o.limitLabel || "Уточняйте лимит",

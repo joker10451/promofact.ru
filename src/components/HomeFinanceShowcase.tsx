@@ -20,7 +20,9 @@ function pickDistinctBanks(cards: FinanceComparisonCard[], limit = 4): FinanceCo
  * никогда не попадает в клиентский bundle и DOM.
  */
 export default function HomeFinanceShowcase() {
-  const ranked = getFinanceComparisonCards();
+  const ranked = getFinanceComparisonCards().filter(
+    (c) => c.productType === "credit" || c.productType === "debit" || c.productType === "installment",
+  );
   if (ranked.length === 0) return null;
 
   const allCards = pickDistinctBanks(ranked);

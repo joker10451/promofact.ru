@@ -172,6 +172,20 @@ export const BRAND_REGISTRY: Record<string, BrandMeta> = {
     textColor: "text-white",
     domain: "payment.mts.ru",
   },
+  "tochka": {
+    logoUrl: "https://favicon.yandex.net/favicon/v2/tochka.com?size=120",
+    emoji: "💼",
+    bgGradient: "from-violet-700 to-purple-900",
+    textColor: "text-white",
+    domain: "tochka.com",
+  },
+  "bystrodengi": {
+    logoUrl: "https://favicon.yandex.net/favicon/v2/bystrodengi.ru?size=120",
+    emoji: "⚡",
+    bgGradient: "from-orange-500 to-red-600",
+    textColor: "text-white",
+    domain: "bystrodengi.ru",
+  },
   "globus": {
     logoUrl: "https://s3sc.perfluence.net/logos/17035040417294.png",
     emoji: "🛒",

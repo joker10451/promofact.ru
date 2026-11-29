@@ -11,7 +11,7 @@ export interface FinanceComparisonCard {
   bankName: string;
   logo: string | null;
   site: string;
-  productType: "credit" | "debit" | "installment";
+  productType: "credit" | "debit" | "installment" | "rko" | "loan";
   bonusName: string;
   graceDays: string;
   limitLabel: string;
@@ -30,7 +30,7 @@ interface FinanceComparisonHubProps {
   anchorLabel?: string;
 }
 
-type FinanceTab = "all" | "credit" | "installment" | "debit" | "free";
+type FinanceTab = "all" | "credit" | "installment" | "debit" | "business" | "free";
 type FinanceSort = "recommended" | "grace" | "cashback";
 
 function parseMaxNumber(label: string, unitPattern: RegExp): number {
@@ -57,6 +57,7 @@ export default function FinanceComparisonHub({
       credit: cards.filter((c) => c.productType === "credit").length,
       installment: cards.filter((c) => c.productType === "installment").length,
       debit: cards.filter((c) => c.productType === "debit").length,
+      business: cards.filter((c) => c.productType === "rko" || c.productType === "loan").length,
       free: cards.filter((c) => /^0\s*₽/i.test(c.serviceFee)).length,
     }),
     [cards],
@@ -67,6 +68,7 @@ export default function FinanceComparisonHub({
       if (tab === "credit") return c.productType === "credit";
       if (tab === "installment") return c.productType === "installment";
       if (tab === "debit") return c.productType === "debit";
+      if (tab === "business") return c.productType === "rko" || c.productType === "loan";
       if (tab === "free") return /^0\s*₽/i.test(c.serviceFee);
       return true;
     });
@@ -141,6 +143,11 @@ export default function FinanceComparisonHub({
           {counts.debit > 0 && (
             <button type="button" onClick={() => setTab("debit")} className={btnCls(tab === "debit")}>
               Дебетовые ({counts.debit})
+            </button>
+          )}
+          {counts.business > 0 && (
+            <button type="button" onClick={() => setTab("business")} className={btnCls(tab === "business")}>
+              РКО и кредиты ({counts.business})
             </button>
           )}
           {counts.free > 0 && (
