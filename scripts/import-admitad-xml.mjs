@@ -208,6 +208,7 @@ async function main() {
   if (fs.existsSync(perfluencePath)) {
     const pf = JSON.parse(fs.readFileSync(perfluencePath, "utf8"));
     for (const item of pf?.data || []) {
+      if ((item?.project?.id || 0) >= 7000000) continue; // не считаем собственные импорты дублями Perfluence
       const name = item?.project?.name?.toLowerCase().trim();
       if (name) perfluenceNames.add(name);
       const host = normalizeHost(item?.project?.site || "");
@@ -235,6 +236,36 @@ async function main() {
     totalCodes += camp.promocodes.length;
     totalLinks += camp.links.length;
 
+    const groups = [
+      ...camp.promocodes.map((p) => ({
+        links_for_subscribers: [
+          {
+            id: p.bonus_id,
+            title: p.name,
+            link: p.link,
+            landing_terms: p.promo_terms,
+          },
+        ],
+        landing: [],
+        promocodes: [p],
+        has_widget_subscribers_promo: false,
+        widget_subscribers_codes_count: 0,
+        widget_subscriber_codes: [],
+      })),
+      ...(camp.links.length > 0
+        ? [
+            {
+              links_for_subscribers: camp.links,
+              landing: [],
+              promocodes: [],
+              has_widget_subscribers_promo: false,
+              widget_subscribers_codes_count: 0,
+              widget_subscriber_codes: [],
+            },
+          ]
+        : []),
+    ];
+
     const entry = {
       project: {
         id: syntheticId,
@@ -245,16 +276,7 @@ async function main() {
         site: camp.site || "",
         regions: ["Россия"],
       },
-      groups: [
-        {
-          links_for_subscribers: camp.links,
-          landing: [],
-          promocodes: camp.promocodes,
-          has_widget_subscribers_promo: false,
-          widget_subscribers_codes_count: 0,
-          widget_subscriber_codes: [],
-        },
-      ],
+      groups,
     };
 
     if (!suppById.has(String(syntheticId))) {

@@ -9,10 +9,13 @@
  * Curated stores (Perfluence, known brands) stay indexable with a single
  * offer: Yandex shows e.g. the Ostrovok page, which has one.
  */
+import { STABLE_STORES } from "@/lib/stableStores";
+
 export const MIN_OFFERS_AUTO_IMPORTED_STORE = 2;
 
 export function isAutoImportedStore(slug: string): boolean {
-  return slug.trim().toLowerCase().startsWith("admitad-");
+  const clean = slug.trim().toLowerCase();
+  return clean.startsWith("admitad-") || !(clean in STABLE_STORES);
 }
 
 export function isStoreIndexable(slug: string, liveOfferCount: number): boolean {

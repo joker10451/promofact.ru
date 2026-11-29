@@ -9,7 +9,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
-import { isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon } from "@/lib/perfluenceAffiliateSafety";
+import { isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
 import { isRegulatedAdvertiser, meetsMandatoryDisclaimers } from "@/lib/regulatedAds";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
@@ -679,7 +679,7 @@ export function isPublishableWidgetOffer(c: Coupon): boolean {
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
   }
-  return isPublicPerfluenceWidgetCoupon(c) &&
+  return (isPublicPerfluenceWidgetCoupon(c) || isVerifiedExternalFeedCoupon(c)) &&
     !WIDGET_BLOCKED_STORES.has(c.store.slug) &&
     // Medical offers remain blocked unless the advertiser supplies the mandatory warning.
     meetsMandatoryDisclaimers(c);
@@ -950,7 +950,9 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
-        ? b.coupons.filter(isPublicPerfluenceWidgetCoupon).map(withoutPerfluenceAuditMetadata)
+        ? b.coupons
+            .filter(isPublicPerfluenceWidgetCoupon)
+            .map(withoutPerfluenceAuditMetadata)
         : b.coupons,
     })),
   ];
@@ -965,6 +967,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
         isPampaduPartnerLink(coupon.affiliate.link) ||
         isGetBloggerPartnerLink(coupon.affiliate.link) ||
+        isVerifiedExternalFeedCoupon(coupon) ||
         // Perfluence provided this exact Adjust link for its reviewed Samokat placement.
         (source.source === "custom" && coupon.affiliate.link === SAMOKAT_LINK)) &&
       !carriesOverduePlacement(coupon) &&

@@ -44,13 +44,41 @@ export function isGetBloggerPartnerLink(link: string): boolean {
 }
 
 /**
+ * Валидация купонов из внешних XML/CPA-фидов (Admitad XML 9M+, Adv.Cake 8M+, GetBlogger 7M+):
+ * строго требует HTTPS-ссылку и совпадающий ERID-токен в URL и поле ordMarker.
+ */
+export function isVerifiedExternalFeedCoupon(
+  coupon: Pick<Coupon, "store" | "affiliate">,
+): boolean {
+  if (!coupon.store || coupon.store.id < 7_000_000) return false;
+  const marker = coupon.affiliate.ordMarker?.trim();
+  const link = coupon.affiliate.link?.trim();
+  if (!marker || !link || !/^[a-z0-9]{8,40}$/i.test(marker)) return false;
+  try {
+    const url = new URL(link);
+    return (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      url.searchParams.get("erid") === marker
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Fail-closed validation ONLY for the automatically imported Perfluence widget.
  * Editorial placements have their own approved-link gates. A merchant's
  * ordinary site is not a substitute for a credited partner link.
  */
 export function isPublicPerfluenceWidgetCoupon(
-  coupon: Pick<Coupon, "affiliate">,
+  coupon: Pick<Coupon, "affiliate"> & Partial<Pick<Coupon, "store">>,
 ): boolean {
+  if (coupon.store && isVerifiedExternalFeedCoupon({ store: coupon.store, affiliate: coupon.affiliate })) {
+    return true;
+  }
   const marker = coupon.affiliate.ordMarker?.trim();
   const disclosure = coupon.affiliate.ordText?.trim();
   const link = coupon.affiliate.link?.trim();
