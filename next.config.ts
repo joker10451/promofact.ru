@@ -526,6 +526,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // 3.5. HTML-страницы не кэшируем в nginx proxy_cache поверх Next.js ISR:
+      // иначе после деплоя nginx продолжает отдавать старый HTML со ссылками на
+      // удалённые чанки /_next/static/chunks/* (ChunkLoadError).
+      {
+        source: "/((?!_next/|media/|brands/|api/|admin/|favicon|icon|apple-icon|manifest\\.webmanifest).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=0, must-revalidate",
+          },
+        ],
+      },
       // 4. Базовые security-заголовки для всех маршрутов
       {
         source: "/:path*",
