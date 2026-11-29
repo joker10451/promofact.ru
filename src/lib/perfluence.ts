@@ -720,7 +720,7 @@ async function fetchData(): Promise<Coupon[]> {
     // The weekly audited sync bundles a snapshot at deploy time; publisher-
     // approved site-specific updates are merged separately from customCoupons.
     // Keep live widget fetching for local audits and the scheduled sync worker.
-    if (process.env.VERCEL === "1" && process.env.NODE_ENV === "production" &&
+    if (process.env.NODE_ENV === "production" &&
         bundledFeed && typeof bundledFeed === "object" && "data" in bundledFeed) {
       try {
         const savedCoupons = parsePayload(JSON.stringify(bundledFeed));
