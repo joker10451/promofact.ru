@@ -35,10 +35,16 @@ export default function HomeOffersPreview({
             {visibleCoupons.length} из {totalCount} {plural(totalCount, "предложения", "предложений", "предложений")}. Остальные — в каталоге с поиском и фильтрами.
           </p>
         </div>
-        <Link href="/catalog#catalog"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:border-red hover:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
-          Все купоны <span aria-hidden="true">→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link href="/collections/akcii-bez-promokoda"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-bold text-ink/80 transition-colors hover:border-ink hover:text-ink">
+            Акции без кода <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/catalog#catalog"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:border-red hover:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
+            Все купоны <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
 
       {visibleCoupons.length > 0 ? (
