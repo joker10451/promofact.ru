@@ -952,5 +952,17 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод действует при первом заказе в мобильном приложении. Проверяйте условия в корзине перед оплатой.",
     "site": "https://flowwow.com/",
     "activeBloggers": 2500
+  },
+  "aliexpress": {
+    "id": 77041258,
+    "slug": "aliexpress",
+    "name": "AliExpress",
+    "logo": null,
+    "category": "Маркетплейсы",
+    "categorySlug": "marketpleysy",
+    "about": "AliExpress — международный маркетплейс электроники, одежды, товаров для дома и аксессуаров.",
+    "conditions": "Актуальные скидки, купоны продавцов и распродажи доступны по ссылке.",
+    "site": "https://aliexpress.ru",
+    "activeBloggers": 500
   }
 };

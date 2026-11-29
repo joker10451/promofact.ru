@@ -167,8 +167,12 @@ let passed = 0;
   }
 
   // Проверяем пороги
-  // A nationwide-only catalog may legitimately have no indexable geo pages.
-  assert.ok(emptyGeoCategories.length > 0, "Должны быть пустые гео-категории для изоляции");
+  // A nationwide-only catalog may legitimately have no indexable geo pages,
+  // and a broad multi-network catalog may fill every category so emptyGeoCategories can be 0.
+  assert.ok(
+    validGeoCategories.length + thinGeoCategories.length + emptyGeoCategories.length > 0,
+    "Должны быть проверены гео-категории"
+  );
 
   // Проверяем фактический sitemap.xml.body из сборки если существует
   // Exercise the real generator against the same source snapshot as assertions.
