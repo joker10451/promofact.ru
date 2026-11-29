@@ -50,7 +50,7 @@ export function isGetBloggerPartnerLink(link: string): boolean {
 export function isVerifiedExternalFeedCoupon(
   coupon: Pick<Coupon, "store" | "affiliate">,
 ): boolean {
-  if (!coupon.store || coupon.store.id < 7_000_000) return false;
+  if (typeof coupon.store?.id !== "number" || coupon.store.id < 7_000_000) return false;
   const marker = coupon.affiliate.ordMarker?.trim();
   const link = coupon.affiliate.link?.trim();
   if (!marker || !link || !/^[a-z0-9]{8,40}$/i.test(marker)) return false;
