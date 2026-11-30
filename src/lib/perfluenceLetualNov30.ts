@@ -35,7 +35,7 @@ export const LETUAL_NOV30_WEBSITE_OFFERS: Coupon[] = definitions.map((offer) => 
     customerTypeLabel: "Первый и повторный заказ", minimumOrder: { value: offer.minimum, currency: "RUB" },
     region: "RU", isBarcode: false, barcodeImage: null, group: "perfluence",
   },
-  store: { ...STABLE_STORES.letual },
+  store: { ...STABLE_STORES.letual, activeBloggers: STABLE_STORES.letual.activeBloggers ?? 0 },
   affiliate: {
     link: LETUAL_NOV30_SITE_LINK, landingLink: LETUAL_NOV30_SITE_LINK,
     ordMarker: LETUAL_NOV30_ERID, ordText: LETUAL_NOV30_ORD,

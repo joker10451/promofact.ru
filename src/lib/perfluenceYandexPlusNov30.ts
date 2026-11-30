@@ -16,7 +16,7 @@ export const YANDEX_PLUS_NOV30_WEBSITE_OFFER: Coupon = {
     isFirstOrderOnly: false, customerTypeLabel: "Новые пользователи или без активной подписки — по условиям",
     region: "RU", isBarcode: false, barcodeImage: null, group: "perfluence",
   },
-  store: { ...STABLE_STORES["yandex-plus"] },
+  store: { ...STABLE_STORES["yandex-plus"], activeBloggers: STABLE_STORES["yandex-plus"].activeBloggers ?? 0 },
   affiliate: {
     link: YANDEX_PLUS_NOV30_SITE_LINK, landingLink: YANDEX_PLUS_NOV30_SITE_LINK,
     ordMarker: YANDEX_PLUS_NOV30_ERID, ordText: YANDEX_PLUS_NOV30_ORD,
