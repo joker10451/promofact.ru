@@ -346,7 +346,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         return !/(?:после|кроме|исключая|без)\s*$/iu.test(prefix) &&
           !/не\s+(?:действует|распространяется|применяется|доступ[а-яё]*)[^.!?]{0,40}\s(?:на|для|при)\s*$/iu.test(prefix);
       });
-      const mixedOrderTypes = new RegExp(`${firstOrdinal}\\s+(?:(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*)\\s+${orderNoun}|${orderNoun}\\s+(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*))`, "iu").test(combinedText);
+      const mixedOrderTypes = new RegExp(`${firstOrdinal}\\s+(?:(?:и|или)\\s+(?:на\\s+)?(?:все\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*)\\s+${orderNoun}|${orderNoun}\\s+(?:и|или)\\s+(?:на\\s+)?(?:все\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*))`, "iu").test(combinedText);
       const negatedFirstOrder = new RegExp(`не\\s+(?:только\\s+)?(?:на\\s+)?${firstOrdinal}\\s+${orderNoun}`, "iu").test(combinedText);
       // Missing repeat_order is unknown, never proof of a first-order-only offer.
       const hasRepeatOrderFlag = p.repeat_order !== undefined && p.repeat_order !== null && String(p.repeat_order).trim() !== "";
@@ -359,7 +359,9 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Не заказывали >1 года";
       } else if (combinedText.includes("обедомани")) {
         customerTypeLabel = "Обедомания (12–16ч)";
-      } else if (explicitFirstOrder && !mixedOrderTypes && !negatedFirstOrder) {
+      } else if (mixedOrderTypes) {
+        customerTypeLabel = "Первый и повторный заказ";
+      } else if (explicitFirstOrder && !negatedFirstOrder) {
         customerTypeLabel = "1-й заказ";
       } else if (hasRepeatOrderFlag && !bool(p.repeat_order)) {
         customerTypeLabel = "1-й заказ";
