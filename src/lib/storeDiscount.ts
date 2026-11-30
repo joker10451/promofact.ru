@@ -1,3 +1,5 @@
+import { parseDiscountLadder } from "@/lib/discountLadder";
+
 /**
  * Strictly derive an advertised discount from coupon titles.
  * An order minimum ("при заказе от 2 449 ₽") is NOT a saving.
@@ -28,6 +30,13 @@ export function getMaxVerifiedDiscount(coupons: readonly DiscountCoupon[]): stri
 
   for (const coupon of coupons) {
     const title = coupon.promocode.bonusName || "";
+    const ladder = parseDiscountLadder(title);
+    if (ladder) {
+      const max = Math.max(...ladder.tiers.map(t => t.value));
+      if (ladder.type === "percent") percent = Math.max(percent, max);
+      else rubles = Math.max(rubles, max);
+      continue;
+    }
     const explicit = title.match(DISCOUNT_FIRST);
     const reversed = title.match(DISCOUNT_LAST);
     // "при заказе от 2 449 ₽ скидка" describes a minimum, not 2 449 ₽ saved.
