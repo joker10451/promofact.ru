@@ -55,4 +55,16 @@ const lime = refineOffer("Фреш ролл с креветкой и лаймо�
 assert.match(lime.discount, /лаймом/iu);
 assert.doesNotMatch(lime.discount, /авокадо/iu);
 assert.equal(refineOffer("Ролл в подарок", "При заказе от 1200 рублей", "TEST", "Магазин", false).discount, "Ролл в подарок");
+
+const letualTitle = "Скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽ на первый и все повторные заказы по промокоду ПЯТНИЦА";
+const letual = refineOffer(letualTitle, "", "ПЯТНИЦА", "ЛЭТУАЛЬ", false);
+assert.equal(letual.discount, "20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽");
+assert.equal(letual.condition, "На первый и повторные заказы");
+assert.equal(letual.fullTerms, letualTitle);
+for (const flag of [true, false, null]) {
+  const promo = parsePromo(letualTitle, flag);
+  assert.equal(promo.isFirstOrderOnly, false);
+  assert.equal(promo.customerTypeLabel, "Первый и повторный заказ");
+}
+
 console.log("Perfluence eligibility: explicit first order overrides broad flag; exact gift and minimum preserved PASS");
