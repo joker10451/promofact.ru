@@ -5,6 +5,7 @@ import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import { SBER_ANALIZY_NOV28_OFFERS, SBER_ANALIZY_OCT29_OFFERS } from "@/lib/perfluenceSberAnalizyOct29";
 import pampaduOffersData from "@/data/pampadu-offers.json";
 import { LETUAL_NOV30_WEBSITE_OFFERS } from "@/lib/perfluenceLetualNov30";
+import { YANDEX_PLUS_NOV30_WEBSITE_OFFER } from "@/lib/perfluenceYandexPlusNov30";
 
 /**
  * Approved Adjust website placement for Samokat (project 305, 35% first order).
@@ -120,6 +121,7 @@ const GETBLOGGER_COUPONS: Coupon[] = [
 ];
 
 export const CUSTOM_COUPONS: Coupon[] = [
+  YANDEX_PLUS_NOV30_WEBSITE_OFFER,
   ...LETUAL_NOV30_WEBSITE_OFFERS,
   ...GETBLOGGER_COUPONS,
   ...PAMPADU_COUPONS,
