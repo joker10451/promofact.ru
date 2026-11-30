@@ -374,6 +374,11 @@ async function run() {
       for (let attempt = 0; attempt < 3; attempt++) {
         await revealControl.click().catch(() => {});
         // После первого клика может появиться кнопка "Повторить копирование" / revealed copyBtn
+        const details = page.locator('div[role="dialog"][aria-modal="true"]');
+        if (await details.isVisible()) {
+          await page.keyboard.press("Escape");
+          await details.waitFor({ state: "hidden" });
+        }
         const revealedCopyBtn = firstCard.locator('button[aria-label^="Скопировать промокод "]').first();
         if (await revealedCopyBtn.isVisible().catch(() => false)) {
           await revealedCopyBtn.click();
