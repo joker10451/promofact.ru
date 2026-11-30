@@ -36,7 +36,9 @@ jobs:
         run: npm test
 
       - name: Revenue recovery eligibility and catalog order
-        run: npm run test:revenue-recovery
+        run: |
+          npm run test:revenue-recovery
+          node --loader ./scripts/ts-loader.mjs scripts/test-nov30-publisher-pauses.mjs
 
       - name: Article covers
         run: npm run test:article-cover

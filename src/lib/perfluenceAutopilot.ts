@@ -1,7 +1,7 @@
 import { getPerfluenceCookieString, fetchLiveNotifications } from "@/lib/perfluenceLiveSync";
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import { addRuntimeOverdueErids } from "@/lib/overduePlacements";
-import { isPausedPublisherStore } from "@/lib/publisherPauses";
+import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { translit } from "@/lib/translit";
 
 export const WEBSITE_ACCOUNT_ID = "3074542";
@@ -119,6 +119,7 @@ export function resolveStoreSlug(projectId: number, projectName = ""): string {
 }
 
 export function isProjectAllowed(projectId: number, projectName: string, accountId: string): boolean {
+  if (isPausedPublisherProject(projectId)) return false;
   if (GLOBAL_BLOCKED_PROJECT_IDS.has(projectId)) return false;
   if (accountId === WEBSITE_ACCOUNT_ID && WEBSITE_BLOCKED_PROJECT_IDS.has(projectId)) return false;
   if (projectName && FORBIDDEN_KEYWORD_RE.test(projectName)) return false;

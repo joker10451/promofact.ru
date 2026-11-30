@@ -13,12 +13,23 @@ export const DELIMOBIL_PAUSED_FROM = "2026-10-16T14:11:00+03:00";
 // an ERID (present or absent) cannot make a prohibited placement publishable.
 // Keep historic records in the repository for audit, not on public surfaces.
 // Perfluence 24 October 2026, 08:00 MSK: Dodo Pizza South campaign paused.
-const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set(["delimobil", "winlab", "admitad-25914-yandex", "admitad-23526-start"]);
+const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
+  "delimobil", "winlab", "admitad-25914-yandex", "admitad-23526-start",
+  "ulybatl-oplata-ulybkoy", "ulybatl", "gazprombank-nakopitelnyy-schet",
+]);
+
+// Perfluence notices 30 November 2026: Ulybatl halted; Gazprombank savings
+// temporarily unavailable for technical reasons. These notices supersede prior dates.
+const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791]);
+
+export function isPausedPublisherProject(projectId: number): boolean {
+  return PAUSED_PROJECT_IDS.has(projectId);
+}
 
 export function isPausedPublisherStore(slug: string): boolean {
   return PAUSED_STORE_SLUGS.has(slug.trim().toLowerCase());
 }
 
 export function withoutPausedPublisherOffers<T extends Pick<Coupon, "store">>(coupons: T[]): T[] {
-  return coupons.filter((coupon) => !isPausedPublisherStore(coupon.store.slug));
+  return coupons.filter((coupon) => !isPausedPublisherStore(coupon.store.slug) && !isPausedPublisherProject(coupon.store.id));
 }
