@@ -9,7 +9,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
-import { isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
+import { isWebsiteChannelAllowed, isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
 import { isRegulatedAdvertiser, meetsMandatoryDisclaimers } from "@/lib/regulatedAds";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
@@ -474,6 +474,7 @@ async function fetchSnapshot(): Promise<Coupon[]> {
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
+  if (!isWebsiteChannelAllowed(c)) return false;
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
   if (!isApprovedOct28PublisherPlacement(c)) return false;
@@ -694,6 +695,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
+  if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
   }
@@ -1004,6 +1006,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
       coupon.promocode.group !== "admitad" &&
+      isWebsiteChannelAllowed(coupon) &&
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
         isPampaduPartnerLink(coupon.affiliate.link) ||
         isGetBloggerPartnerLink(coupon.affiliate.link) ||
