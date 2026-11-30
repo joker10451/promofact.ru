@@ -20,6 +20,7 @@ import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import bundledFeed from "@/data/perfluence-feed.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
+import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
 const RESULTS_URL = process.env.PERFLUENCE_RESULTS_URL ?? "";
@@ -730,11 +731,30 @@ async function fetchData(): Promise<Coupon[]> {
   if (failedAt && Date.now() - failedAt < RETRY_AFTER_MS) return cache ?? [];
 
   pendingPromise = (async () => {
-    // The Perfluence widget repeatedly times out from Vercel's production
-    // regions. Public pages must never wait 15 seconds for an external feed.
-    // The weekly audited sync bundles a snapshot at deploy time; publisher-
-    // approved site-specific updates are merged separately from customCoupons.
-    // Keep live widget fetching for local audits and the scheduled sync worker.
+    // VPS only: an authenticated background refresh publishes a complete
+    // validated runtime snapshot atomically. No visitor request fetches the
+    // remote widget. Vercel and build workers retain the bundled fallback.
+    if (process.env.NODE_ENV === "production" && !process.env.VERCEL &&
+        process.env.E2E_FIXTURES !== "true") {
+      const live = readLiveWidgetSnapshot();
+      if (live) {
+        try {
+          const savedCoupons = parsePayload(live.payload);
+          if (savedCoupons.length > 0) {
+            cache = savedCoupons;
+            cacheFilledAt = Date.now();
+            cacheFailed = false;
+            return cache;
+          }
+        } catch {
+          console.warn("[perfluence] runtime snapshot unusable; using bundled fallback");
+        }
+      }
+    }
+
+    // Public production pages never wait for the remote widget. Keep the
+    // versioned audited feed as a bootstrap and outage fallback. Editorial
+    // partner placements still merge from the current server bundle.
     if (process.env.NODE_ENV === "production" &&
         bundledFeed && typeof bundledFeed === "object" && "data" in bundledFeed) {
       try {
@@ -941,7 +961,7 @@ const getCachedBaseSourceBuckets = unstable_cache(
   fetchBaseSourceBuckets,
   [
     "promofact",
-    "base-source-buckets-no-custom-v8-external-feed-explicit-eligibility",
+    "base-source-buckets-no-custom-v9-vps-live-snapshot",
     syncMeta.lastSuccessSync || "initial",
     process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
   ],
