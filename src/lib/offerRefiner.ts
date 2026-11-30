@@ -56,6 +56,21 @@ export function refineOffer(
     };
   }
 
+  // A widget can supply the same tier structure under a different code.
+  // Read only explicitly stated tiers; never invent a threshold or renew a code.
+  // The November ПЯТНИЦА title is a real example with "все повторные".
+  if (storeName.toLocaleUpperCase("ru-RU") === "ЛЭТУАЛЬ" && !isNoCode && !isFirstOrder) {
+    const ladder = title.match(/^Скидка\s+((?:\d{1,2}%\s+от\s+\d[\d\s]*\s*₽)(?:\s*(?:,|и)\s*\d{1,2}%\s+от\s+\d[\d\s]*\s*₽)+)(?=\s|$|[.,])/iu);
+    const mixed = /(?:на\s+)?первый(?:\s+заказ)?\s+(?:и|или)\s+(?:на\s+)?(?:все\s+)?повторн[а-яё]*\s+заказ[а-яё]*/iu.test(title + " " + terms);
+    if (ladder && mixed) {
+      return {
+        type: "percent", discount: ladder[1].trim(),
+        condition: "На первый и повторные заказы",
+        fullTerms: terms || title, isNoCode,
+      };
+    }
+  }
+
   // Approved Magnit placement: preserve first-order, pickup and both basket thresholds
   // in the visible offer card; the generic single-minimum normalizer would drop them.
   if (storeName === "Магнит Доставка" && ["25GFC1TL4", "SGPFB7JJGY", "SGPF1VUSP76", "Дождь", "НОЯБРЬ"].includes(code) && /^Скидка 31%|^Скидка 26%/iu.test(title)) {
