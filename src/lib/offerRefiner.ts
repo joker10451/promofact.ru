@@ -36,6 +36,26 @@ export function refineOffer(
     .replace(/(^|[\s,.:;!?-])се(?=[\s,.:;!?-]|$)/gi, "$1все");
   const isNoCode = !isRealPromoCode(code);
 
+  // Exact reviewed Letual tiers must stay together. The generic single-discount
+  // parser drops later tiers and mistakes mixed first/repeat wording for first-only.
+  const letualTierTitles: Record<string, { title: string; type: "percent" | "rub" }> = {
+    ZF121A16WYM: { title: "Скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽", type: "percent" },
+    НАБЕРИ: { title: "Скидка 6 000 ₽ от 10 000 ₽, 10 000 ₽ от 15 000 ₽, 20 000 ₽ от 30 000 ₽ и 35 000 ₽ от 50 000 ₽", type: "rub" },
+    БОЛЬШЕ: { title: "Скидка 60% от 7 000 ₽", type: "percent" },
+  };
+  const letualTier = letualTierTitles[code];
+  if (storeName.toLocaleUpperCase("ru-RU") === "ЛЭТУАЛЬ" && !isFirstOrder && letualTier &&
+      title === letualTier.title && /на первый и повторные заказы/iu.test(terms)) {
+    return {
+      type: letualTier.type,
+      // Long discount headings wrap without the condition's three-line clamp.
+      discount: title.replace(/^Скидка\s+/u, ""),
+      condition: "На первый и повторные заказы",
+      fullTerms: terms,
+      isNoCode,
+    };
+  }
+
   // Approved Magnit placement: preserve first-order, pickup and both basket thresholds
   // in the visible offer card; the generic single-minimum normalizer would drop them.
   if (storeName === "Магнит Доставка" && ["25GFC1TL4", "SGPFB7JJGY", "SGPF1VUSP76", "Дождь", "НОЯБРЬ"].includes(code) && /^Скидка 31%|^Скидка 26%/iu.test(title)) {
@@ -269,10 +289,11 @@ export function refineOffer(
     if (certMatch) {
       const certAmt = Number(certMatch[1].replace(/\s/g, "")).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
       giftTitle = `Сертификат ${certAmt} ₽`;
-    } else if (/фреш\s*ролл/i.test(title) || /ролл\s+с\s+креветкой/i.test(title) || /ролл\s+с\s+креветкой/i.test(terms)) {
-      giftTitle = "Ролл с креветкой и авокадо в подарок";
     } else if (/ролл/i.test(title) || /ролл/i.test(terms)) {
-      giftTitle = "Ролл в подарок";
+      // Preserve the actual roll: a shrimp roll is not necessarily the avocado variant.
+      const namedRoll = title.match(/((?:фреш\s+|запеч[её]нный\s+|горячий\s+)?ролл(?:\s+[^.!?\n]{1,100}?)?)\s+в\s+подарок/iu)?.[1]
+        || terms.match(/((?:фреш\s+|запеч[её]нный\s+|горячий\s+)?ролл(?:\s+[^.!?\n]{1,100}?)?)\s+в\s+подарок/iu)?.[1];
+      giftTitle = namedRoll ? `${namedRoll.charAt(0).toUpperCase()}${namedRoll.slice(1)} в подарок` : "Ролл в подарок";
     } else if (/50\s*фото/i.test(title) || /50\s*фото/i.test(terms)) {
       giftTitle = "50 фото в подарок";
     } else if (/фото/i.test(title) || /фото/i.test(terms)) {
@@ -287,7 +308,7 @@ export function refineOffer(
     const condition = firstPurchaseMin
       ? `после первой покупки от ${Number(firstPurchaseMin[1].replace(/\s/g, "")).toLocaleString("ru-RU").replace(/\u00a0/g, " ")} ₽`
       : minOrder
-      ? `При заказе от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`
+      ? `${isFirstOrder ? "На первый заказ" : "При заказе"} от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`
       : isFirstOrder
       ? "на первый заказ"
       : isNoCode ? "подарок по условиям акции на сайте" : "по промокоду при оформлении заказа";

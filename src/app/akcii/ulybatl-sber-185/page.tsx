@@ -12,11 +12,11 @@ if (!campaign) throw new Error("Missing Ulybatl campaign configuration");
 
 export const metadata: Metadata = {
   title: "Улыбатл Сбер 185 — розыгрыш призов за оплату улыбкой",
-  description: "Улыбатл до 29 ноября 2026: города соревнуются за концерт Вани Дмитриенко, а участники — за Chery Tiggo 9, iPhone 17 Pro Max и промокоды. Условия участия и регистрация.",
+  description: "Информация об акции «Улыбатл». Рекламное размещение приостановлено по уведомлению партнёрской сети от 30 ноября 2026 года; регистрация по партнёрской ссылке недоступна.",
   alternates: { canonical: `${SITE_URL}/akcii/ulybatl-sber-185` },
   openGraph: {
     title: "Улыбатл Сбер — розыгрыш призов за оплату улыбкой",
-    description: "Соревнование городов до 29 ноября. Условия, призы и регистрация.",
+    description: "Информация об акции. Рекламное размещение приостановлено 30 ноября 2026 года.",
     url: `${SITE_URL}/akcii/ulybatl-sber-185`,
     type: "website",
     images: [{ url: `${SITE_URL}/images/sber-ulybatl-185.webp`, width: 1600, height: 1141, alt: campaign.imageAlt }],
@@ -46,7 +46,7 @@ export default function SberUlybatlPage() {
 
           {PAUSED_PROMO_BANNER_IDS.has(campaign.id) ? (
             <div role="status" className="mx-auto max-w-[950px] rounded-2xl border border-amber-300 bg-amber-50 px-5 py-6 text-center text-sm font-semibold text-amber-950">
-              Акция временно приостановлена по уведомлению партнёрской сети от 13 октября 2026 года. Регистрация по рекламной ссылке сейчас недоступна на ПромоФакте.
+              Акция приостановлена по уведомлению партнёрской сети от 30 ноября 2026 года. Регистрация по рекламной ссылке сейчас недоступна на ПромоФакте.
             </div>
           ) : (
             <CampaignExpiryGate endsAt={campaign.endsAt}>

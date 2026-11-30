@@ -8,6 +8,7 @@ import type { CatalogCoupon } from "@/lib/catalogCoupon";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { useCouponClock } from "@/lib/useCouponClock";
+import { groupCatalogCoupons } from "@/lib/catalogGrouping";
 
 type SortOrder = "hits" | "discount" | "expiring";
 
@@ -177,70 +178,14 @@ export default function CouponGrid({
         const d2 = expiryTimestamp(b.promocode.expires);
         return d1 - d2;
       });
-    } else {
-      res = [...res].sort((a, b) => (b.promocode.isHit ? 1 : 0) - (a.promocode.isHit ? 1 : 0));
     }
 
     return res;
   }, [coupons, filter, query, quickFilter, selectedRegion, sortBy]);
 
-  // Группировка по магазинам: 1 лучший промокод магазина + аккордеон остальных
-  const groupedStoreList = useMemo(() => {
-    // A store may have different numeric IDs in different partner networks.
-    // Group by public store slug, exactly as in the total-store counter.
-    const storeMap = new Map<string, CatalogCoupon[]>();
-    for (const c of filteredCoupons) {
-      const list = storeMap.get(c.store.slug) || [];
-      list.push(c);
-      storeMap.set(c.store.slug, list);
-    }
-
-    const PRIORITY_SLUGS = [
-      "pyaterochka",
-      "samokat",
-      "magnit-dostavka",
-      "yandex-market",
-      "zolotoe-yabloko",
-      "otello",
-      "kinopoisk",
-      "yandeks-tsvety",
-      "iv-roshe",
-      "vazhnaya-ryba",
-      "fix-price",
-      "netprint",
-      "pro32-com",
-      "itab-ru",
-      "sinergiya-angliyskiy",
-      "patch-and-go",
-      "polzaru",
-    ];
-
-    const result = Array.from(storeMap.values()).map((storeCoupons) => {
-      const sorted = [...storeCoupons].sort((a, b) => {
-        if (a.promocode.isHit && !b.promocode.isHit) return -1;
-        if (!a.promocode.isHit && b.promocode.isHit) return 1;
-        return (b.promocode.code ? 1 : 0) - (a.promocode.code ? 1 : 0);
-      });
-
-      return {
-        store: sorted[0].store,
-        primaryCoupon: sorted[0],
-        otherCoupons: sorted.slice(1),
-      };
-    });
-
-    if (sortBy === "hits") {
-      result.sort((a, b) => {
-        const aPri = PRIORITY_SLUGS.indexOf(a.store.slug);
-        const bPri = PRIORITY_SLUGS.indexOf(b.store.slug);
-        const aRank = aPri === -1 ? 999 : aPri;
-        const bRank = bPri === -1 ? 999 : bPri;
-        return aRank - bRank;
-      });
-    }
-
-    return result;
-  }, [filteredCoupons, sortBy]);
+  // Keep the server's recommended order, or the visitor's explicit sort order.
+  // First occurrence also selects the primary offer; numeric network IDs may differ.
+  const groupedStoreList = useMemo(() => groupCatalogCoupons(filteredCoupons), [filteredCoupons]);
 
   const toggleExpand = (storeId: number) => {
     setExpandedStores((prev) => ({
@@ -311,7 +256,7 @@ export default function CouponGrid({
               className="appearance-none rounded-full border border-line bg-white py-1.5 pl-8 pr-8 text-xs font-bold text-ink shadow-2xs outline-none hover:border-ink/40 focus:border-ink transition-colors cursor-pointer"
               aria-label="Сортировка промокодов"
             >
-              <option value="hits">По популярности (Хиты)</option>
+              <option value="hits">Рекомендуемые</option>
               <option value="discount">По размеру скидки</option>
               <option value="expiring">Скоро сгорают</option>
             </select>

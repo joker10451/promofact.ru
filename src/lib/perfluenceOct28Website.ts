@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import { isApprovedYandexPlusNov30WebsitePlacement, YANDEX_PLUS_NOV30_ERID } from "@/lib/perfluenceYandexPlusNov30";
 import { STABLE_STORES } from "@/lib/stableStores";
 
 /**
@@ -108,6 +109,9 @@ export const PERFLUENCE_OCT28_OFFERS: Coupon[] = PERFLUENCE_OCT28_PLACEMENTS.map
  * attributed and are not restricted by Perfluence-specific approvals.
  */
 export function isApprovedOct28PublisherPlacement(c: Coupon): boolean {
+  if (c.store.slug === "yandex-plus" && c.affiliate.ordMarker === YANDEX_PLUS_NOV30_ERID) {
+    return isApprovedYandexPlusNov30WebsitePlacement(c);
+  }
   if (!managedSlugs.has(c.store.slug)) return true;
   // Allow November 3 renewed Rutube placement
   if (c.store.slug === "rutube" && c.affiliate.ordMarker === "2RanykXMAsE") return true;

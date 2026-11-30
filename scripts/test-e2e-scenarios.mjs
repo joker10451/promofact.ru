@@ -374,6 +374,11 @@ async function run() {
       for (let attempt = 0; attempt < 3; attempt++) {
         await revealControl.click().catch(() => {});
         // После первого клика может появиться кнопка "Повторить копирование" / revealed copyBtn
+        const details = page.locator('div[role="dialog"][aria-modal="true"]');
+        if (await details.isVisible()) {
+          await page.keyboard.press("Escape");
+          await details.waitFor({ state: "hidden" });
+        }
         const revealedCopyBtn = firstCard.locator('button[aria-label^="Скопировать промокод "]').first();
         if (await revealedCopyBtn.isVisible().catch(() => false)) {
           await revealedCopyBtn.click();
@@ -489,7 +494,7 @@ async function run() {
 
       // Проверяем страницу с предложением без промокода
       await page.goto(`${BASE_URL}/store/sberprime`, { waitUntil: "domcontentloaded" });
-      const noCodeBadge = page.locator("text=Акция без кода — ознакомьтесь с условиями у магазина").first();
+      const noCodeBadge = page.locator('article[id^="coupon-"]').getByText("По ссылке", { exact: true }).first();
       await noCodeBadge.waitFor({ state: "visible", timeout: 3000 });
       console.log("  ✓ Предложения без промокодов корректно маркированы бейджем без имитации кода");
 

@@ -37,7 +37,14 @@ const summaryTable = fs.readFileSync("src/components/StoreSummaryTable.tsx", "ut
 assert.ok(summaryTable.includes("customerTypeLabel?.trim()"), "Explicit audience label must be preserved");
 assert.ok(!summaryTable.includes("<span>Для всех</span>"), "Unknown audience must never become universal");
 const grid = fs.readFileSync("src/components/CouponGrid.tsx", "utf8");
-assert.ok(grid.includes("new Map<string, CatalogCoupon[]>()"), "Grouping must use the store slug");
+const { groupCatalogCoupons } = await import("../src/lib/catalogGrouping.ts");
+const grouped = groupCatalogCoupons([
+  { store: { id: 1, slug: "same-store" }, promocode: { code: "FIRST" } },
+  { store: { id: 2, slug: "same-store" }, promocode: { code: "SECOND" } },
+]);
+assert.equal(grouped.length, 1, "One public store stays one group across source IDs");
+assert.equal(grouped[0].primaryCoupon.promocode.code, "FIRST", "Grouping must preserve the selected offer order");
+assert.ok(grid.includes("groupCatalogCoupons(filteredCoupons)"), "Catalog uses the tested grouping helper");
 const seo = fs.readFileSync("src/lib/storeSeoContent.ts", "utf8");
 assert.ok(!seo.includes("Подборку рекомендуют"), "Network publisher statistics must not imply endorsements");
 const perfluence = fs.readFileSync("src/lib/perfluence.ts", "utf8");

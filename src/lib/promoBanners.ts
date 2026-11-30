@@ -46,8 +46,8 @@ export interface PromoBanner {
   exactCopy?: string;
 }
 
-/** Perfluence notice 19 October 2026: Ulybatl resumed. Winlab draw remains paused. */
-export const PAUSED_PROMO_BANNER_IDS = new Set(["sberzdorovie-pregnancy-2026", "sber-kids-card-10000-500-2026"]);
+/** Perfluence notice 30 November 2026: Ulybatl halted again, superseding its extension. */
+export const PAUSED_PROMO_BANNER_IDS = new Set(["sber-ulybatl-185-2026", "sberzdorovie-pregnancy-2026", "sber-kids-card-10000-500-2026"]);
 
 export const PROMO_BANNERS: PromoBanner[] = [
   {

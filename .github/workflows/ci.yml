@@ -35,6 +35,13 @@ jobs:
       - name: Unit & Regression Tests
         run: npm test
 
+      - name: Revenue recovery eligibility and catalog order
+        run: |
+          npm run test:revenue-recovery
+          node --loader ./scripts/ts-loader.mjs scripts/test-nov30-publisher-pauses.mjs
+          node --loader ./scripts/ts-loader.mjs scripts/test-letual-nov30-website.mjs
+          node --loader ./scripts/ts-loader.mjs scripts/test-yandex-plus-nov30-website.mjs
+
       - name: Article covers
         run: npm run test:article-cover
 

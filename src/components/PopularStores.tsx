@@ -1,53 +1,41 @@
 import Link from "next/link";
-import { getStores } from "@/lib/perfluence";
+import { getCoupons, getStores } from "@/lib/perfluence";
 import StoreLogo from "@/components/StoreLogo";
 import { plural } from "@/lib/format";
 import { withoutLegacyTwins } from "@/lib/storeDisplayName";
-
-const POPULAR_SLUGS = [
-  "sunlight-ru",
-  "yandex-eda",
-  "ivi",
-  "pyaterochka",
-  "otello",
-  "kinopoisk",
-  "yandeks-tsvety",
-  "iv-roshe",
-  "vazhnaya-ryba",
-  "fix-price",
-  "netprint",
-  "samokat",
-  "magnit-dostavka",
-  "yandex-market",
-];
+import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
 
 export default async function PopularStores() {
   let stores: Awaited<ReturnType<typeof getStores>> = [];
+  let recommended: Awaited<ReturnType<typeof getCoupons>> = [];
   try {
-    stores = withoutLegacyTwins(await getStores());
+    const [availableStores, coupons] = await Promise.all([getStores(), getCoupons()]);
+    stores = withoutLegacyTwins(availableStores);
+    // Share the homepage's publisher restrictions; do not reintroduce a paused
+    // or incompatible merchant through a stale fixed brand shortcut.
+    recommended = withoutForbiddenCoPromotions(coupons);
   } catch {
     stores = [];
   }
 
   if (stores.length === 0) return null;
 
-  // Only stores with active coupons participate; same data source as full catalog.
-  // Отбираем популярные российские бренды (до 12 штук)
+  // getCoupons already supplies active offers in the reviewed recommendation order.
+  // Keep that order and count only offers eligible for this homepage selection.
   const storeMap = new Map(stores.map((s) => [s.slug, s]));
   const top: typeof stores = [];
-
-  for (const slug of POPULAR_SLUGS) {
-    const s = storeMap.get(slug);
-    if (s) top.push(s);
+  const offersByStore = new Map<string, typeof recommended>();
+  for (const coupon of recommended) {
+    const offers = offersByStore.get(coupon.store.slug) || [];
+    offers.push(coupon);
+    offersByStore.set(coupon.store.slug, offers);
   }
-
-  // Если каких-то нет, добираем из оставшихся
-  for (const s of stores) {
+  for (const [slug, coupons] of offersByStore) {
     if (top.length >= 12) break;
-    if (!top.some((t) => t.slug === s.slug)) {
-      top.push(s);
-    }
+    const store = storeMap.get(slug);
+    if (store && coupons.length > 0) top.push({ ...store, coupons });
   }
+  if (top.length === 0) return null;
 
   return (
     <section aria-label="Популярные магазины" className="py-1 sm:py-2">
