@@ -2,12 +2,13 @@ import type { Coupon } from "@/lib/types";
 import { refineOffer } from "@/lib/offerRefiner";
 import { isRealPromoCode, normalizeCode } from "@/lib/dedupe";
 import { isCouponActive } from "@/lib/couponExpiry";
+import { perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { parseDiscountLadder, hasMixedOrderAudience } from "@/lib/discountLadder";
 
 export type CatalogFindingKind =
   | "lost_discount_tier" | "mixed_audience_first_only" | "audience_conflict"
   | "complex_discount_review" | "missing_code" | "expired_offer"
-  | "duplicate_code" | "erid_conflict" | "render_failure";
+  | "duplicate_code" | "erid_conflict" | "render_failure" | "telegram_placement_on_site";
 
 export interface CatalogFinding {
   store: string;
@@ -36,6 +37,9 @@ export function auditCatalog(coupons: readonly Coupon[], now = Date.now()): Cata
       }
     };
     const p = c.promocode;
+    if ([c.affiliate.link, c.affiliate.landingLink, ...c.extraLinks.map(l => l.link)].some(l => perfluencePlacementChannel(l) === "telegram")) {
+      add("telegram_placement_on_site", "review");
+    }
     const title = p.bonusName || "";
     const terms = p.terms || "";
     const realCode = isRealPromoCode(p.code);
