@@ -850,10 +850,13 @@ async function fetchData(): Promise<Coupon[]> {
         return cache;
       }
       return devMockFallback("запрос упал: " + (e as Error).message);
-    } finally {
-      pendingPromise = null;
     }
-  })();
+  })().finally(() => {
+    // Includes synchronous returns from a local snapshot or bundled fallback.
+    // Leaving a resolved pendingPromise here would pin the previous catalog
+    // forever even after its data cache and ISR paths were invalidated.
+    pendingPromise = null;
+  });
 
   return pendingPromise;
 }
