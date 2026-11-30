@@ -1,5 +1,6 @@
 import { extractMinimumOrder } from "@/lib/admitadNormalizer";
 import { isRealPromoCode } from "@/lib/dedupe";
+import { parseDiscountLadder, hasMixedOrderAudience } from "@/lib/discountLadder";
 
 /**
  * Модуль семантической очистки и обогащения условий акций (Offer Refiner).
@@ -36,39 +37,36 @@ export function refineOffer(
     .replace(/(^|[\s,.:;!?-])се(?=[\s,.:;!?-]|$)/gi, "$1все");
   const isNoCode = !isRealPromoCode(code);
 
-  // Exact reviewed Letual tiers must stay together. The generic single-discount
-  // parser drops later tiers and mistakes mixed first/repeat wording for first-only.
-  const letualTierTitles: Record<string, { title: string; type: "percent" | "rub" }> = {
-    ZF121A16WYM: { title: "Скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽", type: "percent" },
-    НАБЕРИ: { title: "Скидка 6 000 ₽ от 10 000 ₽, 10 000 ₽ от 15 000 ₽, 20 000 ₽ от 30 000 ₽ и 35 000 ₽ от 50 000 ₽", type: "rub" },
-    БОЛЬШЕ: { title: "Скидка 60% от 7 000 ₽", type: "percent" },
-  };
-  const letualTier = letualTierTitles[code];
-  if (storeName.toLocaleUpperCase("ru-RU") === "ЛЭТУАЛЬ" && !isFirstOrder && letualTier &&
-      title === letualTier.title && /на первый и повторные заказы/iu.test(terms)) {
-    return {
-      type: letualTier.type,
-      // Long discount headings wrap without the condition's three-line clamp.
-      discount: title.replace(/^Скидка\s+/u, ""),
-      condition: "На первый и повторные заказы",
-      fullTerms: terms,
-      isNoCode,
-    };
+  // Multi-tier discounts must retain the actual thresholds in every card
+  // and comparison table. No brand/code allowlist and no inferred amounts.
+  const ladder = parseDiscountLadder(title) || parseDiscountLadder(terms);
+  if (ladder && !isNoCode) {
+    const mixed = !isFirstOrder && hasMixedOrderAudience(title + " " + terms);
+    const residual = ladder.remainder
+      .replace(/^(?:на\s+)?первый(?:\s+заказ)?\s+(?:и|или)\s+(?:на\s+)?(?:все\s+)?повторн[а-яё]*\s+заказ[а-яё]*/iu, "")
+      .replace(/^\s*по\s+промокод[а-яё]*\s+\S+\.?\s*$/iu, "").trim();
+    const condition = mixed ? "На первый и повторные заказы" + (residual ? " · " + residual : "")
+      : isFirstOrder ? "На первый заказ" + (ladder.remainder ? " · " + ladder.remainder : "")
+      : ladder.remainder || "В зависимости от суммы заказа";
+    // Preserve all source terms. If the detailed terms omit the tiers, keep
+    // the title as well rather than silently dropping the benefit schedule.
+    const allTiersInTerms = ladder.tiers.every(t => {
+      const amount = (n: number) => n.toLocaleString("ru-RU").replace(/\s/g, "");
+      const normalized = terms.replace(/\s/g, "");
+      return normalized.includes(amount(t.value) + (ladder.type === "percent" ? "%" : "₽")) &&
+        normalized.includes(amount(t.minimum) + "₽");
+    });
+    return { type: ladder.type, discount: ladder.heading, condition,
+      fullTerms: terms && allTiersInTerms ? terms : [title, terms].filter(Boolean).join("\n"),
+      isNoCode };
   }
-
-  // A widget can supply the same tier structure under a different code.
-  // Read only explicitly stated tiers; never invent a threshold or renew a code.
-  // The November ПЯТНИЦА title is a real example with "все повторные".
-  if (storeName.toLocaleUpperCase("ru-RU") === "ЛЭТУАЛЬ" && !isNoCode && !isFirstOrder) {
-    const ladder = title.match(/^Скидка\s+((?:\d{1,2}%\s+от\s+\d[\d\s]*\s*₽)(?:\s*(?:,|и)\s*\d{1,2}%\s+от\s+\d[\d\s]*\s*₽)+)(?=\s|$|[.,])/iu);
-    const mixed = /(?:на\s+)?первый(?:\s+заказ)?\s+(?:и|или)\s+(?:на\s+)?(?:все\s+)?повторн[а-яё]*\s+заказ[а-яё]*/iu.test(title + " " + terms);
-    if (ladder && mixed) {
-      return {
-        type: "percent", discount: ladder[1].trim(),
-        condition: "На первый и повторные заказы",
-        fullTerms: terms || title, isNoCode,
-      };
-    }
+  // An explicitly stated single tier with mixed eligibility can also be
+  // shown together without the old merchant-specific exception.
+  const singleMixed = title.match(/^Скидка\s+(\d{1,3}%\s+от\s+\d[\d\s]*\s*₽)$/iu);
+  if (singleMixed && !isNoCode && !isFirstOrder &&
+      hasMixedOrderAudience(title + " " + terms) && Number(singleMixed[1].split("%")[0]) <= 100) {
+    return { type: "percent", discount: singleMixed[1], condition: "На первый и повторные заказы",
+      fullTerms: terms || title, isNoCode };
   }
 
   // Approved Magnit placement: preserve first-order, pickup and both basket thresholds
@@ -395,7 +393,7 @@ export function refineOffer(
     }
 
     if (minOrder) {
-      const isFirst = isFirstOrder || /перв|1[-‑–—]?[ыое]?й/i.test(title) || /перв|1[-‑–—]?[ыое]?й/i.test(terms);
+      const isFirst = isFirstOrder || (!hasMixedOrderAudience(combined) && /(?:перв(?:ый|ого|ом|ую|ой)|1[-‑–—]?[ыое]?й)\s+(?:заказ|покупк|бронирован)/iu.test(combined));
       cleaned = isFirst
         ? `на первый заказ от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`
         : `при заказе от ${minOrder.value.toLocaleString("ru-RU").replace(/\s/g, " ")} ₽`;
@@ -460,7 +458,7 @@ export function refineOffer(
       } else if (titleLow.includes("обедомани")) {
         cleaned = `на первый заказ ${minText} • в разделе «Обедомания» (12:00–16:00)`;
       } else {
-        const isFirst = isFirstOrder || /перв|1[-‑–—]?[ыое]?й/i.test(title) || /перв|1[-‑–—]?[ыое]?й/i.test(terms);
+        const isFirst = isFirstOrder || (!hasMixedOrderAudience(combined) && /(?:перв(?:ый|ого|ом|ую|ой)|1[-‑–—]?[ыое]?й)\s+(?:заказ|покупк|бронирован)/iu.test(combined));
         cleaned = isFirst
           ? `на первый заказ ${minText}`
           : `при заказе ${minText}`;
