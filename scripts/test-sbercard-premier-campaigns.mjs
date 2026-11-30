@@ -2,11 +2,21 @@ import assert from "node:assert/strict";
 import { getAllStores } from "../src/lib/perfluence.ts";
 import { LEGACY_STORE_REDIRECTS } from "../src/lib/legacyRedirects.ts";
 import { carriesOverduePlacement } from "../src/lib/overduePlacements.ts";
+import { isCouponActive } from "../src/lib/couponExpiry.ts";
 
 assert.equal(LEGACY_STORE_REDIRECTS.sberbank, "/store/debetovaya-sberkarta",
   "Duplicate /store/sberbank must 301-redirect to canonical /store/debetovaya-sberkarta");
 
-const stores = await getAllStores();
+// Historical approved placements ended on 29 November; verify their contract
+// inside that interval rather than requiring expired offers to remain published.
+const realNow = Date.now;
+let stores;
+try {
+  Date.now = () => Date.parse("2026-11-28T12:00:00+03:00");
+  stores = await getAllStores();
+} finally {
+  Date.now = realNow;
+}
 const sberkartaStore = stores.find((s) => s.slug === "debetovaya-sberkarta");
 assert.ok(sberkartaStore && sberkartaStore.coupons.length >= 1, "Canonical debetovaya-sberkarta must exist in feed");
 const sbercard = sberkartaStore.coupons[0];
@@ -31,4 +41,9 @@ assert.ok(
   "PREMIER must expose promofact.ru 70-day link offer with erid 2RanynPoPjz",
 );
 
-console.log("SberCard (canonical) and PREMIER Perfluence feed ERID and legal checks PASS");
+const currentStores = await getAllStores();
+for (const coupon of currentStores.find((store) => store.slug === "premier")?.coupons || []) {
+  assert.equal(isCouponActive(coupon.promocode.expires), true, "Current PREMIER storefront must never expose expired offers");
+  assert.equal(carriesOverduePlacement(coupon), false, "Current PREMIER storefront must never expose overdue placements");
+}
+console.log("SberCard canonical, historical approved PREMIER placements and current expiry gate PASS");
