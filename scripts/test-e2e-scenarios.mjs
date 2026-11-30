@@ -706,7 +706,14 @@ async function run() {
               reveals.first().click(),
             ]);
             if (popup) await popup.close().catch(() => {});
-            await page.waitForTimeout(50);
+            // Revealing a coupon opens the accessible details modal. Close it
+            // as a visitor would before revealing the next card. Never use a
+            // forced click through the overlay: that would hide a real UI bug.
+            const dialog = page.locator('div[role="dialog"][aria-modal="true"]').first();
+            if (await dialog.isVisible()) {
+              await page.keyboard.press("Escape");
+              await dialog.waitFor({ state: "hidden", timeout: 5000 });
+            }
           }
         };
 
