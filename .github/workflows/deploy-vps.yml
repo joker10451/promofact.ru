@@ -113,14 +113,31 @@ jobs:
           set -euo pipefail
           cd /srv/promofact
           git fetch --depth 1 origin main
-          git reset --hard origin/main
           set -a
           . /etc/promofact.env
           [ -f /srv/promofact/.env.production.local ] && . /srv/promofact/.env.production.local
           set +a
+
+          # Zero-downtime сборка в .build-stage: не трогаем живой .next/static,
+          # пока не завершится 8-минутный npm ci + next build.
+          rm -rf /srv/promofact/.build-stage
+          mkdir -p /srv/promofact/.build-stage
+          git archive origin/main | tar -x -C /srv/promofact/.build-stage
+          [ -f /srv/promofact/.env.production.local ] && cp /srv/promofact/.env.production.local /srv/promofact/.build-stage/.env.production.local
+
+          cd /srv/promofact/.build-stage
           npm ci --include=dev --no-audit --no-fund
           NODE_OPTIONS=--max-old-space-size=1536 npm run build
+
+          cd /srv/promofact
+          git reset --hard origin/main
+          rm -rf /srv/promofact/.next.old /srv/promofact/node_modules.old
+          [ -d /srv/promofact/.next ] && mv /srv/promofact/.next /srv/promofact/.next.old
+          mv /srv/promofact/.build-stage/.next /srv/promofact/.next
+          [ -d /srv/promofact/node_modules ] && mv /srv/promofact/node_modules /srv/promofact/node_modules.old
+          mv /srv/promofact/.build-stage/node_modules /srv/promofact/node_modules
           sudo /bin/systemctl restart promofact
+          rm -rf /srv/promofact/.next.old /srv/promofact/node_modules.old /srv/promofact/.build-stage
           sleep 5
           curl -fsS -o /dev/null -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/
           curl -fsS -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/api/telegram/bot

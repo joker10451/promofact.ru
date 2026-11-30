@@ -50,6 +50,29 @@ jobs:
             echo "ℹ️ PERFLUENCE_SESSION_B64 not configured; exact expiry enrichment unavailable"
           fi
 
+      # 2b. Обновление XML-фида Admitad в supplemental-projects.json (если задан секрет)
+      - name: Import Admitad XML coupon feed
+        env:
+          ADMITAD_XML_FEED_URL: ${{ secrets.ADMITAD_XML_FEED_URL }}
+        run: |
+          if [ -n "$ADMITAD_XML_FEED_URL" ]; then
+            node scripts/import-admitad-xml.mjs --url "$ADMITAD_XML_FEED_URL"
+          else
+            echo "ℹ️ ADMITAD_XML_FEED_URL не задан; используется текущий supplemental-projects.json"
+          fi
+
+      - name: Import Adv.Cake & GetBlogger feeds (optional)
+        env:
+          ADVCAKE_FEED_URL: ${{ secrets.ADVCAKE_FEED_URL }}
+          GETBLOGGER_FEED_URL: ${{ secrets.GETBLOGGER_FEED_URL }}
+        run: |
+          if [ -n "$ADVCAKE_FEED_URL" ]; then
+            node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL"
+          fi
+          if [ -n "$GETBLOGGER_FEED_URL" ]; then
+            node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"
+          fi
+
       # 3. Синхронизация каталога
       - name: Sync partner catalog
         id: sync_catalog

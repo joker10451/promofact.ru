@@ -35,7 +35,11 @@ const PAMPADU_COUPONS: Coupon[] = pampaduOffersData.offers.map((offer) => {
       group: "pampadu",
       highlights: Array.isArray(offer.highlights) ? offer.highlights : undefined,
       productType:
-        offer.productType === "credit" || offer.productType === "debit" || offer.productType === "installment"
+        offer.productType === "credit" ||
+        offer.productType === "debit" ||
+        offer.productType === "installment" ||
+        offer.productType === "rko" ||
+        offer.productType === "loan"
           ? offer.productType
           : undefined,
     },
@@ -59,7 +63,63 @@ const PAMPADU_COUPONS: Coupon[] = pampaduOffersData.offers.map((offer) => {
  * 2. Active website placements from Perfluence not present in the widget feed.
  * All stores available in perfluence-feed.json are served directly from the feed.
  */
+const GETBLOGGER_COUPONS: Coupon[] = [
+  {
+    id: 7700003,
+    promocode: {
+      id: 7700003,
+      code: "GBXIHEDV",
+      bonusName: "Скидка по промокоду в РИВ ГОШ",
+      terms: "Промокод GBXIHEDV применяется при оформлении онлайн-заказа в РИВ ГОШ. Проверьте перечень брендов-исключений и итоговую сумму в корзине.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: false,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "Уточните условия",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "getblogger",
+    },
+    store: { ...STABLE_STORES["riv-gosh"], activeBloggers: STABLE_STORES["riv-gosh"].activeBloggers ?? 0 },
+    affiliate: {
+      link: "https://gtblg.ru/BzARp?erid=2SDnjeLYrzQ",
+      landingLink: "https://gtblg.ru/BzARp?erid=2SDnjeLYrzQ",
+      ordMarker: "2SDnjeLYrzQ",
+      ordText: "Реклама. ООО «АромаЛюкс», ИНН 7810022460. erid: 2SDnjeLYrzQ",
+    },
+    extraLinks: [],
+  },
+  {
+    id: 7700004,
+    promocode: {
+      id: 7700004,
+      code: "",
+      bonusName: "Специальные предложения и скидки на AliExpress",
+      terms: "Перейдите на AliExpress по партнёрской ссылке, чтобы активировать актуальные скидки и акции маркетплейса.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: true,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "Для всех покупателей",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "getblogger",
+    },
+    store: { ...STABLE_STORES["aliexpress"], activeBloggers: STABLE_STORES["aliexpress"].activeBloggers ?? 500 },
+    affiliate: {
+      link: "https://gtblg.ru/PldI8?erid=2SDnjepidLx",
+      landingLink: "https://gtblg.ru/PldI8?erid=2SDnjepidLx",
+      ordMarker: "2SDnjepidLx",
+      ordText: "Реклама. ООО «АЛИБАБА.КОМ (РУ)», ИНН 7703380158. erid: 2SDnjepidLx",
+    },
+    extraLinks: [],
+  },
+];
+
 export const CUSTOM_COUPONS: Coupon[] = [
+  ...GETBLOGGER_COUPONS,
   ...PAMPADU_COUPONS,
   // Verified medical placements for SberZdorovie with mandatory contraindications marking
   ...SBER_ANALIZY_NOV28_OFFERS,

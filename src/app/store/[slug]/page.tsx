@@ -21,7 +21,7 @@ import { getStoreBuyerGuide } from "@/lib/storeBuyerGuides";
 import { getMaxVerifiedDiscount, hasGiftOffer } from "@/lib/storeDiscount";
 import { getStoreExtra, hasActiveRequiredCoupons } from "@/lib/storeExtras";
 import { getArticles } from "@/lib/articles";
-import { getOfferSchema, getOfferDisplayName } from "@/lib/seoOfferSchema";
+import { getOfferSchema, getOfferDisplayName, getStoreAggregateOfferSchema } from "@/lib/seoOfferSchema";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { formatStoreOfferTitle, formatPriorityStoreTitle, getStoreHeadlineOfferCounts, formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
@@ -249,6 +249,12 @@ export default async function StorePage({
 
   const couponsJsonLd: Record<string, unknown>[] = store.coupons.map((c) =>
     getOfferSchema(store.name, pageUrl, c.promocode, store.logo),
+  );
+  const aggregateOfferJsonLd = getStoreAggregateOfferSchema(
+    store.name,
+    pageUrl,
+    store.coupons.map((c) => c.promocode),
+    store.logo,
   );
 
   const storeExtra = getStoreExtra(slug);
@@ -501,6 +507,7 @@ export default async function StorePage({
       <JsonLd data={faqJsonLd} />
       {realCodeCount > 0 && <JsonLd data={howToJsonLd} />}
       <JsonLd data={itemListJsonLd} />
+      {aggregateOfferJsonLd && <JsonLd data={aggregateOfferJsonLd} />}
       <JsonLd data={organizationJsonLd} />
       {couponsJsonLd.map((c) => (
         <JsonLd key={(c.discountCode as string) ?? JSON.stringify(c)} data={c} />

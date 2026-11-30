@@ -212,5 +212,41 @@
       "jbv859"
     ],
     "url": "https://promofact.ru/store/yandeks-tsvety"
+  },
+  {
+    "messageId": 141,
+    "store": "yandeks-lavka",
+    "storeName": "Яндекс Лавка",
+    "storeId": 354,
+    "date": "2026-11-28T22:17:47.020Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "300SOK463"
+    ],
+    "url": "https://promofact.ru/store/yandeks-lavka"
+  },
+  {
+    "messageId": 143,
+    "store": "digest-repeat-orders",
+    "storeName": "Промокоды на повторный заказ: подборка для постоянных покупа",
+    "date": "2026-11-29T17:14:33.479Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "digest",
+    "codes": [],
+    "url": "https://promofact.ru/collections/povtornyy-zakaz"
+  },
+  {
+    "messageId": 144,
+    "store": "elementaree",
+    "storeName": "Elementaree",
+    "storeId": 1102,
+    "date": "2026-11-29T22:18:14.179Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "leam99"
+    ],
+    "url": "https://promofact.ru/store/elementaree"
   }
 ]

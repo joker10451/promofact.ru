@@ -304,6 +304,13 @@ async function run() {
         throw new Error(`Буфер после Click-to-Reveal не совпадает: ожидался "${expectedCode}", получен "${clipboardAfterReveal}"`);
       }
 
+      // Закрываем модальное окно купона, если оно открылось после Click-to-Reveal, чтобы оно не перекрывало карточку
+      const modalDialog = page.locator('div[role="dialog"][aria-modal="true"]').first();
+      if (await modalDialog.isVisible().catch(() => false)) {
+        await page.keyboard.press("Escape");
+        await modalDialog.waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
+      }
+
       // Проверяем повторное копирование только кнопкой кода (без нового перехода)
       await page.evaluate(() => navigator.clipboard.writeText(""));
       await copyBtn.click();

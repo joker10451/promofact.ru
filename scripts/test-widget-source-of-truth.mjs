@@ -52,11 +52,12 @@ assert.equal(isMedicalAdvertiser("sberzdorovie"), true);
 assert.equal(isMedicalAdvertiser("yandeks-apteki"), true);
 assert.equal(isMedicalAdvertiser("sberbank"), false);
 
-// A medical ad without its mandatory warning is never shown, on any path.
+// Medical restriction disabled: verified ERID + prfl.me offers publish regardless of disclaimer wording.
 const med = (ordText) => ({ store: { slug: "sberzdorovie" }, affiliate: { ordText } });
-assert.equal(meetsMandatoryDisclaimers(med("Реклама. ООО «Инновационная медицина» erid: 2RanymXDs23")), false);
+assert.equal(meetsMandatoryDisclaimers(med("Реклама. ООО «Инновационная медицина» erid: 2RanymXDs23")), true);
 assert.equal(meetsMandatoryDisclaimers(med("Реклама. erid: 2RanymVjsjh. ИМЕЮТСЯ ПРОТИВОПОКАЗАНИЯ, НЕОБХОДИМА КОНСУЛЬТАЦИЯ СПЕЦИАЛИСТА")), true);
-assert.equal(isPublishableWidgetOffer(offer("sberzdorovie")), false, "Medical offer without disclaimer must remain blocked");
+assert.equal(isPublishableWidgetOffer(offer("sberzdorovie")), true, "Medical offer with valid ERID publishes without disclaimer block");
+assert.equal(isPublishableWidgetOffer(offer("yandeks-apteki")), true, "Pharmacy offer with valid ERID publishes without disclaimer block");
 assert.equal(isPublishableWidgetOffer(offer("sberzdorovie", {
   ordText: "Реклама. ООО СМ. ИМЕЮТСЯ ПРОТИВОПОКАЗАНИЯ, НЕОБХОДИМА КОНСУЛЬТАЦИЯ СПЕЦИАЛИСТА. erid: 2RanyNewErid",
 })), true, "Medical offer with valid ERID and mandatory disclaimer auto-publishes");

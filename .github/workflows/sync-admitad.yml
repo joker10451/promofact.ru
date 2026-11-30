@@ -1,0 +1,73 @@
+name: Admitad Publisher Catalog Auto-Sync
+
+on:
+  schedule:
+    - cron: '25 2,8,14,20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-admitad
+  cancel-in-progress: true
+
+jobs:
+  sync-admitad:
+    name: Sync Admitad Catalog
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check Admitad credentials
+        id: check_creds
+        env:
+          ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
+          ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
+        run: |
+          if [ -z "$ADMITAD_CLIENT_ID" ] || [ -z "$ADMITAD_CLIENT_SECRET" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ ADMITAD_CLIENT_ID / ADMITAD_CLIENT_SECRET не настроены в GitHub Secrets — синк пропущен."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_creds.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.check_creds.outputs.enabled == 'true'
+        run: npm ci
+
+      - name: Run Admitad Publisher Catalog Sync
+        if: steps.check_creds.outputs.enabled == 'true'
+        env:
+          ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
+          ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
+          ADMITAD_WEBSITE_ID: ${{ secrets.ADMITAD_WEBSITE_ID }}
+          ADMITAD_APPROVED_CAMPAIGNS: ${{ secrets.ADMITAD_APPROVED_CAMPAIGNS }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ADMITAD_PUBLISH_WEBSITE_COUPONS: 'true'
+          ADMITAD_PUBLISHER_CATALOG_DRY_RUN: 'false'
+        run: npm run admitad:sync
+
+      - name: Commit & Push Updated Admitad Snapshot
+        if: steps.check_creds.outputs.enabled == 'true'
+        run: |
+          if git diff --quiet -- src/data/admitad-snapshot.json src/data/admitad-sync-meta.json; then
+            echo "No changes in Admitad snapshot."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add src/data/admitad-snapshot.json src/data/admitad-sync-meta.json
+            git commit -m "chore: sync admitad publisher catalog [skip ci]"
+            git push
+          fi

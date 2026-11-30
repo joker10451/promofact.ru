@@ -9,7 +9,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
-import { isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon } from "@/lib/perfluenceAffiliateSafety";
+import { isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
 import { isRegulatedAdvertiser, meetsMandatoryDisclaimers } from "@/lib/regulatedAds";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
@@ -694,7 +694,7 @@ export function isPublishableWidgetOffer(c: Coupon): boolean {
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
   }
-  return isPublicPerfluenceWidgetCoupon(c) &&
+  return (isPublicPerfluenceWidgetCoupon(c) || isVerifiedExternalFeedCoupon(c)) &&
     !WIDGET_BLOCKED_STORES.has(c.store.slug) &&
     // Medical offers remain blocked unless the advertiser supplies the mandatory warning.
     meetsMandatoryDisclaimers(c);
@@ -735,7 +735,7 @@ async function fetchData(): Promise<Coupon[]> {
     // The weekly audited sync bundles a snapshot at deploy time; publisher-
     // approved site-specific updates are merged separately from customCoupons.
     // Keep live widget fetching for local audits and the scheduled sync worker.
-    if (process.env.VERCEL === "1" && process.env.NODE_ENV === "production" &&
+    if (process.env.NODE_ENV === "production" &&
         bundledFeed && typeof bundledFeed === "object" && "data" in bundledFeed) {
       try {
         const savedCoupons = parsePayload(JSON.stringify(bundledFeed));
@@ -941,7 +941,7 @@ const getCachedBaseSourceBuckets = unstable_cache(
   fetchBaseSourceBuckets,
   [
     "promofact",
-    "base-source-buckets-no-custom-v7-explicit-eligibility",
+    "base-source-buckets-no-custom-v8-external-feed-explicit-eligibility",
     syncMeta.lastSuccessSync || "initial",
     process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
   ],
@@ -965,7 +965,9 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
-        ? b.coupons.filter(isPublicPerfluenceWidgetCoupon).map(withoutPerfluenceAuditMetadata)
+        ? b.coupons
+            .filter(isPublicPerfluenceWidgetCoupon)
+            .map(withoutPerfluenceAuditMetadata)
         : b.coupons,
     })),
   ];
@@ -979,6 +981,8 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       coupon.promocode.group !== "admitad" &&
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
         isPampaduPartnerLink(coupon.affiliate.link) ||
+        isGetBloggerPartnerLink(coupon.affiliate.link) ||
+        isVerifiedExternalFeedCoupon(coupon) ||
         // Perfluence provided this exact Adjust link for its reviewed Samokat placement.
         (source.source === "custom" && coupon.affiliate.link === SAMOKAT_LINK)) &&
       !carriesOverduePlacement(coupon) &&

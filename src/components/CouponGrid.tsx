@@ -6,6 +6,7 @@ import { useMemo, useState, useEffect } from "react";
 import CouponTicket from "@/components/CouponTicket";
 import type { CatalogCoupon } from "@/lib/catalogCoupon";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
+import { isRealPromoCode } from "@/lib/dedupe";
 import { useCouponClock } from "@/lib/useCouponClock";
 import { groupCatalogCoupons } from "@/lib/catalogGrouping";
 
@@ -52,7 +53,9 @@ export default function CouponGrid({
     [currentCoupons],
   );
   const [filter, setFilter] = useState<string>("all");
-  const [quickFilter, setQuickFilter] = useState<"all" | "hit" | "first" | "repeat" | "discount_20">("all");
+  const [quickFilter, setQuickFilter] = useState<
+    "all" | "with-code" | "deals-only" | "hit" | "first" | "repeat" | "discount_20"
+  >("all");
   const [sortBy, setSortBy] = useState<SortOrder>("hits");
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
   const [query, setQuery] = useState(initialQuery);
@@ -137,6 +140,8 @@ export default function CouponGrid({
       if (filter !== "all" && c.store.categorySlug !== filter) return false;
 
       // Быстрые фильтры
+      if (quickFilter === "with-code" && (!isRealPromoCode(c.promocode.code) || c.promocode.isBarcode)) return false;
+      if (quickFilter === "deals-only" && isRealPromoCode(c.promocode.code)) return false;
       if (quickFilter === "hit" && !c.promocode.isHit) return false;
       if (quickFilter === "first" && !c.promocode.isFirstOrderOnly) return false;
       if (quickFilter === "repeat" && c.promocode.isFirstOrderOnly) return false;
@@ -269,6 +274,22 @@ export default function CouponGrid({
         >
           <Icon name="flame" size={14} />
           <span>Все предложения</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setQuickFilter("with-code")}
+          className={quickChipCls(quickFilter === "with-code")}
+        >
+          <Icon name="tag" size={14} />
+          <span>С промокодом</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setQuickFilter("deals-only")}
+          className={quickChipCls(quickFilter === "deals-only")}
+        >
+          <Icon name="percent" size={14} />
+          <span>Акции без кода</span>
         </button>
         <button
           type="button"

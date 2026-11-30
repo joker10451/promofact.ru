@@ -54,6 +54,8 @@
     "catalog:growth:audit": "node --loader ./scripts/ts-loader.mjs scripts/catalog-growth-discovery.mjs",
     "admitad:dry-run": "node --loader ./scripts/ts-loader.mjs scripts/admitad-api-dry-run.mjs",
     "admitad:sync": "node --loader ./scripts/ts-loader.mjs scripts/sync-admitad-snapshot.mjs",
+    "import:xml": "node scripts/import-admitad-xml.mjs",
+    "import:cpa": "node scripts/import-cpa-feed.mjs",
     "test:attribution": "node scripts/test-revenue-attribution.mjs",
     "test:affiliate-navigation": "node scripts/test-affiliate-native-navigation.mjs",
     "test:normalizer": "node --experimental-strip-types scripts/test-normalizer.mjs",

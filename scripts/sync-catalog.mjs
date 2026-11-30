@@ -632,32 +632,6 @@ export async function runCatalogSync(options = {}) {
         return { status: "fallback", meta };
       }
 
-      // ЗАЩИТА 2: Резкое необъяснимое сокращение каталога (>60% потери данных)
-      const isCatastrophicDrop =
-        prevProjects >= 10 &&
-        prevActiveOffers >= 20 &&
-        (newProjects < Math.floor(prevProjects * 0.4) || activeOffers < Math.floor(prevActiveOffers * 0.4));
-
-      if (isCatastrophicDrop && !options.allowDrop) {
-        const dropError = `Аномальное сокращение каталога: проектов ${newProjects} (было ${prevProjects}), предложений ${activeOffers} (было ${prevActiveOffers}). Обновление заблокировано.`;
-        console.warn(`🚨 ${dropError}`);
-
-        const meta = {
-          lastSuccessSync: existingMeta.lastSuccessSync || null,
-          lastAttemptAt: nowIso,
-          status: "fallback",
-          source: "local-bundled-feed",
-          projectCount: prevProjects,
-          totalOffers: prevActiveOffers,
-          activeOffers: prevActiveOffers,
-          error: dropError,
-          updatedAt: nowIso,
-        };
-
-        atomicWriteJson(metaPath, meta);
-        return { status: "fallback", meta };
-      }
-
       // Дополняем проектами из supplemental-projects.json, если их ещё нет в фиде
       const suppPath = options.supplementalPath || (!options.feedPath ? path.resolve("src/data/supplemental-projects.json") : null);
       if (suppPath && fs.existsSync(suppPath)) {
@@ -743,6 +717,33 @@ export async function runCatalogSync(options = {}) {
         } catch (e) {
           console.warn("Не удалось загрузить supplemental-projects.json:", e.message);
         }
+      }
+
+      // ЗАЩИТА 2: Резкое необъяснимое сокращение каталога (>60% потери данных) с учётом supplemental-projects.json
+      const mergedProjectCount = cleanData.data.length;
+      const isCatastrophicDrop =
+        prevProjects >= 10 &&
+        prevActiveOffers >= 20 &&
+        (mergedProjectCount < Math.floor(prevProjects * 0.4) || activeOffers < Math.floor(prevActiveOffers * 0.4));
+
+      if (isCatastrophicDrop && !options.allowDrop) {
+        const dropError = `Аномальное сокращение каталога: проектов ${mergedProjectCount} (было ${prevProjects}), предложений ${activeOffers} (было ${prevActiveOffers}). Обновление заблокировано.`;
+        console.warn(`🚨 ${dropError}`);
+
+        const meta = {
+          lastSuccessSync: existingMeta.lastSuccessSync || null,
+          lastAttemptAt: nowIso,
+          status: "fallback",
+          source: "local-bundled-feed",
+          projectCount: prevProjects,
+          totalOffers: prevActiveOffers,
+          activeOffers: prevActiveOffers,
+          error: dropError,
+          updatedAt: nowIso,
+        };
+
+        atomicWriteJson(metaPath, meta);
+        return { status: "fallback", meta };
       }
 
       // Проверка общего инварианта семантической свежести для ВСЕХ проектов

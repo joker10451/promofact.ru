@@ -168,7 +168,44 @@ export default function CouponTicket({
   const [expiredAttempt, setExpiredAttempt] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [voted, setVoted] = useState<"positive" | "negative" | null>(null);
+  const [liveStats, setLiveStats] = useState<{
+    opensToday: number;
+    opensTotal: number;
+    positive: number;
+    negative: number;
+  } | null>(null);
+  const openTrackedRef = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pluralTimes = (n: number) => {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return "раз";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "раза";
+    return "раз";
+  };
+
+  const trackCouponStat = (event: "open" | "positive" | "negative") => {
+    if (event === "open") {
+      if (openTrackedRef.current) return;
+      openTrackedRef.current = true;
+    }
+    try {
+      void fetch("/api/coupon-stats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ couponId: coupon.id, event }),
+        keepalive: true,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.stat) {
+            setLiveStats(data.stat);
+          }
+        })
+        .catch(() => {});
+    } catch {}
+  };
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -177,6 +214,15 @@ export default function CouponTicket({
         const saved = localStorage.getItem(`coupon_vote_${coupon.id}`);
         if (saved === "positive" || saved === "negative") {
           setVoted(saved);
+        }
+        const openedRaw = sessionStorage.getItem(`promofact_opened_${coupon.id}`);
+        if (openedRaw) {
+          const openedAt = Number(openedRaw);
+          if (Number.isFinite(openedAt) && Date.now() - openedAt < 300_000) {
+            setRevealed(true);
+          } else {
+            sessionStorage.removeItem(`promofact_opened_${coupon.id}`);
+          }
         }
       } catch {}
     });
@@ -188,6 +234,7 @@ export default function CouponTicket({
     try {
       localStorage.setItem(`coupon_vote_${coupon.id}`, type);
     } catch {}
+    trackCouponStat(type);
     const ctx = getAnalyticsContext();
     ymReachGoal(type === "positive" ? "coupon_vote_positive" : "coupon_vote_negative", ctx);
   };
@@ -305,19 +352,27 @@ export default function CouponTicket({
       setExpiredAttempt(true);
       return;
     }
+    trackCouponStat("open");
     prepareNativeAffiliateLink(e.currentTarget);
     // An analytics goal counts click intent, not confirmed partner attribution.
     handleAffiliateClick();
     activeClickIdRef.current = undefined;
   };
 
-  const copyAndOpen = (e: React.MouseEvent<HTMLAnchorElement>, code: string) => {
+  const copyAndOpen = (e: React.MouseEvent<HTMLAnchorElement>, code: string, fromModal = false) => {
     if (!isCouponActive(promocode.expires)) {
       e.preventDefault();
       setExpiredAttempt(true);
       return;
     }
     setRevealed(true);
+    try {
+      sessionStorage.setItem(`promofact_opened_${coupon.id}`, String(Date.now()));
+    } catch {}
+    trackCouponStat("open");
+    if (!fromModal && code) {
+      setShowDetailsModal(true);
+    }
     prepareNativeAffiliateLink(e.currentTarget);
     ymReachGoal("copy_and_open", getAnalyticsContext());
     handleAffiliateClick();
@@ -338,10 +393,10 @@ export default function CouponTicket({
     // растягивало её шире экрана телефона (горизонтальный скролл страницы).
     <article
       id={`coupon-${coupon.id}`}
-      className="group relative flex min-w-0 self-start flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-200 hover:border-ink/30 scroll-mt-24 sm:p-5"
+      className="group relative flex h-full min-w-0 flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-200 hover:border-ink/30 scroll-mt-24 sm:p-5"
     >
       {/* 1. Верхняя строка: Логотип + Название + Бейджи */}
-      <div>
+      <div className="flex-1">
         <div className="space-y-3">
           {/* Название всегда получает ширину карточки: бейджи не могут его сжимать.
               На странице самого магазина шапка повторяла H1 в каждой карточке — там её нет. */}
@@ -414,13 +469,13 @@ export default function CouponTicket({
               )}
               {nbspMoney(offer.discount)}
             </span>
-            {offer.discount.length <= 12 && offer.condition && (
+            {offer.discount.length <= 12 && offer.condition && offer.condition.length <= 18 && (
               <span className="min-w-0 text-sm font-semibold leading-snug text-ink/75 line-clamp-2">
                 {nbspMoney(offer.condition)}
               </span>
             )}
           </p>
-          {offer.discount.length > 12 && offer.condition && (
+          {(offer.discount.length > 12 || (offer.condition && offer.condition.length > 18)) && offer.condition && (
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/75 line-clamp-3">
               {nbspMoney(offer.condition)}
             </p>
@@ -662,28 +717,45 @@ export default function CouponTicket({
             </a>
           </div>
         ) : (
-          <div className="space-y-2">
-            <div className="px-1 text-center text-[11px] font-semibold text-ink/60">
-              {offer.missingCodeClaim
-                ? "В описании упомянут промокод, но код не указан — уточните условия"
-                : store.slug === "avito-puteshestviya" ? "Предложение по ссылке — проверьте способ получения скидки в Авито" : "Акция без кода — ознакомьтесь с условиями у магазина"}
+          <div className="space-y-2.5">
+            <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-dashed border-ink/20 bg-paper/60 px-3 py-2.5 text-left">
+              <div className="flex items-center gap-2 min-w-0">
+                <Icon name="percent" size={15} className="shrink-0 text-mint-dark" />
+                <span className="truncate text-xs font-bold text-ink/80">
+                  {offer.missingCodeClaim
+                    ? "Уточните код на странице магазина"
+                    : store.slug === "avito-puteshestviya"
+                      ? "Проверьте скидку в Авито"
+                      : "Промокод не нужен"}
+                </span>
+              </div>
+              <span className="shrink-0 rounded-md bg-mint/15 px-2 py-0.5 text-[10px] font-bold text-mint-dark">
+                По ссылке
+              </span>
             </div>
             <a
               href={outgoingUrl}
               target="_blank"
               rel="noopener sponsored nofollow"
               onClick={handleDirectCtaClick}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-ink hover:bg-red text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4 shadow-xs"
             >
-              <span>{store.slug === "avito-puteshestviya" ? "Проверить скидку в Авито →" : "Перейти к предложению →"}</span>
+              <span>{store.slug === "avito-puteshestviya" ? "Проверить скидку в Авито →" : "Перейти к акции →"}</span>
             </a>
           </div>
         )}
 
-        {/* Интерактивный фидбек: Код сработал? (не показываем для банковских карт без кода) */}
+        {/* Интерактивный фидбек: Код/акция сработала? (не показываем для банковских карт без кода) */}
         {!isFinanceOffer && (
-        <div className="mt-3 flex items-center justify-between border-t border-line/60 pt-2.5 text-[11px] text-ink/70">
-          <span className="font-medium">Код сработал?</span>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5 text-[11px] text-ink/70">
+          <div className="flex items-center gap-2">
+            <span className="font-medium">{offer.isNoCode || !promocode.code ? "Акция работает?" : "Код сработал?"}</span>
+            {liveStats && liveStats.opensToday > 0 && (
+              <span className="text-[10px] font-semibold text-mint-dark">
+                · Открыли сегодня: {liveStats.opensToday}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -696,7 +768,10 @@ export default function CouponTicket({
               }`}
               title="Да, промокод сработал"
             >
-              <span>{voted === "positive" ? "Сработал!" : "Да"}</span>
+              <span>
+                {voted === "positive" ? "Сработал!" : "Да"}
+                {liveStats && liveStats.positive > 0 ? ` (${liveStats.positive})` : ""}
+              </span>
             </button>
             <button
               type="button"
@@ -709,7 +784,10 @@ export default function CouponTicket({
               }`}
               title="Нет, промокод не сработал"
             >
-              <span>{voted === "negative" ? "Записали" : "Нет"}</span>
+              <span>
+                {voted === "negative" ? "Записали" : "Нет"}
+                {liveStats && liveStats.negative > 0 ? ` (${liveStats.negative})` : ""}
+              </span>
             </button>
           </div>
         </div>
@@ -803,6 +881,65 @@ export default function CouponTicket({
                 <div className="mt-1 text-sm font-semibold text-ink/80">{offer.condition}</div>
               </div>
 
+              {/* Post-click блок промокода и живой статистики */}
+              {promocode.code && !promocode.isBarcode && (revealed || copied) && (
+                <div className="mt-4 rounded-2xl border-2 border-dashed border-mint bg-mint/5 p-4">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-mint-dark mb-2">
+                    <span>{copied ? "Промокод скопирован в буфер!" : "Ваш промокод готов:"}</span>
+                    {liveStats && liveStats.opensToday > 0 && (
+                      <span className="text-ink/60 font-semibold">
+                        Сегодня открыли {liveStats.opensToday} {pluralTimes(liveStats.opensToday)}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyCode(promocode.code)}
+                    className="flex w-full items-center justify-between gap-3 rounded-xl bg-white border border-mint/40 px-4 py-3 text-left transition-colors hover:border-mint-dark cursor-pointer"
+                    title="Нажмите, чтобы скопировать промокод ещё раз"
+                  >
+                    <span className="font-mono text-base sm:text-lg font-black tracking-wider text-ink break-all">
+                      {promocode.code}
+                    </span>
+                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-mint/15 px-2.5 py-1 text-xs font-bold text-mint-dark">
+                      <Icon name="copy" size={14} />
+                      <span>{copied ? "Скопировано!" : "Копировать"}</span>
+                    </span>
+                  </button>
+                  {!isFinanceOffer && (
+                    <div className="mt-3 flex items-center justify-between text-[11px] text-ink/70">
+                      <span className="font-medium">Промокод сработал?</span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleFeedback("positive")}
+                          disabled={voted !== null}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                            voted === "positive"
+                              ? "bg-mint text-white"
+                              : "bg-white border border-line/70 hover:border-mint text-ink/80 cursor-pointer"
+                          }`}
+                        >
+                          {voted === "positive" ? "Да!" : "Да"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleFeedback("negative")}
+                          disabled={voted !== null}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                            voted === "negative"
+                              ? "bg-red text-white"
+                              : "bg-white border border-line/70 hover:border-red text-ink/80 cursor-pointer"
+                          }`}
+                        >
+                          {voted === "negative" ? "Нет" : "Нет"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Отображение штрихкода для кассы розничного магазина */}
               {promocode.isBarcode && promocode.code && (
                 <div className="mt-4 rounded-2xl bg-white p-4 border-2 border-line text-center shadow-xs">
@@ -882,7 +1019,7 @@ export default function CouponTicket({
                   rel="noopener sponsored nofollow"
                   onClick={(e) => {
                     setTimeout(() => setShowDetailsModal(false), 150);
-                    copyAndOpen(e, promocode.code);
+                    copyAndOpen(e, promocode.code, true);
                   }}
                   className="w-full rounded-lg bg-red hover:bg-red-dark py-3.5 px-4 text-center text-sm font-bold text-white transition-all cursor-pointer block"
                 >

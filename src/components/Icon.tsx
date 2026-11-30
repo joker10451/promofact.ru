@@ -312,6 +312,7 @@ const COLLECTION_ALIAS: Record<string, string> = {
   "vygodnye-oteli": "puteshestviya-i-turizm",
   "novyy-god-2027": "gift",
   "povtornyy-zakaz": "repeat",
+  "akcii-bez-promokoda": "percent",
 };
 
 export default function Icon({

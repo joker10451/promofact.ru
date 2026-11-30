@@ -5,11 +5,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CouponTicket from "@/components/CouponTicket";
 import CollectionFilterContainer from "@/components/CollectionFilterContainer";
-import FinanceComparisonHub, { type FinanceComparisonCard } from "@/components/FinanceComparisonHub";
+import FinanceComparisonHub from "@/components/FinanceComparisonHub";
 import JsonLd from "@/components/JsonLd";
-import pampaduOffersData from "@/data/pampadu-offers.json";
-import { STABLE_STORES } from "@/lib/stableStores";
-import { isCouponActive } from "@/lib/couponExpiry";
+import { getFinanceComparisonCards } from "@/lib/pampaduCards";
 import { getCoupons, getUsesStats } from "@/lib/perfluence";
 import { getCollections, getCollectionCoupons, MIN_INDEXABLE_COLLECTION_OFFERS } from "@/lib/collections";
 import { getShoppingDayStatus, getBlackFridayStatus } from "@/lib/seasonalEvents";
@@ -75,6 +73,9 @@ export async function generateMetadata({
   } else if (slug === "povtornyy-zakaz") {
     pageTitle = "Промокоды на повторный заказ 2026 — скидки для всех покупателей";
     description = "Рабочие промокоды на повторный и каждый заказ для постоянных клиентов в доставке продуктов, ресторанах, маркетплейсах и магазинах косметики.";
+  } else if (slug === "akcii-bez-promokoda") {
+    pageTitle = "Акции и скидки без промокода 2026 — распродажи по ссылке";
+    description = "Актуальные распродажи, спеццены и автоматические скидки по ссылке без ввода промокода в интернет-магазинах, доставке и сервисах.";
   }
 
   const ogTitle = `${pageTitle} — ${SITE_NAME}`;
@@ -148,31 +149,7 @@ export default async function CollectionPage({
   const bfStatus = getBlackFridayStatus();
 
   const list = getCollectionCoupons(col, all);
-  const financeCards: FinanceComparisonCard[] =
-    col.slug === "finansy-i-karty"
-      ? [...pampaduOffersData.offers]
-          .filter((o) => isCouponActive(o.expires))
-          .sort((a, b) => (b.cpaRub ?? 0) - (a.cpaRub ?? 0))
-          .map((o) => {
-            const meta = STABLE_STORES[o.storeSlug];
-            return {
-              id: o.id,
-              storeSlug: o.storeSlug,
-              bankName: meta?.name ?? o.storeSlug,
-              logo: meta?.logo ?? null,
-              site: meta?.site ?? "#",
-              productType:
-                o.productType === "debit" || o.productType === "installment" ? o.productType : "credit",
-              bonusName: o.bonusName,
-              graceDays: o.graceDays || "Условия банка",
-              limitLabel: o.limitLabel || "Уточняйте лимит",
-              cashbackLabel: o.cashbackLabel || "Бонусы банка",
-              serviceFee: o.serviceFee || "От 0 ₽",
-              link: o.link,
-              ordText: o.ordText,
-            };
-          })
-      : [];
+  const financeCards = col.slug === "finansy-i-karty" ? getFinanceComparisonCards() : [];
   const storeNames = [...new Set(list.map((c) => c.store.name))];
   const paragraphs = seoText(col.name, storeNames, storeNames.length, list.length);
   const pageUrl = `${SITE_URL}/collections/${slug}`;

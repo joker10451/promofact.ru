@@ -58,6 +58,8 @@ data/debug/
 data/banners/
 data/flash_deals.json
 data/notified_orders.json
+data/coupon-stats.json
+data/suggested-coupons.json
 data/*.png
 data/*.txt
 data/*.html
