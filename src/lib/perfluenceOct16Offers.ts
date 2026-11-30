@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import { isApprovedLetualNov30WebsitePlacement, LETUAL_NOV30_ERID } from "@/lib/perfluenceLetualNov30";
 import { STABLE_STORES } from "@/lib/stableStores";
 
 /**
@@ -161,6 +162,7 @@ export function isApprovedOct16PublisherOffer(c: Coupon): boolean {
   }
   // Allow November 6 renewed Letual placement
   if (c.store.slug === "letual") {
+    if (c.affiliate.ordMarker === LETUAL_NOV30_ERID) return isApprovedLetualNov30WebsitePlacement(c);
     if (c.affiliate.ordMarker === "2RanykjF6Ep" &&
         c.affiliate.link === "https://letu.prfl.me/sites/ga9rax?erid=2RanykjF6Ep") {
       return true;
