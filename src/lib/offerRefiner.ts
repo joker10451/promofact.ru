@@ -36,6 +36,26 @@ export function refineOffer(
     .replace(/(^|[\s,.:;!?-])се(?=[\s,.:;!?-]|$)/gi, "$1все");
   const isNoCode = !isRealPromoCode(code);
 
+  // Exact reviewed Letual tiers must stay together. The generic single-discount
+  // parser drops later tiers and mistakes mixed first/repeat wording for first-only.
+  const letualTierTitles: Record<string, { title: string; type: "percent" | "rub" }> = {
+    ZF121A16WYM: { title: "Скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽", type: "percent" },
+    НАБЕРИ: { title: "Скидка 6 000 ₽ от 10 000 ₽, 10 000 ₽ от 15 000 ₽, 20 000 ₽ от 30 000 ₽ и 35 000 ₽ от 50 000 ₽", type: "rub" },
+    БОЛЬШЕ: { title: "Скидка 60% от 7 000 ₽", type: "percent" },
+  };
+  const letualTier = letualTierTitles[code];
+  if (storeName.toLocaleUpperCase("ru-RU") === "ЛЭТУАЛЬ" && !isFirstOrder && letualTier &&
+      title === letualTier.title && /на первый и повторные заказы/iu.test(terms)) {
+    return {
+      type: letualTier.type,
+      // Long discount headings wrap without the condition's three-line clamp.
+      discount: title.replace(/^Скидка\s+/u, ""),
+      condition: "На первый и повторные заказы",
+      fullTerms: terms,
+      isNoCode,
+    };
+  }
+
   // Approved Magnit placement: preserve first-order, pickup and both basket thresholds
   // in the visible offer card; the generic single-minimum normalizer would drop them.
   if (storeName === "Магнит Доставка" && ["25GFC1TL4", "SGPFB7JJGY", "SGPF1VUSP76", "Дождь", "НОЯБРЬ"].includes(code) && /^Скидка 31%|^Скидка 26%/iu.test(title)) {

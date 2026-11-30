@@ -6,6 +6,7 @@ import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
 import { parsePayload, getCoupons } from "../src/lib/perfluence.ts";
 import { getCustomCoupons } from "../src/lib/customCoupons.ts";
+import { refineOffer } from "../src/lib/offerRefiner.ts";
 
 const now = Date.parse("2026-11-30T12:00:00+03:00");
 const afterCommonExpiry = Date.parse("2026-12-01T00:00:00+03:00");
@@ -19,6 +20,10 @@ for (const offer of byCode.values()) {
   assert.equal(isApprovedLetualNov30WebsitePlacement(offer), true);
   assert.equal(isApprovedOct16PublisherOffer(offer), true);
   assert.equal(isCouponActive(offer.promocode.expires, now), true);
+  const refined = refineOffer(offer.promocode.bonusName, offer.promocode.terms, offer.promocode.code, offer.store.name, offer.promocode.isFirstOrderOnly);
+  assert.equal(refined.discount, offer.promocode.bonusName.replace(/^Скидка\s+/u, ""), "Every approved tier stays in the unclipped benefit heading");
+  assert.equal(refined.condition, "На первый и повторные заказы", "Mixed eligibility must not be rendered as first-only");
+  assert.equal(refined.fullTerms, offer.promocode.terms);
 }
 assert.match(byCode.get("ZF121A16WYM").promocode.terms, /20%.*4 000.*30%.*7 000.*40%.*12 000/);
 assert.match(byCode.get("НАБЕРИ").promocode.terms, /6 000.*10 000.*10 000.*15 000.*20 000.*30 000.*35 000.*50 000/);
