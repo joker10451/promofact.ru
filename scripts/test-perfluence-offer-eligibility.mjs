@@ -68,3 +68,38 @@ for (const flag of [true, false, null]) {
 }
 
 console.log("Perfluence eligibility: explicit first order overrides broad flag; exact gift and minimum preserved PASS");
+
+
+// Brand-independent tier handling: never drop later thresholds or infer a price
+// as a discount. Cards, comparison table and SEO headline share this parser.
+const { parseDiscountLadder } = await import("../src/lib/discountLadder.ts");
+const { getMaxVerifiedDiscount } = await import("../src/lib/storeDiscount.ts");
+const percentTitle = "Скидка 10% от 2 000 ₽, 20% от 4 000 ₽ и 30% от 6 000 ₽";
+const rubTitle = "Скидка 500 ₽ от 2 000 ₽ и 1 000 ₽ от 5 000 ₽";
+for (const [title, type, maximum] of [[percentTitle, "percent", "до 30%"], [rubTitle, "rub", "до 1 000 ₽"]]) {
+  const ladder = parseDiscountLadder(title);
+  assert.ok(ladder);
+  assert.equal(ladder.type, type);
+  for (const brand of ["ЛЭТУАЛЬ", "Новый магазин", "Важная Рыба"]) {
+    const offer = refineOffer(title, "На первый и все повторные заказы. Только в приложении.", "NEW123", brand, false);
+    assert.equal(offer.discount, title.replace(/^Скидка\s+/u, ""));
+    assert.equal(offer.condition, "На первый и повторные заказы");
+    assert.match(offer.fullTerms, /Только в приложении/);
+    assert.ok(offer.fullTerms.includes(title));
+  }
+  assert.equal(getMaxVerifiedDiscount([{ promocode: { bonusName: title } }]).replace(/\s/g, " "),
+    maximum.replace(/\s/g, " "));
+}
+assert.equal(parseDiscountLadder("Кэшбэк 10% от 2 000 ₽ и 20% от 4 000 ₽"), null);
+assert.equal(parseDiscountLadder("Цена 500 ₽ от 2 000 ₽ и 1 000 ₽ от 5 000 ₽"), null);
+assert.equal(parseDiscountLadder("Скидка 10% от 2 000 ₽ и 500 ₽ от 5 000 ₽"), null);
+assert.equal(parseDiscountLadder("Скидка 10% от 2 000 ₽ и 120% от 5 000 ₽"), null);
+assert.equal(parseDiscountLadder("Скидка 10% от 5 000 ₽ и 20% от 2 000 ₽"), null);
+assert.equal(parseDiscountLadder("Скидка 500 ₽ от 2 000 ₽"), null);
+assert.equal(parseDiscountLadder("Скидка 10% от 2 000 ₽ и 20% от 4 000 ₽ и 30%"), null);
+const restricted = refineOffer(percentTitle + " только в приложении", "", "NEW", "Другой магазин", true);
+assert.match(restricted.condition, /первый заказ.*только в приложении/);
+assert.match(restricted.fullTerms, /только в приложении/);
+const noCode = refineOffer(percentTitle + " по промокоду", "", "", "Другой магазин", false);
+assert.equal(noCode.missingCodeClaim, true);
+console.log("Shared discount ladders: multiple thresholds, source restrictions, SEO maxima and unsafe formats PASS");
