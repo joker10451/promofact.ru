@@ -27,3 +27,5 @@ assert.ok(!kinds([change({ bonusName: "Цена 500 ₽ от 2 000 ₽ и 1 000 
 assert.ok(kinds([change({ bonusName: "Скидка 20% от 4 000 ₽ и 30% от 7 000 ₽. 40% от 12 000 ₽" })]).includes("lost_discount_tier"));
 assert.ok(auditCatalog([change({ code: "", bonusName: "Скидка 10% по промокоду", terms: "" })], now).every(f => !("code" in f)), "Reports expose identifiers, not codes or partner URLs");
 console.log("Catalog audit: tiers, audience, duplicate, expiry, missing code and ERID diagnostics PASS");
+
+assert.ok(kinds([{ ...fixture, affiliate: { ...fixture.affiliate, link: "https://fixture.prfl.me/smart_zakupka/example?erid=2RanyFixture123" } }]).includes("telegram_placement_on_site"));
