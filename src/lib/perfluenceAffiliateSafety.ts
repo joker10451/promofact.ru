@@ -100,3 +100,26 @@ export function isPublicPerfluenceWidgetCoupon(
     return false;
   }
 }
+
+
+/** Explicit channel classification; unknown paths are not proof of website ownership. */
+export function perfluencePlacementChannel(link: string): "website" | "telegram" | "unknown" {
+  try {
+    const url = new URL(link);
+    if (!isPerfluenceUrl(url)) return "unknown";
+    const channel = decodeURIComponent(url.pathname).split("/").filter(Boolean)[0]?.toLowerCase();
+    if (channel === "sites") return "website";
+    if (channel === "smart_zakupka") return "telegram";
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+/** Enforce the reviewed site-only boundary for managed stores without changing other providers. */
+export function isWebsiteChannelAllowed(coupon: Pick<Coupon, "store" | "affiliate">): boolean {
+  if (coupon.store.slug !== "m-kosmetik") return true;
+  return perfluencePlacementChannel(coupon.affiliate.link) === "website" &&
+    perfluencePlacementChannel(coupon.affiliate.landingLink || coupon.affiliate.link) === "website" &&
+    isPublicPerfluenceWidgetCoupon(coupon);
+}

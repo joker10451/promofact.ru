@@ -9,7 +9,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
-import { isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
+import { isWebsiteChannelAllowed, isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
 import { isRegulatedAdvertiser, meetsMandatoryDisclaimers } from "@/lib/regulatedAds";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
@@ -20,6 +20,7 @@ import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import bundledFeed from "@/data/perfluence-feed.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
+import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
 const RESULTS_URL = process.env.PERFLUENCE_RESULTS_URL ?? "";
@@ -346,7 +347,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         return !/(?:после|кроме|исключая|без)\s*$/iu.test(prefix) &&
           !/не\s+(?:действует|распространяется|применяется|доступ[а-яё]*)[^.!?]{0,40}\s(?:на|для|при)\s*$/iu.test(prefix);
       });
-      const mixedOrderTypes = new RegExp(`${firstOrdinal}\\s+(?:(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*)\\s+${orderNoun}|${orderNoun}\\s+(?:и|или)\\s+(?:на\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*))`, "iu").test(combinedText);
+      const mixedOrderTypes = new RegExp(`${firstOrdinal}\\s+(?:(?:и|или)\\s+(?:на\\s+)?(?:все\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*)\\s+${orderNoun}|${orderNoun}\\s+(?:и|или)\\s+(?:на\\s+)?(?:все\\s+)?(?:повторн[а-яё]*|последующ[а-яё]*))`, "iu").test(combinedText);
       const negatedFirstOrder = new RegExp(`не\\s+(?:только\\s+)?(?:на\\s+)?${firstOrdinal}\\s+${orderNoun}`, "iu").test(combinedText);
       // Missing repeat_order is unknown, never proof of a first-order-only offer.
       const hasRepeatOrderFlag = p.repeat_order !== undefined && p.repeat_order !== null && String(p.repeat_order).trim() !== "";
@@ -359,7 +360,9 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Не заказывали >1 года";
       } else if (combinedText.includes("обедомани")) {
         customerTypeLabel = "Обедомания (12–16ч)";
-      } else if (explicitFirstOrder && !mixedOrderTypes && !negatedFirstOrder) {
+      } else if (mixedOrderTypes) {
+        customerTypeLabel = "Первый и повторный заказ";
+      } else if (explicitFirstOrder && !negatedFirstOrder) {
         customerTypeLabel = "1-й заказ";
       } else if (hasRepeatOrderFlag && !bool(p.repeat_order)) {
         customerTypeLabel = "1-й заказ";
@@ -471,6 +474,7 @@ async function fetchSnapshot(): Promise<Coupon[]> {
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
+  if (!isWebsiteChannelAllowed(c)) return false;
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
   if (!isApprovedOct28PublisherPlacement(c)) return false;
@@ -691,6 +695,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
+  if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
   }
@@ -730,11 +735,30 @@ async function fetchData(): Promise<Coupon[]> {
   if (failedAt && Date.now() - failedAt < RETRY_AFTER_MS) return cache ?? [];
 
   pendingPromise = (async () => {
-    // The Perfluence widget repeatedly times out from Vercel's production
-    // regions. Public pages must never wait 15 seconds for an external feed.
-    // The weekly audited sync bundles a snapshot at deploy time; publisher-
-    // approved site-specific updates are merged separately from customCoupons.
-    // Keep live widget fetching for local audits and the scheduled sync worker.
+    // VPS only: an authenticated background refresh publishes a complete
+    // validated runtime snapshot atomically. No visitor request fetches the
+    // remote widget. Vercel and build workers retain the bundled fallback.
+    if (process.env.NODE_ENV === "production" && !process.env.VERCEL &&
+        process.env.E2E_FIXTURES !== "true") {
+      const live = readLiveWidgetSnapshot();
+      if (live) {
+        try {
+          const savedCoupons = parsePayload(live.payload);
+          if (savedCoupons.length > 0) {
+            cache = savedCoupons;
+            cacheFilledAt = Date.now();
+            cacheFailed = false;
+            return cache;
+          }
+        } catch {
+          console.warn("[perfluence] runtime snapshot unusable; using bundled fallback");
+        }
+      }
+    }
+
+    // Public production pages never wait for the remote widget. Keep the
+    // versioned audited feed as a bootstrap and outage fallback. Editorial
+    // partner placements still merge from the current server bundle.
     if (process.env.NODE_ENV === "production" &&
         bundledFeed && typeof bundledFeed === "object" && "data" in bundledFeed) {
       try {
@@ -830,10 +854,13 @@ async function fetchData(): Promise<Coupon[]> {
         return cache;
       }
       return devMockFallback("запрос упал: " + (e as Error).message);
-    } finally {
-      pendingPromise = null;
     }
-  })();
+  })().finally(() => {
+    // Includes synchronous returns from a local snapshot or bundled fallback.
+    // Leaving a resolved pendingPromise here would pin the previous catalog
+    // forever even after its data cache and ISR paths were invalidated.
+    pendingPromise = null;
+  });
 
   return pendingPromise;
 }
@@ -941,7 +968,7 @@ const getCachedBaseSourceBuckets = unstable_cache(
   fetchBaseSourceBuckets,
   [
     "promofact",
-    "base-source-buckets-no-custom-v8-external-feed-explicit-eligibility",
+    "base-source-buckets-no-custom-v9-vps-live-snapshot",
     syncMeta.lastSuccessSync || "initial",
     process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
   ],
@@ -979,6 +1006,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
       coupon.promocode.group !== "admitad" &&
+      isWebsiteChannelAllowed(coupon) &&
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
         isPampaduPartnerLink(coupon.affiliate.link) ||
         isGetBloggerPartnerLink(coupon.affiliate.link) ||

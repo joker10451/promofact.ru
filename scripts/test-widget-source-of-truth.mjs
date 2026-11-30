@@ -67,3 +67,22 @@ const src2 = fs.readFileSync("src/lib/perfluence.ts", "utf8");
 assert.match(src2, /viaWidgetRule\(c\)\s*\?\s*isPublishableWidgetOffer\(c\)/, "Combined catalog routes widget offers through isPublishableWidgetOffer");
 assert.match(src2, /\.filter\(meetsMandatoryDisclaimers\)/, "Mandatory disclaimers are enforced after every approval path");
 console.log("Regulated advertisers: verified widget ERIDs publish, medical warning enforced PASS");
+
+const { perfluencePlacementChannel, isWebsiteChannelAllowed } = await import("../src/lib/perfluenceAffiliateSafety.ts");
+const telegramUrl = "https://fixture.prfl.me/smart_zakupka/example?erid=2RanyNewErid";
+assert.equal(perfluencePlacementChannel(telegramUrl), "telegram");
+assert.equal(perfluencePlacementChannel("https://fixture.prfl.me/%73mart_zakupka/example"), "telegram");
+assert.equal(perfluencePlacementChannel("https://evil.example/sites/example"), "unknown");
+assert.equal(isPublishableWidgetOffer(offer("m-kosmetik", { link: telegramUrl })), false);
+assert.equal(isPublishableWidgetOffer(offer("m-kosmetik", { landingLink: telegramUrl })), false);
+assert.equal(isPublishableWidgetOffer(offer("m-kosmetik")), true);
+assert.equal(isWebsiteChannelAllowed(offer("farfor", { link: telegramUrl })), true,
+  "Unreviewed stores are reported, not silently disabled in bulk");
+const { getCustomCoupons } = await import("../src/lib/customCoupons.ts");
+const reviewed = getCustomCoupons(Date.parse("2026-11-30T12:00:00+03:00")).find(c => c.id === 25482401);
+assert.ok(reviewed, "Reviewed website M.Kosmetik placement must be retained");
+assert.equal(reviewed.affiliate.ordMarker, "2Ranynmu9Ba");
+assert.equal(isWebsiteChannelAllowed(reviewed), true);
+assert.ok(!getCustomCoupons(Date.parse("2026-12-01T00:00:00+03:00")).some(c => c.id === 25482401),
+  "Restored website placement must not survive its original expiry");
+console.log("Website placement: exact M.Kosmetik source, channel classification and expiry PASS");
