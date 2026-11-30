@@ -55,7 +55,8 @@ export function auditCatalog(coupons: readonly Coupon[], now = Date.now()): Cata
     } catch { add("render_failure", "error"); }
     try {
       const rendered = refineOffer(title, terms, p.code, c.store.name, p.isFirstOrderOnly);
-      const shown = compact(rendered.discount + " " + rendered.condition);
+      // The condition preview can be line-clamped; every recognized tier belongs in the benefit heading.
+      const shown = compact(rendered.discount);
       const source = title.trim().match(/^скидка\s/iu) ? title :
         terms.trim().match(/^скидка\s/iu) ? terms : "";
       const expectedPairs = [...new Set(pairs(source))];
