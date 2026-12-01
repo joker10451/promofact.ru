@@ -13,9 +13,17 @@ export const DELIMOBIL_PAUSED_FROM = "2026-10-16T14:11:00+03:00";
 // an ERID (present or absent) cannot make a prohibited placement publishable.
 // Keep historic records in the repository for audit, not on public surfaces.
 // Perfluence 24 October 2026, 08:00 MSK: Dodo Pizza South campaign paused.
+// Perfluence 30 Nov – 1 Dec 2026: Ulybatl, Gazprombank savings, Netprint, Poizon paused.
 const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
-  "delimobil", "winlab", "admitad-25914-yandex", "admitad-23526-start",
-  "ulybatl-oplata-ulybkoy", "ulybatl", "gazprombank-nakopitelnyy-schet",
+  "delimobil",
+  "winlab",
+  "admitad-25914-yandex",
+  "admitad-23526-start",
+  "ulybatl-oplata-ulybkoy",
+  "ulybatl",
+  "gazprombank-nakopitelnyy-schet",
+  "netprint",
+  "poizon",
 ]);
 
 // Perfluence notices 30 November 2026: Ulybatl halted; Gazprombank savings
