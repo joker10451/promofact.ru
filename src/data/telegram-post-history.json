@@ -258,5 +258,18 @@
     "sourceType": "digest",
     "codes": [],
     "url": "https://promofact.ru/collections/novyy-god-2027"
+  },
+  {
+    "messageId": 149,
+    "store": "yandeks-apteki",
+    "storeName": "Яндекс Аптеки",
+    "storeId": 2004,
+    "date": "2026-12-01T06:04:47.256Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "NOV2HWT"
+    ],
+    "url": "https://promofact.ru/store/yandeks-apteki"
   }
 ]

@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1796105087255,
+      "sourceType": "perfluence",
+      "code": "NOV2HWT",
+      "store": "Яндекс Аптеки",
+      "storeSlug": "yandeks-apteki",
+      "storeId": 2004,
+      "messageId": 149,
+      "postUrl": "https://t.me/smart_zakupka/149",
+      "expires": "31.12.2026",
+      "date": "2026-12-01T06:04:47.255Z"
+    },
+    {
       "id": 1796075120963,
       "sourceType": "digest",
       "code": "digest-new-year-2027",
