@@ -3,6 +3,79 @@
   "data": [
     {
       "project": {
+        "id": 4028,
+        "logo": "/brands/fix-price.png",
+        "logo_widget": "/brands/fix-price.png",
+        "name": "Fix Price",
+        "type": "cpa",
+        "img": "",
+        "category_id": 298,
+        "category_name": "Всё для дома",
+        "activeBloggers": 1500,
+        "product_info": "<p>Fix Price — международная сеть магазинов для всей семьи с широким ассортиментом товаров для дома, продуктов, косметики и бытовой химии по фиксированным низким ценам.</p>",
+        "subscribers_condition": "",
+        "site": "https://fix-price.com/",
+        "info": "",
+        "advantages": [
+          "Более 2000 товаров для дома, семьи и быта",
+          "Самовывоз из ближайшего магазина и доставка"
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 1,
+        "rsp": 1500
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 17522881,
+              "title": "Заказать в Fix Price со скидкой 300 ₽",
+              "link": "https://fixprice.prfl.me/smart_zakupka/0iu84v?erid=2Ranyk963h6",
+              "landing_terms": "Скидка 300 ₽ на один любой заказ от 1500 ₽"
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4028,
+              "code": "E-FIX-DECK4CC",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+              "date": "31.12.2026 23:59",
+              "group": "",
+              "is_hit": true,
+              "is_hiting": true,
+              "hit_custom_text": "−300 ₽",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17522881,
+              "is_universal": true,
+              "name": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+              "promo_terms": "<p>Промокод действует не на все товары и заказы, подробные условия и сроки проведения акции доступны на сайте https://fix-price.com/</p>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17522881,
+              "ord_marker": "2Ranyk963h6",
+              "ord_custom_text": "Реклама. ООО «Бэст Прайс», ОГРН 1075047007496, 141401, Московская обл., г. Химки, ул. Победы, д. 11. Промокод действует не на все товары и заказы, подробные условия и сроки проведение акции доступны на сайте https://fix-price.com/",
+              "discount": 300,
+              "btn_text": null,
+              "expires": "31.12.2026 23:59"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 4447,
         "logo": "https://s3sc.perfluence.net/logos/e/7/d/e7d3f809-6fe8-494b-bd87-bd683635cc5f.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/9/7/f/97fc313d-438c-4cfb-aa16-db2f8dc37b4d.webp",
@@ -4753,80 +4826,6 @@
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": [],
           "ord_marker": "2RanympwZYY"
-        }
-      ]
-    },
-    {
-      "project": {
-        "id": 4028,
-        "logo": "https://s3sc.perfluence.net/logos/7/2/2/722d9512-6eab-43d8-9910-58e991f4502e.png",
-        "logo_widget": "",
-        "name": "Fix Price",
-        "type": "cpa",
-        "img": null,
-        "category_id": 298,
-        "category_name": "Всё для дома",
-        "activeBloggers": 2035,
-        "product_info": "<p>Fix Price — крупнейшая сеть магазинов низких фиксированных цен, пионер и лидер рынка данного формата в России и СНГ, работающая почти 20 лет.</p>",
-        "subscribers_condition": "",
-        "site": "https://fix-price.com",
-        "info": "",
-        "advantages": [
-          "Широкий ассортимент товаров повседневного спроса по низким фиксированным ценам.",
-          "Регулярное обновление ассортимента к сезонам и праздникам, новые коллекции каждые 3 недели.",
-          "Раздел с азиатскими хитами по ценам ниже, чем в других магазинах."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 404
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18903760,
-              "title": "Оформить заказ на сайте со скидкой",
-              "link": "https://fixprice.prfl.me/smart_zakupka/e9hvpk?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4028,
-              "code": "E-FIX-DECK4CC",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16785,
-              "is_universal": false,
-              "name": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
-              "promo_terms": "<p>Не суммируется с другими акциями и предложениями, суммируется с разделом <a href=\"https://fix-price.com/catalog/spets-tsena-po-karte\">\" Спец цена по карте\"</a></p>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17522199,
-              "ord_marker": "2RanynnNhHE",
-              "ord_custom_text": "Реклама. ООО «Бэст Прайс», ОГРН 1075047007496, 141401, Московская обл., г. Химки, ул. Победы, д. 11. Промокод действует не на все товары и заказы, подробные условия и сроки проведение акции доступны на сайте https://fix-price.com/",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522199&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
         }
       ]
     },

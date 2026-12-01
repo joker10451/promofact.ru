@@ -1,6 +1,79 @@
 [
   {
     "project": {
+      "id": 4028,
+      "logo": "/brands/fix-price.png",
+      "logo_widget": "/brands/fix-price.png",
+      "name": "Fix Price",
+      "type": "cpa",
+      "img": "",
+      "category_id": 298,
+      "category_name": "Всё для дома",
+      "activeBloggers": 1500,
+      "product_info": "<p>Fix Price — международная сеть магазинов для всей семьи с широким ассортиментом товаров для дома, продуктов, косметики и бытовой химии по фиксированным низким ценам.</p>",
+      "subscribers_condition": "",
+      "site": "https://fix-price.com/",
+      "info": "",
+      "advantages": [
+        "Более 2000 товаров для дома, семьи и быта",
+        "Самовывоз из ближайшего магазина и доставка"
+      ],
+      "subscriber_guide": "",
+      "regions": [
+        "Россия"
+      ],
+      "pf": 1,
+      "rsp": 1500
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 17522881,
+            "title": "Заказать в Fix Price со скидкой 300 ₽",
+            "link": "https://fixprice.prfl.me/smart_zakupka/0iu84v?erid=2Ranyk963h6",
+            "landing_terms": "Скидка 300 ₽ на один любой заказ от 1500 ₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 4028,
+            "code": "E-FIX-DECK4CC",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+            "date": "31.12.2026 23:59",
+            "group": "",
+            "is_hit": true,
+            "is_hiting": true,
+            "hit_custom_text": "−300 ₽",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "bonus_id": 17522881,
+            "is_universal": true,
+            "name": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+            "promo_terms": "<p>Промокод действует не на все товары и заказы, подробные условия и сроки проведения акции доступны на сайте https://fix-price.com/</p>",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": true,
+            "post_id": 17522881,
+            "ord_marker": "2Ranyk963h6",
+            "ord_custom_text": "Реклама. ООО «Бэст Прайс», ОГРН 1075047007496, 141401, Московская обл., г. Химки, ул. Победы, д. 11. Промокод действует не на все товары и заказы, подробные условия и сроки проведение акции доступны на сайте https://fix-price.com/",
+            "discount": 300,
+            "btn_text": null,
+            "expires": "31.12.2026 23:59"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 2233,
       "logo": "https://s3sc.perfluence.net/logos/17035055247727.png",
       "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/9/c/b/9cb3aab1-c852-4599-8a04-a72946582f39.png",
