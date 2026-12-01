@@ -74,6 +74,7 @@ export interface AutopilotOptions {
   enableAutoReportSite?: boolean;
   enablePendingRemovalSync?: boolean;
   enableTelegramCleanup?: boolean;
+  allowTelegramForAll?: boolean;
   botToken?: string;
   channelId?: string;
   beforeSiteReportVerify?: () => Promise<void>;
@@ -690,8 +691,19 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
     const title = decodeHtml(accRes.html.match(/<title>([^<]+)<\/title>/i)?.[1] || "");
     const projectName = title.replace(/^Проект\s*["«]?|["»]?$/g, "").trim();
 
-    // Activate Telegram first and website second so Perfluence widget favors promofact.ru /sites/... links.
-    for (const accountId of [TELEGRAM_ACCOUNT_ID, WEBSITE_ACCOUNT_ID]) {
+    // Default policy: site (promofact.ru) only. Activate Telegram (@smart_zakupka) only when
+    // site is rejected/unavailable and TG is approved (or when allowTelegramForAll is set).
+    const siteAllowed = isProjectAllowed(projectId, projectName, WEBSITE_ACCOUNT_ID);
+    const siteTile = siteAllowed ? extractTileSlice(accRes.html, WEBSITE_ACCOUNT_ID) : null;
+    const siteParsed = siteTile ? parseAccountTileActions(siteTile, WEBSITE_ACCOUNT_ID) : null;
+    const siteUnavailable = !siteAllowed || (siteParsed !== null && !siteParsed.approved && !siteParsed.requestHref);
+
+    const accountsToProcess: string[] = [WEBSITE_ACCOUNT_ID];
+    if (options.allowTelegramForAll || siteUnavailable) {
+      accountsToProcess.push(TELEGRAM_ACCOUNT_ID);
+    }
+
+    for (const accountId of accountsToProcess) {
       if (!isProjectAllowed(projectId, projectName, accountId)) continue;
       const tile = extractTileSlice(accRes.html, accountId);
       if (!tile) continue;

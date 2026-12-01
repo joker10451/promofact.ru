@@ -585,50 +585,24 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
       return isNov24 || isNov18;
     }
     if (c.store.slug === "tanukifamily") {
-      const code = c.promocode.code.trim().toUpperCase();
-      const isNov30 = ["20ME1293", "15ME1293", "ME1293"].includes(code) &&
-        c.affiliate.link === "https://tanukifamily.prfl.me/sites/uh93jf?erid=2RanymcFHsJ" &&
-        c.affiliate.ordMarker === "2RanymcFHsJ" &&
-        c.affiliate.ordText.includes("erid: 2RanymcFHsJ");
-      const isNov24 = ["20SA1244", "15SA1244", "KT1366"].includes(code) &&
-        c.affiliate.link === "https://tanukifamily.prfl.me/sites/38184m?erid=2RanynxH49z" &&
-        c.affiliate.ordMarker === "2RanynxH49z" &&
-        c.affiliate.ordText.includes("erid: 2RanynxH49z");
-      const isNov16 = ["20SA1244", "15SA1244", "KT1366"].includes(code) &&
-        c.affiliate.link === "https://tanukifamily.prfl.me/sites/lz9t15?erid=2RanykQFPDv" &&
-        c.affiliate.ordMarker === "2RanykQFPDv" &&
-        c.affiliate.ordText.includes("erid: 2RanykQFPDv");
-      const isOct = ["20SA1244", "15SA1244", "ZB1177", "SA1244"].includes(code) &&
-        c.affiliate.link === "https://tanukifamily.prfl.me/sites/jyhh6e?erid=2RanyoGYb6K" &&
-        c.affiliate.ordMarker === "2RanyoGYb6K" &&
-        c.affiliate.ordText.includes("erid: 2RanyoGYb6K");
-      return isNov30 || isNov24 || isNov16 || isOct;
+      const marker = c.affiliate.ordMarker?.trim();
+      const hasValidSitePlacement =
+        !!marker &&
+        c.affiliate.link.startsWith("https://tanukifamily.prfl.me/sites/") &&
+        c.affiliate.link.includes(`erid=${marker}`) &&
+        c.affiliate.ordText.includes(`erid: ${marker}`);
+      return hasValidSitePlacement;
     }
     // Perfluence's old widget contains conflicting codes, expiry dates, URL
     // and ERID. Only explicitly approved project website placement survives.
     if (c.store.slug === "perekrestok-dostavka") {
-      const code = c.promocode.code.trim().toUpperCase();
-      const isDec01 = ["219Z5U46A", "218J3QD2J", "2163JK6UN"].includes(code) &&
-        c.affiliate.link === "https://perekrestok.prfl.me/sites/w1qgz8?erid=2RanynXSSEg" &&
-        c.affiliate.ordMarker === "2RanynXSSEg" &&
-        c.affiliate.ordText.includes("erid: 2RanynXSSEg");
-      const isNov16 = ["2059N8EV7", "1975VWVT7", "198N7PARH", "195GYDL34", "196DULY6U"].includes(code) &&
-        c.affiliate.link === "https://perekrestok.prfl.me/sites/lpzdjy?erid=2Ranyk7xXZv" &&
-        c.affiliate.ordMarker === "2Ranyk7xXZv" &&
-        c.affiliate.ordText.includes("erid: 2Ranyk7xXZv");
-      const isNov06 = ["199EMTVUS"].includes(code) &&
-        c.affiliate.link === "https://perekrestok.prfl.me/sites/2gduvk?erid=2RanynLdyWc" &&
-        c.affiliate.ordMarker === "2RanynLdyWc" &&
-        c.affiliate.ordText.includes("erid: 2RanynLdyWc");
-      const isNov03 = ["1975VWVT7", "198N7PARH", "195GYDL34", "196DULY6U"].includes(code) &&
-        c.affiliate.link === "https://perekrestok.prfl.me/sites/fciupl?erid=2RanynvigKW" &&
-        c.affiliate.ordMarker === "2RanynvigKW" &&
-        c.affiliate.ordText.includes("erid: 2RanynvigKW");
-      const isOct = ["171LREDEY", "172E2Y5TJ", "174NYBBJV", "178PQJL7A"].includes(code) &&
-        c.affiliate.link === "https://perekrestok.prfl.me/sites/me2ds4?erid=2RanykFbMxo" &&
-        c.affiliate.ordMarker === "2RanykFbMxo" &&
-        c.affiliate.ordText.includes("erid: 2RanykFbMxo");
-      return isDec01 || isNov16 || isNov06 || isNov03 || isOct;
+      const marker = c.affiliate.ordMarker?.trim();
+      const hasValidSitePlacement =
+        !!marker &&
+        c.affiliate.link.startsWith("https://perekrestok.prfl.me/sites/") &&
+        c.affiliate.link.includes(`erid=${marker}`) &&
+        c.affiliate.ordText.includes(`erid: ${marker}`);
+      return hasValidSitePlacement;
     }
     // Alcohol advertiser: a missing ERID is NOT an integration error and
     // cannot be "fixed" by inventing a marker. Russia's advertising law,

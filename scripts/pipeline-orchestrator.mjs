@@ -491,8 +491,8 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     if (autopilotReport) {
       const pendingSiteShots = autopilotReport.needsScreenshotPosts || [];
       if (pendingSiteShots.length > 0) {
-        console.log(`\n[Фаза 2.1] Сдача ${Math.min(pendingSiteShots.length, 20)} из ${pendingSiteShots.length} сайт-отчётов со скриншотом...`);
-        for (const pending of pendingSiteShots.slice(0, 20)) {
+        console.log(`\n[Фаза 2.1] Сдача ${Math.min(pendingSiteShots.length, 25)} из ${pendingSiteShots.length} сайт-отчётов со скриншотом...`);
+        for (const pending of pendingSiteShots.slice(0, 25)) {
           try {
             await submitReport(pending.postId, pending.postUrl, { headless: true });
             console.log(` ✓ Сайт-отчёт #${pending.postId} (${pending.postUrl}) сдан со скриншотом!`);
@@ -539,6 +539,11 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
         }
       }
     }
+  }
+
+  if (options.siteScreenshotsOnly) {
+    console.log("\n✓ Режим --site-screenshots-only завершён (TG-постинг пропущен).");
+    return;
   }
 
   // ФАЗА 3: Загрузка готовых офферов из виджета Perfluence (если выбран трек Perfluence/auto)
@@ -1205,8 +1210,9 @@ if (process.argv[1]?.endsWith("pipeline-orchestrator.mjs")) {
   const dryRun = process.argv.includes("--dry-run");
   const noTake = process.argv.includes("--no-take");
   const force = process.argv.includes("--force");
+  const siteScreenshotsOnly = process.argv.includes("--site-screenshots-only");
   const modeArg = process.argv.find((a) => a.startsWith("--mode="));
   const mode = modeArg ? modeArg.slice("--mode=".length).trim() : "auto";
   // Тестовый прогон не должен ничего менять в кабинете: не берём офферы и не активируем флеш-акции.
-  runPipeline({ dryRun, takeOffers: !noTake && !dryRun, mode, force }).catch(console.error);
+  runPipeline({ dryRun, takeOffers: !noTake && !dryRun, mode, force, siteScreenshotsOnly }).catch(console.error);
 }
