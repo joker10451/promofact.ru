@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1796217380167,
+      "sourceType": "pampadu",
+      "code": "SOVCOMPROGRESS",
+      "store": "Совкомбанк Халва",
+      "storeSlug": "sovcombank",
+      "messageId": 153,
+      "postUrl": "https://t.me/smart_zakupka/153",
+      "expires": null,
+      "date": "2026-12-02T13:16:20.167Z"
+    },
+    {
       "id": 1796192294645,
       "sourceType": "digest",
       "code": "digest-beauty-and-home",

@@ -281,5 +281,17 @@
     "sourceType": "digest",
     "codes": [],
     "url": "https://promofact.ru/category/kosmetika-i-parfyumeriya"
+  },
+  {
+    "messageId": 153,
+    "store": "sovcombank",
+    "storeName": "Совкомбанк Халва",
+    "date": "2026-12-02T13:16:20.168Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "pampadu",
+    "codes": [
+      "SOVCOMPROGRESS"
+    ],
+    "url": "https://trk.ppdu.ru/click?uid=263585&oid=1010&erid=2SDnjeMqnDY&siteId=30575"
   }
 ]
