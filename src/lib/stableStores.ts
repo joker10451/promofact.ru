@@ -1060,5 +1060,29 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Условия начисления бонусов и требования по операциям проверяйте на странице оформления карты.",
     "site": "https://www.sberbank.ru",
     "activeBloggers": 1000
+  },
+  "citilink": {
+    "id": 992258,
+    "slug": "citilink",
+    "name": "Ситилинк",
+    "logo": "https://favicon.yandex.net/favicon/v2/www.citilink.ru?size=120",
+    "category": "Электроника и техника",
+    "categorySlug": "elektronika-i-tehnika",
+    "about": "Ситилинк — федеральный онлайн-дискаунтер электроники, бытовой техники, комплектующих для ПК, гаджетов и товаров для дома.",
+    "conditions": "Промокоды и акционные скидки применяются в корзине при оформлении заказа на сайте или в приложении Ситилинк.",
+    "site": "https://www.citilink.ru",
+    "activeBloggers": 900
+  },
+  "kredit-evropa-bank": {
+    "id": 991489,
+    "slug": "kredit-evropa-bank",
+    "name": "Кредит Европа Банк",
+    "logo": "https://favicon.yandex.net/favicon/v2/www.crediteurope.ru?size=120",
+    "category": "Финансы",
+    "categorySlug": "finansy",
+    "about": "Кредит Европа Банк — розничный банк с кредитными картами URBAN CARD, повышенным кэшбэком и льготным периодом на покупки.",
+    "conditions": "Условия по кредитному лимиту, льготному периоду и кэшбэку уточняйте на странице оформления карты.",
+    "site": "https://www.crediteurope.ru",
+    "activeBloggers": 800
   }
 };

@@ -280,7 +280,7 @@ assert.ok(editorialHtml.includes(digests[0].bannerSpec.ctaPill));
 const promoHtml = buildBannerHtml({ storeName: "Яндекс Лавка", code: "PROMO15", bonus: "Скидка 15%" });
 assert.ok(promoHtml.includes("Ваш промокод:") && promoHtml.includes("PROMO15"));
 assert.ok(digests[0].buttons.flat().some((b) => b.url.includes(getTgBotLink().split("?")[0])));
-assert.equal(
+  assert.equal(
   selectHybridTrack({
     mode: "auto",
     hasPerfluenceCandidate: false,
@@ -291,7 +291,7 @@ assert.equal(
     history: [{ store: "perfluence-test", url: "https://example.com" }],
     nowDate: new Date(nowMs),
   }),
-  "digest",
+  "pampadu",
 );
 
 // 6. Guard against bogus "Золотое Яблоко / smart_zakupka/6" admin report when sending alerts directly to TELEGRAM_ADMIN_CHAT_ID

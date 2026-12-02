@@ -410,88 +410,16 @@ export function buildPampaduCandidates(history, nowMs = Date.now(), { force = fa
     const exp = parseExpiryMs(o.expires);
     return exp === null || exp >= nowMs;
   });
-  if (!activeOffers.length) return [];
+  // Реклама кредитов, займов и рассрочек в Telegram отключена по требованию владельца.
+  const nonCreditOffers = activeOffers.filter(
+    (o) => !["credit", "loan", "installment"].includes(String(o.productType || ""))
+  );
+  if (!nonCreditOffers.length) return [];
 
   const candidates = [];
 
-  // 1) Подборка кредитных / дебетовых карт (длинный структурированный HTML-дайджест)
-  const creditOffers = activeOffers
-    .filter((o) => o.productType === "credit")
-    .sort((a, b) => (b.cpaRub || 0) - (a.cpaRub || 0));
-
-  const lastRoundup = [...history]
-    .reverse()
-    .find((h) => h.store === "credit-cards" || h.store === "finance");
-  const roundupAgeDays = lastRoundup ? daysSince(lastRoundup.date, nowMs) : 999;
-
-  if (creditOffers.length >= 2 && (force || roundupAgeDays >= 4)) {
-    const bullets = creditOffers.slice(0, 4).map((o, idx) => {
-      const bank = BANK_DISPLAY_NAMES[o.storeSlug] || o.storeSlug;
-      const topHighlight = o.highlights?.[0] || o.bonusName;
-      return `${idx + 1}. <b><a href="${o.link}">${escapeHtml(bank)}</a></b> — ${escapeHtml(topHighlight)}`;
-    });
-    const eridFooter = creditOffers
-      .slice(0, 4)
-      .map((o) => o.ordText)
-      .filter(Boolean)
-      .join("\n");
-
-    const monthYearLabel = new Intl.DateTimeFormat("ru-RU", {
-      month: "long",
-      year: "numeric",
-      timeZone: "Europe/Moscow",
-    })
-      .format(new Date(nowMs))
-      .replace(/\s*г\.?$/i, "")
-      .trim();
-
-    const text = [
-      `💳 <b>Лучшие карты с длинным льготным периодом и кэшбэком (${escapeHtml(monthYearLabel)})</b>`,
-      ``,
-      `Собрали 4 проверенных предложения без скрытых комиссий, которые подходят под крупные покупки и распродажи:`,
-      ``,
-      ...bullets,
-      ``,
-      `📌 Совет: на покупках перед Новым годом беспроцентный период 120 дней или Сплит 0% позволяют сохранить скидку по промокоду и не замораживать всю сумму сразу.`,
-      ``,
-      `💬 <i>Какой формат карт вам выгоднее: длинная рассрочка (👍) или высокий кэшбэк на супермаркеты (🔥)?</i>`,
-      ``,
-      `👉 <a href="${withUtm(`${SITE_URL}/collections/finansy-i-karty`, "telegram", "social", "credit-cards")}">Сравнить условия всех карт на ПромоФакте →</a>`,
-      ``,
-      `⚖️ <i>${escapeHtml(eridFooter)}</i>`,
-    ].join("\n");
-
-    const buttons = [
-      ...creditOffers.slice(0, 2).map((o) => [
-        {
-          text: `💳 Оформить ${BANK_DISPLAY_NAMES[o.storeSlug] || o.storeSlug}`,
-          url: o.link,
-        },
-      ]),
-      [{ text: "💼 Все карты и кэшбэк →", url: withUtm(`${SITE_URL}/collections/finansy-i-karty`, "telegram", "social", "credit-cards") }],
-      [{ text: "🔍 Поиск промокодов по магазинам", url: getTgBotLink("src_channel_btn") }],
-    ];
-
-    candidates.push({
-      kind: "pampadu",
-      postMode: "message",
-      storeSlug: "finansy-i-karty",
-      storeName: "Банковские карты 2026",
-      codes: creditOffers.slice(0, 4).map((o) => o.code),
-      url: `${SITE_URL}/collections/finansy-i-karty`,
-      affUrl: creditOffers[0].link,
-      ordMarker: creditOffers.slice(0, 4).map((o) => o.ordMarker).join(", "),
-      ordText: eridFooter,
-      vkUrl: `${SITE_URL}/collections/finansy-i-karty`,
-      vkTitle: "Подборка карт со 120 днями без % и кэшбэком на ПромоФакте",
-      text,
-      buttons,
-      score: 95 + (roundupAgeDays > 7 ? 15 : 0),
-    });
-  }
-
-  // 2) Одиночные банковские офферы (отсортированы по cpaRub + давности постинга)
-  for (const o of activeOffers.sort((a, b) => (b.cpaRub || 0) - (a.cpaRub || 0))) {
+  // Одиночные некредитные банковские/сервисные офферы (дебет/РКО), отсортированы по cpaRub
+  for (const o of nonCreditOffers.sort((a, b) => (b.cpaRub || 0) - (a.cpaRub || 0))) {
     const lastSame = [...history]
       .reverse()
       .find(
@@ -955,25 +883,22 @@ export function selectHybridTrack({
   const lastType = lastTwo[lastTwo.length - 1] || null;
   const bothPerfluence = lastTwo.length === 2 && lastTwo[0] === "perfluence" && lastTwo[1] === "perfluence";
 
-  // Если Perfluence пуст (нет одобренных для @smart_zakupka), переключаемся на Дайджест / Pampadu / Статьи
+  // Если Perfluence пуст (нет одобренных для @smart_zakupka), переключаемся на Статьи / Pampadu (без дайджестов)
   if (!hasPerfluenceCandidate) {
-    if (lastType !== "digest" && hasDigestCandidate) return "digest";
     if (lastType === "pampadu" && hasArticleCandidate) return "article";
     if (hasPampaduCandidate) return "pampadu";
     if (hasArticleCandidate) return "article";
-    if (hasDigestCandidate) return "digest";
     return null;
   }
 
   // Горячие флеш-акции всегда идут в первую очередь
   if (hasUrgentFlashDeal) return "perfluence";
 
-  // Вечерний пик 18:00–21:00 МСК: чередуем дайджесты, статьи, финансы и ритейл
+  // Вечерний пик 18:00–21:00 МСК: чередуем статьи, некредитный Pampadu и ритейл (без дайджестов)
   const mskHour = (nowDate.getUTCHours() + 3) % 24;
   const isEveningPeak = mskHour >= 18 && mskHour <= 21;
 
   if (bothPerfluence || (isEveningPeak && lastType === "perfluence")) {
-    if (lastType !== "digest" && hasDigestCandidate) return "digest";
     if (lastType !== "article" && hasArticleCandidate) return "article";
     if (hasPampaduCandidate) return "pampadu";
     if (hasArticleCandidate) return "article";

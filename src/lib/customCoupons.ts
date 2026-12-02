@@ -389,6 +389,36 @@ export const CUSTOM_COUPONS: Coupon[] = [
     },
     extraLinks: [],
   },
+  {
+    id: 99225801,
+    promocode: {
+      id: 99225801,
+      code: "РАСПРОДАЖА",
+      bonusName: "Скидка на заказ в Ситилинк по акции «Остатки без недостатков»",
+      terms:
+        "Промокод РАСПРОДАЖА действует на акционные товары раздела «Остатки без недостатков» при переходе по ссылке. Срок действия до 31 декабря 2026 года.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: false,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "Для всех покупателей",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "pampadu",
+    },
+    store: {
+      ...STABLE_STORES["citilink"],
+      activeBloggers: STABLE_STORES["citilink"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://trk.ppdu.ru/click?uid=263585&oid=2258&erid=2SDnjco8SfD&siteId=30575",
+      landingLink: "https://trk.ppdu.ru/click/otOuXq4a?erid=2SDnjco8SfD&siteId=30575",
+      ordMarker: "2SDnjco8SfD",
+      ordText: "Реклама. Ситилинк erid: 2SDnjco8SfD",
+    },
+    extraLinks: [],
+  },
 ];
 
 const PUBLISH_FROM: Record<number, string> = {};

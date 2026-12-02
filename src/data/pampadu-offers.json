@@ -31,6 +31,32 @@
       "ordText": "Реклама. АО «Яндекс Банк», ОГРН 1027739660237 erid: 2SDnjeCxpmJ"
     },
     {
+      "id": 99148901,
+      "oid": 1489,
+      "productType": "credit",
+      "cpaRub": 3640,
+      "storeSlug": "kredit-evropa-bank",
+      "activeBloggers": 800,
+      "code": "URBANCARD",
+      "bonusName": "Кредитная карта URBAN CARD от Кредит Европа Банка: кэшбэк и 0 ₽ выпуск",
+      "terms": "Кредитная карта URBAN CARD для новых клиентов без действующей кредитной карты банка (или закрытой до 01.01.2025). Повышенный кэшбэк на городской транспорт, кафе и покупки, бесплатный выпуск и доставка.",
+      "highlights": [
+        "Повышенный кэшбэк за транспорт, кафе и повседневные покупки",
+        "Льготный период без процентов на покупки",
+        "Для новых клиентов без действующей КК банка"
+      ],
+      "graceDays": "До 55 дней без %",
+      "limitLabel": "До 600 000 ₽",
+      "cashbackLabel": "Кэшбэк до 10%",
+      "serviceFee": "0 ₽ обслуживание",
+      "expires": "2026-12-31",
+      "customerTypeLabel": "Кредитная карта",
+      "link": "https://trk.ppdu.ru/click?uid=263585&oid=1489&erid=2SDnjdLFXE2&siteId=30575",
+      "landingLink": "https://trk.ppdu.ru/click/gd5st7TN?erid=2SDnjdLFXE2&siteId=30575",
+      "ordMarker": "2SDnjdLFXE2",
+      "ordText": "Реклама. АО «Кредит Европа Банк (Россия)» erid: 2SDnjdLFXE2"
+    },
+    {
       "id": 99146801,
       "oid": 1468,
       "productType": "credit",
