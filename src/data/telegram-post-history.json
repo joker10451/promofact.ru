@@ -271,5 +271,15 @@
       "NOV2HWT"
     ],
     "url": "https://promofact.ru/store/yandeks-apteki"
+  },
+  {
+    "messageId": 152,
+    "store": "digest-beauty-and-home",
+    "storeName": "Вечерний дайджест выгоды: бьюти, подписки и товары для дома",
+    "date": "2026-12-02T06:18:14.645Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "digest",
+    "codes": [],
+    "url": "https://promofact.ru/category/kosmetika-i-parfyumeriya"
   }
 ]
