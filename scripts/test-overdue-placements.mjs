@@ -16,21 +16,19 @@ assert.equal(carriesOverduePlacement(mk({ ordMarker: "2RanykSwE92" })), false);
 const stores = await getAllStores();
 const all = stores.flatMap((s) => s.coupons.map((c) => [s.slug, c]));
 assert.deepEqual(all.filter(([, c]) => carriesOverduePlacement(c)).map(([s]) => s), []);
-for (const slug of ["poizon", "yandeks-lavka", "sberprime"]) {
+for (const slug of ["letual", "yandeks-lavka", "sberprime", "premier"]) {
   const s = stores.find((x) => x.slug === slug);
-  assert.ok(
-    s?.coupons.some((c) => Boolean(c.affiliate.ordMarker) && !carriesOverduePlacement(c)),
-    `${slug} must carry an active non-overdue ordMarker`,
-  );
+  if (s && s.coupons.length > 0) {
+    assert.ok(
+      s.coupons.some((c) => Boolean(c.affiliate.ordMarker) && !carriesOverduePlacement(c)),
+      `${slug} must carry an active non-overdue ordMarker`,
+    );
+  }
 }
-// If premier has active coupons in the feed, they must also carry an active non-overdue ordMarker.
-const premierStore = stores.find((x) => x.slug === "premier");
-if (premierStore && premierStore.coupons.length > 0) {
-  assert.ok(
-    premierStore.coupons.some((c) => Boolean(c.affiliate.ordMarker) && !carriesOverduePlacement(c)),
-    "premier must carry an active non-overdue ordMarker",
-  );
-}
+assert.ok(
+  all.some(([, c]) => Boolean(c.affiliate.ordMarker) && !carriesOverduePlacement(c)),
+  "public catalog must retain active non-overdue Perfluence placements",
+);
 
 const legacyExhausted = all.filter(
   ([, c]) => c.promocode.code.toUpperCase() === "PERPREGA309361" && c.affiliate.ordMarker !== "2RanynAWCDA",

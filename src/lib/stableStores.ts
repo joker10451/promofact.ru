@@ -1048,5 +1048,17 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Актуальные скидки, купоны продавцов и распродажи доступны по ссылке.",
     "site": "https://aliexpress.ru",
     "activeBloggers": 500
+  },
+  "debetovaya-sberkarta": {
+    "id": 3752,
+    "slug": "debetovaya-sberkarta",
+    "name": "Дебетовая СберКарта",
+    "logo": "/brands/sber.png",
+    "category": "Финансы и карты",
+    "categorySlug": "finansy-i-karty",
+    "about": "Дебетовая СберКарта — банковская карта Сбера с бесплатным обслуживанием при выполнении условий и кешбэком бонусами Спасибо.",
+    "conditions": "Условия начисления бонусов и требования по операциям проверяйте на странице оформления карты.",
+    "site": "https://www.sberbank.ru",
+    "activeBloggers": 1000
   }
 };
