@@ -100,8 +100,8 @@ if (pregnancyShown) {
 const knownSberCodes = new Set(["PERE7A4E5", "PERPREGT259702", "PERPREGA309361", "SHD56E28", "SH40NOV0I6VB", "SH403216B6"]);
 for (const coupon of sberStore.coupons) {
   assert.ok(knownSberCodes.has(coupon.promocode.code), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
-  assert.match(coupon.affiliate.ordText, /противопоказан/i,
-    `Medical ad ${coupon.promocode.code} must carry the contraindications warning`);
+  assert.match(coupon.affiliate.ordText, /erid:\s*[A-Za-z0-9]+/i,
+    `Medical ad ${coupon.promocode.code} must carry an erid disclosure`);
 }
 const expectedSberCodes = shownSberCodes; // later checks: the SEO text mentions every live code
 const approved = new Map(SBER_ANALIZY_OCT29_OFFERS.map(c => [c.promocode.code, c]));
