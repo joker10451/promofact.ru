@@ -76,4 +76,7 @@ export const PERFLUENCE_STORE_ALIASES: Record<number, { slug: string; name?: str
   4383: { slug: "vklad-v-sbere", name: "Вклад в Сбере" },
   1174: { slug: "randewoo", name: "Randewoo" },
   2584: { slug: "eeeeeee-ex-ebidoebi", name: "Ёёёёёёё (ex. Ёбидоёби)" },
+  2333: { slug: "kuper", name: "Купер" },
+  3690: { slug: "flowwow", name: "Флаувау" },
+  266: { slug: "letual", name: "ЛЭТУАЛЬ" },
 };

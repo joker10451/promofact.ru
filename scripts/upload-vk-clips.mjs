@@ -12,7 +12,20 @@ import path from "node:path";
 
 const API = "https://api.vk.com/method";
 const VERSION = "5.199";
-const OUT_DIR = path.join(process.cwd(), "coupon-video", "out");
+const OUT_DIRS = [
+  path.join(process.cwd(), "coupon-video", "out"),
+  path.resolve(process.cwd(), "..", "promofact-video", "out"),
+];
+
+function findOutFile(candidates) {
+  for (const dir of OUT_DIRS) {
+    for (const name of candidates) {
+      const p = path.join(dir, name);
+      if (fs.existsSync(p)) return p;
+    }
+  }
+  return null;
+}
 
 function readEnv() {
   const env = { ...process.env };
@@ -38,8 +51,8 @@ async function api(method, token, params) {
 
 /** Первая строка после «ОПИСАНИЕ:» плюс адрес страницы и теги. */
 function descriptionFor(slug) {
-  const file = path.join(OUT_DIR, `${slug}-site.txt`);
-  if (!fs.existsSync(file)) return null;
+  const file = findOutFile([`${slug}-site.txt`]);
+  if (!file) return null;
   const text = fs.readFileSync(file, "utf8");
   const body = (text.split("ОПИСАНИЕ:")[1] || "").trim();
   const lines = body.split(/\r?\n/).filter(Boolean);
@@ -63,8 +76,8 @@ function parseAudio(value) {
 }
 
 async function uploadClip(token, groupId, slug, dryRun, audio) {
-  const video = path.join(OUT_DIR, `${slug}-site-final.mp4`);
-  if (!fs.existsSync(video)) throw new Error("нет файла ролика");
+  const video = findOutFile([`${slug}-site-final.mp4`, `${slug}.mp4`]);
+  if (!video) throw new Error("нет файла ролика");
   const description = descriptionFor(slug);
   if (!description) throw new Error("нет описания в out/<slug>-site.txt");
 

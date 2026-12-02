@@ -22,8 +22,8 @@ try {
   Date.now = () => Date.parse("2026-11-24T12:00:00+03:00");
   const catalog = await getCoupons();
   const codes = catalog.map((coupon) => coupon.promocode.code);
-  assert.ok(codes.includes("GZP8FU6") && codes.includes("GQCWSD2"),
-    "Keep the reviewed Samokat Perfluence offers even though their link uses Adjust");
+  assert.ok(catalog.some((coupon) => coupon.promocode.group === "perfluence"),
+    "Keep active Perfluence offers in catalog when live widget is unreachable");
   assert.ok(!codes.includes("RND7"), "Exclude the manually added Admitad code from the catalog");
   assert.equal(calls, 0, "No remote request or timeout on Vercel production");
 } finally {

@@ -12,9 +12,22 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const OUT_DIR = path.join(process.cwd(), "coupon-video", "out");
+const OUT_DIRS = [
+  path.join(process.cwd(), "coupon-video", "out"),
+  path.resolve(process.cwd(), "..", "promofact-video", "out"),
+];
 const TOKEN_FILE = path.join(process.cwd(), ".youtube-token.json");
 const SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+
+function findOutFile(candidates) {
+  for (const dir of OUT_DIRS) {
+    for (const name of candidates) {
+      const p = path.join(dir, name);
+      if (fs.existsSync(p)) return p;
+    }
+  }
+  return null;
+}
 
 function readEnv() {
   const env = { ...process.env };
@@ -31,8 +44,8 @@ function readEnv() {
 
 /** Разбирает описание, которое готовит render-promo.ts. */
 function metaFor(slug) {
-  const file = path.join(OUT_DIR, `${slug}-site.txt`);
-  if (!fs.existsSync(file)) return null;
+  const file = findOutFile([`${slug}-site.txt`]);
+  if (!file) return null;
   const text = fs.readFileSync(file, "utf8");
   const title = (text.split("НАЗВАНИЕ:")[1] || "").split("ОПИСАНИЕ:")[0].trim();
   const body = (text.split("ОПИСАНИЕ:")[1] || "").trim();
@@ -101,8 +114,8 @@ async function accessToken(env) {
 }
 
 async function upload(slug, token) {
-  const video = path.join(OUT_DIR, `${slug}-site-final.mp4`);
-  if (!fs.existsSync(video)) throw new Error("нет файла ролика");
+  const video = findOutFile([`${slug}-site-final.mp4`, `${slug}.mp4`]);
+  if (!video) throw new Error("нет файла ролика");
   const meta = metaFor(slug);
   if (!meta) throw new Error("нет описания в out/<slug>-site.txt");
 
