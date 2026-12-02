@@ -155,7 +155,7 @@ export async function getFlashDeals(forceRefresh = false) {
  * Если проект одобрен, но еще не получена публикация/промокод — робот автоматически
  * вызывает create-publication по AJAX (0.2 сек) и моментально активирует оффер.
  */
-export async function activateProjectForChannel(projectId, accountId = "3066585") {
+export async function activateProjectForChannel(projectId, accountId = "3074542") {
   const cookieHeader = getSessionCookies();
   if (!cookieHeader) {
     return { success: false, error: "Сессия Perfluence отсутствует" };
@@ -246,7 +246,7 @@ export async function activateProjectForChannel(projectId, accountId = "3066585"
 /**
  * ⚡ Автоматически находит все свежие флеш-акции и активирует их для @smart_zakupka в 1 клик
  */
-export async function autoActivateFlashProjects(accountId = "3066585") {
+export async function autoActivateFlashProjects(accountId = "3074542") {
   console.log("==================================================");
   console.log("   ⚡ АВТО-АКТИВАЦИЯ ПРОЕКТОВ С ФЛЕШ-АКЦИЯМИ      ");
   console.log("==================================================");
