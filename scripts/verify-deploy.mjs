@@ -5,7 +5,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://promofact.ru";
 const ENDPOINTS_TO_CHECK = [
   "/",
   "/store/cozy-home",
-  "/store/netprint",
+  "/store/poizon",
   "/store/farfor",
   "/store/otello",
   "/store/vazhnaya-ryba",
