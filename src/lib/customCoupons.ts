@@ -359,6 +359,36 @@ export const CUSTOM_COUPONS: Coupon[] = [
     },
     extraLinks: [],
   },
+  {
+    id: 99225601,
+    promocode: {
+      id: 99225601,
+      code: "СТАРТ",
+      bonusName: "Скидка до 20% на первый заказ в Золотом Яблоке",
+      terms:
+        "Промокод СТАРТ даёт скидку до 20% на первый оплаченный заказ от 500 ₽ при переходе по ссылке. Действует до 31 декабря 2026 года; проверяйте бренды-исключения в корзине.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: false,
+      isFirstOrderOnly: true,
+      customerTypeLabel: "На первый заказ от 500 ₽",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "pampadu",
+    },
+    store: {
+      ...STABLE_STORES["zolotoe-yabloko"],
+      activeBloggers: STABLE_STORES["zolotoe-yabloko"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://trk.ppdu.ru/click?uid=263585&oid=2256&erid=2SDnjdg2ZZk&siteId=30575",
+      landingLink: "https://trk.ppdu.ru/click/5uc2AHXO?erid=2SDnjdg2ZZk&siteId=30575",
+      ordMarker: "2SDnjdg2ZZk",
+      ordText: "Реклама. Золотое Яблоко erid: 2SDnjdg2ZZk",
+    },
+    extraLinks: [],
+  },
 ];
 
 const PUBLISH_FROM: Record<number, string> = {};
