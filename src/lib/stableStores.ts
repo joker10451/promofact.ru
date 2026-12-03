@@ -1084,5 +1084,29 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Условия по кредитному лимиту, льготному периоду и кэшбэку уточняйте на странице оформления карты.",
     "site": "https://www.crediteurope.ru",
     "activeBloggers": 800
+  },
+  "diksi": {
+    "id": 992993,
+    "slug": "diksi",
+    "name": "Дикси",
+    "logo": "https://favicon.yandex.net/favicon/v2/dixy.ru?size=120",
+    "category": "Доставка продуктов",
+    "categorySlug": "dostavka-produktov",
+    "about": "Дикси — сеть супермаркетов и онлайн-доставка продуктов, готовой еды и товаров для дома со скидками по промокодам.",
+    "conditions": "Промокоды применяются в корзине при оформлении онлайн-заказа в Дикси.",
+    "site": "https://dixy.ru",
+    "activeBloggers": 750
+  },
+  "street-beat": {
+    "id": 992323,
+    "slug": "street-beat",
+    "name": "Street Beat",
+    "logo": "https://favicon.yandex.net/favicon/v2/street-beat.ru?size=120",
+    "category": "Одежда и обувь",
+    "categorySlug": "odezhda-i-obuv",
+    "about": "Street Beat — мультибрендовая сеть магазинов кроссовок, уличной одежды и аксессуаров мировых спортивных брендов.",
+    "conditions": "Промокод действует на товары по полной цене (фулпрайс) при оформлении заказа на сайте или в приложении.",
+    "site": "https://street-beat.ru",
+    "activeBloggers": 650
   }
 };

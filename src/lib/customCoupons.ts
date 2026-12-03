@@ -419,6 +419,96 @@ export const CUSTOM_COUPONS: Coupon[] = [
     },
     extraLinks: [],
   },
+  {
+    id: 99299301,
+    promocode: {
+      id: 99299301,
+      code: "WEBADV851",
+      bonusName: "Скидка 20% на первый онлайн-заказ от 1 800 ₽ в Дикси",
+      terms:
+        "Промокод WEBADV851 даёт скидку 20% на первый онлайн-заказ от 1 800 ₽ при переходе по ссылке. Действует с 1 по 16 декабря 2026 года.",
+      expires: "2026-12-16T23:59:59+03:00",
+      isHit: true,
+      isUniversal: false,
+      isFirstOrderOnly: true,
+      customerTypeLabel: "На первый заказ от 1 800 ₽",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "pampadu",
+    },
+    store: {
+      ...STABLE_STORES["diksi"],
+      activeBloggers: STABLE_STORES["diksi"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://trk.ppdu.ru/click?uid=263585&oid=2993&erid=2SDnjcAhxtL&siteId=30575",
+      landingLink: "https://trk.ppdu.ru/click/XREWbVkX?erid=2SDnjcAhxtL&siteId=30575",
+      ordMarker: "2SDnjcAhxtL",
+      ordText: "Реклама. Дикси erid: 2SDnjcAhxtL",
+    },
+    extraLinks: [],
+  },
+  {
+    id: 99299302,
+    promocode: {
+      id: 99299302,
+      code: "WEBADV1381",
+      bonusName: "Скидка 15% при покупке от 1 500 ₽ в Дикси",
+      terms:
+        "Промокод WEBADV1381 даёт скидку 15% на онлайн-заказ от 1 500 ₽ при переходе по ссылке. Действует с 1 по 6 декабря 2026 года.",
+      expires: "2026-12-06T23:59:59+03:00",
+      isHit: false,
+      isUniversal: false,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "На заказ от 1 500 ₽",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "pampadu",
+    },
+    store: {
+      ...STABLE_STORES["diksi"],
+      activeBloggers: STABLE_STORES["diksi"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://trk.ppdu.ru/click?uid=263585&oid=2993&erid=2SDnjcAhxtL&siteId=30575",
+      landingLink: "https://trk.ppdu.ru/click/XREWbVkX?erid=2SDnjcAhxtL&siteId=30575",
+      ordMarker: "2SDnjcAhxtL",
+      ordText: "Реклама. Дикси erid: 2SDnjcAhxtL",
+    },
+    extraLinks: [],
+  },
+  {
+    id: 99232301,
+    promocode: {
+      id: 99232301,
+      code: "1стрит70",
+      bonusName: "Скидка 7% на товары по полной цене в Street Beat",
+      terms:
+        "Промокод 1стрит70 даёт скидку 7% на ассортимент без скидок (фулпрайс) при переходе по ссылке. Действует до 31 декабря 2026 года.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: true,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "На товары без скидок",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "pampadu",
+    },
+    store: {
+      ...STABLE_STORES["street-beat"],
+      activeBloggers: STABLE_STORES["street-beat"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://trk.ppdu.ru/click?uid=263585&oid=2323&erid=25H8d7vbP8SRTvFaD7PaEE&siteId=30575",
+      landingLink: "https://trk.ppdu.ru/click/xby9ifD4?erid=25H8d7vbP8SRTvFaD7PaEE&siteId=30575",
+      ordMarker: "25H8d7vbP8SRTvFaD7PaEE",
+      ordText: "Реклама. Street Beat erid: 25H8d7vbP8SRTvFaD7PaEE",
+    },
+    extraLinks: [],
+  },
 ];
 
 const PUBLISH_FROM: Record<number, string> = {};
