@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1796319023187,
+      "sourceType": "pampadu",
+      "code": "TOCHKARKO",
+      "store": "Точка Банк",
+      "storeSlug": "tochka",
+      "messageId": 155,
+      "postUrl": "https://t.me/smart_zakupka/155",
+      "expires": null,
+      "date": "2026-12-03T17:30:23.187Z"
+    },
+    {
       "id": 1796294628725,
       "sourceType": "article",
       "code": "promokody-cozy-home-gayd-2026",

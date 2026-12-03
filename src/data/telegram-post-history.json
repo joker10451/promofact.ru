@@ -305,5 +305,17 @@
       "promokody-cozy-home-gayd-2026"
     ],
     "url": "https://promofact.ru/sovety/promokody-cozy-home-gayd-2026"
+  },
+  {
+    "messageId": 155,
+    "store": "tochka",
+    "storeName": "Точка Банк",
+    "date": "2026-12-03T17:30:23.188Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "pampadu",
+    "codes": [
+      "TOCHKARKO"
+    ],
+    "url": "https://trk.ppdu.ru/click?uid=263585&oid=1102&erid=2SDnjdABGBD&siteId=30575"
   }
 ]
