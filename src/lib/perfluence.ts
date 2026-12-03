@@ -520,8 +520,9 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
         c.affiliate.ordMarker === "2RanymUUzAF" &&
         c.affiliate.ordText.includes("ИНН 9705114405");
     }
-    // Approved Gold Apple placement 21 October 2026.
+    // Approved Gold Apple placement 21 October 2026 or Pampadu official offer.
     if (c.store.slug === "zolotoe-yabloko") {
+      if (c.promocode.group === "pampadu") return true;
       const code = c.promocode.code.trim().toUpperCase();
       return ["МИНУС", "ПРАЗДНИК", "PERF", "ПЯТНИЦА"].includes(code) &&
         c.affiliate.link === "https://gldppl.prfl.me/smart_zakupka/lr8e4c?erid=2Ranyo8yEMy" &&

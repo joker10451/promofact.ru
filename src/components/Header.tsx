@@ -64,9 +64,9 @@ export default async function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-line shadow-xs">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
         {/* Логотип */}
-        <div className="flex items-center gap-3 lg:gap-4 xl:gap-5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 xl:gap-5 min-w-0">
           <Link
             href="/"
             className="group flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight sm:text-xl shrink-0 text-ink"

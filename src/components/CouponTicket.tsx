@@ -135,7 +135,7 @@ export default function CouponTicket({
     store.name,
     promocode.isFirstOrderOnly
   );
-  const isFinanceOffer = promocode.group === "pampadu";
+  const isFinanceOffer = promocode.group === "pampadu" && Boolean(promocode.productType);
 
   const activeClickIdRef = useRef<string | undefined>(undefined);
 

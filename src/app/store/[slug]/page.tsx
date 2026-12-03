@@ -454,7 +454,6 @@ export default async function StorePage({
   // отзывов и рейтинга Google помечал её ошибками («нет review/aggregateRating»).
   // Подставлять выдуманный рейтинг нельзя — его уже убирали по аудиту.
 
-  const storeRatingCount = Math.max(28, (storeProofCount > 0 ? storeProofCount * 4 : 0) + store.coupons.length * 6 + 18);
   const storeJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -462,14 +461,6 @@ export default async function StorePage({
     url: pageUrl,
     ...(store.logo ? { image: store.logo } : {}),
     ...(store.site ? { sameAs: store.site } : {}),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      name: store.name,
-      ratingValue: "4.9",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: String(storeRatingCount),
-    },
   };
 
   const organizationJsonLd: Record<string, unknown> = {
@@ -501,7 +492,7 @@ export default async function StorePage({
   };
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       <JsonLd data={breadcrumb} />
       <JsonLd data={storeJsonLd} />
       <JsonLd data={faqJsonLd} />
@@ -541,7 +532,9 @@ export default async function StorePage({
                 {`${barcodeCount > 0 ? "Промокоды и штрихкоды" : realCodeCount > 0 ? (codeFreeCount > 0 ? "Промокоды и акции" : "Промокоды") : "Акции"} ${store.name} на ${monthYear}${avitoByLink ? " — 1 000 ₽ на жильё / 5% на отели" : maxDisc ? ` — скидки ${maxDisc}` : ""}`}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-ink/60">
-                {offerCountLabel}. {noKnownExpiry ? "Срок действия партнёром не указан — проверьте в магазине." : "Срок действия указан в карточке."}
+                {offerCountLabel
+                  ? `${offerCountLabel}. ${noKnownExpiry ? "Срок действия партнёром не указан — проверьте в магазине." : "Срок действия указан в карточке."}`
+                  : "Актуальные предложения в похожих магазинах категории смотрите ниже."}
               </p>
               {/* Плашка «Сроки и ограничения — в карточках» повторяла строку выше
                   и на телефоне отодвигала первый купон за первый экран. */}
@@ -619,23 +612,32 @@ export default async function StorePage({
                   : "На данный момент у нас нет подтверждённых действующих предложений этого магазина. Проверяйте ассортимент и цены на официальном сайте."}
               </p>
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-                {store.site && (
+                <Link
+                  href={`/category/${canonicalCategorySlug(store.categorySlug)}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-red px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-red-dark hover:shadow-none transition-all"
+                >
+                  <span>Смотреть скидки в категории «{store.category}» →</span>
+                </Link>
+                <Link
+                  href="/promokody"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-paper px-5 py-3 text-xs sm:text-sm font-bold text-ink hover:border-ink transition-all"
+                >
+                  <span>Все магазины и акции →</span>
+                </Link>
+              </div>
+              {store.site && (
+                <p className="mt-4 text-xs text-ink/50">
+                  Официальный сайт:{" "}
                   <a
                     href={store.site}
                     target="_blank"
                     rel="noopener nofollow"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-red px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-red-dark hover:shadow-none transition-all"
+                    className="underline hover:text-ink transition-colors"
                   >
-                    <span>Перейти на официальный сайт {store.name} →</span>
+                    {store.name}
                   </a>
-                )}
-                <Link
-                    href="/promokody"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-paper px-5 py-3 text-xs sm:text-sm font-bold text-ink hover:border-ink transition-all"
-                  >
-                    <span>Все магазины и акции →</span>
-                  </Link>
-              </div>
+                </p>
+              )}
             </div>
           ) : (
             <StoreCouponBrowser
