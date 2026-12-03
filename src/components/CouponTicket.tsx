@@ -549,10 +549,20 @@ export default function CouponTicket({
               onClick={handleDirectCtaClick}
               className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
             >
-              <span className="truncate">Оформить карту {store.name} →</span>
+              <span className="truncate">
+                {promocode.productType === "loan"
+                  ? `Оформить заём в ${store.name} →`
+                  : promocode.productType === "rko"
+                    ? `Открыть счёт в ${store.name} →`
+                    : promocode.productType === "installment"
+                      ? `Оформить ${store.name} →`
+                      : `Оформить карту ${store.name} →`}
+              </span>
             </a>
             <div className="text-center text-[11px] font-medium text-ink/55">
-              Без ввода промокода · переход на официальную страницу банка
+              {promocode.productType === "loan"
+                ? "Без ввода промокода · официальная онлайн-заявка"
+                : "Без ввода промокода · переход на официальную страницу банка"}
             </div>
           </div>
         ) : !offer.isNoCode && promocode.code ? (

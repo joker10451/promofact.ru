@@ -180,7 +180,7 @@ export const BRAND_REGISTRY: Record<string, BrandMeta> = {
     domain: "tochka.com",
   },
   "bystrodengi": {
-    logoUrl: "https://www.google.com/s2/favicons?domain=bystrodengi.ru&sz=128",
+    logoUrl: "",
     emoji: "⚡",
     bgGradient: "from-orange-500 to-red-600",
     textColor: "text-white",

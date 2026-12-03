@@ -68,10 +68,13 @@ export default function HomeFinanceTabs({
             className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink/40"
           >
             <div>
-              <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="inline-block rounded-md bg-paper px-2 py-0.5 text-[10px] font-bold text-ink/70">
+                  {card.customerTypeLabel || "Карта"}
+                </span>
                 <Link
                   href={`/store/${card.storeSlug}`}
-                  className="flex min-w-0 items-center gap-2.5 group"
+                  className="mt-2 flex min-w-0 items-center gap-2.5 group"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line/70 bg-white p-1.5">
                     <StoreLogo
@@ -82,27 +85,24 @@ export default function HomeFinanceTabs({
                       size={32}
                     />
                   </div>
-                  <span className="truncate font-display text-sm font-extrabold text-ink group-hover:text-red transition-colors">
+                  <span className="font-display text-[13px] font-extrabold leading-tight text-ink group-hover:text-red transition-colors">
                     {card.bankName}
                   </span>
                 </Link>
-                <span className="shrink-0 rounded-md bg-paper px-2 py-0.5 text-[10px] font-bold text-ink/70">
-                  {card.customerTypeLabel || "Карта"}
-                </span>
               </div>
 
-              <h3 className="mt-3 text-sm font-bold leading-snug text-ink line-clamp-2">
+              <h3 className="mt-2.5 text-sm font-bold leading-snug text-ink line-clamp-2">
                 {card.bonusName}
               </h3>
 
               <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-lg bg-paper/70 p-2.5 text-[11px]">
-                <div>
+                <div className="min-w-0">
                   <span className="block text-ink/50">Условие</span>
-                  <span className="font-bold text-ink">{card.graceDays || "0% / Грейс"}</span>
+                  <span className="block truncate font-bold text-ink">{card.graceDays || "0% / Грейс"}</span>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-ink/50">Обслуживание</span>
-                  <span className="font-bold text-mint-dark">{card.serviceFee || "0 ₽"}</span>
+                  <span className="block truncate font-bold text-mint-dark">{card.serviceFee || "0 ₽"}</span>
                 </div>
               </div>
             </div>
