@@ -1144,5 +1144,41 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод вводится в корзине при достижении минимальной суммы заказа.",
     "site": "https://dominospizza.ru",
     "activeBloggers": 600
+  },
+  "joom": {
+    "id": 991385,
+    "slug": "joom",
+    "name": "Joom",
+    "logo": "https://www.google.com/s2/favicons?domain=joom.com&sz=128",
+    "category": "Маркетплейсы",
+    "categorySlug": "marketpleysy",
+    "about": "Joom — международный маркетплейс электроники, одежды, косметики, аксессуаров и товаров для дома с бесплатной доставкой.",
+    "conditions": "Промокод действует на оплаченные заказы на сайте и в мобильном приложении Joom.",
+    "site": "https://www.joom.com",
+    "activeBloggers": 700
+  },
+  "sozvezdie-krasoty": {
+    "id": 991541,
+    "slug": "sozvezdie-krasoty",
+    "name": "Созвездие Красоты",
+    "logo": "https://www.google.com/s2/favicons?domain=beauty-shop.ru&sz=128",
+    "category": "Косметика и парфюмерия",
+    "categorySlug": "kosmetika-i-parfyumeriya",
+    "about": "Созвездие Красоты — интернет-магазин бьюти-гаджетов, массажёров, профессиональной косметики и аппаратов для домашнего ухода.",
+    "conditions": "Промокод вводится в корзине при оформлении заказа в магазине Созвездие Красоты.",
+    "site": "https://www.beauty-shop.ru",
+    "activeBloggers": 450
+  },
+  "igroray": {
+    "id": 991099,
+    "slug": "igroray",
+    "name": "ИгроРай",
+    "logo": "https://www.google.com/s2/favicons?domain=igroray.ru&sz=128",
+    "category": "Развлечения",
+    "categorySlug": "razvlecheniya",
+    "about": "ИгроРай — магазин игровых консолей, видеоигр, геймпадов, аксессуаров и коллекционных фигурок Funko POP.",
+    "conditions": "Промокод применяется при оформлении онлайн-заказа в корзине ИгроРай.",
+    "site": "https://igroray.ru",
+    "activeBloggers": 400
   }
 };

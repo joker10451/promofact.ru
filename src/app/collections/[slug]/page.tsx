@@ -11,6 +11,7 @@ import { getFinanceComparisonCards } from "@/lib/pampaduCards";
 import { getCoupons, getUsesStats } from "@/lib/perfluence";
 import { getCollections, getCollectionCoupons, MIN_INDEXABLE_COLLECTION_OFFERS } from "@/lib/collections";
 import { getShoppingDayStatus, getBlackFridayStatus } from "@/lib/seasonalEvents";
+import { pluralRu } from "@/lib/storeOfferHeadline";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Keep thematic pages current as partner catalog offers change.
@@ -256,7 +257,7 @@ export default async function CollectionPage({
         </h1>
         <p className="mt-3 max-w-2xl text-ink/60">
           {list.length > 0
-            ? `${list.length} предложений с условиями и датами действия. Проверяйте итоговую сумму перед заказом.`
+            ? `${list.length} ${pluralRu(list.length, "предложение", "предложения", "предложений")} с условиями и датами действия. Проверяйте итоговую сумму перед заказом.`
             : "Сейчас действующих предложений в подборке нет. Откройте полный каталог."}
         </p>
         {col.slug === "den-shopinga-11-11" && (

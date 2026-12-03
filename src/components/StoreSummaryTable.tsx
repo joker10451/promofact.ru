@@ -17,8 +17,18 @@ interface StoreSummaryTableProps {
   subtitle?: string;
 }
 
-function TableCopyButton({ code, noCodeLabel = "Не требуется" }: { code: string; noCodeLabel?: string }) {
-  const [copied, setCopied] = useState(false);
+function TableCopyButton({
+  code,
+  affLink,
+  onClickAffiliate,
+  noCodeLabel = "Не требуется",
+}: {
+  code: string;
+  affLink: string;
+  onClickAffiliate: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  noCodeLabel?: string;
+}) {
+  const [revealed, setRevealed] = useState(false);
 
   if (!code) {
     return (
@@ -28,40 +38,49 @@ function TableCopyButton({ code, noCodeLabel = "Не требуется" }: { co
     );
   }
 
-  const handleCopy = async () => {
+  const maskedCode = code.length > 5 ? `${code.slice(0, 2)}••••${code.slice(-2)}` : "••••••••";
+
+  const handleCopyAndOpen = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setRevealed(true);
+    onClickAffiliate(event);
     try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard.writeText(code);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      // Переход по партнёрской ссылке сохраняется даже без доступа к буферу.
     }
   };
 
   return (
-    <div className="flex items-center gap-1.5">
+    <a
+      href={affLink}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      onClick={handleCopyAndOpen}
+      title="Скопировать промокод и перейти в магазин"
+      className="inline-flex items-center gap-1.5 group"
+    >
       <code className="rounded-lg bg-yellow/30 border border-yellow px-2 py-1 font-mono text-xs font-extrabold text-ink tracking-wide">
-        {code}
+        {revealed ? code : maskedCode}
       </code>
-      <button
-        onClick={handleCopy}
-        title="Скопировать промокод"
+      <span
         className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all shrink-0 ${
-          copied
+          revealed
             ? "bg-mint text-ink shadow-2xs"
-            : "bg-paper border border-line text-ink/70 hover:bg-ink hover:text-white"
+            : "bg-paper border border-line text-ink/75 group-hover:bg-ink group-hover:text-white"
         }`}
       >
-        {copied ? <Icon name="check" size={13} /> : "Копировать"}
-      </button>
-    </div>
+        {revealed ? "Скопирован ✓" : "Открыть →"}
+      </span>
+    </a>
   );
 }
 
@@ -168,9 +187,25 @@ export default function StoreSummaryTable({
                     </div>
                   </td>
 
-                  {/* 2. Промокод с копированием */}
+                  {/* 2. Промокод с переходом */}
                   <td className="px-4 sm:px-5 py-3.5">
-                    <TableCopyButton code={code} noCodeLabel={storeSlug === "avito-puteshestviya" ? "По ссылке" : "Не требуется"} />
+                    <TableCopyButton
+                      code={code}
+                      affLink={affLink}
+                      noCodeLabel={storeSlug === "avito-puteshestviya" ? "По ссылке" : "Не требуется"}
+                      onClickAffiliate={(event) => {
+                        prepareAttributedCouponClick(event.currentTarget, coupon, "store_summary_code", "store");
+                        ymReachGoal("affiliate_click", {
+                          store: storeSlug,
+                          coupon_id: coupon.id,
+                          placement: "store_summary_code",
+                          page_path: `/store/${storeSlug}`,
+                          page_type: "store",
+                          offer_type: "promo",
+                          source_component: "store_summary",
+                        });
+                      }}
+                    />
                   </td>
 
                   {/* 3. Условия */}

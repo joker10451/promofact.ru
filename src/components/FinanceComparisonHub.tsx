@@ -254,7 +254,11 @@ export default function FinanceComparisonHub({
               sourceComponent="finance_comparison_hub"
               className="mt-3 flex min-h-[42px] w-full items-center justify-center rounded-lg bg-red px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-red-dark"
             >
-              Оформить карту →
+              {c.productType === "loan"
+                ? "Оформить заём →"
+                : c.productType === "rko"
+                  ? "Открыть счёт →"
+                  : "Оформить карту →"}
             </TrackedAffiliateLink>
             <p className="mt-2 break-words text-[10px] leading-relaxed text-ink/55">{c.ordText}</p>
           </article>

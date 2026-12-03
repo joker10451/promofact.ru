@@ -35,7 +35,7 @@ export default function StoreLogo({
   // 2. Local verified brand image in /brands/ (fastest, guaranteed, no external timeout)
   // 3. Store logo from feed if it's NOT a broken/timed out favicon.yandex.net URL
   // 4. Brand meta logoUrl
-  const initialUrl = slug === "podruzhka" ? "/brands/podruzhka-mark.svg" : localLogo || (logo && !logo.includes("favicon.yandex.net") ? logo : null) || brandMeta.logoUrl;
+  const initialUrl = slug === "podruzhka" ? "/brands/podruzhka-mark.svg" : localLogo || (logo && !logo.includes("favicon.yandex.net") && !logo.includes("cdn.aliitems.com") ? logo : null) || brandMeta.logoUrl;
   const isLocal = initialUrl ? initialUrl.startsWith("/") : false;
   const [hasError, setHasError] = useState(!initialUrl);
   const [hasLoaded, setHasLoaded] = useState(isLocal);

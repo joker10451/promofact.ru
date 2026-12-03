@@ -18,6 +18,7 @@ import { isApprovedOct28PublisherPlacement } from "@/lib/perfluenceOct28Website"
 import { isPausedPublisherStore, withoutPausedPublisherOffers } from "@/lib/publisherPauses";
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import bundledFeed from "@/data/perfluence-feed.json";
+import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
@@ -873,11 +874,12 @@ const PRIORITY_STORES = [
 // Order only (no fees): written by scripts/sync-earnings-rank.mjs from Perfluence results.
 const EARNED_PROJECT_RANK = new Map(earningsRank.projects.map((id, i) => [Number(id), i]));
 const EARNED_CODE_RANK = new Map(earningsRank.codes.map((code, i) => [String(code).toUpperCase(), i]));
+const PAMPADU_CPA_BY_ID = new Map(pampaduOffersData.offers.map((o) => [o.id, o.cpaRub ?? 0]));
 const UNRANKED = Number.MAX_SAFE_INTEGER;
 
 /**
  * Best earners first: stores by their Perfluence project's earnings, then the
- * manual priority list, then codes that earned within a store, then hits.
+ * manual priority list, then codes that earned within a store, then high-CPA Pampadu offers, then hits.
  * shortcut: stores are matched by project id only, so a brand split across
  * several Perfluence projects ranks by the id the site uses; add a slug map if that matters.
  */
@@ -895,6 +897,10 @@ export function byScore(a: Coupon, b: Coupon): number {
   const aCode = EARNED_CODE_RANK.get(a.promocode.code.trim().toUpperCase()) ?? UNRANKED;
   const bCode = EARNED_CODE_RANK.get(b.promocode.code.trim().toUpperCase()) ?? UNRANKED;
   if (aCode !== bCode) return aCode - bCode;
+
+  const aCpa = PAMPADU_CPA_BY_ID.get(a.id) ?? 0;
+  const bCpa = PAMPADU_CPA_BY_ID.get(b.id) ?? 0;
+  if (aCpa !== bCpa) return bCpa - aCpa;
 
   const ah = a.promocode.isHit ? 1 : 0;
   const bh = b.promocode.isHit ? 1 : 0;

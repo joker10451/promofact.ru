@@ -9,6 +9,7 @@ import { isGoneArticle } from "@/lib/goneArticles";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import TrackedAffiliateLink from "@/components/TrackedAffiliateLink";
 import CouponTicket from "@/components/CouponTicket";
 import NewsletterBox from "@/components/NewsletterBox";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -338,14 +339,27 @@ export default async function ArticlePage({
             {article.ctaButton && (
               <div className="mt-8 border-y border-line py-5 sm:flex sm:items-center sm:justify-between gap-4">
                 <div className="min-w-0">
-                  <a
-                    href={article.ctaButton.href}
-                    target={article.ctaButton.href.startsWith("/") ? undefined : "_blank"}
-                    rel={article.ctaButton.href.startsWith("/") ? undefined : "noopener nofollow sponsored"}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white px-6 py-3.5 font-display text-sm sm:text-base font-extrabold transition-colors"
-                  >
-                    <span>{article.ctaButton.text}</span>
-                  </a>
+                  {article.ctaButton.href.startsWith("/") ? (
+                    <Link
+                      href={article.ctaButton.href}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white px-6 py-3.5 font-display text-sm sm:text-base font-extrabold transition-colors"
+                    >
+                      <span>{article.ctaButton.text}</span>
+                    </Link>
+                  ) : (
+                    <TrackedAffiliateLink
+                      href={article.ctaButton.href}
+                      storeSlug={slug}
+                      couponId={0}
+                      placement="article_cta"
+                      pageType="article"
+                      offerType="article_cta"
+                      sourceComponent="article_page"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white px-6 py-3.5 font-display text-sm sm:text-base font-extrabold transition-colors"
+                    >
+                      <span>{article.ctaButton.text}</span>
+                    </TrackedAffiliateLink>
+                  )}
                   {article.ctaButton.disclaimer && (
                     <div className="text-[11px] text-ink/40 mt-2.5 font-mono">
                       {article.ctaButton.disclaimer}

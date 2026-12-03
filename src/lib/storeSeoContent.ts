@@ -22,7 +22,7 @@ export interface StoreArticleInput {
   about?: string | null;
   conditions?: string | null;
   /** Активные купоны: только коды/названия. */
-  coupons: { code: string; bonusName: string | null; isBarcode?: boolean; group?: string | null }[];
+  coupons: { code: string; bonusName: string | null; isBarcode?: boolean; group?: string | null; productType?: string | null }[];
   couponCount: number;
   maxDiscount: string | null;
   hasGiftOffer?: boolean;
@@ -161,10 +161,14 @@ function pickAngle(categorySlug: string, slug: string): string {
   return bank[hashForPick(slug) % bank.length];
 }
 
+function isFinanceCardOffer(c: { group?: string | null; productType?: string | null }): boolean {
+  return c.group === "pampadu" && Boolean(c.productType);
+}
+
 /** Число активных купонов и названия кодов в тексте. */
 function codesSentence(input: StoreArticleInput): string {
-  const financeOffers = input.coupons.filter((c) => c.group === "pampadu");
-  const active = input.coupons.filter((c) => c.group !== "pampadu" && !c.isBarcode && isRealPromoCode(c.code));
+  const financeOffers = input.coupons.filter(isFinanceCardOffer);
+  const active = input.coupons.filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code));
   const barcodes = input.coupons.filter((c) => c.isBarcode && isRealPromoCode(c.code));
   if (active.length === 0 && financeOffers.length > 0) {
     const summary = financeOffers
@@ -205,7 +209,7 @@ function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
     bloggers: input.activeBloggers,
   };
 
-  const realCodes = input.coupons.filter((c) => c.group !== "pampadu" && !c.isBarcode && isRealPromoCode(c.code)).length;
+  const realCodes = input.coupons.filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code)).length;
   const barcodes = input.coupons.filter((c) => c.isBarcode && isRealPromoCode(c.code)).length;
   const noCodeDeals = input.coupons.length - realCodes - barcodes;
   const offerCounts = formatStoreOfferCounts(realCodes, noCodeDeals, barcodes);
@@ -348,7 +352,7 @@ export function buildStoreArticle(input: StoreArticleInput, slug: string): strin
  */
 export function buildStoreDescription(input: StoreArticleInput): string {
   const n = input.couponCount;
-  const realCodes = input.coupons.filter((c) => c.group !== "pampadu" && !c.isBarcode && isRealPromoCode(c.code)).length;
+  const realCodes = input.coupons.filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code)).length;
   const barcodes = input.coupons.filter((c) => c.isBarcode && isRealPromoCode(c.code)).length;
   const codeFree = input.coupons.length - realCodes - barcodes;
   const countLabel = formatStoreOfferCounts(realCodes, codeFree, barcodes);
@@ -381,7 +385,7 @@ export function buildStoreDescription(input: StoreArticleInput): string {
   const codeNames = [
     ...new Set(
       input.coupons
-        .filter((c) => c.group !== "pampadu" && !c.isBarcode && isRealPromoCode(c.code))
+        .filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code))
         .map((c) => c.code.trim()),
     ),
   ].slice(0, 3);

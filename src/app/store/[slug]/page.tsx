@@ -1,4 +1,6 @@
 import { canonicalCategorySlug } from "@/lib/categoryTaxonomy";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -127,7 +129,7 @@ export async function generateMetadata({
           categorySlug: store.categorySlug,
           about: store.about,
           conditions: store.conditions,
-          coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group })),
+          coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group, productType: c.promocode.productType ?? null })),
           couponCount: n,
           maxDiscount: maxDisc,
            hasGiftOffer: hasGift,
@@ -219,7 +221,7 @@ export default async function StorePage({
       categorySlug: store.categorySlug,
       about: store.about,
       conditions: store.conditions,
-      coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group })),
+      coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group, productType: c.promocode.productType ?? null })),
       couponCount: store.coupons.length,
       maxDiscount: maxDisc,
       hasGiftOffer: hasGift,
@@ -492,7 +494,9 @@ export default async function StorePage({
   };
 
   return (
-    <main className="overflow-x-clip">
+    <>
+      <Header />
+      <main className="overflow-x-clip">
       <JsonLd data={breadcrumb} />
       <JsonLd data={storeJsonLd} />
       <JsonLd data={faqJsonLd} />
@@ -900,5 +904,7 @@ export default async function StorePage({
         })()}
       </div>
     </main>
+    <Footer />
+    </>
   );
 }
