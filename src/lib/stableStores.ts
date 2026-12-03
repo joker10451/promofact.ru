@@ -1108,5 +1108,41 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод действует на товары по полной цене (фулпрайс) при оформлении заказа на сайте или в приложении.",
     "site": "https://street-beat.ru",
     "activeBloggers": 650
+  },
+  "sima-land": {
+    "id": 991277,
+    "slug": "sima-land",
+    "name": "Сима-ленд",
+    "logo": "https://favicon.yandex.net/favicon/v2/www.sima-land.ru?size=120",
+    "category": "Маркетплейсы",
+    "categorySlug": "marketpleysy",
+    "about": "Сима-ленд — крупный интернет-гипермаркет товаров для дома, подарков, хозтоваров, детских товаров, косметики и электроники.",
+    "conditions": "Промокоды действуют при оформлении онлайн-заказа на сайте или в приложении Сима-ленд.",
+    "site": "https://www.sima-land.ru",
+    "activeBloggers": 700
+  },
+  "xiaomi": {
+    "id": 991477,
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "logo": "https://favicon.yandex.net/favicon/v2/mi-shop.com?size=120",
+    "category": "Электроника и техника",
+    "categorySlug": "elektronika-i-tehnika",
+    "about": "Официальный магазин техники Xiaomi в России: смартфоны, умные устройства для дома, носимая электроника и аксессуары.",
+    "conditions": "Промокод применяется в корзине при заказе смартфонов, умных устройств и аксессуаров Xiaomi.",
+    "site": "https://mi-shop.com",
+    "activeBloggers": 850
+  },
+  "domino-pizza": {
+    "id": 991396,
+    "slug": "domino-pizza",
+    "name": "Домино Пицца",
+    "logo": "https://favicon.yandex.net/favicon/v2/dominospizza.ru?size=120",
+    "category": "Доставка из ресторанов",
+    "categorySlug": "dostavka-iz-restoranov",
+    "about": "Домино Пицца — сеть пиццерий с быстрой доставкой горячей пиццы, закусок и напитков по промокодам.",
+    "conditions": "Промокод вводится в корзине при достижении минимальной суммы заказа.",
+    "site": "https://dominospizza.ru",
+    "activeBloggers": 600
   }
 };
