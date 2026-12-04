@@ -535,6 +535,13 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
     // attribute their clicks to the old PromoFact placement and outdated ERID.
     if (c.store.slug === "magnit-dostavka") {
       const magnitCode = c.promocode.code.trim().toUpperCase();
+      // Allow December 4 Magnit site placement (Project 4643, Post 17536328)
+      if (c.affiliate.ordMarker === "2RanyoK7bkp") {
+        return (magnitCode === "DSMM10LW33" || magnitCode === "PLMGT8HZD") &&
+          c.affiliate.link === "https://mgnt2.prfl.me/sites/aw2t78?erid=2RanyoK7bkp" &&
+          c.affiliate.ordText.includes('АО "Тандер"') &&
+          c.affiliate.ordText.includes("erid: 2RanyoK7bkp");
+      }
       // Allow November 24 renewed placement (Post 17490057)
       if (c.affiliate.ordMarker === "2RanyoLWsPA") {
         return (magnitCode === "25GFC1TL4" || magnitCode === "SGPF1VUSP76") &&

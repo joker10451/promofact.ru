@@ -599,6 +599,20 @@ export const BRAND_REGISTRY: Record<string, BrandMeta> = {
     textColor: "text-white",
     domain: "igroray.ru",
   },
+  "ashan": {
+    logoUrl: "https://www.google.com/s2/favicons?domain=auchan.ru&sz=128",
+    emoji: "🛒",
+    bgGradient: "from-red-600 to-rose-700",
+    textColor: "text-white",
+    domain: "auchan.ru",
+  },
+  "magnit-plus-premium": {
+    logoUrl: "/brands/magnit-dostavka.png",
+    emoji: "🧲",
+    bgGradient: "from-red-600 to-rose-700",
+    textColor: "text-white",
+    domain: "plus.magnit.ru",
+  },
   "agni": {
     logoUrl: "https://www.google.com/s2/favicons?domain=agnistore.ru&sz=128",
     emoji: "🕯",

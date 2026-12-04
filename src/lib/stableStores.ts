@@ -1180,5 +1180,29 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод применяется при оформлении онлайн-заказа в корзине ИгроРай.",
     "site": "https://igroray.ru",
     "activeBloggers": 400
+  },
+  "ashan": {
+    "id": 1790,
+    "slug": "ashan",
+    "name": "Ашан",
+    "logo": "https://www.google.com/s2/favicons?domain=auchan.ru&sz=128",
+    "category": "Доставка продуктов",
+    "categorySlug": "dostavka-produktov",
+    "about": "Ашан — гипермаркеты и онлайн-доставка продуктов питания, товаров для дома, семьи и повседневных покупок.",
+    "conditions": "Промокод действует при оформлении первого онлайн-заказа на сайте или в приложении Ашан.",
+    "site": "https://www.auchan.ru",
+    "activeBloggers": 950
+  },
+  "magnit-plus-premium": {
+    "id": 3247,
+    "slug": "magnit-plus-premium",
+    "name": "Магнит Плюс Премиум",
+    "logo": "/brands/magnit-dostavka.png",
+    "category": "Сервисы и подписки",
+    "categorySlug": "servisy-i-podpiski",
+    "about": "Магнит Плюс Премиум — подписка с повышенным кэшбэком до 20% бонусами, скидками в магазинах семьи «Магнит» и бесплатной доставкой.",
+    "conditions": "Промокод активирует бесплатный пробный период подписки Магнит Плюс Премиум для всех пользователей.",
+    "site": "https://plus.magnit.ru",
+    "activeBloggers": 850
   }
 };

@@ -124,7 +124,8 @@ assert.ok(WEBSITE_ACCOUNT_ID === "3074542" && TELEGRAM_ACCOUNT_ID === "3066585")
 assert.equal(resolveStoreSlug(1409, "WinLab"), "winlab");
 assert.equal(isProjectAllowed(1409, "WinLab", WEBSITE_ACCOUNT_ID), false);
 assert.equal(isProjectAllowed(1409, "WinLab", TELEGRAM_ACCOUNT_ID), false);
-assert.equal(isProjectAllowed(3077, "Netprint", WEBSITE_ACCOUNT_ID), false);
+assert.equal(isProjectAllowed(112, "Delimobil", WEBSITE_ACCOUNT_ID), false);
+assert.equal(isProjectAllowed(3077, "Netprint", WEBSITE_ACCOUNT_ID), true);
 assert.equal(isProjectAllowed(3611, "Мегамаркет СРА", WEBSITE_ACCOUNT_ID), true);
 assert.equal(MAX_SCHEDULED_TG_BACKLOG, 3);
 
