@@ -329,5 +329,17 @@
       "rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026"
     ],
     "url": "https://promofact.ru/sovety/rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026"
+  },
+  {
+    "messageId": 157,
+    "store": "vtb",
+    "storeName": "ВТБ",
+    "date": "2026-12-04T22:44:13.733Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "pampadu",
+    "codes": [
+      "VTBMIR"
+    ],
+    "url": "https://trk.ppdu.ru/click?uid=263585&oid=1556&erid=2SDnjcprs7p&siteId=30575"
   }
 ]

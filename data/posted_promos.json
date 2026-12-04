@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1796424253733,
+      "sourceType": "pampadu",
+      "code": "VTBMIR",
+      "store": "ВТБ",
+      "storeSlug": "vtb",
+      "messageId": 157,
+      "postUrl": "https://t.me/smart_zakupka/157",
+      "expires": null,
+      "date": "2026-12-04T22:44:13.733Z"
+    },
+    {
       "id": 1796405807815,
       "sourceType": "article",
       "code": "rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026",
