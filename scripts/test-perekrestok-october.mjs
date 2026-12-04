@@ -5,6 +5,7 @@ import {
 } from "../src/lib/perfluenceRotatedOffers.ts";
 import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
+import { isApprovedPublicCouponPlacement } from "../src/lib/perfluence.ts";
 
 const approved = {
   "171LREDEY": { amount:"30%", expires:"2026-10-31T23:59:59+03:00" },
@@ -47,10 +48,14 @@ assert.equal(merged.length,4);
 assert.equal(merged.find(c=>c.promocode.code==="171LREDEY")?.promocode.expires,approved["171LREDEY"].expires);
 assert.equal(merged.find(c=>c.promocode.code==="171LREDEY")?.affiliate.link,PEREKRESTOK_OCT16_LINK);
 
-const perfluence=fs.readFileSync("src/lib/perfluence.ts","utf8");
-assert(perfluence.includes('if (c.store.slug === "perekrestok-dostavka")'));
-assert(perfluence.includes('c.affiliate.link === "'+PEREKRESTOK_OCT16_LINK+'"'));
-assert(perfluence.includes('c.affiliate.ordMarker === "'+PEREKRESTOK_OCT16_ERID+'"'));
-assert(perfluence.includes('c.affiliate.ordText.includes("erid: '+PEREKRESTOK_OCT16_ERID+'")'));
-assert(perfluence.includes('["171LREDEY", "172E2Y5TJ", "174NYBBJV", "178PQJL7A"]'));
+const nonSitePerekrestok = {
+  ...stale,
+  affiliate: {
+    ...stale.affiliate,
+    link: `https://perekrestok.prfl.me/smart_zakupka/me2ds4?erid=${PEREKRESTOK_OCT16_ERID}`,
+  },
+};
+assert.equal(isApprovedPublicCouponPlacement(stale), true, "Approved Perekrestok /sites/ placement must pass");
+assert.equal(isApprovedPublicCouponPlacement(old), false, "Stale js-widget Perekrestok offer without matching erid must be blocked");
+assert.equal(isApprovedPublicCouponPlacement(nonSitePerekrestok), false, "Non-site Perekrestok link must be blocked");
 console.log("PEREKRESTOK 19 OCT: approved site URL/ERID, 3 codes, expiry, conservative claims, dedupe and old-link suppression PASS");

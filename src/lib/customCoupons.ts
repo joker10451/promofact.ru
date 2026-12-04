@@ -1532,6 +1532,7 @@ export const CUSTOM_COUPONS: Coupon[] = [
 ];
 
 const PUBLISH_FROM: Record<number, string> = {
+  2233202612041: "2026-12-04T00:00:00+03:00",
   266202612041: "2026-12-04T00:00:00+03:00",
 };
 

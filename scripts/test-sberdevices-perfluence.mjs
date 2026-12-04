@@ -10,7 +10,7 @@ const sberStore = stores.find((s) => s.slug === "sberdevaysy");
 assert.ok(sberStore && sberStore.coupons.length >= 2, "SberDevices must carry live Perfluence feed codes");
 const codes = sberStore.coupons.map((c) => c.promocode.code).filter(Boolean);
 assert.equal(codes.length, sberStore.coupons.length, "All SberDevices feed entries must carry promo codes");
-assert.ok(codes.includes("Sberdv171") && codes.includes("Sberdv71"), "Expected baseline Perfluence codes must be present");
+assert.ok(codes.includes("PFNWB1") && codes.includes("Sberdv71"), "Expected current Perfluence feed codes must be present");
 assert.deepEqual(getStoreHeadlineOfferCounts(sberStore.coupons), {
   offers: sberStore.coupons.length,
   codes: codes.length,
@@ -25,7 +25,7 @@ for (const coupon of sberStore.coupons) {
 }
 assert.equal(STABLE_STORES.sberdevaysy?.site, "https://sberdevices.ru/");
 const registry = fs.readFileSync("src/lib/stableStores.ts", "utf8");
-assert.ok(!registry.includes("Sberdv171") && !registry.includes("Sberdv71"));
+assert.ok(!registry.includes("PFNWB1") && !registry.includes("Sberdv71"));
 assert.ok(!fs.readFileSync("src/lib/customCoupons.ts", "utf8").includes("sberdevaysy"),
   "Feed handles SberDevices without manual customCoupons override");
 const source = fs.readFileSync("src/lib/perfluence.ts", "utf8");

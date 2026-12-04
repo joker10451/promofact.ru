@@ -4,6 +4,7 @@ import { TANUKI_OCT16_OFFERS, TANUKI_OCT16_ERID, TANUKI_OCT16_LINK } from "../sr
 import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
 import { withoutForbiddenTanukiCoPromotion } from "../src/lib/publisherPlacementRules.ts";
+import { isApprovedPublicCouponPlacement } from "../src/lib/perfluence.ts";
 
 const expected = {
   "20SA1244": { expires:"2026-11-26T23:59:59+03:00", percent:"20%", min:"1 090", first:true },
@@ -60,14 +61,12 @@ assert.deepEqual(withoutForbiddenTanukiCoPromotion([old,unrelated]).map(c=>c.sto
 assert.equal(withoutForbiddenTanukiCoPromotion(TANUKI_OCT16_OFFERS).length,4,
  "Tanuki standalone storefront remains available");
 
-const perfluence=fs.readFileSync("src/lib/perfluence.ts","utf8");
 const home=fs.readFileSync("src/app/page.tsx","utf8");
 const collections=fs.readFileSync("src/app/collections/[slug]/page.tsx","utf8");
-assert(perfluence.includes('if (c.store.slug === "tanukifamily")') &&
-  perfluence.includes('c.affiliate.link === "'+TANUKI_OCT16_LINK+'"') &&
-  perfluence.includes('c.affiliate.ordMarker === "'+TANUKI_OCT16_ERID+'"') &&
-  perfluence.includes('c.affiliate.ordText.includes("erid: '+TANUKI_OCT16_ERID+'")'),
-  "Do not surface stale Perfluence tracking URL/ERID");
+const nonSiteTanuki={...old, affiliate:{...old.affiliate, link:"https://tanukifamily.prfl.me/smart_zakupka/qbsv4v?erid="+TANUKI_OCT16_ERID}};
+assert.equal(isApprovedPublicCouponPlacement(old), true, "Approved Tanuki /sites/ placement must pass");
+assert.equal(isApprovedPublicCouponPlacement(stale), false, "Do not surface stale tanuki.prfl.me tracking URL/ERID");
+assert.equal(isApprovedPublicCouponPlacement(nonSiteTanuki), false, "Do not surface non-site Telegram Tanuki tracking URL");
 assert(home.includes("withoutForbiddenTanukiCoPromotion(withoutForbiddenTravelCoPromotion(coupons))"));
 const collectionLib=fs.readFileSync("src/lib/collections.ts","utf8");
 assert(collections.includes("getCollectionCoupons(col, all)") &&

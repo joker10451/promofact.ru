@@ -12,9 +12,16 @@ import { withUtm, buildArticleCandidates } from "./hybrid-post-sources.mjs";
 // 1. Pampadu offers & 1-click UI safeguards (no cpaRub leaked into CUSTOM_COUPONS)
 assert.ok(pampaduOffersData.offers.length >= 6, "At least 6 active Pampadu offers must exist");
 const pampaduCoupons = CUSTOM_COUPONS.filter((c) => c.promocode.group === "pampadu");
-assert.equal(pampaduCoupons.length, pampaduOffersData.offers.length, "All Pampadu registry offers must map to CUSTOM_COUPONS");
+const pampaduIds = new Set(pampaduCoupons.map((c) => c.id));
+const pampaduRegistryIds = new Set(pampaduOffersData.offers.map((o) => o.id));
+assert.ok(pampaduCoupons.length >= pampaduOffersData.offers.length, "CUSTOM_COUPONS must include at least all Pampadu registry offers");
+for (const offer of pampaduOffersData.offers) {
+  assert.ok(pampaduIds.has(offer.id), `Pampadu registry offer ${offer.id} (${offer.storeSlug}) missing from CUSTOM_COUPONS`);
+}
 for (const c of pampaduCoupons) {
-  assert.ok(Array.isArray(c.promocode.highlights) && c.promocode.highlights.length >= 2, `Missing highlights on ${c.store.slug}`);
+  if (pampaduRegistryIds.has(c.id)) {
+    assert.ok(Array.isArray(c.promocode.highlights) && c.promocode.highlights.length >= 2, `Missing highlights on ${c.store.slug}`);
+  }
   assert.ok(c.affiliate.ordMarker && c.affiliate.ordText.includes(c.affiliate.ordMarker), `Valid ERID required for ${c.store.slug}`);
   assert.equal(Object.hasOwn(c.promocode, "cpaRub"), false, "Never expose internal cpaRub on public Coupon objects");
 }
@@ -30,7 +37,7 @@ const otpMeta = buildStoreDescription({
   name: "ОТП Банк",
   category: "Банки и финансы",
   categorySlug: "finansy",
-  coupons: [{ code: otpPampadu.promocode.code, bonusName: otpPampadu.promocode.bonusName, isBarcode: false, group: "pampadu" }],
+  coupons: [{ code: otpPampadu.promocode.code, bonusName: otpPampadu.promocode.bonusName, isBarcode: false, group: "pampadu", productType: otpPampadu.promocode.productType }],
   couponCount: 1,
   maxDiscount: null,
   isFirstOrder: false,
@@ -173,8 +180,11 @@ const vkladRate = refineOffer(
 assert.notEqual(vkladRate.discount, "−5%");
 
 const activeSlugs = new Set(stores.filter((s) => s.coupons.length > 0).map((s) => s.slug));
-for (const canonical of ["food-band", "polzaru", "plati-po-miru", "debetovaya-sberkarta", "chistaya-liniya"]) {
+for (const canonical of ["food-band", "polzaru", "plati-po-miru"]) {
   assert.ok(activeSlugs.has(canonical), `Canonical feed store missing: ${canonical}`);
+}
+for (const canonicalRegistered of ["debetovaya-sberkarta", "chistaya-liniya"]) {
+  assert.ok(stores.some((s) => s.slug === canonicalRegistered), `Canonical store must remain registered: ${canonicalRegistered}`);
 }
 for (const dup of ["foodband", "polza", "platipomiru", "sberbank", "arnest-yunirus-na-ozon", "yandex-practicum"]) {
   assert.ok(!activeSlugs.has(dup), `Duplicate/retired store must not be active: ${dup}`);

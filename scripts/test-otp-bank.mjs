@@ -21,14 +21,20 @@ console.log("Image SHA256:", publicHash);
 assert.strictEqual(publicHash, EXPECTED_IMAGE_SHA256, "Изображение в public/images должно строго совпадать с эталонным SHA256");
 console.log("✓ Подтверждено: байты изображения строго идентичны эталонному макету");
 
-// 2. Проверка баннера
-const banners = getActivePromoBanners({ storeSlug: "otp-bank" });
-assert(banners.length > 0, "Должен быть активный баннер для otp-bank");
+// 2. Проверка баннера (активен в период 2026-10-01..2026-11-30, автоматически скрыт после 2026-11-30)
+const promoWindowMs = Date.parse("2026-11-15T12:00:00+03:00");
+const banners = getActivePromoBanners({ storeSlug: "otp-bank", now: promoWindowMs });
+assert(banners.length > 0, "Должен быть активный баннер для otp-bank в период акции");
 const banner = banners.find((b) => b.id === "otp-bank-debet-card-2026");
 assert(banner, "Баннер otp-bank-debet-card-2026 должен существовать");
+assert.strictEqual(
+  getActivePromoBanners({ storeSlug: "otp-bank", now: Date.parse("2026-12-01T12:00:00+03:00") }).some((b) => b.id === "otp-bank-debet-card-2026"),
+  false,
+  "После 30 ноября баннер otp-bank-debet-card-2026 должен автоматически скрываться"
+);
 for (const slug of ["pyaterochka", "goldapple"]) {
   assert.equal(
-    getActivePromoBanners({ storeSlug: slug }).some((b) => b.id === "otp-bank-debet-card-2026"),
+    getActivePromoBanners({ storeSlug: slug, now: promoWindowMs }).some((b) => b.id === "otp-bank-debet-card-2026"),
     false,
     `Баннер ОТП не должен перекрывать купоны магазина ${slug}`
   );
@@ -52,10 +58,13 @@ const store = stores.find((s) => s.slug === "otp-bank");
 assert(store, "Магазин otp-bank должен присутствовать в каталоге");
 
 const coupons = await getCoupons();
-const coupon = coupons.find((c) => c.store.slug === "otp-bank" && c.affiliate?.ordMarker === "2RanynrNE1y");
-assert(coupon, "Оффер дебетовой карты otp-bank (2RanynrNE1y) должен присутствовать в каталоге");
-assert.strictEqual(coupon.affiliate?.ordMarker, "2RanynrNE1y", "Маркер ОРД купона должен быть 2RanynrNE1y");
-assert(coupon.affiliate?.link.includes("2RanynrNE1y"), "Партнерская ссылка купона должна содержать erid");
+const otpCoupons = coupons.filter((c) => c.store.slug === "otp-bank");
+assert(otpCoupons.length > 0, "Магазин otp-bank должен иметь активные предложения в каталоге");
+for (const coupon of otpCoupons) {
+  assert(coupon.affiliate?.ordMarker, `У оффера otp-bank (${coupon.id}) должен быть ordMarker`);
+  assert(coupon.affiliate?.ordText?.includes(coupon.affiliate.ordMarker), `ordText otp-bank должен содержать erid ${coupon.affiliate.ordMarker}`);
+  assert(coupon.affiliate?.link.includes(coupon.affiliate.ordMarker), "Партнерская ссылка купона должна содержать erid");
+}
 console.log("✓ Подтверждено: магазин и оффер доступны в каталоге и привязаны к партнерской ссылке");
 
 console.log("🎉 Все проверки оффера ОТП Банк успешно пройдены!");

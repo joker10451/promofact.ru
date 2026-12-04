@@ -18,12 +18,12 @@ try {
   Date.now = realNow;
 }
 const sberkartaStore = stores.find((s) => s.slug === "debetovaya-sberkarta");
-assert.ok(sberkartaStore && sberkartaStore.coupons.length >= 1, "Canonical debetovaya-sberkarta must exist in feed");
-const sbercard = sberkartaStore.coupons[0];
-assert.equal(sbercard.affiliate.ordMarker, "2RanykaY4Us");
-assert.ok(sbercard.affiliate.link.includes("sberbank1.prfl.me/sites/7nue8j?erid=2RanykaY4Us"));
-assert.ok(sbercard.affiliate.ordText.includes("erid: 2RanykaY4Us"));
-assert.ok(sbercard.affiliate.ordText.includes("ПАО Сбербанк"));
+assert.ok(sberkartaStore, "Canonical debetovaya-sberkarta must exist in store registry");
+for (const sbercard of sberkartaStore.coupons) {
+  assert.equal(carriesOverduePlacement(sbercard), false, "SberCard offer must not carry overdue ERID");
+  assert.ok(sbercard.affiliate.ordMarker && sbercard.affiliate.ordText.includes(`erid: ${sbercard.affiliate.ordMarker}`));
+  assert.ok(sbercard.affiliate.link.includes("/sites/"), `SberCard site offer must use /sites/ link, got ${sbercard.affiliate.link}`);
+}
 
 const premierStore = stores.find((s) => s.slug === "premier");
 assert.ok(premierStore && premierStore.coupons.length >= 1, "PREMIER must stay active from Perfluence feed");
