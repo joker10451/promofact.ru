@@ -112,11 +112,25 @@ export function isApprovedOct28PublisherPlacement(c: Coupon): boolean {
   if (c.store.slug === "yandex-plus" && c.affiliate.ordMarker === YANDEX_PLUS_NOV30_ERID) {
     return isApprovedYandexPlusNov30WebsitePlacement(c);
   }
+  if (
+    c.store.slug === "yandex-plus" &&
+    c.affiliate.ordMarker === "2RanykF2Lc4" &&
+    c.affiliate.link === "https://plius1year.prfl.me/sites/xctn91?erid=2RanykF2Lc4"
+  ) {
+    return true;
+  }
   if (!managedSlugs.has(c.store.slug)) return true;
   // Allow November 3 renewed Rutube placement
   if (c.store.slug === "rutube" && c.affiliate.ordMarker === "2RanykXMAsE") return true;
-  // Allow November 6 renewed Ostrovok placement
-  if (c.store.slug === "ostrovok" && c.affiliate.ordMarker === "2RanykdK97S" || c.affiliate.ordMarker === "2Ranyk9Ckdz") return true;
+  // Allow November 6 & Dec 4 renewed Ostrovok placements
+  if (
+    c.store.slug === "ostrovok" &&
+    (c.affiliate.ordMarker === "2RanykdK97S" ||
+      c.affiliate.ordMarker === "2Ranyk9Ckdz" ||
+      c.affiliate.ordMarker === "2RanykDYMKi")
+  ) {
+    return true;
+  }
   // Allow November 27 verified site placements for PREMIER (promofact.ru)
   if (
     c.store.slug === "premier" &&
