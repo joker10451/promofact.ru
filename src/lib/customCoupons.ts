@@ -1499,9 +1499,41 @@ export const CUSTOM_COUPONS: Coupon[] = [
     },
     extraLinks: [],
   },
+  {
+    id: 266202612041,
+    promocode: {
+      id: 266202612041,
+      code: "",
+      bonusName: "Раздел с акциями и подборками скидок ЛЭТУАЛЬ на декабрь 2026",
+      terms:
+        "Все актуальные акции, подборки товаров и эксклюзивные бренды ЛЭТУАЛЬ собраны в специальном разделе со скидками. Перейдите по ссылке партнёра, чтобы открыть предложения; для дополнительной выгоды используйте актуальный промокод со страницы магазина.",
+      expires: "2026-12-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: true,
+      isFirstOrderOnly: false,
+      customerTypeLabel: "Первый и повторные заказы",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "perfluence",
+    },
+    store: {
+      ...STABLE_STORES["letual"],
+      activeBloggers: STABLE_STORES["letual"].activeBloggers ?? 0,
+    },
+    affiliate: {
+      link: "https://letu.prfl.me/sites/d1exrf?erid=2RanymrSEKe",
+      landingLink: "https://letu.prfl.me/sites/d1exrf?erid=2RanymrSEKe",
+      ordMarker: "2RanymrSEKe",
+      ordText: "Реклама. Рекламодатель ООО «Алькор и Ко», ИНН 7729265128 erid: 2RanymrSEKe",
+    },
+    extraLinks: [],
+  },
 ];
 
-const PUBLISH_FROM: Record<number, string> = {};
+const PUBLISH_FROM: Record<number, string> = {
+  266202612041: "2026-12-04T00:00:00+03:00",
+};
 
 export function getCustomCoupons(now = Date.now()): Coupon[] {
   return CUSTOM_COUPONS.filter((c) => {

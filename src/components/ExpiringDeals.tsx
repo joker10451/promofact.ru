@@ -151,7 +151,7 @@ export default function ExpiringDeals({ coupons }: ExpiringDealsProps) {
                   В магазин →
                 </a>
 
-                <p className="min-h-[2.25rem] text-[10px] leading-snug text-ink/45">
+                <p className="min-h-[3.5rem] text-[10px] leading-snug text-ink/45">
                   {coupon.affiliate.ordText || "\u00A0"}
                 </p>
               </div>

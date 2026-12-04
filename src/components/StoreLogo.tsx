@@ -89,7 +89,7 @@ export default function StoreLogo({
         alt={name}
         width={size}
         height={size}
-        loading={priority ? "eager" : "lazy"}
+        loading={priority || isLocal ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         onLoad={() => setHasLoaded(true)}
         onError={() => setHasError(true)}

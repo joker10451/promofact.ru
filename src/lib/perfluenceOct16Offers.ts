@@ -160,9 +160,13 @@ export function isApprovedOct16PublisherOffer(c: Coupon): boolean {
       return true;
     }
   }
-  // Allow November 6 renewed Letual placement
+  // Allow November 6 / December 4 renewed Letual placements
   if (c.store.slug === "letual") {
     if (c.affiliate.ordMarker === LETUAL_NOV30_ERID) return isApprovedLetualNov30WebsitePlacement(c);
+    if (c.affiliate.ordMarker === "2RanymrSEKe" &&
+        c.affiliate.link === "https://letu.prfl.me/sites/d1exrf?erid=2RanymrSEKe") {
+      return true;
+    }
     if (c.affiliate.ordMarker === "2RanykjF6Ep" &&
         c.affiliate.link === "https://letu.prfl.me/sites/ga9rax?erid=2RanykjF6Ep") {
       return true;
