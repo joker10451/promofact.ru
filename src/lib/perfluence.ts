@@ -494,6 +494,15 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
     // Reject stale widget links / ERIDs and any unconfirmed codes for these projects.
     if (c.store.slug === "yandeks-tsvety") {
       const flowerCode = c.promocode.code.trim().toUpperCase();
+      if (flowerCode === "KNF233" || flowerCode === "QX7GZZ") {
+        if (
+          c.affiliate.link === "https://yaflowers.prfl.me/sites/ox7xzx?erid=2RanykHzKAk" &&
+          c.affiliate.ordMarker === "2RanykHzKAk" &&
+          c.affiliate.ordText.includes("ИНН 9705114405")
+        ) {
+          return true;
+        }
+      }
       if (flowerCode === "OXH702") {
         return c.affiliate.link === "https://yaflowers.prfl.me/sites/x09eol?erid=2RanyoMvJ99" &&
           c.affiliate.ordMarker === "2RanyoMvJ99" &&
