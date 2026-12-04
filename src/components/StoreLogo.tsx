@@ -93,7 +93,7 @@ export default function StoreLogo({
         fetchPriority={priority ? "high" : "auto"}
         onLoad={() => setHasLoaded(true)}
         onError={() => setHasError(true)}
-        className={`${className} relative ${hasLoaded || isLocal ? "opacity-100" : "opacity-0"}`}
+        className={`h-full w-full object-contain ${className} relative ${hasLoaded || isLocal ? "opacity-100" : "opacity-0"}`}
       />
     </span>
   );

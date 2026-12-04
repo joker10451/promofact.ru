@@ -1204,5 +1204,17 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод активирует бесплатный пробный период подписки Магнит Плюс Премиум для всех пользователей.",
     "site": "https://plus.magnit.ru",
     "activeBloggers": 850
+  },
+  "okko": {
+    "id": 2418,
+    "slug": "okko",
+    "name": "Okko",
+    "logo": "https://www.google.com/s2/favicons?domain=okko.tv&sz=128",
+    "category": "Онлайн-кинотеатры",
+    "categorySlug": "onlayn-kinoteatry",
+    "about": "Okko — онлайн-кинотеатр с фильмами, сериалами, новинками проката и спортивными трансляциями в высоком качестве.",
+    "conditions": "Промокод действует при оформлении подписки Okko по специальной ссылке для пользователей без платных покупок.",
+    "site": "https://okko.tv",
+    "activeBloggers": 1100
   }
 };

@@ -122,7 +122,7 @@ export default function CollectionFilterContainer({ items }: CollectionFilterCon
 
       {/* Быстрый фильтр по магазинам (если в подборке больше одного магазина) */}
       {uniqueStores.length > 1 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => setSelectedStore("all")}

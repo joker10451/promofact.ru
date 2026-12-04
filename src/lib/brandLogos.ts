@@ -613,6 +613,13 @@ export const BRAND_REGISTRY: Record<string, BrandMeta> = {
     textColor: "text-white",
     domain: "plus.magnit.ru",
   },
+  "okko": {
+    logoUrl: "https://www.google.com/s2/favicons?domain=okko.tv&sz=128",
+    emoji: "🎬",
+    bgGradient: "from-violet-600 to-purple-700",
+    textColor: "text-white",
+    domain: "okko.tv",
+  },
   "agni": {
     logoUrl: "https://www.google.com/s2/favicons?domain=agnistore.ru&sz=128",
     emoji: "🕯",

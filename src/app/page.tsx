@@ -103,6 +103,13 @@ export default async function Home() {
           </Reveal>
         </div>
 
+        {/* Высокомаржинальные карты и кэшбэк выше в структуре главной */}
+        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
+          <Reveal>
+            <HomeFinanceShowcase />
+          </Reveal>
+        </div>
+
         {/* Internal links to GSC-proven entry points; only stores with real active offers. */}
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
           <PrioritySearchLinks stores={stores} />
@@ -127,12 +134,6 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
           <Reveal>
             <ExpiringDeals coupons={hotDeals} />
-          </Reveal>
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-          <Reveal>
-            <HomeFinanceShowcase />
           </Reveal>
         </div>
 

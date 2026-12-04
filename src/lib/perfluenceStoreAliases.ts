@@ -59,6 +59,7 @@ export const PERFLUENCE_STORE_ALIASES: Record<number, { slug: string; name?: str
   1965: { slug: "yandeks-afisha", name: "Яндекс Афиша" },
   3750: { slug: "yandeks-tsvety", name: "Яндекс Цветы" },
   2231: { slug: "kinopoisk", name: "Кинопоиск" },
+  2418: { slug: "okko", name: "Okko" },
   2232: { slug: "yandex-music", name: "Яндекс Музыка" },
   4643: { slug: "magnit-dostavka", name: "Магнит Доставка" },
   3247: { slug: "magnit-plus-premium", name: "Магнит Плюс Премиум" },

@@ -79,11 +79,9 @@ export default function HomeOffersPreview({
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ink px-3 py-2.5 text-xs font-extrabold text-white transition-colors group-hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:text-sm">
                   Смотреть промокод <span className="ml-2" aria-hidden="true">→</span>
                 </Link>
-                {coupon.affiliate.ordText && (
-                  <p className="mt-3 break-words text-[11px] leading-relaxed text-ink/50">
-                    {coupon.affiliate.ordText}
-                  </p>
-                )}
+                <p className="mt-3 min-h-[2.5rem] break-words text-[11px] leading-relaxed text-ink/50">
+                  {coupon.affiliate.ordText || "\u00A0"}
+                </p>
               </div>
             </article>
           ))}
