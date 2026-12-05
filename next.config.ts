@@ -49,8 +49,10 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   // Логотипы партнёрских сетей через свой домен — см. src/lib/logoProxy.ts.
+  // /media/ac/ обслуживается App Router route handler (src/app/media/ac/[...path]/route.ts),
+  // т.к. nginx на static.advcake.ru отклоняет HTTP Host: promofact.ru при rewrite.
   async rewrites() {
-    return LOGO_PROXIES.map(({ prefix, origin }) => ({
+    return LOGO_PROXIES.filter(({ prefix }) => prefix !== "/media/ac/").map(({ prefix, origin }) => ({
       source: `${prefix}:path*`,
       destination: `${origin}:path*`,
     }));
