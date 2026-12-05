@@ -229,12 +229,16 @@ async function pfFetch(
   return { ok: res.ok, status: res.status, sessionExpired: false, html, location };
 }
 
-function extractTileSlice(html: string, accountId: string): string | null {
+export function extractTileSlice(html: string, accountId: string): string | null {
   const marker = `id="pb-tile-${accountId}"`;
   const start = html.indexOf(marker);
   if (start === -1) return null;
-  const next = html.indexOf('id="pb-tile-', start + marker.length);
-  return html.slice(start, next > start ? next : start + 5000);
+  const rest = html.slice(start + marker.length);
+  // Внутри карточки кнопки копирования имеют id="pb-tile-12345-copy" / "-ord" / "-promocode",
+  // поэтому ищем строго следующий аккаунт id="pb-tile-<цифры>".
+  const nextTile = rest.match(/id="pb-tile-\d+"/);
+  const end = nextTile?.index !== undefined ? start + marker.length + nextTile.index : start + 12_000;
+  return html.slice(start, end);
 }
 
 export function parseAccountTileActions(
@@ -786,7 +790,9 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
         return;
       }
       if (!isActivationResponseAccepted(act)) {
-        if (reservedTg) scheduledTgCount--;
+        // Не откатываем резерв слота ТГ при HTTP 200 без явной ошибки отказа — сервер Perfluence мог создать запись в ответ на XHR
+        const explicitDecline = !act.ok || /alert-danger|alert-warning|закончилис|лимит исчерпан|недоступн/i.test(act.html || "");
+        if (reservedTg && explicitDecline) scheduledTgCount--;
         markActivationHrefRejected(targetHref);
         continue;
       }

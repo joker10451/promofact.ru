@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { NextRequest } from "next/server";
 
 const {
+  extractTileSlice,
   isActivationResponseAccepted,
   isProjectAllowed,
   MAX_SCHEDULED_TG_BACKLOG,
@@ -38,6 +39,21 @@ assert.deepEqual(parsed.newLandingHrefs, [
 assert.deepEqual(parsed.repeatHrefs, [
   "/blogger/posts/create-publication?projectId=3611&landing_id=12890&accountId=3074542",
 ]);
+
+// 1b. extractTileSlice keeps inner pb-tile-*-copy / -ord / -promocode buttons inside account slice
+const nestedButtonsHtml = `
+  <div id="pb-tile-3066585">
+    Аккаунт одобрен smart_zakupka
+    <a id="pb-tile-788883645-copy" data-clipboard-text="https://mgnt1.prfl.me/smart_zakupka/tijbwj?erid=2RanykUjPUp">copy</a>
+    <a id="pb-tile-1491938365-ord" data-clipboard-text="erid: 2RanykUjPUp">ord</a>
+    <a id="pb-tile-86938603-promocode" data-clipboard-text="PRF519RYTF">code</a>
+  </div>
+  <div id="pb-tile-3074542">Аккаунт одобрен promofact.ru https://mgnt1.prfl.me/sites/wrong?erid=WRONG</div>
+`;
+const tgSlice = extractTileSlice(nestedButtonsHtml, TELEGRAM_ACCOUNT_ID) || "";
+assert.ok(tgSlice.includes("https://mgnt1.prfl.me/smart_zakupka/tijbwj?erid=2RanykUjPUp"), "extractTileSlice must not truncate at pb-tile-*-copy");
+assert.ok(tgSlice.includes("PRF519RYTF"), "extractTileSlice must retain inner promocodes");
+assert.equal(tgSlice.includes("/sites/wrong"), false, "extractTileSlice must still stop at next account tile pb-tile-3074542");
 
 // 2. Canonical store slug resolution
 assert.equal(resolveStoreSlug(3611, "Мегамаркет СРА"), "megamarket");

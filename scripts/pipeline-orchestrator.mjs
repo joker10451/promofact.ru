@@ -289,13 +289,10 @@ async function fetchChannelSpecificOffer(projectId, targetAccount = "smart_zakup
     });
     if (!res.ok) return null;
     const html = await res.text();
-    const { TELEGRAM_ACCOUNT_ID } = await getPerfluenceAutopilot();
-    const tileMarker = `id="pb-tile-${TELEGRAM_ACCOUNT_ID}"`;
-    const tileStart = html.indexOf(tileMarker);
+    const { TELEGRAM_ACCOUNT_ID, extractTileSlice } = await getPerfluenceAutopilot();
     let sub = "";
-    if (tileStart !== -1 && targetAccount === "smart_zakupka") {
-      const tileNext = html.indexOf('id="pb-tile-', tileStart + tileMarker.length);
-      const tileHtml = html.slice(tileStart, tileNext > tileStart ? tileNext : tileStart + 8000);
+    const tileHtml = targetAccount === "smart_zakupka" ? extractTileSlice(html, TELEGRAM_ACCOUNT_ID) : null;
+    if (tileHtml) {
       if (!/Аккаунт одобрен/i.test(tileHtml)) {
         console.log(` -> аккаунт «${targetAccount}»: не одобрен — публиковать нельзя`);
         return null;
