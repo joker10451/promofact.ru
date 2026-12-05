@@ -23,6 +23,19 @@ export const LEGACY_STORE_REDIRECTS: Record<string, string> = {
   dns: "/category/elektronika-i-tehnika",
   vkusvill: "/category/dostavka-produktov",
   s7: "/category/puteshestviya-i-turizm",
+  "rivegauche-ru": "/store/riv-gosh",
+  "goldapple-ru": "/store/zolotoe-yabloko",
+  "citilink-ru": "/store/citilink",
+  "dixy-ru": "/store/diksi",
+  "beauty-shop-ru": "/store/sozvezdie-krasoty",
+  "igroray-ru": "/store/igroray",
+  "askona-ru": "/store/askona",
+  "uralsib-ru": "/store/uralsib",
+  "alfabank-ru": "/store/alfa-bank",
+  "technopark-ru": "/store/tehnopark",
+  "dominopizza-ru": "/store/domino-pizza",
+  "ashan-ru": "/store/ashan",
+  "sotkaonline-ru-middleschool": "/store/sotkaonline-ru",
 };
 
 export const LEGACY_CATEGORY_REDIRECTS: Record<string, string> = {

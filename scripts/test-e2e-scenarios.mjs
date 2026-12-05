@@ -1271,6 +1271,7 @@ async function run() {
       const cases = [
         { slug: "askona", merchant: "https://www.askona.ru/" },
         { slug: "polzaru", merchant: "https://polza.ru/" },
+        { slug: "litres", merchant: "https://litres.ru" },
       ];
       const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
       const page = await context.newPage();

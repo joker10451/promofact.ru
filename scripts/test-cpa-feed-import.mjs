@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { parseCpaFeed } from "./import-cpa-feed.mjs";
+import { parseCpaFeed, isExcludedCpaCampaign } from "./import-cpa-feed.mjs";
+
+assert.equal(isExcludedCpaCampaign("amwine.ru", "https://amwine.ru"), true);
+assert.equal(isExcludedCpaCampaign("ast.wine", "https://ast.wine"), true);
+assert.equal(isExcludedCpaCampaign("winlab", "https://winlab.ru"), true);
+assert.equal(isExcludedCpaCampaign("tvoydom.ru", "https://tvoydom.ru"), false);
 
 const advcakeJson = JSON.stringify({
   data: [

@@ -194,9 +194,8 @@ export function parsePayload(payloadJson: string): Coupon[] {
 
     const projectId = num(project.id ?? project.project_id);
     const alias = STORE_ALIASES[projectId];
-    const name =
-      alias?.name || str(project.name || project.store_name).trim() || "Магазин";
-    const baseSlug = alias?.slug || translit(name) || "magazin";
+    const rawName = str(project.name || project.store_name).trim() || "Магазин";
+    const baseSlug = alias?.slug || translit(rawName) || "magazin";
     let slug = baseSlug;
     if (!alias?.slug) {
       let n = 1;
@@ -214,7 +213,8 @@ export function parsePayload(payloadJson: string): Coupon[] {
     // Категории Perfluence («Подписка на скидки», «Прочее») не совпадают с
     // рубрикатором сайта и плодили разделы из одного магазина. Прогоняем их
     // через общий нормализатор — тот же, что у Admitad и Saleads.
-    const norm = normalizeStore(name, slug, categoryName);
+    const norm = normalizeStore(alias?.name || rawName, slug, categoryName);
+    const name = alias?.name || norm.name;
 
     const stable = STABLE_STORES[slug];
     const rawConditions = stripHtml(project.subscribers_condition) || null;
@@ -629,6 +629,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
     // Keep diagnostic data accessible, but fail closed for every public
     // promotional surface regardless of ERID until legal clearance.
     if (c.store.slug === "winlab") return false;
+    if (WIDGET_BLOCKED_STORES.has(c.store.slug)) return false;
     // Only the newly approved affiliate URL/ERID can revive the previously
     // suppressed 2,500 RUB code. An outdated Perfluence snapshot remains blocked.
     // MTS Music co-promotion is prohibited elsewhere in publisherPlacementRules.
@@ -690,9 +691,9 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 
 /**
  * Hard bans that apply even to verified widget offers: alcohol advertising is
- * prohibited online (WinLab), and Flor2u's promofact.ru placement is under review.
+ * prohibited online (WinLab, AmWine, AST), and Flor2u's promofact.ru placement is under review.
  */
-const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru"]);
+const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
   if (!isWebsiteChannelAllowed(c)) return false;

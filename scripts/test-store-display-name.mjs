@@ -33,4 +33,27 @@ assert.equal(withoutLegacyTwins([liveDeals, oldOwnDeal]).length, 2, "own code-fr
 assert.equal(withoutLegacyTwins([liveDeals, oldBlank]).length, 2, "unidentifiable offer: stays");
 // Подчёркивания в именах с пробелами не трогаем.
 assert.equal(cleanStoreName("My_Brand Shop"), "My_Brand Shop");
+
+// Clean brand names, category fixes, and Adv.Cake logo proxy
+const { proxiedLogo } = await import("../src/lib/logoProxy.ts");
+const { normalizeStore } = await import("../src/lib/storeNormalizer.ts");
+const { PERFLUENCE_STORE_ALIASES } = await import("../src/lib/perfluenceStoreAliases.ts");
+assert.equal(
+  proxiedLogo("https://static.advcake.ru/upload/logos/mvideoru/abc.png"),
+  "/media/ac/mvideoru/abc.png"
+);
+assert.deepEqual(
+  normalizeStore("mvideo.ru", "mvideo-ru", "Другое"),
+  { name: "М.Видео", category: "Электроника и техника", categorySlug: "elektronika-i-tehnika" }
+);
+assert.deepEqual(
+  normalizeStore("tvoydom.ru", "tvoydom-ru", "Другое"),
+  { name: "Твой Дом", category: "Всё для дома", categorySlug: "vse-dlya-doma" }
+);
+assert.deepEqual(
+  normalizeStore("СберМобайл (CPA+Influence)", "sbermobayl-cpa-influence", "Другое"),
+  { name: "СберМобайл", category: "Связь и интернет", categorySlug: "svyaz-i-internet" }
+);
+assert.equal(PERFLUENCE_STORE_ALIASES[1623]?.name, "Start.ru");
+assert.equal(PERFLUENCE_STORE_ALIASES[8000622]?.slug, "citilink");
 console.log("store display name: review cases ok");

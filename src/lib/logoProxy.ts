@@ -11,6 +11,7 @@
 export const LOGO_PROXIES = [
   { prefix: "/media/l/", origin: "https://cdn.admitad.com/campaign/images/" },
   { prefix: "/media/p/", origin: "https://s3sc.perfluence.net/logos/" },
+  { prefix: "/media/ac/", origin: "https://static.advcake.ru/upload/logos/" },
 ] as const;
 
 export function proxiedLogo(url: string | null | undefined): string | null {

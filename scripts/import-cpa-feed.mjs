@@ -514,8 +514,20 @@ async function fetchAndParseGetbloggerPromoSite(baseUrl) {
   return buckets;
 }
 
-const EXCLUDED_CPA_HOSTS = new Set(["flor2u.ru", "winlab.ru", "winelab.ru", "delimobil.ru", "ulybatl.ru"]);
-const EXCLUDED_CPA_NAMES = new Set(["flor2u", "flor2u.ru", "winlab", "winelab", "delimobil", "ulybatl"]);
+const EXCLUDED_CPA_HOSTS = new Set([
+  "flor2u.ru", "winlab.ru", "winelab.ru", "amwine.ru", "ast.wine", "delimobil.ru", "ulybatl.ru",
+]);
+const EXCLUDED_CPA_NAMES = new Set([
+  "flor2u", "flor2u.ru", "winlab", "winelab", "amwine", "amwine.ru", "ast.wine", "ast-wine", "delimobil", "ulybatl",
+]);
+
+/** Returns true when a CPA store is legally or editorially banned from catalog publication. */
+export function isExcludedCpaCampaign(name, site = "") {
+  const normName = String(name || "").toLowerCase().trim();
+  const host = normalizeHost(site);
+  const root = rootHost(site);
+  return EXCLUDED_CPA_NAMES.has(normName) || EXCLUDED_CPA_HOSTS.has(host) || EXCLUDED_CPA_HOSTS.has(root);
+}
 const CANONICAL_HOST_DISPLAY_NAMES = {
   "tutu.ru": "Туту",
 };
@@ -657,7 +669,7 @@ async function main() {
     const normName = camp.campaignName.toLowerCase().trim();
     const host = normalizeHost(camp.site || "");
     const root = rootHost(camp.site || "");
-    if (EXCLUDED_CPA_NAMES.has(normName) || EXCLUDED_CPA_HOSTS.has(host) || EXCLUDED_CPA_HOSTS.has(root)) {
+    if (isExcludedCpaCampaign(camp.campaignName, camp.site)) {
       skippedBlocked++;
       continue;
     }

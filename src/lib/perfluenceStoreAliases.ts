@@ -82,4 +82,21 @@ export const PERFLUENCE_STORE_ALIASES: Record<number, { slug: string; name?: str
   2333: { slug: "farfor", name: "FARFOR" },
   3690: { slug: "flowwow", name: "Флаувау" },
   266: { slug: "letual", name: "ЛЭТУАЛЬ" },
+  // Merge duplicate Adv.Cake / Admitad entries into canonical PromoFact store slugs
+  8000728: { slug: "riv-gosh", name: "РИВ ГОШ" },
+  8000779: { slug: "zolotoe-yabloko", name: "Золотое Яблоко" },
+  8000622: { slug: "citilink", name: "Ситилинк" },
+  8001030: { slug: "diksi", name: "Дикси" },
+  8000854: { slug: "sozvezdie-krasoty", name: "Созвездие Красоты" },
+  8000727: { slug: "igroray", name: "ИгроРай" },
+  8000998: { slug: "askona", name: "Askona" },
+  8000460: { slug: "uralsib", name: "Банк Уралсиб" },
+  8000753: { slug: "alfa-bank", name: "Альфа-Банк" },
+  8000956: { slug: "tehnopark", name: "Технопарк" },
+  9046169: { slug: "domino-pizza", name: "Домино Пицца" },
+  9184103: { slug: "ashan", name: "Ашан" },
+  8001074: { slug: "sotkaonline-ru", name: "Сотка" },
+  // Explicit slugs for blocked alcohol stores so blocklists apply deterministically
+  8000785: { slug: "amwine-ru", name: "Ароматный Мир" },
+  8000941: { slug: "ast-wine", name: "AST" },
 };
