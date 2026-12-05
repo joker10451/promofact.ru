@@ -573,7 +573,7 @@ async function main() {
   const dryRun = args.includes("--dry-run");
 
   const source = srcIdx >= 0 ? args[srcIdx + 1] : "auto";
-  const feedUrl =
+  const rawFeedUrl =
     urlIdx >= 0
       ? args[urlIdx + 1]
       : source === "advcake"
@@ -581,6 +581,11 @@ async function main() {
         : source === "getblogger"
           ? process.env.GETBLOGGER_FEED_URL
           : "";
+  const feedUrl = String(rawFeedUrl || "")
+    .replace(/^\uFEFF/, "")
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/[\r\n]+/g, "");
   const feedFile = fileIdx >= 0 ? args[fileIdx + 1] : "";
 
   if (!feedUrl && !feedFile) {
