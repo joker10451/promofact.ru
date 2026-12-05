@@ -139,11 +139,11 @@ export default async function ArticlePage({
         ) {
           score += 50;
         }
-        if (
-          (codeLower.length >= 4 && bodyLower.includes(codeLower)) ||
-          (storeNameLower.length >= 4 && bodyLower.includes(storeNameLower))
-        ) {
-          score += 60;
+        if (storeNameLower.length >= 4 && bodyLower.includes(storeNameLower)) {
+          score += 40;
+        }
+        if (codeLower.length >= 4 && bodyLower.includes(codeLower)) {
+          score += 100;
         }
         if (c.promocode.isHit) score += 5;
         return { coupon: c, score };
@@ -324,7 +324,7 @@ export default async function ArticlePage({
                         <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
                           <Icon name="flame" size={15} />
                           <span>
-                            {inlinePromo.coupon.promocode.group === "pampadu"
+                            {inlinePromo.coupon.promocode.group === "pampadu" && Boolean(inlinePromo.coupon.promocode.productType)
                               ? "Рекомендованное предложение к статье"
                               : "Горячий промокод к статье"}
                           </span>
