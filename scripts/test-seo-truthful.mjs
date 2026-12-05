@@ -76,4 +76,31 @@ assert.match(guidePage, /FAQ_ITEMS\.map/);
 assert.match(guidePage, /<Faq \/>/);
 console.log("Help and FAQ honest affiliate claims + shared structured answers PASS");
 
+import { pickInlineArticlePromo } from "../src/lib/articlePromoPlacement.ts";
+
+const nyBody = [
+  "Введение о предновогодних покупках.",
+  "## Закупаем продукты к столу заранее",
+  "В сети **Глобус** по коду **p31fr6l** можно получить скидку 10% на доставку продуктов к новогоднему столу.",
+  "## Развлечения на каникулах: Start.ru",
+  "Новые пользователи START могут активировать код pf24b5xgj555.",
+];
+const startCoupon = {
+  id: 1,
+  promocode: { id: 1, code: "pf24b5xgj555", bonusName: "25 дней бесплатно", terms: "", expires: "2026-12-31", isHit: true, isUniversal: false, isFirstOrderOnly: true, customerTypeLabel: "", region: "RU", isBarcode: false, barcodeImage: null, group: "perfluence" },
+  store: { id: 1623, slug: "start-ru", name: "Start.ru", category: "Онлайн-кинотеатры", categorySlug: "onlayn-kinoteatry", logo: "", site: "", about: "", activeBloggers: 10 },
+  affiliate: { link: "", landingLink: "", ordMarker: "", ordText: "" },
+  extraLinks: [],
+};
+const globusCoupon = {
+  id: 2,
+  promocode: { id: 2, code: "p31fr6l", bonusName: "Скидка 10% от 5500 ₽", terms: "", expires: "2026-12-31", isHit: false, isUniversal: true, isFirstOrderOnly: false, customerTypeLabel: "", region: "RU", isBarcode: false, barcodeImage: null, group: "perfluence" },
+  store: { id: 266, slug: "globus", name: "Глобус", category: "Доставка продуктов", categorySlug: "dostavka-produktov", logo: "", site: "", about: "", activeBloggers: 10 },
+  affiliate: { link: "", landingLink: "", ordMarker: "", ordText: "" },
+  extraLinks: [],
+};
+const nyInline = pickInlineArticlePromo(nyBody, [startCoupon, globusCoupon]);
+assert.equal(nyInline.insertAfterIndex, 2, "Inline promo must never break between an H2 heading and its first paragraph");
+assert.equal(nyInline.coupon?.store.slug, "globus", "Grocery section must pair with Globus coupon, not Start.ru cinema coupon");
+
 console.log("SEO truthful Offer/Article structured-data tests PASS");

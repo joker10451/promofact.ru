@@ -17,6 +17,7 @@ import YandexAdBlock from "@/components/YandexAdBlock";
 import { getArticlesNewestFirst, getArticle } from "@/lib/articles";
 import { getAllStores, getCoupons, getUsesStats } from "@/lib/perfluence";
 import { isPausedPublisherStore } from "@/lib/publisherPauses";
+import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/articlePromoPlacement";
 import {
   withoutForbiddenTravelCoPromotion,
   withoutForbiddenTanukiCoPromotion,
@@ -176,6 +177,17 @@ export default async function ArticlePage({
     return picked;
   })();
 
+  const inlinePromo = pickInlineArticlePromo(article.body, relevantCoupons, safeCoupons);
+  const rawAdIndex = findNonHeadingParagraphIndex(
+    article.body,
+    Math.max(3, Math.floor(article.body.length / 2)),
+    inlinePromo.insertAfterIndex + 1,
+  );
+  const adInsertIndex =
+    rawAdIndex === inlinePromo.insertAfterIndex
+      ? findNonHeadingParagraphIndex(article.body, rawAdIndex + 1, rawAdIndex + 1)
+      : rawAdIndex;
+
   const relatedHrefs = new Set(article.related.map((r) => r.href));
   const moreArticles = getArticlesNewestFirst()
     .filter((a) => a.slug !== slug)
@@ -303,13 +315,13 @@ export default async function ArticlePage({
                       {renderParagraph(p)}
                     </p>
                   )}
-                  {i === 1 && relevantCoupons[0] && (
+                  {i === inlinePromo.insertAfterIndex && inlinePromo.coupon && (
                     <div className="my-6 border-y border-line py-4 sm:py-5">
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
                           <Icon name="flame" size={15} />
                           <span>
-                            {relevantCoupons[0].promocode.group === "pampadu"
+                            {inlinePromo.coupon.promocode.group === "pampadu"
                               ? "Рекомендованное предложение к статье"
                               : "Горячий промокод к статье"}
                           </span>
@@ -319,14 +331,14 @@ export default async function ArticlePage({
                         </span>
                       </div>
                       <CouponTicket
-                        coupon={relevantCoupons[0]}
+                        coupon={inlinePromo.coupon}
                         placement="article_coupon"
-                        proofCount={uses.usesByCode.get(relevantCoupons[0].promocode.code) ?? 0}
-                        storeProofCount={uses.usesByStore.get(relevantCoupons[0].store.id) ?? 0}
+                        proofCount={uses.usesByCode.get(inlinePromo.coupon.promocode.code) ?? 0}
+                        storeProofCount={uses.usesByStore.get(inlinePromo.coupon.store.id) ?? 0}
                       />
                     </div>
                   )}
-                  {i === Math.max(3, Math.floor(article.body.length / 2)) && (
+                  {i === adInsertIndex && (
                     <YandexAdBlock
                       blockId={process.env.NEXT_PUBLIC_YANDEX_ARTICLE_AD_ID || ""}
                       className="my-6"
