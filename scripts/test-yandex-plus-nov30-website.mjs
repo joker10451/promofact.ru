@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { YANDEX_PLUS_NOV30_WEBSITE_OFFER as offer, YANDEX_PLUS_NOV30_SITE_LINK as link, YANDEX_PLUS_NOV30_ERID as erid } from "../src/lib/perfluenceYandexPlusNov30.ts";
 import { isApprovedOct28PublisherPlacement } from "../src/lib/perfluenceOct28Website.ts";
 import { isApprovedPublicCouponPlacement, parsePayload, getCoupons } from "../src/lib/perfluence.ts";
+import { getCustomCoupons } from "../src/lib/customCoupons.ts";
 import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import { refineOffer } from "../src/lib/offerRefiner.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
@@ -37,7 +38,18 @@ try {
   const current = catalog.filter((coupon) => coupon.store.slug === "yandex-plus" && coupon.promocode.code === offer.promocode.code);
   assert.equal(current.length, 1);
   assert.equal(current[0].affiliate.link, link);
-  assert.equal(catalog.some((coupon) => coupon.store.slug === "yandex-plus" && coupon.promocode.code === "8JPJQGM5JU"), false,
-    "The annual offer expired 29 November and must remain hidden");
+  assert.equal(isCouponActive("2026-11-29T23:59:59+03:00", Date.now()), false,
+    "An annual offer expired 29 November must remain hidden on 30 November");
+  assert.equal(getCustomCoupons(Date.now()).some((coupon) => coupon.id === 2233202612041), false,
+    "The December 4 relaunch of 8JPJQGM5JU in customCoupons must stay unpublished on 30 November");
+  for (const annual of catalog.filter((coupon) => coupon.store.slug === "yandex-plus" && coupon.promocode.code === "8JPJQGM5JU")) {
+    assert.equal(annual.affiliate.ordMarker, "2RanykF2Lc4",
+      "Any active 8JPJQGM5JU in feed must be the renewed December creative");
+    assert.equal(isCouponActive(annual.promocode.expires, Date.now()), true);
+  }
+  Date.now = () => Date.parse("2027-01-01T00:00:00+03:00");
+  const afterExpiry = await getCoupons();
+  assert.equal(afterExpiry.some((coupon) => coupon.store.slug === "yandex-plus" && (coupon.promocode.code === offer.promocode.code || coupon.promocode.code === "8JPJQGM5JU")), false,
+    "Both 2DPEP4GFQF and renewed 8JPJQGM5JU must hide once their 31 December expiry passes");
 } finally { Date.now = realNow; }
-console.log("Yandex Plus renewed website placement: exact pricing/eligibility, attribution, dedupe and expired annual exclusion PASS");
+console.log("Yandex Plus renewed website placement: exact pricing/eligibility, attribution, dedupe and expiry exclusion PASS");
