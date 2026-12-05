@@ -18,13 +18,7 @@ import { getArticlesNewestFirst, getArticle } from "@/lib/articles";
 import { getAllStores, getCoupons, getUsesStats } from "@/lib/perfluence";
 import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/articlePromoPlacement";
-import {
-  withoutForbiddenTravelCoPromotion,
-  withoutForbiddenTanukiCoPromotion,
-  withoutForbiddenFloristBeautyCoPromotion,
-  withoutForbiddenGroceryCoPromotion,
-  withoutForbiddenSberAnalizyCreditCardCoPromotion,
-} from "@/lib/publisherPlacementRules";
+import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
 import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
 
 export const revalidate = false;
@@ -103,15 +97,8 @@ export default async function ArticlePage({
     return !store || (storeSlugs.has(store) && !isPausedPublisherStore(store));
   });
 
-  // Подбираем до 3–4 релевантных предложений (учитываем article.related, ctaButton и запреты совместного показа)
-  const safeCoupons = withoutForbiddenSberAnalizyCreditCardCoPromotion(
-    withoutForbiddenGroceryCoPromotion(
-      withoutForbiddenFloristBeautyCoPromotion(
-        withoutForbiddenTanukiCoPromotion(withoutForbiddenTravelCoPromotion(allCoupons)),
-      ),
-    ),
-  );
-
+  // Подбираем до 3–4 релевантных предложений с учётом article.related, текста статьи и
+  // правил совместного показа на одной странице (без вырезания брендов из-за отсутствующих на странице магазинов).
   const relatedStoreOrder = related
     .map((r) => r.href.match(/^\/store\/([^/?#]+)/)?.[1])
     .filter((s): s is string => Boolean(s));
@@ -122,27 +109,41 @@ export default async function ArticlePage({
   const relatedStoreRank = new Map(relatedStoreOrder.map((s, idx) => [s, idx]));
 
   const textToMatch = `${article.title} ${article.description} ${article.slug}`.toLowerCase();
+  const bodyLower = article.body.join("\n").toLowerCase();
   const isFinanceArticle =
     article.ctaButton?.href === "/collections/finansy-i-karty" ||
     related.some((r) => r.href === "/collections/finansy-i-karty") ||
     /карт|кэшбэк|кешбэк|кредит|рассроч|финанс|120-dney/i.test(textToMatch);
 
+  const canCoPromoteWithPicked = (picked: typeof allCoupons, candidate: (typeof allCoupons)[number]) => {
+    const next = [...picked, candidate];
+    return withoutForbiddenCoPromotions(next).length === next.length;
+  };
+
   const relevantCoupons = (() => {
     const isSingleStoreGuide = relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
-    const scored = safeCoupons
+    const scored = allCoupons
       .map((c) => {
         let score = 0;
         const slugRank = relatedStoreRank.get(c.store.slug);
         if (slugRank !== undefined) score += 200 - slugRank * 5;
         if (isFinanceArticle && c.promocode.group === "pampadu") score += 120;
+        const storeNameLower = c.store.name.toLowerCase();
+        const codeLower = (c.promocode.code || "").trim().toLowerCase();
         if (
-          textToMatch.includes(c.store.name.toLowerCase()) ||
+          textToMatch.includes(storeNameLower) ||
           textToMatch.includes(c.store.category.toLowerCase()) ||
           textToMatch.includes(c.store.slug.replace(/-/g, " "))
         ) {
           score += 50;
+        }
+        if (
+          (codeLower.length >= 4 && bodyLower.includes(codeLower)) ||
+          (storeNameLower.length >= 4 && bodyLower.includes(storeNameLower))
+        ) {
+          score += 60;
         }
         if (c.promocode.isHit) score += 5;
         return { coupon: c, score };
@@ -150,7 +151,7 @@ export default async function ArticlePage({
       .filter((x) => x.score >= 50)
       .sort((a, b) => b.score - a.score);
 
-    const picked: typeof safeCoupons = [];
+    const picked: typeof allCoupons = [];
     const perStoreCount = new Map<string, number>();
     const storeCap = isSingleStoreGuide ? 3 : 1;
 
@@ -158,6 +159,7 @@ export default async function ArticlePage({
       if (picked.length >= targetMax) break;
       const cnt = perStoreCount.get(coupon.store.slug) ?? 0;
       if (cnt >= storeCap) continue;
+      if (!canCoPromoteWithPicked(picked, coupon)) continue;
       picked.push(coupon);
       perStoreCount.set(coupon.store.slug, cnt + 1);
     }
@@ -166,18 +168,19 @@ export default async function ArticlePage({
       return picked;
     }
 
-    // Для нефинансовых обзорных статей при малом числе совпадений аккуратно добираем хиты
-    const hits = safeCoupons.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
+    // Для нефинансовых обзорных статей при малом числе совпадений аккуратно добираем совместимые хиты
+    const hits = allCoupons.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
     for (const c of hits) {
       if (picked.length >= 3) break;
       if ((perStoreCount.get(c.store.slug) ?? 0) >= 1) continue;
+      if (!canCoPromoteWithPicked(picked, c)) continue;
       picked.push(c);
       perStoreCount.set(c.store.slug, 1);
     }
     return picked;
   })();
 
-  const inlinePromo = pickInlineArticlePromo(article.body, relevantCoupons, safeCoupons);
+  const inlinePromo = pickInlineArticlePromo(article.body, relevantCoupons);
   const rawAdIndex = findNonHeadingParagraphIndex(
     article.body,
     Math.max(3, Math.floor(article.body.length / 2)),
