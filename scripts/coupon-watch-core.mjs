@@ -65,6 +65,7 @@ export function inspectCoupons(coupons, source, now = Date.now()) {
         detail: "Алкогольная категория: отсутствие ERID само по себе не сбой. Сторонняя интернет-реклама алкоголя запрещена; предложение нельзя публиковать без отдельной правовой проверки" });
     }
     if (source === "perfluence") {
+      const isExternalFeed = typeof store.id === "number" && store.id >= 7_000_000;
       if (!originalLink) {
         findings.push({ severity: "warning", source, code, slug,
           detail: "Исходная ссылка Perfluence недоступна: проверить оригинальный ERID нельзя" });
@@ -73,7 +74,7 @@ export function inspectCoupons(coupons, source, now = Date.now()) {
           const original = new URL(originalLink);
           const rawHost = original.hostname.toLowerCase();
           if (original.protocol !== "https:" ||
-              !(rawHost === "prfl.me" || rawHost.endsWith(".prfl.me")) ||
+              (!isExternalFeed && !(rawHost === "prfl.me" || rawHost.endsWith(".prfl.me"))) ||
               original.username || original.password || original.port)
             throw new Error("untrusted source URL");
           const rawTokens = original.searchParams.getAll("erid");

@@ -98,6 +98,23 @@ const partialRemote = inspectCoupons(Array.from({ length: 5 }, (_, i) => coupon(
   i + 100, "SALE" + (i + 100))), "perfluence", timestamp);
 const drop = checkSourceCompleteness(fullRemote, partialRemote, "perfluence", timestamp);
 assert.equal(drop.ok, false, "Major drop must be treated as an unreliable partner response");
+
+// External CPA feeds bundled into the audit feed (id >= 7M) use HTTPS tracking domains, not prfl.me.
+const externalFeedOffer = coupon(9023573, "DAVINES10", "2026-10-31", {
+  slug: "davines",
+  link: "https://bywiola.com/g/5pb0gyc6imc7dde8999c9cc0415bc4/?i=31&erid=2RanykEXAMPLE",
+});
+externalFeedOffer.store.id = 9023573;
+externalFeedOffer.affiliate.sourceLink = externalFeedOffer.affiliate.link;
+assert.equal(inspectCoupons([externalFeedOffer], "perfluence", timestamp).criticalTotal, 0,
+  "External XML/CPA offers with valid HTTPS + ERID must not be flagged as invalid prfl.me URLs");
+const nonExternalBadHost = coupon(4001, "BADHOST", "2026-10-31", {
+  link: "https://evil.example/?erid=2RanykEXAMPLE",
+});
+nonExternalBadHost.store.id = 4001;
+nonExternalBadHost.affiliate.sourceLink = nonExternalBadHost.affiliate.link;
+assert(inspectCoupons([nonExternalBadHost], "perfluence", timestamp).criticalTotal > 0,
+  "Regular Perfluence projects (<7M) must still require prfl.me source hosts");
 assert.equal(drop.lost, 20);
 assert(checkSourceCompleteness(fullRemote, fullRemote, "perfluence", timestamp).ok);
 assert(checkSourceCompleteness(fullRemote, partialRemote, "manual", timestamp).ok,
