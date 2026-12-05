@@ -71,6 +71,10 @@ try {
   const current = await getCoupons();
   assert.ok(current.some(c => c.promocode.code === "SYNTHETIC_LIVE_B"));
   assert.ok(!current.some(c => c.promocode.code === "SYNTHETIC_LIVE_A"));
+  assert.ok(current.some(c => c.store.slug === "davines" && c.promocode.code === "ДАВИНЕС130"),
+    "VPS live widget snapshot must preserve verified external catalog brands like Davines");
+  assert.ok(current.some(c => c.store.slug === "hollyshop" && c.store.id >= 7_000_000),
+    "VPS live widget snapshot must preserve verified external catalog brands like hollyshop");
   const digest = readLiveWidgetSnapshot().digest;
   for (const invalid of ['{"data":[]}', fixture("SYNTHETIC_BAD", undefined, "wrong-marker"), fixture("SYNTHETIC_EXPIRED", "2026-11-01")]) {
     body = invalid;

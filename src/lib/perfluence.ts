@@ -728,6 +728,28 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .map(withoutPerfluenceAuditMetadata);
 }
 
+function parseBundledExternalCoupons(): Coupon[] {
+  if (!bundledFeed || typeof bundledFeed !== "object" || !("data" in bundledFeed)) return [];
+  try {
+    return parsePayload(JSON.stringify(bundledFeed)).filter(
+      (c) => c.store.id >= 7_000_000 && !isPerfluencePartnerLink(c.affiliate.link),
+    );
+  } catch (err) {
+    console.warn("[perfluence] external supplemental catalog parse failed:", err);
+    return [];
+  }
+}
+
+function mergeWithBundledExternalCoupons(widgetCoupons: Coupon[]): Coupon[] {
+  const externalCoupons = parseBundledExternalCoupons();
+  if (externalCoupons.length === 0) return widgetCoupons;
+  const widgetStoreIds = new Set(widgetCoupons.map((c) => c.store.id));
+  return [
+    ...widgetCoupons,
+    ...externalCoupons.filter((c) => !widgetStoreIds.has(c.store.id)),
+  ];
+}
+
 async function fetchData(): Promise<Coupon[]> {
   if (cache && !cacheFailed && Date.now() - cacheFilledAt < SOURCE_MEMORY_TTL_MS) return cache;
   if (pendingPromise) return pendingPromise;
@@ -745,7 +767,7 @@ async function fetchData(): Promise<Coupon[]> {
         try {
           const savedCoupons = parsePayload(live.payload);
           if (savedCoupons.length > 0) {
-            cache = savedCoupons;
+            cache = mergeWithBundledExternalCoupons(savedCoupons);
             cacheFilledAt = Date.now();
             cacheFailed = false;
             return cache;
@@ -820,10 +842,10 @@ async function fetchData(): Promise<Coupon[]> {
       if (coupons.length === 0)
         return devMockFallback("API вернул пустой список купонов");
 
-      cache = coupons;
+      cache = mergeWithBundledExternalCoupons(coupons);
       cacheFilledAt = Date.now();
       cacheFailed = false;
-      console.log(`[perfluence] реальные данные: ${coupons.length}`);
+      console.log(`[perfluence] реальные данные: ${cache.length}`);
       return cache;
     } catch (e) {
       console.error("[perfluence] fetch failed, отдаём кэш:", e);
@@ -973,7 +995,7 @@ const getCachedBaseSourceBuckets = unstable_cache(
   fetchBaseSourceBuckets,
   [
     "promofact",
-    "base-source-buckets-no-custom-v9-vps-live-snapshot",
+    "base-source-buckets-no-custom-v10-vps-live-snapshot",
     syncMeta.lastSuccessSync || "initial",
     process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
   ],

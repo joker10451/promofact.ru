@@ -13,8 +13,8 @@ const CASES = [
   {route:"/",name:"home",h1:null,needsOffer:false},
   {route:"/catalog",name:"catalog",h1:/каталог|купоны|промокоды/i,needsOffer:true},
   {route:"/store/davines",name:"davines",h1:/davines/i,needsOffer:true,promo:"ДАВИНЕС130"},
-  {route:"/store/admitad-29791-hollyshop",name:"hollyshop",h1:/hollyshop/i,needsOffer:true,noCode:true},
-  {route:"/store/admitad-25914-yandex",name:"practicum",h1:/практикум|яндекс/i,needsOffer:true,noCode:true},
+  {route:"/store/hollyshop",name:"hollyshop",h1:/hollyshop/i,needsOffer:true,noCode:true},
+  {route:"/store/yandeks-praktikum",name:"practicum",h1:/практикум|яндекс/i,needsOffer:true,noCode:true},
 ];
 
 function state(status, route, device, message, extras={}) {
