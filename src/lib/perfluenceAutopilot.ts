@@ -75,6 +75,8 @@ export interface AutopilotOptions {
   enablePendingRemovalSync?: boolean;
   enableTelegramCleanup?: boolean;
   allowTelegramForAll?: boolean;
+  enableRepeatAllWidgetTg?: boolean;
+  excludeTelegramProjectIds?: number[];
   botToken?: string;
   channelId?: string;
   beforeSiteReportVerify?: () => Promise<void>;
@@ -673,6 +675,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
 
   const availSet = new Set(report.availableProjectIds);
   const hotSet = new Set(report.hotNewsProjectIds);
+  const excludeTgSet = new Set(options.excludeTelegramProjectIds || []);
   let requestCount = 0;
   let activationCount = 0;
   let activationAttempts = 0;
@@ -736,6 +739,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
 
       // B/C) Brand-new "Получить промокод" (respecting TG backlog cap) or missing "Повторить публикацию"
       const isHotFlashTg = accountId === TELEGRAM_ACCOUNT_ID && hotSet.has(projectId);
+      if (accountId === TELEGRAM_ACCOUNT_ID && !isHotFlashTg && excludeTgSet.has(projectId)) continue;
       const tgBacklogFull = accountId === TELEGRAM_ACCOUNT_ID && scheduledTgCount >= MAX_SCHEDULED_TG_BACKLOG && !isHotFlashTg;
       const newHref =
         options.enableActivateNewLandings !== false && !tgBacklogFull
@@ -746,7 +750,10 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
         liveWidgetProjectIds.size > 0 &&
         !liveWidgetProjectIds.has(projectId);
       const shouldRepeatTg =
-        accountId === TELEGRAM_ACCOUNT_ID && hotSet.has(projectId) && !parsed.hasActiveUrl && scheduledTgCount < MAX_SCHEDULED_TG_BACKLOG;
+        accountId === TELEGRAM_ACCOUNT_ID &&
+        !parsed.hasActiveUrl &&
+        scheduledTgCount < MAX_SCHEDULED_TG_BACKLOG &&
+        (hotSet.has(projectId) || (Boolean(options.enableRepeatAllWidgetTg) && liveWidgetProjectIds.has(projectId)));
       const repeatHref =
         !newHref && options.enableRepeatMissing !== false && (shouldRepeatSite || shouldRepeatTg)
           ? parsed.repeatHrefs.find((h) => !isActivationHrefCoolingDown(h))
@@ -765,18 +772,25 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
       }
 
       if (activationAttempts >= maxActivations * 2) continue;
+      let reservedTg = false;
+      if (accountId === TELEGRAM_ACCOUNT_ID) {
+        if (!isHotFlashTg && scheduledTgCount >= MAX_SCHEDULED_TG_BACKLOG) continue;
+        scheduledTgCount++;
+        reservedTg = true;
+      }
       activationAttempts++;
       const act = await pfFetch(targetHref, cookieHeader, { headers: { "X-Requested-With": "XMLHttpRequest" } });
       if (act.sessionExpired) {
+        if (reservedTg) scheduledTgCount--;
         report.sessionExpired = true;
         return;
       }
       if (!isActivationResponseAccepted(act)) {
+        if (reservedTg) scheduledTgCount--;
         markActivationHrefRejected(targetHref);
         continue;
       }
       activationCount++;
-      if (accountId === TELEGRAM_ACCOUNT_ID) scheduledTgCount++;
       report.activatedLandings.push({ projectId, accountId, kind: targetKind, href: targetHref, ok: true });
     }
   });

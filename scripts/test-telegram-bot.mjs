@@ -12,10 +12,13 @@ import {
 } from "../src/lib/telegramBot.ts";
 import { POST as botWebhookPost, GET as botWebhookGet } from "../src/app/api/telegram/bot/route.ts";
 import {
+  buildArticleCandidates,
   buildDigestCandidates,
   canAutoPostNow,
+  canPostFinanceNow,
   fitCaption,
   getTgBotLink,
+  isFinanceHistoryEntry,
   selectHybridTrack,
   truncateAtWord,
   visibleTelegramLength,
@@ -269,6 +272,57 @@ assert.equal(dailyLimitBlocked.allowed, false, "Must enforce max 3 normal posts 
 const forcedOverride = canAutoPostNow([{ date: "2026-11-25T15:20:00Z" }], { nowMs, force: true });
 assert.equal(forcedOverride.allowed, true);
 
+const nightBlocked = canAutoPostNow([], { nowMs: Date.parse("2026-12-04T22:44:00Z") }); // 01:44 MSK
+assert.equal(nightBlocked.allowed, false, "Quiet hours must block 01:44 MSK autoposting");
+assert.equal(canAutoPostNow([], { nowMs: Date.parse("2026-12-05T05:59:00Z") }).allowed, false, "Quiet hours must block 08:59 MSK");
+assert.equal(canAutoPostNow([], { nowMs: Date.parse("2026-12-05T06:00:00Z") }).allowed, true, "09:00 MSK must allow autoposting");
+assert.equal(canAutoPostNow([], { nowMs: Date.parse("2026-12-04T19:00:00Z") }).allowed, false, "22:00 MSK must enter quiet hours");
+assert.equal(canAutoPostNow([], { nowMs: Date.parse("2026-12-04T22:44:00Z"), force: true }).allowed, true, "--force must bypass quiet hours manually");
+
+assert.equal(
+  isFinanceHistoryEntry({
+    store: "rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026",
+    url: "https://promofact.ru/sovety/rko-dlya-ip-i-ooo-besplatnoe-obsluzhivanie-2026",
+  }),
+  true,
+  "Finance articles must be recognized as finance theme",
+);
+assert.equal(
+  isFinanceHistoryEntry({ store: "cozy-home", url: "https://promofact.ru/store/cozy-home" }),
+  false,
+);
+assert.equal(
+  canPostFinanceNow(
+    [
+      { date: "2026-12-03T17:30:00Z", store: "tochka", sourceType: "pampadu" },
+      { date: "2026-12-04T10:00:00Z", store: "cozy-home", sourceType: "perfluence" },
+    ],
+    { nowMs: Date.parse("2026-12-05T12:00:00Z") },
+  ).allowed,
+  false,
+  "Finance quota must require at least 3 non-finance posts after a bank post",
+);
+assert.equal(
+  canPostFinanceNow(
+    [
+      { date: "2026-12-02T12:00:00Z", store: "vtb", sourceType: "pampadu" },
+      { date: "2026-12-03T10:00:00Z", store: "cozy-home", sourceType: "perfluence" },
+      { date: "2026-12-03T16:00:00Z", store: "farfor", sourceType: "perfluence" },
+      { date: "2026-12-04T12:00:00Z", store: "digest-food-basket", sourceType: "digest" },
+    ],
+    { nowMs: Date.parse("2026-12-05T12:00:00Z") },
+  ).allowed,
+  true,
+  "Finance post allowed once >=3 non-finance posts and >=48h elapsed",
+);
+
+const retailOnlyArticles = buildArticleCandidates([], nowMs, { includeFinance: false });
+assert.equal(
+  retailOnlyArticles.some((a) => isFinanceHistoryEntry({ store: a.storeSlug, url: a.url, storeName: a.storeName })),
+  false,
+  "includeFinance=false must filter out bank/RKO/card articles",
+);
+
 const digests = buildDigestCandidates([], nowMs);
 assert.ok(digests.length >= 3 && digests[0].bannerSpec && digests[0].postMode === "photo");
 assert.equal(digests[0].bannerSpec.mode, "editorial");
@@ -280,7 +334,7 @@ assert.ok(editorialHtml.includes(digests[0].bannerSpec.ctaPill));
 const promoHtml = buildBannerHtml({ storeName: "Яндекс Лавка", code: "PROMO15", bonus: "Скидка 15%" });
 assert.ok(promoHtml.includes("Ваш промокод:") && promoHtml.includes("PROMO15"));
 assert.ok(digests[0].buttons.flat().some((b) => b.url.includes(getTgBotLink().split("?")[0])));
-  assert.equal(
+assert.equal(
   selectHybridTrack({
     mode: "auto",
     hasPerfluenceCandidate: false,
@@ -288,10 +342,28 @@ assert.ok(digests[0].buttons.flat().some((b) => b.url.includes(getTgBotLink().sp
     hasPampaduCandidate: true,
     hasArticleCandidate: true,
     hasDigestCandidate: true,
-    history: [{ store: "perfluence-test", url: "https://example.com" }],
+    history: [
+      { date: "2026-11-24T10:00:00Z", store: "vtb", sourceType: "pampadu" },
+      { date: "2026-11-25T10:00:00Z", store: "perfluence-test", url: "https://example.com" },
+    ],
     nowDate: new Date(nowMs),
   }),
-  "pampadu",
+  "article",
+  "Without Perfluence, retail article/digest must take priority over bank Pampadu when finance quota is blocked",
+);
+assert.equal(
+  selectHybridTrack({
+    mode: "auto",
+    hasPerfluenceCandidate: false,
+    hasUrgentFlashDeal: false,
+    hasPampaduCandidate: true,
+    hasArticleCandidate: false,
+    hasDigestCandidate: true,
+    history: [{ date: "2026-11-25T10:00:00Z", store: "vtb", sourceType: "pampadu" }],
+    nowDate: new Date(nowMs),
+  }),
+  "digest",
+  "Right after a bank post, fallback must prefer retail digest over repeating bank Pampadu",
 );
 
 // 6. Guard against bogus "Золотое Яблоко / smart_zakupka/6" admin report when sending alerts directly to TELEGRAM_ADMIN_CHAT_ID

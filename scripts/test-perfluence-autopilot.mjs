@@ -208,6 +208,69 @@ try {
   if (prevSessionDeployed !== undefined) process.env.PERFLUENCE_SESSION_B64_DEPLOYED = prevSessionDeployed;
 }
 
+// 8b. When allowTelegramForAll + enableRepeatAllWidgetTg are enabled and TG backlog is below cap,
+// non-excluded live widget retail projects can repeat for TG while excluded projects are skipped
+try {
+  process.env.PERFLUENCE_SESSION_B64 = Buffer.from(
+    JSON.stringify({ cookies: [{ domain: ".perfluence.net", name: "_pf_test", value: "1" }] }),
+  ).toString("base64");
+  delete process.env.PERFLUENCE_SESSION_B64_DEPLOYED;
+
+  const tgActivated = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes("/posts/list/scheduled?page=")) return new Response("<html></html>", { status: 200 });
+    if (u.includes("/posts/list/pending_removal?page=")) return new Response("<html></html>", { status: 200 });
+    if (u.includes("https://mock.widget/data")) {
+      return new Response(
+        JSON.stringify({ data: [{ project: { id: 2548 } }, { project: { id: 4264 } }] }),
+        { status: 200 },
+      );
+    }
+    if (u.includes("/notifications/block")) return new Response(JSON.stringify({ data: [] }), { status: 200 });
+    if (u.includes("/projects/my?page=1")) {
+      return new Response('<a href="/project/2548">М.Косметик</a><a href="/project/4264">Пятёрочка</a>', { status: 200 });
+    }
+    if (u.includes("/projects")) return new Response("<html></html>", { status: 200 });
+    if (u.includes("/project/2548/accounts")) {
+      return new Response(
+        `<title>Проект "М.Косметик"</title>
+         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=2548&amp;landing_id=201&amp;accountId=3066585">Повторить публикацию</a></div>`,
+        { status: 200 },
+      );
+    }
+    if (u.includes("/project/4264/accounts")) {
+      return new Response(
+        `<title>Проект "Пятёрочка"</title>
+         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Повторить публикацию</a></div>`,
+        { status: 200 },
+      );
+    }
+    if (u.includes("/blogger/posts/create-publication")) {
+      tgActivated.push(u);
+      return new Response("ok", { status: 200 });
+    }
+    if (init?.method === "POST") return new Response("", { status: 302, headers: { location: "/posts" } });
+    throw new Error("Unexpected URL in mock 8b fetch: " + u);
+  };
+
+  await runPerfluenceAutopilotCycle({
+    dryRun: false,
+    widgetUrl: "https://mock.widget/data",
+    enableTelegramCleanup: false,
+    allowTelegramForAll: true,
+    enableRepeatAllWidgetTg: true,
+    excludeTelegramProjectIds: [2548],
+  });
+  assert.equal(tgActivated.some((h) => h.includes("projectId=2548")), false, "Recently posted project 2548 must stay excluded");
+  assert.equal(tgActivated.some((h) => h.includes("projectId=4264") && h.includes(`accountId=${TELEGRAM_ACCOUNT_ID}`)), true, "Eligible live retail project 4264 must repeat-activate for @smart_zakupka");
+} finally {
+  globalThis.fetch = origFetchAutopilot;
+  if (prevSessionB64 === undefined) delete process.env.PERFLUENCE_SESSION_B64;
+  else process.env.PERFLUENCE_SESSION_B64 = prevSessionB64;
+  if (prevSessionDeployed !== undefined) process.env.PERFLUENCE_SESSION_B64_DEPLOYED = prevSessionDeployed;
+}
+
 // 9. submitReportPlaywright uploads strictly into #post-screen_post container and rejects Yii2 errors
 function makeFakeLocator(actions, key) {
   const self = {

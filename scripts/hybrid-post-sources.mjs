@@ -39,10 +39,15 @@ function getMskDayKey(tsMs) {
   return mskDate.toISOString().slice(0, 10);
 }
 
+function getMskHour(tsMs) {
+  const mskDate = new Date(tsMs + 3 * 60 * 60 * 1000);
+  return mskDate.getUTCHours();
+}
+
 /**
  * Жёсткий антиспам-гейт для автопостинга в @smart_zakupka:
- * ограничивает частоту публикаций (по умолчанию не чаще 1 раза в 3.5 ч
- * и не более 3 обычных постов в день МСК), чтобы канал не тонул и сохранял ERR.
+ * 1) запрещает ночную публикацию («тихие часы» по умолчанию с 22:00 до 08:59 МСК);
+ * 2) ограничивает частоту (по умолчанию не чаще 1 раза в 3.5 ч и не более 3 постов в день МСК).
  */
 export function canAutoPostNow(
   history,
@@ -51,11 +56,19 @@ export function canAutoPostNow(
     minCooldownHours = Number(process.env.POST_TELEGRAM_COOLDOWN_HOURS || 3.5),
     maxPerDay = 3,
     isUrgentFlashDeal = false,
+    quietStartHour = 22,
+    quietEndHour = 9,
+    allowNightPost = false,
     force = false,
   } = {},
 ) {
   const list = Array.isArray(history) ? history : [];
   const todayKey = getMskDayKey(nowMs);
+  const mskHour = getMskHour(nowMs);
+  const inQuietHours =
+    quietStartHour > quietEndHour
+      ? mskHour >= quietStartHour || mskHour < quietEndHour
+      : mskHour >= quietStartHour && mskHour < quietEndHour;
 
   let latestTs = 0;
   let postsToday = 0;
@@ -71,7 +84,16 @@ export function canAutoPostNow(
   const effectiveMaxPerDay = isUrgentFlashDeal ? maxPerDay + 1 : maxPerDay;
 
   if (force) {
-    return { allowed: true, reason: "Принудительный запуск (--force)", hoursSinceLast, postsToday };
+    return { allowed: true, reason: "Принудительный запуск (--force)", hoursSinceLast, postsToday, mskHour };
+  }
+  if (!allowNightPost && inQuietHours) {
+    return {
+      allowed: false,
+      reason: `Тихие часы (${String(mskHour).padStart(2, "0")}:xx МСК; автопостинг открыт с ${String(quietEndHour).padStart(2, "0")}:00 до ${String(quietStartHour).padStart(2, "0")}:00 МСК)`,
+      hoursSinceLast,
+      postsToday,
+      mskHour,
+    };
   }
   if (postsToday >= effectiveMaxPerDay) {
     return {
@@ -79,6 +101,7 @@ export function canAutoPostNow(
       reason: `Достигнут дневной лимит постов (${postsToday}/${effectiveMaxPerDay} за ${todayKey} МСК)`,
       hoursSinceLast,
       postsToday,
+      mskHour,
     };
   }
   if (hoursSinceLast < effectiveCooldown) {
@@ -87,9 +110,10 @@ export function canAutoPostNow(
       reason: `Кулдаун между постами: прошло ${hoursSinceLast.toFixed(1)} ч из ${effectiveCooldown} ч`,
       hoursSinceLast,
       postsToday,
+      mskHour,
     };
   }
-  return { allowed: true, reason: "OK", hoursSinceLast, postsToday };
+  return { allowed: true, reason: "OK", hoursSinceLast, postsToday, mskHour };
 }
 
 const BANK_DISPLAY_NAMES = {
@@ -391,6 +415,78 @@ function daysSince(isoDate, nowMs) {
   return (nowMs - ts) / 86400000;
 }
 
+const FINANCE_SLUG_OR_URL_RE =
+  /(?:^|[-_/])(?:rko|bank|karta|karty|kredit|kreditk|keshbek|debet|halva|vtb|t-bank|alfa|otp|zenit|tochka|sovcom|uralsib|renessans|mts-dengi|bystrodengi|finans|finance)/i;
+const FINANCE_TITLE_RE =
+  /расч[её]тн\w*\s+сч[её]т|р\.?к\.?о\.?|кредитн\w*\s+карт|кредитк|дебетов\w*\s+карт|халва|вклад|займ/i;
+
+export function isFinanceTopicText(slugOrUrl = "", title = "") {
+  return FINANCE_SLUG_OR_URL_RE.test(String(slugOrUrl || "")) || FINANCE_TITLE_RE.test(String(title || ""));
+}
+
+export function isFinanceHistoryEntry(entry) {
+  if (!entry) return false;
+  if (classifyHistoryEntry(entry) === "pampadu") return true;
+  return isFinanceTopicText(
+    `${entry.store || ""} ${entry.url || ""}`,
+    String(entry.storeName || ""),
+  );
+}
+
+/**
+ * Ограничивает долю банковских/финансовых постов (Pampadu + статьи о картах/РКО)
+ * в канале @smart_zakupka: минимум `minNonFinanceBetween` ритейл-постов и `minCooldownHours` ч
+ * после последнего финансового поста.
+ */
+export function canPostFinanceNow(
+  history,
+  {
+    nowMs = Date.now(),
+    minNonFinanceBetween = 3,
+    minCooldownHours = 48,
+    force = false,
+  } = {},
+) {
+  if (force) return { allowed: true, reason: "Принудительный запуск", nonFinanceSince: 999, hoursSinceFinance: 999 };
+  const list = Array.isArray(history) ? history : [];
+  let lastFinanceTs = 0;
+  let nonFinanceSince = 0;
+
+  for (let i = list.length - 1; i >= 0; i -= 1) {
+    const item = list[i];
+    const ts = Date.parse(item?.date || "");
+    if (!Number.isFinite(ts) || ts > nowMs + 60_000) continue;
+    if (isFinanceHistoryEntry(item)) {
+      lastFinanceTs = ts;
+      break;
+    }
+    nonFinanceSince += 1;
+  }
+
+  if (!lastFinanceTs) {
+    return { allowed: true, reason: "OK", nonFinanceSince, hoursSinceFinance: 999 };
+  }
+
+  const hoursSinceFinance = (nowMs - lastFinanceTs) / 3_600_000;
+  if (nonFinanceSince < minNonFinanceBetween) {
+    return {
+      allowed: false,
+      reason: `Банковский антиспам: после прошлого финансового поста вышло ${nonFinanceSince}/${minNonFinanceBetween} не-финансовых`,
+      nonFinanceSince,
+      hoursSinceFinance,
+    };
+  }
+  if (hoursSinceFinance < minCooldownHours) {
+    return {
+      allowed: false,
+      reason: `Банковский антиспам: прошло ${hoursSinceFinance.toFixed(1)} ч из ${minCooldownHours} ч`,
+      nonFinanceSince,
+      hoursSinceFinance,
+    };
+  }
+  return { allowed: true, reason: "OK", nonFinanceSince, hoursSinceFinance };
+}
+
 /**
  * Загружает офферы Pampadu и формирует кандидатов:
  * - Подборки карт (`credit-cards`, `debit-cards`)
@@ -594,13 +690,15 @@ function loadAvailableArticles(nowMs = Date.now()) {
 /**
  * Формирует кандидатов-анонсов новых статей `/sovety/[slug]` и сезонных подборок.
  */
-export function buildArticleCandidates(history, nowMs = Date.now()) {
+export function buildArticleCandidates(history, nowMs = Date.now(), { includeFinance = true } = {}) {
   const articles = loadAvailableArticles(nowMs);
   const postedUrls = new Set(history.map((h) => String(h.url || "")));
   const candidates = [];
 
   for (let i = 0; i < articles.length; i++) {
     const a = articles[i];
+    const isFinance = isFinanceTopicText(a.slug, a.title);
+    if (!includeFinance && isFinance) continue;
     const url = `${SITE_URL}/sovety/${a.slug}`;
     const lastPosted = [...history]
       .reverse()
@@ -654,6 +752,7 @@ export function buildArticleCandidates(history, nowMs = Date.now()) {
 
     candidates.push({
       kind: "article",
+      isFinance,
       postMode: "photo",
       bannerPath: `${SITE_URL}/sovety/${a.slug}/opengraph-image`,
       storeSlug: a.slug,
@@ -669,6 +768,7 @@ export function buildArticleCandidates(history, nowMs = Date.now()) {
       buttons,
       enableLinkPreview: false,
       score:
+        (isFinance ? -40 : 0) +
         (a.isGenerated ? 160 : 100) +
         (ageSincePublish <= 21 ? 45 : 0) +
         (lastPosted ? 0 : 25) +
@@ -808,7 +908,7 @@ export function buildDigestCandidates(history, nowMs = Date.now(), { force = fal
     const d = digests[i];
     const lastSame = [...history].reverse().find((h) => h.store === d.slug);
     const ageDays = lastSame ? daysSince(lastSame.date, nowMs) : 999;
-    if (!force && ageDays < 5) continue;
+    if (!force && ageDays < 4) continue;
 
     const targetUrl = `${SITE_URL}${d.path}`;
     const tgTargetUrl = withUtm(targetUrl, "telegram", "social", d.slug);
@@ -861,7 +961,7 @@ export function buildDigestCandidates(history, nowMs = Date.now(), { force = fal
 
 /**
  * Выбирает трек публикации (`perfluence`, `pampadu`, `digest` или `article`) с учётом `--mode`,
- * времени суток (вечерний пик 18:00–21:00 МСК) и истории последних постов.
+ * квоты на финансовые посты (не чаще 1 раза на 48ч и после >=3 ритейл-постов), времени суток и истории.
  */
 export function selectHybridTrack({
   mode = "auto",
@@ -878,30 +978,52 @@ export function selectHybridTrack({
   if (mode === "article") return hasArticleCandidate ? "article" : null;
   if (mode === "digest") return hasDigestCandidate ? "digest" : null;
 
-  // --mode=auto
-  const lastTwo = history.slice(-2).map(classifyHistoryEntry);
+  const list = Array.isArray(history) ? history : [];
+  const lastTwo = list.slice(-2).map(classifyHistoryEntry);
   const lastType = lastTwo[lastTwo.length - 1] || null;
   const bothPerfluence = lastTwo.length === 2 && lastTwo[0] === "perfluence" && lastTwo[1] === "perfluence";
+  const financeGate = canPostFinanceNow(list, { nowMs: nowDate.getTime() });
+  const canUsePampadu = hasPampaduCandidate && financeGate.allowed;
 
-  // Если Perfluence пуст (нет одобренных для @smart_zakupka), переключаемся на Статьи / Pampadu (без дайджестов)
+  // Если прямых ТГ-постов Perfluence временно нет, держим фокус на ритейле:
+  // чередуем ритейл-статьи и ритейл-дайджесты, а Pampadu пускаем только по жёсткой квоте (не раньше >=3 ритейл-постов и >=48ч).
   if (!hasPerfluenceCandidate) {
-    if (lastType === "pampadu" && hasArticleCandidate) return "article";
-    if (hasPampaduCandidate) return "pampadu";
+    if (lastType === "pampadu") {
+      if (hasArticleCandidate) return "article";
+      if (hasDigestCandidate) return "digest";
+      return null;
+    }
+    if (lastType === "article") {
+      if (hasDigestCandidate) return "digest";
+      if (canUsePampadu) return "pampadu";
+      if (hasArticleCandidate) return "article";
+      return null;
+    }
+    if (lastType === "digest") {
+      if (hasArticleCandidate) return "article";
+      if (canUsePampadu) return "pampadu";
+      if (hasDigestCandidate) return "digest";
+      return null;
+    }
     if (hasArticleCandidate) return "article";
+    if (hasDigestCandidate) return "digest";
+    if (canUsePampadu) return "pampadu";
     return null;
   }
 
   // Горячие флеш-акции всегда идут в первую очередь
   if (hasUrgentFlashDeal) return "perfluence";
 
-  // Вечерний пик 18:00–21:00 МСК: чередуем статьи, некредитный Pampadu и ритейл (без дайджестов)
+  // Вечерний пик 18:00–21:00 МСК или после 2 Perfluence подряд: разбавляем ритейлом (статья / дайджест), а банки только по квоте
   const mskHour = (nowDate.getUTCHours() + 3) % 24;
   const isEveningPeak = mskHour >= 18 && mskHour <= 21;
 
   if (bothPerfluence || (isEveningPeak && lastType === "perfluence")) {
+    if (lastType !== "digest" && hasDigestCandidate) return "digest";
     if (lastType !== "article" && hasArticleCandidate) return "article";
-    if (hasPampaduCandidate) return "pampadu";
+    if (canUsePampadu) return "pampadu";
     if (hasArticleCandidate) return "article";
+    if (hasDigestCandidate) return "digest";
   }
 
   return "perfluence";

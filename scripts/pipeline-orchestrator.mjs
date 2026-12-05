@@ -21,23 +21,28 @@ import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
 import { getProxyUrl, requestJson } from "./http-client.mjs";
 
-let _autopilotPromise = null;
-async function getPerfluenceAutopilot() {
-  if (!_autopilotPromise) {
-    _autopilotPromise = (async () => {
+const _tsModuleCache = new Map();
+function importTsModule(relPath) {
+  if (!_tsModuleCache.has(relPath)) {
+    _tsModuleCache.set(relPath, (async () => {
       try {
         register("./scripts/ts-loader.mjs", pathToFileURL("./"));
       } catch {}
-      return await import("../src/lib/perfluenceAutopilot.ts");
-    })();
+      return await import(relPath);
+    })());
   }
-  return _autopilotPromise;
+  return _tsModuleCache.get(relPath);
 }
+
+const getPerfluenceAutopilot = () => importTsModule("../src/lib/perfluenceAutopilot.ts");
+const getPublisherPauses = () => importTsModule("../src/lib/publisherPauses.ts");
+
 import {
   buildArticleCandidates,
   buildDigestCandidates,
   buildPampaduCandidates,
   canAutoPostNow,
+  canPostFinanceNow,
   escapeHtml,
   fitCaption,
   getTgBotLink,
@@ -284,31 +289,45 @@ async function fetchChannelSpecificOffer(projectId, targetAccount = "smart_zakup
     });
     if (!res.ok) return null;
     const html = await res.text();
-    const idx = html.indexOf(targetAccount);
-    if (idx === -1) return null;
+    const { TELEGRAM_ACCOUNT_ID } = await getPerfluenceAutopilot();
+    const tileMarker = `id="pb-tile-${TELEGRAM_ACCOUNT_ID}"`;
+    const tileStart = html.indexOf(tileMarker);
+    let sub = "";
+    if (tileStart !== -1 && targetAccount === "smart_zakupka") {
+      const tileNext = html.indexOf('id="pb-tile-', tileStart + tileMarker.length);
+      const tileHtml = html.slice(tileStart, tileNext > tileStart ? tileNext : tileStart + 8000);
+      if (!/Аккаунт одобрен/i.test(tileHtml)) {
+        console.log(` -> аккаунт «${targetAccount}»: не одобрен — публиковать нельзя`);
+        return null;
+      }
+      sub = tileHtml;
+    } else {
+      const idx = html.indexOf(targetAccount);
+      if (idx === -1) return null;
 
-    // Карточки аккаунтов идут подряд, поэтому «8000 символов после имени
-    // канала» захватывало соседнюю карточку — чаще всего «Сайт». Из-за этого
-    // бот брал ссылку и erid сайта и постил их в Telegram даже там, где заявка
-    // канала отклонена (так вышло с Librederm). Режем строго по своей карточке.
-    const STATUS = /Аккаунт одобрен|Заявка отклонена|Аккаунт на проверке|Аккаунт не подходит|Заявка на рассмотрении/g;
-    const bounds = [];
-    let m;
-    while ((m = STATUS.exec(html)) !== null) bounds.push({ at: m.index, text: m[0] });
+      // Карточки аккаунтов идут подряд, поэтому режем строго по своей карточке.
+      const STATUS = /Аккаунт одобрен|Заявка отклонена|Аккаунт на проверке|Аккаунт не подходит|Заявка на рассмотрении/g;
+      const bounds = [];
+      let m;
+      while ((m = STATUS.exec(html)) !== null) bounds.push({ at: m.index, text: m[0] });
 
-    const start = [...bounds].reverse().find((b) => b.at < idx);
-    const end = bounds.find((b) => b.at > idx);
-    if (!start) return null;
-    if (start.text !== "Аккаунт одобрен") {
-      console.log(` -> аккаунт «${targetAccount}»: ${start.text} — публиковать нельзя`);
+      const start = [...bounds].reverse().find((b) => b.at < idx);
+      const end = bounds.find((b) => b.at > idx);
+      if (!start) return null;
+      if (start.text !== "Аккаунт одобрен") {
+        console.log(` -> аккаунт «${targetAccount}»: ${start.text} — публиковать нельзя`);
+        return null;
+      }
+
+      sub = html.slice(start.at, end ? end.at : Math.min(html.length, idx + 8000));
+      if (!sub.includes(targetAccount)) return null;
+    }
+    const linkMatch =
+      sub.match(new RegExp(`https:\\/\\/[a-z0-9.]+\\.prfl\\.me\\/${targetAccount}\\/[^\\s"'<>]+`, "i")) ||
+      sub.match(/https:\/\/[a-z0-9.]+\.prfl\.me\/[^\s"'<>]+/i);
+    if (linkMatch && linkMatch[0].includes("/sites/") && targetAccount !== "sites") {
       return null;
     }
-
-    const sub = html.slice(start.at, end ? end.at : Math.min(html.length, idx + 8000));
-    // Имя канала должно остаться внутри своей карточки — иначе разметка
-    // изменилась и резать по статусам больше нельзя.
-    if (!sub.includes(targetAccount)) return null;
-    const linkMatch = sub.match(/https:\/\/[a-z0-9.]+\.prfl\.me\/[^\s"'<>]+/i);
     const eridMatch = sub.match(/erid:\s*([A-Za-z0-9_-]+)/i);
     const ordTextMatch = sub.match(/Маркер и токен[\s\S]*?<div[^>]*>([\s\S]*?)<\/div>/i) || sub.match(/Реклама\.[\s\S]*?(?=<\/div>|<div)/i);
 
@@ -443,8 +462,30 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   // ФАЗА 2: Полный автопилот Perfluence (Доступные, Получить промокод, Повторить публикацию, pending_removal, сайт-отчёты)
   let autopilotReport = null;
   const wantPerfluence = mode === "auto" || mode === "perfluence";
+  const preCadence = canAutoPostNow(tgHistory, {
+    nowMs: now,
+    force: Boolean(options.force),
+  });
+  const recentTgWindowMs = 7 * 24 * 60 * 60 * 1000;
+  const excludeTelegramProjectIds = [
+    ...new Set([
+      ...historyData.history
+        .filter((h) => h?.storeId && h?.date && now - Date.parse(h.date) < recentTgWindowMs)
+        .map((h) => Number(h.storeId)),
+      ...tgHistory
+        .filter((h) => h?.storeId && h?.date && now - Date.parse(h.date) < recentTgWindowMs)
+        .map((h) => Number(h.storeId)),
+    ].filter((id) => Number.isFinite(id) && id > 0)),
+  ];
+  const shouldActivateTg =
+    wantPerfluence &&
+    !options.dryRun &&
+    Boolean(options.takeOffers) &&
+    !options.siteScreenshotsOnly &&
+    preCadence.allowed;
+
   if (wantPerfluence && fs.existsSync(SESSION_FILE)) {
-    console.log(`\n[Фаза 2] Запуск автопилота Perfluence (takeOffers=${Boolean(options.takeOffers)})...`);
+    console.log(`\n[Фаза 2] Запуск автопилота Perfluence (takeOffers=${Boolean(options.takeOffers)}, tgActivate=${shouldActivateTg})...`);
     try {
       const { runPerfluenceAutopilotCycle } = await getPerfluenceAutopilot();
       autopilotReport = await runPerfluenceAutopilotCycle({
@@ -455,6 +496,9 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
         enableAutoReportSite: !options.dryRun,
         enablePendingRemovalSync: true,
         enableTelegramCleanup: !options.dryRun,
+        allowTelegramForAll: shouldActivateTg,
+        enableRepeatAllWidgetTg: shouldActivateTg,
+        excludeTelegramProjectIds,
         botToken: BOT_TOKEN,
         channelId: CHANNEL_ID,
       });
@@ -546,7 +590,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     return;
   }
 
-  // ФАЗА 3: Загрузка готовых офферов из виджета Perfluence (если выбран трек Perfluence/auto)
+  // ФАЗА 3: Загрузка готовых офферов из виджета Perfluence (с резервом из локального фида при таймауте)
   let items = [];
   if (wantPerfluence) {
     console.log("\n[Фаза 3] Анализ активных офферов из Perfluence API...");
@@ -560,10 +604,23 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     } catch (e) {
       console.warn("Ошибка загрузки виджета:", e.message);
     }
+    if (items.length === 0) {
+      const fallbackFeedPath = path.join(process.cwd(), "src", "data", "perfluence-feed.json");
+      if (fs.existsSync(fallbackFeedPath)) {
+        try {
+          const parsedFeed = JSON.parse(fs.readFileSync(fallbackFeedPath, "utf8"));
+          if (Array.isArray(parsedFeed?.data) && parsedFeed.data.length > 0) {
+            items = parsedFeed.data;
+            console.log(` -> ℹ Использован локальный резервный фид (${items.length} записей).`);
+          }
+        } catch {}
+      }
+    }
     console.log(` -> Получено проектов из Perfluence: ${items.length}`);
   }
 
-  // Извлекаем промокоды и проекты
+  // Извлекаем промокоды и проекты (исключая магазины на паузе и банки, чтобы не забивать очередь)
+  const { isPausedPublisherProject, isPausedPublisherStore } = await getPublisherPauses();
   const candidates = [];
   const recentCodes = new Set([
     ...historyData.history.map((h) => (h.code || "").trim().toUpperCase()).filter(Boolean),
@@ -581,6 +638,9 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     const project = item.project || item.shop || item;
     const storeName = project.name || project.store_name || "Магазин";
     const storeId = project.id || project.project_id;
+    const slug = storeSlugOf(storeId, storeName);
+    if (isPausedPublisherProject(Number(storeId)) || isPausedPublisherStore(slug)) continue;
+    if (/кредит|займ|мфо|ипотек|р\.?к\.?о\.?|винлаб|winlab|делимобиль|delimobil|алко|казино|букмекер/i.test(storeName)) continue;
     const groups = Array.isArray(item.groups) ? item.groups : [item];
 
     for (const group of groups) {
@@ -781,15 +841,32 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   // Сортируем по итоговому баллу
   scored.sort((a, b) => b.score - a.score);
 
+  // Дедуплицируем по storeId, чтобы один магазин с 4 промокодами не сжигал весь лимит перебора.
+  // Магазины с уже запланированной публикацией в @smart_zakupka ставим первыми.
+  const seenStoreIds = new Set();
+  const uniqueStoreCandidates = [];
+  for (const candidate of scored) {
+    if (!candidate.storeId) continue;
+    const key = Number(candidate.storeId);
+    if (seenStoreIds.has(key)) continue;
+    seenStoreIds.add(key);
+    uniqueStoreCandidates.push(candidate);
+  }
+  uniqueStoreCandidates.sort((a, b) => {
+    const aSched = scheduledTgProjectIds.has(Number(a.storeId)) ? 1 : 0;
+    const bSched = scheduledTgProjectIds.has(Number(b.storeId)) ? 1 : 0;
+    if (aSched !== bSched) return bSched - aSched;
+    return b.score - a.score;
+  });
+
   // Ссылка и erid должны принадлежать публикации канала @smart_zakupka.
   // В виджете лежит ссылка последней публикации — она может быть от аккаунта
   // «Сайт», и тогда заказы из канала засчитаются сайту, а пост в Telegram
-  // окажется с чужим erid. Поэтому идём по кандидатам сверху вниз и берём
-  // первого, у кого в кабинете есть публикация для канала.
+  // окажется с чужим erid. Поэтому идём по уникальным магазинам сверху вниз
+  // и берём первый, у кого в кабинете есть публикация для канала.
   let selected = null;
-  if (wantPerfluence && scored.length > 0 && fs.existsSync(SESSION_FILE)) {
-    for (const candidate of scored.slice(0, 8)) {
-      if (!candidate.storeId) continue;
+  if (wantPerfluence && uniqueStoreCandidates.length > 0 && fs.existsSync(SESSION_FILE)) {
+    for (const candidate of uniqueStoreCandidates.slice(0, 25)) {
       const channelData = await fetchChannelSpecificOffer(candidate.storeId, "smart_zakupka");
       if (!channelData || !channelData.affUrl || !channelData.ordMarker) {
         console.log(
@@ -826,11 +903,17 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
       break;
     }
   } else if (wantPerfluence && scored.length > 0 && !fs.existsSync(SESSION_FILE)) {
-    console.log(" -> ℹ Локальная Perfluence-сессия отсутствует — проверяем гибридный fallback (Pampadu / /sovety).");
+    console.log(" -> ℹ Локальная Perfluence-сессия отсутствует — проверяем гибридный fallback (ритейл / Pampadu / /sovety).");
   }
 
-  const pampaduCandidates = buildPampaduCandidates(tgHistory, now, { force: mode === "pampadu" });
-  const articleCandidates = buildArticleCandidates(tgHistory, now);
+  const financeGate = canPostFinanceNow(tgHistory, { nowMs: now, force: Boolean(options.force) });
+  const allowFinanceInAuto = mode === "pampadu" || financeGate.allowed;
+  const pampaduCandidates = allowFinanceInAuto
+    ? buildPampaduCandidates(tgHistory, now, { force: mode === "pampadu" })
+    : [];
+  const articleCandidates = buildArticleCandidates(tgHistory, now, {
+    includeFinance: allowFinanceInAuto || mode === "article",
+  });
   const digestCandidates = buildDigestCandidates(tgHistory, now, { force: mode === "digest" });
   const track = selectHybridTrack({
     mode,
@@ -850,7 +933,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   });
 
   console.log(
-    ` -> [Гибридный выбор] perfluence=${Boolean(selected)}, pampadu=${pampaduCandidates.length}, articles=${articleCandidates.length}, digest=${digestCandidates.length} => трек "${track || "none"}" | антиспам: ${cadence.allowed ? "OK" : cadence.reason}`,
+    ` -> [Гибридный выбор] perfluence=${Boolean(selected)}, pampadu=${pampaduCandidates.length} (${financeGate.allowed ? "quota OK" : financeGate.reason}), articles=${articleCandidates.length}, digest=${digestCandidates.length} => трек "${track || "none"}" | антиспам: ${cadence.allowed ? "OK" : cadence.reason}`,
   );
 
   if (!cadence.allowed && !options.dryRun) {
