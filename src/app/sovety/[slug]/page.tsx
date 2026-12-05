@@ -112,8 +112,7 @@ export default async function ArticlePage({
   const bodyLower = article.body.join("\n").toLowerCase();
   const isFinanceArticle =
     article.ctaButton?.href === "/collections/finansy-i-karty" ||
-    related.some((r) => r.href === "/collections/finansy-i-karty") ||
-    /карт|кэшбэк|кешбэк|кредит|рассроч|финанс|120-dney/i.test(textToMatch);
+    /карт|кэшбэк|кешбэк|кредит|рассроч|финанс|р\.?к\.?о|расчетн|120-dney/i.test(textToMatch);
 
   const canCoPromoteWithPicked = (picked: typeof allCoupons, candidate: (typeof allCoupons)[number]) => {
     const next = [...picked, candidate];
@@ -129,7 +128,7 @@ export default async function ArticlePage({
         let score = 0;
         const slugRank = relatedStoreRank.get(c.store.slug);
         if (slugRank !== undefined) score += 200 - slugRank * 5;
-        if (isFinanceArticle && c.promocode.group === "pampadu") score += 120;
+        if (isFinanceArticle && c.promocode.group === "pampadu" && Boolean(c.promocode.productType)) score += 120;
         const storeNameLower = c.store.name.toLowerCase();
         const codeLower = (c.promocode.code || "").trim().toLowerCase();
         if (

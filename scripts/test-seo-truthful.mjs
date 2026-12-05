@@ -102,5 +102,14 @@ const globusCoupon = {
 const nyInline = pickInlineArticlePromo(nyBody, [startCoupon, globusCoupon]);
 assert.equal(nyInline.insertAfterIndex, 2, "Inline promo must never break between an H2 heading and its first paragraph");
 assert.equal(nyInline.coupon?.store.slug, "globus", "Grocery section must pair with Globus coupon, not Start.ru cinema coupon");
+assert.equal(
+  article.includes('related.some((r) => r.href === "/collections/finansy-i-karty")'),
+  false,
+  "Retail articles with a finance collection link in related must not be reclassified as finance articles",
+);
+assert.ok(
+  article.includes('isFinanceArticle && c.promocode.group === "pampadu" && Boolean(c.promocode.productType)'),
+  "Only typed finance products receive finance-article priority boost",
+);
 
 console.log("SEO truthful Offer/Article structured-data tests PASS");
