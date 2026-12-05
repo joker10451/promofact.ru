@@ -58,7 +58,7 @@ async function main() {
           await page.waitForTimeout(550);
           const heading=(await page.locator("h1").first().innerText()).trim().slice(0,180);
           if(item.h1 && !item.h1.test(heading)) fail("Wrong H1: "+heading,findings,route,device);
-          const cards=page.locator('main article').filter({has: page.locator('a[href^="/store/"]')});
+          const cards=page.locator('main article').filter({has: page.locator('a[href^="/store/"], a[rel*="sponsored"]')});
           const cardCount=await cards.count();
           if(item.needsOffer && cardCount===0) fail("No visible coupon cards",findings,route,device);
           if(item.promo) {
@@ -66,7 +66,7 @@ async function main() {
             if(!text.includes(item.promo)) fail("Expected Davines code not found",findings,route,device);
           }
           const details=await page.evaluate(()=>{
-            const offers=[...document.querySelectorAll("main article")].filter(e=>e.querySelector('a[href^="/store/"]'));
+            const offers=[...document.querySelectorAll("main article")].filter(e=>e.querySelector('a[href^="/store/"], a[rel*="sponsored"]'));
             const placeholders=["NOT REQUIRE","NOT REQUIRED","НЕ НУЖЕН"];
             const fakeCodes=offers.flatMap(a=>[...a.querySelectorAll('[title*="копировать промокод"], [aria-label*="Промокод для ручного копирования"]')])
               .filter(el=>placeholders.includes((el.textContent||el.value||"").trim().toUpperCase()))
