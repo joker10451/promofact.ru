@@ -85,7 +85,18 @@ assert.ok(vkusvill && vkusvill.coupons.length === 5, "VkusVill must keep 5 activ
 assert.equal(new Set(vkusvill.coupons.map((c) => c.id)).size, 5, "All 5 VkusVill coupons must have distinct coupon IDs");
 const vkusvillAmounts = new Set(vkusvill.coupons.map((c) => c.promocode.bonusName.match(/(\d+)\s*₽/)?.[1]).filter(Boolean));
 assert.deepEqual(vkusvillAmounts, new Set(["600", "350", "300", "250", "200"]), "VkusVill must not regress to duplicate nominal amounts");
-assert.ok(vkusvill.coupons.every((c) => c.affiliate.ordMarker === "2Ranyo8ey8Q"), "VkusVill must carry unified renewed ERID 2Ranyo8ey8Q");
+const vkusvillMarkers = new Set(vkusvill.coupons.map((c) => c.affiliate.ordMarker).filter(Boolean));
+assert.equal(vkusvillMarkers.size, 1, "VkusVill must carry a single unified renewed website ERID across all 5 offers");
+assert.ok(
+  vkusvill.coupons.every(
+    (c) =>
+      c.affiliate.ordMarker !== "2RanynjH547" &&
+      c.affiliate.link.startsWith("https://vksvl.prfl.me/sites/") &&
+      c.affiliate.link.includes(`erid=${c.affiliate.ordMarker}`) &&
+      c.affiliate.ordText.includes(`erid: ${c.affiliate.ordMarker}`),
+  ),
+  "VkusVill offers must carry valid /sites/ links and consistent ERID marking",
+);
 
 // 8. Offer refiner never misclassifies explicit ruble discounts mentioning "подарков"/"роллов" as gifts
 const { refineOffer } = await import("../src/lib/offerRefiner.ts");
