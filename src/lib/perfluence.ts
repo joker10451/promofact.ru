@@ -692,7 +692,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
  * Hard bans that apply even to verified widget offers: alcohol advertising is
  * prohibited online (WinLab), and Flor2u's promofact.ru placement is under review.
  */
-const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u"]);
+const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
   if (!isWebsiteChannelAllowed(c)) return false;
@@ -959,19 +959,28 @@ interface BaseSourceBucket {
   coupons: Coupon[];
 }
 
+const getCachedSupabaseCoupons = unstable_cache(
+  async () => (await import("@/lib/supabaseCoupons")).fetchSupabaseCoupons(),
+  [
+    "promofact",
+    "supabase-coupons-v10",
+    syncMeta.lastSuccessSync || "initial",
+  ],
+  { revalidate: 3600, tags: ["perfluence-catalog"] },
+);
+
 /**
- * Базовые стабильные источники каталога PromoFact (Perfluence, Supabase manual, Custom).
- * Кэшируются долгосрочно (до смены версии фида syncMeta).
+ * Базовые стабильные источники каталога PromoFact (Perfluence, Supabase manual, E2E).
+ * Supabase кэшируется через Next Data Cache (< 2 MB); Perfluence и внешние CPA-фиды
+ * кэшируются в памяти (SOURCE_MEMORY_TTL_MS) и читаются из локального файла/бандла
+ * без превышения 2 MB-лимита `unstable_cache`.
  */
-async function fetchBaseSourceBuckets(): Promise<BaseSourceBucket[]> {
+async function getBaseSourceBuckets(): Promise<BaseSourceBucket[]> {
   const [perfluenceCoupons, supabaseCoupons] = await Promise.all([
     fetchData(),
-    (await import("@/lib/supabaseCoupons")).fetchSupabaseCoupons(),
+    getCachedSupabaseCoupons(),
   ]);
 
-  // Static snapshots may be cached. Current editorial/partner offers are
-  // intentionally merged OUTSIDE this cache (see getCombinedCoupons).
-  // This avoids persisted cached pages silently dropping freshly added codes.
   const buckets: BaseSourceBucket[] = [
     { source: "supabase", coupons: supabaseCoupons },
     { source: "perfluence", coupons: perfluenceCoupons },
@@ -991,20 +1000,8 @@ async function fetchBaseSourceBuckets(): Promise<BaseSourceBucket[]> {
   return buckets;
 }
 
-const getCachedBaseSourceBuckets = unstable_cache(
-  fetchBaseSourceBuckets,
-  [
-    "promofact",
-    "base-source-buckets-no-custom-v10-vps-live-snapshot",
-    syncMeta.lastSuccessSync || "initial",
-    process.env.E2E_FIXTURES === "true" && process.env.VERCEL !== "1" && process.env.VERCEL_ENV !== "production" ? "e2e" : "prod",
-  ],
-  // Refresh approved partner offers rather than pinning an old snapshot forever.
-  { revalidate: 3600, tags: ["perfluence-catalog"] },
-);
-
 export async function getCombinedCoupons(): Promise<Coupon[]> {
-  const baseBuckets = await getCachedBaseSourceBuckets();
+  const baseBuckets = await getBaseSourceBuckets();
   const { dedupeCoupons } = await import("@/lib/dedupe");
 
   // Custom partner offers must always come from the CURRENT server bundle.

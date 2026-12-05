@@ -67,7 +67,7 @@ jobs:
           GETBLOGGER_FEED_URL: ${{ secrets.GETBLOGGER_FEED_URL }}
         run: |
           if [ -n "$ADVCAKE_FEED_URL" ]; then
-            node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL"
+            node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL" || echo "⚠️ Adv.Cake feed skipped due to network/geo restriction"
           fi
           if [ -n "$GETBLOGGER_FEED_URL" ]; then
             node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"

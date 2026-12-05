@@ -66,6 +66,13 @@ function normalizeHost(u) {
   }
 }
 
+function rootHost(u) {
+  const host = normalizeHost(u);
+  if (!host) return "";
+  const parts = host.split(".");
+  return parts.length >= 2 ? parts.slice(-2).join(".") : host;
+}
+
 function stableNumericHash(str) {
   let h = 0;
   for (let i = 0; i < str.length; i++) {
@@ -84,21 +91,82 @@ function extractItemsFromJson(json) {
   return [];
 }
 
+const VALID_ERID_RE = /^[a-z0-9]{8,40}$/i;
+
+function inferAdvCakeCategory(rawCat, offerDesc = "") {
+  const base = String(rawCat || "").trim();
+  if (base && !/интернет-магазин/i.test(base)) return base;
+  const text = String(offerDesc || "").toLowerCase();
+  if (/косметик|парфюм|уход\s+за|волос|макияж|крем|бьюти/i.test(text)) return "Косметика и парфюмерия";
+  if (/аптек|витамин|лекарств|здоров|ортопед|оптик|линз|медиц/i.test(text)) return "Аптека и здоровье";
+  if (/электроник|бытов\w*\s+техник|смартфон|ноутбук|инструмент|принтер|гаджет/i.test(text)) return "Электроника и техника";
+  if (/книг|издательств|литератур|аудиокниг/i.test(text)) return "Книги";
+  if (/одежд|обув|бель[её]|гардероб|плать|кроссовк|трикотаж/i.test(text)) return "Одежда и обувь";
+  if (/мебел|посуд|кухн|текстил|интерьер|для\s+дом|ремонт|освещен/i.test(text)) return "Всё для дома";
+  if (/детск|игрушк|малыш|подгузник/i.test(text)) return "Детские товары";
+  if (/суши|ролл|пицц|ресторан|доставк\w*\s+ед/i.test(text)) return "Доставка из ресторанов";
+  if (/продукт|супермаркет|бакале|зоотовар|корм/i.test(text)) return "Доставка продуктов";
+  if (/спорт|фитнес|тренировк|велосипед|туризм/i.test(text)) return "Спорт и отдых";
+  if (/автомобил|шин[аы]|диск[и]?|запчаст/i.test(text)) return "Автотовары";
+  return base || "Магазины и сервисы";
+}
+
+function buildAdvCakeLegal(explicitMarking, offerMeta, erid) {
+  const marked = String(explicitMarking || "").trim();
+  if (marked) {
+    if (!erid || /\berid\b/i.test(marked)) return marked;
+    return `${marked.replace(/[.\s,]+$/, "")}, erid: ${erid}`;
+  }
+  const adv = offerMeta?.advertiser;
+  if (adv?.entity_name) {
+    const tin = adv.entity_tin ? `, ИНН ${String(adv.entity_tin).trim()}` : "";
+    return `Реклама. ${String(adv.entity_name).trim()}${tin}${erid ? `, erid: ${erid}` : ""}`;
+  }
+  return erid ? `Реклама. erid: ${erid}` : "";
+}
+
+function isRussianOfferAllowed(offerMeta) {
+  if (!offerMeta) return true;
+  if (offerMeta.active === false || offerMeta.available === false) return false;
+  if (offerMeta.country && String(offerMeta.country).toUpperCase() !== "RU") return false;
+  if (offerMeta.currency && String(offerMeta.currency).toUpperCase() !== "RUB") return false;
+  if (Array.isArray(offerMeta.geos) && offerMeta.geos.length > 0) {
+    const geos = offerMeta.geos.map((g) => String(typeof g === "string" ? g : g?.name || "").toUpperCase());
+    if (!geos.includes("RU")) return false;
+  }
+  return true;
+}
+
 export function parseCpaFeed(rawText, options = {}) {
-  const { source = "auto", nowMs = Date.now() } = options;
+  const { source = "auto", nowMs = Date.now(), offers = [], promotions = [] } = options;
+  const offerMetaById = offers instanceof Map
+    ? offers
+    : new Map((Array.isArray(offers) ? offers : []).map((o) => [String(o.id), o]));
   const trimmed = rawText.trim();
   const rawItems = [];
+  const seenPromotionIds = new Set();
 
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
     const json = JSON.parse(trimmed);
     for (const it of extractItemsFromJson(json)) {
       if (!it || typeof it !== "object") continue;
+      if (it.active === false || (it.status && String(it.status).toLowerCase() !== "active")) continue;
+      const startTs = parseDateMs(it.date_start || it.start_date);
+      if (startTs !== null && startTs > nowMs) continue;
+
       const offerObj = it.offer && typeof it.offer === "object" ? it.offer : {};
       const brandObj = it.brand && typeof it.brand === "object" ? it.brand : {};
       const shopObj = it.shop && typeof it.shop === "object" ? it.shop : {};
 
+      const campaignId = String(
+        it.offer_id || offerObj.id || it.brand_id || brandObj.id || it.program_id || stableNumericHash(it.offer_name || "brand")
+      );
+      const offerMeta = offerMetaById.get(campaignId);
+      if (!isRussianOfferAllowed(offerMeta)) continue;
+
       const campaignName =
         it.offer_name ||
+        offerMeta?.name ||
         offerObj.name ||
         it.brand_name ||
         brandObj.name ||
@@ -107,20 +175,36 @@ export function parseCpaFeed(rawText, options = {}) {
         it.advertiser ||
         it.program_name ||
         "";
-      const campaignId = String(
-        it.offer_id || offerObj.id || it.brand_id || brandObj.id || it.program_id || stableNumericHash(campaignName || "brand")
-      );
-      const site = it.site || it.site_url || offerObj.url || offerObj.site || brandObj.url || "";
-      const logo = it.logo || offerObj.logo || brandObj.logo || it.image || "";
-      const legal = it.legal_info || it.advertiser_legal_info || it.ord_text || offerObj.legal_info || "";
+      const site =
+        offerMeta?.website_url ||
+        it.offer_url ||
+        it.site ||
+        it.site_url ||
+        offerObj.url ||
+        offerObj.site ||
+        brandObj.url ||
+        "";
+      const logo = offerMeta?.thumbnail || it.logo || offerObj.logo || brandObj.logo || it.image || "";
+      const category = inferAdvCakeCategory(offerMeta?.category?.name || it.category || offerObj.category, offerMeta?.description);
+      const about = offerMeta?.description ? String(offerMeta.description).trim() : "";
 
-      const title = it.title || it.name || it.description || "";
-      const desc = it.description || it.conditions || it.terms || title;
-      const rawCode = String(it.promocode || it.code || it.promo_code || "").trim();
+      // In Adv.Cake v2 /promocodes, `it.name` stores the promo code and `it.short_name` stores the headline.
+      const isAdvCakeV2 = Boolean(source === "advcake" && (it.referral_link || it.short_name !== undefined || it.ad_marking !== undefined));
+      const rawCode = String(
+        it.promocode || it.code || it.promo_code || (isAdvCakeV2 ? it.name : "") || ""
+      ).trim();
       const code = rawCode && !/не\s*требуетс|без\s*промокод|none|null/i.test(rawCode) ? rawCode : "";
-      const link = it.gotolink || it.link || it.short_link || it.tracking_url || it.url || "";
+      const title = it.title || it.short_name || it.promotion?.title || it.description || (!isAdvCakeV2 ? it.name : "") || "";
+      const desc = it.description || it.conditions || it.terms || title;
+
+      const link = it.referral_link || it.gotolink || it.link || it.short_link || it.tracking_url || it.url || it.landing?.link || "";
       const dateEnd = it.date_end || it.end_date || it.expires_at || it.valid_to || "";
       const erid = String(it.erid || (link.match(/[?&]erid=([A-Za-z0-9_-]+)/i) || [])[1] || "").trim();
+      const legal = buildAdvCakeLegal(
+        it.ad_marking || it.legal_info || it.advertiser_legal_info || it.ord_text || offerObj.legal_info,
+        offerMeta,
+        erid,
+      );
       const discount = it.discount || it.benefit || "";
       const repeatRaw = it.customer_type || it.client_type || "";
       const repeatOrder =
@@ -130,12 +214,15 @@ export function parseCpaFeed(rawText, options = {}) {
             ? false
             : null;
 
+      if (it.promotion?.id) seenPromotionIds.add(String(it.promotion.id));
       rawItems.push({
         id: String(it.id || it.coupon_id || stableNumericHash(`${campaignId}:${title}:${code}`)),
         campaignId,
         campaignName,
         site,
         logo,
+        category,
+        about,
         legal,
         title,
         desc,
@@ -146,6 +233,58 @@ export function parseCpaFeed(rawText, options = {}) {
         discount,
         repeatOrder,
         regions: it.regions || it.geo || "",
+        requireStrictErid: isAdvCakeV2,
+      });
+    }
+
+    // Optional Adv.Cake /promotions list: code-free offers not already represented in /promocodes
+    for (const p of Array.isArray(promotions) ? promotions : []) {
+      if (!p || typeof p !== "object") continue;
+      if (p.active !== true || String(p.status || "").toLowerCase() !== "active") continue;
+      if (seenPromotionIds.has(String(p.id))) continue;
+      if (p.has_disposable_promocodes || (Array.isArray(p.promocodes) && p.promocodes.length > 0)) continue;
+
+      const startTs = parseDateMs(p.date_start || p.start_date);
+      if (startTs !== null && startTs > nowMs) continue;
+
+      const campaignId = String(p.offer_id || "");
+      const offerMeta = offerMetaById.get(campaignId);
+      if (!isRussianOfferAllowed(offerMeta)) continue;
+
+      const campaignName = p.offer_name || offerMeta?.name || "";
+      const title = p.title || "";
+      const desc = p.description || title;
+      if (!campaignName || !title) continue;
+      if (/(?:по\s+промокоду|введите\s+промокод|примените\s+промокод|с\s+промокодом)/iu.test(`${title} ${desc}`)) continue;
+
+      const validLanding = (Array.isArray(p.landings) ? p.landings : []).find((l) => {
+        const href = String(l?.link || "").trim();
+        const m = href.match(/[?&]erid=([^&]+)/i)?.[1] || "";
+        return /^https:\/\//i.test(href) && VALID_ERID_RE.test(m);
+      });
+      if (!validLanding) continue;
+
+      const link = String(validLanding.link).trim();
+      const erid = (link.match(/[?&]erid=([^&]+)/i) || [])[1] || "";
+      rawItems.push({
+        id: String(p.id || stableNumericHash(`${campaignId}:${title}`)),
+        campaignId,
+        campaignName,
+        site: offerMeta?.website_url || "",
+        logo: offerMeta?.thumbnail || "",
+        category: inferAdvCakeCategory(offerMeta?.category?.name, offerMeta?.description),
+        about: offerMeta?.description ? String(offerMeta.description).trim() : "",
+        legal: buildAdvCakeLegal(p.ad_marking, offerMeta, erid),
+        title,
+        desc,
+        code: "",
+        link,
+        dateEnd: p.date_end || "",
+        erid,
+        discount: "",
+        repeatOrder: null,
+        regions: "",
+        requireStrictErid: true,
       });
     }
   } else {
@@ -175,6 +314,8 @@ export function parseCpaFeed(rawText, options = {}) {
         campaignName,
         site,
         logo,
+        category: "",
+        about: "",
         legal,
         title,
         desc,
@@ -185,6 +326,7 @@ export function parseCpaFeed(rawText, options = {}) {
         discount,
         repeatOrder: null,
         regions,
+        requireStrictErid: false,
       });
     }
   }
@@ -192,6 +334,11 @@ export function parseCpaFeed(rawText, options = {}) {
   const buckets = new Map();
   for (const item of rawItems) {
     if (!item.campaignName || !item.title || !item.link) continue;
+    if (item.requireStrictErid) {
+      if (!/^https:\/\//i.test(item.link) || !VALID_ERID_RE.test(item.erid)) continue;
+      const legalToken = String(item.legal || "").match(/\berid\s*[:=]\s*([a-z0-9]{8,40})\b/i)?.[1];
+      if (legalToken && legalToken !== item.erid) continue;
+    }
     const regStr = Array.isArray(item.regions) ? item.regions.join(",") : String(item.regions || "");
     if (regStr && !/\bRU\b|росси/i.test(regStr)) continue;
     const endTs = parseDateMs(item.dateEnd);
@@ -205,6 +352,8 @@ export function parseCpaFeed(rawText, options = {}) {
         campaignName: item.campaignName.trim(),
         site: item.site,
         logo: item.logo,
+        category: item.category || "Магазины и сервисы",
+        about: item.about || "",
         legal: item.legal,
         promocodes: [],
         links: [],
@@ -215,7 +364,7 @@ export function parseCpaFeed(rawText, options = {}) {
     const dateRu = formatDateRu(item.dateEnd);
 
     if (item.code) {
-      if (!bucket.promocodes.some((p) => p.code === item.code)) {
+      if (!bucket.promocodes.some((p) => p.code.toLowerCase() === item.code.toLowerCase())) {
         bucket.promocodes.push({
           project_id: Number(item.campaignId) || stableNumericHash(item.campaignId),
           code: item.code,
@@ -249,6 +398,7 @@ export function parseCpaFeed(rawText, options = {}) {
           landing_terms: item.desc,
           date_end: dateRu || undefined,
           erid: item.erid || undefined,
+          ord_custom_text: item.legal || undefined,
         });
       }
     }
@@ -262,12 +412,23 @@ async function fetchWithRetry(url) {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
     "Accept-Language": "ru-RU,ru;q=0.9",
   };
-  let res = await fetch(url, { headers });
-  if (res.status === 503) {
-    await new Promise((r) => setTimeout(r, 1500));
-    res = await fetch(url, { headers });
+  let lastError = null;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(25000) });
+      if ([429, 502, 503, 504].includes(res.status) && attempt < 5) {
+        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < 5) {
+        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+      }
+    }
   }
-  return res;
+  throw lastError;
 }
 
 async function fetchAndParseGetbloggerPromoSite(baseUrl) {
@@ -353,6 +514,57 @@ async function fetchAndParseGetbloggerPromoSite(baseUrl) {
   return buckets;
 }
 
+const EXCLUDED_CPA_HOSTS = new Set(["flor2u.ru", "winlab.ru", "winelab.ru", "delimobil.ru", "ulybatl.ru"]);
+const EXCLUDED_CPA_NAMES = new Set(["flor2u", "flor2u.ru", "winlab", "winelab", "delimobil", "ulybatl"]);
+const CANONICAL_HOST_DISPLAY_NAMES = {
+  "tutu.ru": "Туту",
+};
+
+function collectActiveExistingRoots(perfluencePath, suppPath, currentBaseOffset) {
+  const names = new Set();
+  const hosts = new Set();
+  const rootHosts = new Set();
+  const hasOffers = (item) =>
+    (item?.groups || []).some((g) => (g.promocodes?.length || 0) > 0 || (g.links_for_subscribers?.length || 0) > 0);
+
+  if (fs.existsSync(perfluencePath)) {
+    const pf = JSON.parse(fs.readFileSync(perfluencePath, "utf8"));
+    for (const item of pf?.data || []) {
+      const id = item?.project?.id || 0;
+      if (!hasOffers(item)) continue;
+      if (id >= currentBaseOffset && id < currentBaseOffset + 1_000_000) continue;
+      const name = item?.project?.name?.toLowerCase().trim();
+      if (name && id < 7_000_000) names.add(name);
+      const host = normalizeHost(item?.project?.site || "");
+      const root = rootHost(item?.project?.site || "");
+      if (host && id < 7_000_000) hosts.add(host);
+      if (root) rootHosts.add(root);
+    }
+  }
+
+  if (fs.existsSync(suppPath)) {
+    const supp = JSON.parse(fs.readFileSync(suppPath, "utf8"));
+    for (const item of Array.isArray(supp) ? supp : []) {
+      const id = item?.project?.id || item?.project_id || 0;
+      if (!hasOffers(item)) continue;
+      if (id >= currentBaseOffset && id < currentBaseOffset + 1_000_000) continue;
+      const root = rootHost(item?.project?.site || "");
+      if (root) rootHosts.add(root);
+    }
+  }
+
+  const customPath = path.resolve("src/lib/customCoupons.ts");
+  if (fs.existsSync(customPath)) {
+    const customSrc = fs.readFileSync(customPath, "utf8");
+    for (const m of customSrc.matchAll(/site:\s*["'](https?:\/\/[^"']+)["']/g)) {
+      const root = rootHost(m[1]);
+      if (root) rootHosts.add(root);
+    }
+  }
+
+  return { names, hosts, rootHosts };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const srcIdx = args.indexOf("--source");
@@ -379,12 +591,35 @@ async function main() {
   let parsed = [];
   if (!feedFile && feedUrl.includes("promo.getblogger.ru")) {
     parsed = await fetchAndParseGetbloggerPromoSite(feedUrl);
+  } else if (!feedFile && source === "advcake" && /api\.advcake\.ru/i.test(feedUrl)) {
+    const urlObj = new URL(feedUrl);
+    const pass = urlObj.searchParams.get("pass") || "";
+    const offersUrl = `${urlObj.origin}/offers?pass=${encodeURIComponent(pass)}&limit=3000`;
+    const promosUrl = `${urlObj.origin}/promotions?pass=${encodeURIComponent(pass)}&limit=3000`;
+
+    const offersRes = await fetchWithRetry(offersUrl);
+    const offersJson = offersRes.ok ? await offersRes.json() : { data: [] };
+    await new Promise((r) => setTimeout(r, 700));
+
+    const pcRes = await fetchWithRetry(feedUrl);
+    if (!pcRes.ok) throw new Error(`HTTP ${pcRes.status} при загрузке фида (${source})`);
+    const rawText = await pcRes.text();
+    await new Promise((r) => setTimeout(r, 700));
+
+    const prRes = await fetchWithRetry(promosUrl);
+    const prJson = prRes.ok ? await prRes.json() : { data: [] };
+
+    parsed = parseCpaFeed(rawText, {
+      source,
+      offers: offersJson.data || [],
+      promotions: prJson.data || [],
+    });
   } else {
     let rawText = "";
     if (feedFile) {
       rawText = fs.readFileSync(path.resolve(feedFile), "utf8");
     } else {
-      const res = await fetch(feedUrl, { headers: { "User-Agent": "PromoFact-CPAImporter/1.0" } });
+      const res = await fetchWithRetry(feedUrl);
       if (!res.ok) throw new Error(`HTTP ${res.status} при загрузке фида (${source})`);
       rawText = await res.text();
     }
@@ -392,33 +627,45 @@ async function main() {
   }
   const perfluencePath = path.resolve("src/data/perfluence-feed.json");
   const suppPath = path.resolve("src/data/supplemental-projects.json");
-
-  const perfluenceNames = new Set();
-  const perfluenceHosts = new Set();
-  if (fs.existsSync(perfluencePath)) {
-    const pf = JSON.parse(fs.readFileSync(perfluencePath, "utf8"));
-    for (const item of pf?.data || []) {
-      if ((item?.project?.id || 0) >= 7000000) continue; // не считаем собственные импорты дублями Perfluence
-      const name = item?.project?.name?.toLowerCase().trim();
-      if (name) perfluenceNames.add(name);
-      const host = normalizeHost(item?.project?.site || "");
-      if (host) perfluenceHosts.add(host);
-    }
-  }
+  const baseOffset = source === "getblogger" ? 7000000 : 8000000;
+  const { names: perfluenceNames, hosts: perfluenceHosts, rootHosts: existingRootHosts } =
+    collectActiveExistingRoots(perfluencePath, suppPath, baseOffset);
 
   const existingSupp = fs.existsSync(suppPath) ? JSON.parse(fs.readFileSync(suppPath, "utf8")) : [];
-  const suppById = new Map(existingSupp.map((p) => [String(p.project?.id || p.project_id), p]));
-  const baseOffset = source === "getblogger" ? 7000000 : 8000000;
+  const suppById = new Map();
+  for (const p of existingSupp) {
+    const pid = Number(p.project?.id || p.project_id || 0);
+    // Prune stale entries for the source being refreshed once new items are parsed
+    if (source !== "auto" && parsed.length > 0 && pid >= baseOffset && pid < baseOffset + 1_000_000) {
+      continue;
+    }
+    suppById.set(String(pid), p);
+  }
 
   let added = 0;
+  let skippedExisting = 0;
+  let skippedBlocked = 0;
   let codes = 0;
   let links = 0;
 
   for (const camp of parsed) {
     const normName = camp.campaignName.toLowerCase().trim();
     const host = normalizeHost(camp.site || "");
-    if (perfluenceNames.has(normName) || (host && perfluenceHosts.has(host))) continue;
+    const root = rootHost(camp.site || "");
+    if (EXCLUDED_CPA_NAMES.has(normName) || EXCLUDED_CPA_HOSTS.has(host) || EXCLUDED_CPA_HOSTS.has(root)) {
+      skippedBlocked++;
+      continue;
+    }
+    if (
+      perfluenceNames.has(normName) ||
+      (host && perfluenceHosts.has(host)) ||
+      (source === "advcake" && root && existingRootHosts.has(root))
+    ) {
+      skippedExisting++;
+      continue;
+    }
 
+    const displayName = (root && CANONICAL_HOST_DISPLAY_NAMES[root]) || camp.campaignName;
     const syntheticId = baseOffset + (Number(camp.campaignId) || stableNumericHash(camp.campaignName));
     codes += camp.promocodes.length;
     links += camp.links.length;
@@ -462,7 +709,7 @@ async function main() {
             repeat_order: null,
             post_id: l.id,
             ord_marker: l.erid || "",
-            ord_custom_text: camp.legal || "",
+            ord_custom_text: l.ord_custom_text || camp.legal || "",
             discount: null,
             btn_text: null,
             link: l.link,
@@ -478,9 +725,9 @@ async function main() {
       project: {
         id: syntheticId,
         logo: camp.logo || "",
-        name: camp.campaignName,
-        category_name: "Магазины и сервисы",
-        product_info: camp.legal || "",
+        name: displayName,
+        category_name: camp.category || "Магазины и сервисы",
+        product_info: camp.about || camp.legal || "",
         site: camp.site || "",
         regions: ["Россия"],
       },
@@ -488,7 +735,9 @@ async function main() {
     });
   }
 
-  console.log(`[${source}] Кампаний в фиде: ${parsed.length}, новых: ${added}, кодов: ${codes}, акций: ${links}`);
+  console.log(
+    `[${source}] Кампаний в фиде: ${parsed.length}, добавлено/обновлено: ${added}, пропущено дублей: ${skippedExisting}, заблокировано: ${skippedBlocked}, кодов: ${codes}, акций: ${links}`,
+  );
   if (!dryRun && suppById.size > 0) {
     fs.writeFileSync(suppPath, JSON.stringify(Array.from(suppById.values()), null, 2), "utf8");
     console.log(`Сохранено в ${suppPath}`);

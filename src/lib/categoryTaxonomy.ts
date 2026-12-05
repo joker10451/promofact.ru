@@ -217,6 +217,9 @@ export const BRAND_CATEGORY: Record<string, string> = {
   "fix price": "vse-dlya-doma",
   "cozy home": "vse-dlya-doma",
   "cozy-home": "vse-dlya-doma",
+  dewalt: "vse-dlya-doma",
+  "dewalt.store": "vse-dlya-doma",
+  "dewalt-store": "vse-dlya-doma",
   tefal: "elektronika-i-tehnika",
   itab: "elektronika-i-tehnika",
 
