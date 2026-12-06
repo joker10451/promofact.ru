@@ -33,48 +33,6 @@
         {
           "links_for_subscribers": [
             {
-              "id": 18918986,
-              "title": "Оформить подписку Магнит Плюс Премиум",
-              "link": "https://mgntplus.prfl.me/sites/8dx5jd?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4643,
-              "code": "PFP3HIP5",
-              "is_barcode": false,
-              "image": "",
-              "comment": "45 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17171,
-              "is_universal": false,
-              "name": "45 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей",
-              "promo_terms": "<p>При условии, что нет активной подписки</p>",
-              "region_promo": [],
-              "repeat_order": false,
-              "post_id": 17536327,
-              "ord_marker": "2RanyoHdcUU",
-              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536327&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
               "id": 18918987,
               "title": "Оформить первый заказ со скидкой в приложении Магнит ",
               "link": "https://mgnt2.prfl.me/sites/aw2t78?source=js-widget&source_id=8842",
@@ -139,6 +97,48 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18918986,
+              "title": "Оформить подписку Магнит Плюс Премиум",
+              "link": "https://mgntplus.prfl.me/sites/8dx5jd?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4643,
+              "code": "PFP3HIP5",
+              "is_barcode": false,
+              "image": "",
+              "comment": "45 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17171,
+              "is_universal": false,
+              "name": "45 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей",
+              "promo_terms": "<p>При условии, что нет активной подписки</p>",
+              "region_promo": [],
+              "repeat_order": false,
+              "post_id": 17536327,
+              "ord_marker": "2RanyoHdcUU",
+              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536327&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
         }
       ]
     },
@@ -152,7 +152,7 @@
         "img": null,
         "category_id": 293,
         "category_name": "Маркетплейсы",
-        "activeBloggers": 2005,
+        "activeBloggers": 2007,
         "product_info": "<p>Carte Blanche и Gala — уютные и стильные товары для тех, кто любит свой дом. Здесь есть все для комфортного дома: от стильного постельного белья актуальных дизайнов до ковриков для ванной и фартуков.</p>",
         "subscribers_condition": "",
         "site": "https://www.ozon.ru/seller/cozy-home-23845/?brand=135480578%2C101978419%2C101978258%2C100420817&opened=brand&miniapp=seller_23845&__rr=1&abt_att=1",
@@ -163,15 +163,15 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 183
+        "rsp": 295
       },
       "groups": [
         {
           "links_for_subscribers": [
             {
-              "id": 18912785,
-              "title": "Заказать товары брендов Carte Blanche, GALA, Etress, Киндерсон на Ozon",
-              "link": "https://carteblanche.prfl.me/sites/1ih5mw?source=js-widget&source_id=8842",
+              "id": 18930548,
+              "title": "Заказать товары Carte Blanche из подборки на Ozon",
+              "link": "https://carteblanche.prfl.me/sites/dhr22s?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
@@ -179,31 +179,32 @@
           "promocodes": [
             {
               "project_id": 4447,
-              "code": "SZHM93427848",
+              "code": "J594CC824F65",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 10% на товары брендов Carte Blanche, GALA, Киндерсон, Etress на каждый заказ на Оzon\t",
-              "date": "31.12.2026",
-              "group": "16113",
+              "comment": "Скидка 20% на товары брендов Carte Blanche на каждый заказ на Оzon",
+              "date": "06.12.2026 23:59",
+              "group": "16805",
               "is_hit": false,
               "is_hiting": false,
               "hit_custom_text": "",
               "hit_bg_color": null,
               "hit_color": null,
-              "bonus_id": 16113,
+              "bonus_id": 16805,
               "is_universal": true,
-              "name": "Скидка 10% на товары брендов Carte Blanche, GALA, Киндерсон, Etress на каждый заказ на Оzon\t",
+              "name": "Скидка 20% на товары брендов Carte Blanche на каждый заказ на Оzon",
               "promo_terms": "",
               "region_promo": [
                 "RU"
               ],
               "repeat_order": true,
-              "post_id": 17530647,
-              "ord_marker": "2RanykXt7E4",
+              "post_id": 17546729,
+              "ord_marker": "2Ranymow8HS",
               "ord_custom_text": "Реклама. Рекламодатель ООО \"ТК КОУЗИ ХОУМ\", ИНН 7743238687",
-              "discount": 10,
+              "discount": 20,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17530647&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17546729&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "06.12.2026 23:59"
             }
           ],
           "has_widget_subscribers_promo": false,
@@ -222,7 +223,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/2/f/e/2fe5d598-3b56-4e15-85a7-cea1b7aa9c28.webp",
         "category_id": 293,
         "category_name": "Маркетплейсы",
-        "activeBloggers": 3592,
+        "activeBloggers": 3594,
         "product_info": "<p>COZY HOME - уютные и стильные товары для тех, кто любит свой дом. Здесь есть все для комфортного дома: от стильного постельного белья актуальных дизайнов до ваз и свечей.</p>",
         "subscribers_condition": "",
         "site": "https://www.ozon.ru/seller/cozy-home-23845/",
@@ -292,7 +293,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/1/7/2/1726e0f8-8406-4c0f-9d1b-829a4157804b.webp",
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 7304,
+        "activeBloggers": 7305,
         "product_info": "<p>Elementaree – онлайн-сервис по доставке продуктовых наборов для приготовления ресторанных блюд по Москве, Санкт-Петербургу, Казани, Нижнему Новгороду, Туле, Ярославлю, Владимиру, Рязани, Калуге, Твери и Воронежу.  В наборе уже почищенные и порезанные ингредиенты, а также необходимые соусы и приправы. Следуйте пошаговому рецепту и получайте ужин как в ресторане всего за 15 минут!</p>",
         "subscribers_condition": "",
         "site": "https://elementaree.ru",
@@ -348,7 +349,7 @@
               "hit_color": null,
               "bonus_id": 10029,
               "is_universal": false,
-              "name": "Скидка 40% на первый заказ от 3000 ₽ или 12% на все повторные заказы от 3000 ₽",
+              "name": "Скидка 40% на первый заказ от 3000 ₽ или 12% на все по��торные заказы от 3000 ₽",
               "promo_terms": "<p>Не суммируется с другими акциями </p>",
               "region_promo": [
                 "RU"
@@ -378,7 +379,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/9/d/d/9dde2cc5-f11f-484e-ac27-62c48223be0c.webp",
         "category_id": 303,
         "category_name": "Доставка из ресторанов",
-        "activeBloggers": 4771,
+        "activeBloggers": 4773,
         "product_info": "<p>FARFOR — сеть ресторанов доставки готовой еды. Здесь можно заказать всё и сразу в одном месте: от роллов и пиццы до поке и супов.</p>",
         "subscribers_condition": "",
         "site": "https://msk.farfor.ru/",
@@ -395,7 +396,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 448
+        "rsp": 449
       },
       "groups": [
         {
@@ -510,7 +511,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/6/f/0/6f0662f8-1bfb-415a-91e0-2fc5a5e8b346.webp",
         "category_id": 252,
         "category_name": "Подписка на скидки",
-        "activeBloggers": 2952,
+        "activeBloggers": 2953,
         "product_info": "<p>СберПрайм — подписка, которая окупается с первого дня!</p><p>Что вы получаете с подпиской СберПрайм:<br />• До 7% бонусами СберСпасибо за каждый заказ в сервисе доставки Купер.<br />• Выгодные заказы в Самокате — повышенный кэшбэк бонусами и специальные скидки на продукты прямо у вас на экране.<br />• Миллионы треков и подкастов в Звуке без рекламы и в высоком качестве.<br />• Тысячи фильмов и сериалов в Okko для уютных вечеров с семьей.<br />• Бесплатное обслуживание лучших банковских карт Сбера.<br />Предложение актуально для новых пользователей и тех, у кого нет активной подписки более 150 дней. Новые партнеры и закрытые предложения появляются каждую неделю! Ищите все подробности и управляйте подпиской прямо в приложении банка в разделе «Для жизни».</p>",
         "subscribers_condition": "<ol><li>СберПрайм — это подписка на сервисы экосистемы Сбера. С ее помощью можно получить доступ к лучшим предложениям от партнеров подписки.</li></ol><p>Ничего лишнего, только самое нужное для каждого дня.</p><ol><li>  кешбэк бонусами до 9% в Самокате;</li><li>  кешбэк бонусами до 7% в Купере;</li><li>  бесплатный доступ к онлайн-кинотеатру Okko и стриминговому сервису Звук;</li><li>  бесплатное обслуживание карт Сбера и отсутствие комиссии на платежи и переводы до 300 000 рублей в месяц;</li><li>  возможность подключить к одной подписке до 3х пользователей.</li></ol>",
         "site": "https://www.sberbank.com/sberprime",
@@ -521,7 +522,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 19
+        "rsp": 16
       },
       "groups": [
         {
@@ -568,7 +569,7 @@
         "img": null,
         "category_id": 269,
         "category_name": "Косметика и парфюмерия",
-        "activeBloggers": 2024,
+        "activeBloggers": 2025,
         "product_info": "",
         "subscribers_condition": "",
         "site": "https://geltek.ru/ai-skin/",
@@ -579,7 +580,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 358
+        "rsp": 338
       },
       "groups": [
         {
@@ -758,7 +759,7 @@
           "Анапа"
         ],
         "pf": 1,
-        "rsp": 443
+        "rsp": 446
       },
       "groups": [
         {
@@ -845,13 +846,13 @@
         "advantages": [
           "Продукция не тестируется на животных",
           "Продукция Librederm не тестируется на животных",
-          "Вся продукция производится в соответствии с мировыми стандартами качества  и с использованием высококачественного проверенного сырья от признанных во всем мире заводов-производителей",
+          "Вся продукция производится в соответствии с мировыми стандартами качества  и с ��спользованием высококачественного проверенного сырья от признанных во всем мире заводов-производителей",
           "Все формулы продуктов, выбранные советом экспертов, подвергаются многоэтапному тестированию"
         ],
         "subscriber_guide": "",
         "regions": [],
         "pf": 1,
-        "rsp": 147
+        "rsp": 137
       },
       "groups": [
         {
@@ -910,7 +911,7 @@
         "img": null,
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 2779,
+        "activeBloggers": 2778,
         "product_info": "<p>Подписка Магнит Плюс Премиум — обновленная программа лояльности от Магнит, с повышенным кешбэком на любимые категории, до 50% кешбэка на чай, кофе и готовую еду и другими преимуществами.</p>",
         "subscribers_condition": "",
         "site": "https://my.magnit.ru/subscription",
@@ -927,7 +928,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 52
+        "rsp": 51
       },
       "groups": [
         {
@@ -986,7 +987,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/7/b/7/7b7024b1-1aa8-4375-888e-b64c33674aa5.webp",
         "category_id": 298,
         "category_name": "Всё для дома",
-        "activeBloggers": 3267,
+        "activeBloggers": 3269,
         "product_info": "<p>Netprint — онлайн-сервис профессиональной фотопечати с доставкой по всей России. Предлагает широкий выбор дизайнов и шаблонов для создания фотокниг, фотографий, сувениров и других товаров на основе персональных фотографий.</p>",
         "subscribers_condition": "",
         "site": "https://netprint.ru/",
@@ -1061,7 +1062,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/9/9/0/9905aa57-5cf2-4566-8356-faa185fee86b.png",
         "category_id": 310,
         "category_name": "Онлайн кинотеатры",
-        "activeBloggers": 8967,
+        "activeBloggers": 8968,
         "product_info": "<p>Онлайн-кинотеатр START — это оригинальные сериалы, более 200 телеканалов, кино и мультфильмы. Активируйте подписку и наслаждайтесь лучшими премьерами сезона: «Папины дочки. Новые», «Инспектор Гаврилов 3», «Вампиры средней полосы 3» и многими другими. </p>",
         "subscribers_condition": "",
         "site": "https://start.ru",
@@ -1078,7 +1079,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 58
+        "rsp": 52
       },
       "groups": [
         {
@@ -1155,7 +1156,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 400
+        "rsp": 401
       },
       "groups": [
         {
@@ -1241,7 +1242,7 @@
               "bonus_id": 17334,
               "is_universal": false,
               "name": "Скидка 8% (не более 4 000 ₽) на каждый повторный заказ на сайте и в приложении по промокоду",
-              "promo_terms": "<p>Ограничение по промокоду - 3 повторных заказа на одного пользователя, после смены промокодов пользователь может снова пользоваться скидкой</p>",
+              "promo_terms": "<p>Ограничение по про��окоду - 3 повторных заказа на одного пользователя, после смены промокодов пользователь может снова пользоваться скидкой</p>",
               "region_promo": [
                 "RU"
               ],
@@ -1338,106 +1339,75 @@
     },
     {
       "project": {
-        "id": 2548,
-        "logo": "https://s3sc.perfluence.net/logos/c/2/a/c2a51260-7355-4f04-8ee5-87ee38871cc8.jpeg",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/7/1/9/7194bb1d-61ef-495e-bbac-239e5f8c887b.png",
-        "name": "М.Косметик - Новое приложение",
+        "id": 2004,
+        "logo": "https://s3sc.perfluence.net/logos/b/2/8/b2800671-d27c-4e0f-84be-8aa526fda055.jpeg",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/b/4/b/b4b200c4-9f65-4bd4-9333-26d64d516475.webp",
+        "name": "Яндекс Аптеки",
         "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/d/d/f/ddfd5b02-189a-4218-b975-4181fddb8b07.png",
-        "category_id": 269,
-        "category_name": "Косметика и парфюмерия",
-        "activeBloggers": 8396,
-        "product_info": "<p>М.Косметик — одна из ведущих розничных сетей по продаже косметики, бытовой химии и товаров для дома в России. В ассортименте представлены популярные бюджетные бренды и эксклюзивные марки уходовой и декоративной косметики, также есть товары для детей, мужчин, животных, товары для дома, товары для здоровья и автотовары. В каталоге более 13 тысяч наименований товаров, среди которых популярные бренды декоративной косметики:  L'Oreal, Maybelline, LAF (собственная торговая марка Магнит Косметик), Beauty Bomb и многие другие.</p>",
+        "img": null,
+        "category_id": 302,
+        "category_name": "Аптеки",
+        "activeBloggers": 4039,
+        "product_info": "<p>Яндекс Аптеки — это приложение, которое помогает искать и заказывать лекарства, а также другие товары для здоровья: витамины, БАДы, медицинскую косметику.   </p>",
         "subscribers_condition": "",
-        "site": "https://promokod.magnit.ru/",
-        "info": "<p>Сеть супермаркетов \"Магнит\" является одной из крупнейших розничных сетей в России.</p>",
+        "site": "https://eda.yandex.ru/",
+        "info": "",
         "advantages": [
-          "Возможность заказать в одном приложении все, что нужно для семьи и дома по выгодным ценам: декоративная и уходовая косметика, бытовая химия, товары для дома и детей, автотовары и товары для животных;",
-          "В каталоге более 13 тысяч наименований товаров, среди которых популярные бренды декоративной косметики: L'oreal, Maybelline, LAF (собственная торговая марка М.Косметик), Beauty Bomb и многие другие;",
-          "Списание средств за заказ происходит только после получения заказа, до этого момента сумма заблокирована на счету. Итоговая сумма к оплате формируется только после проверки заказа при получении;",
-          "Выгодная программа лояльности с начислением до 30% кешбэка при покупках в 3 выбранных категориях, бонусы можно списать на следующие покупки, 1 бонус - 1  ₽."
+          "круглосуточная доставка из аптек в течение часа;",
+          "в сервисе собраны самые популярные сетевые аптеки;",
+          "возможность выбрать другого получателя и позаботиться о родственниках/друзьях;",
+          "в каждой аптеке есть раздел со скидками и акциями, условия бесплатной доставки, а также приблизительное время доставки;",
+          "цены как в аптеке, а через поиск можно посмотреть стоимость нужного лекарства во всех доступных аптеках и выбрать наиболее подходящую. "
         ],
-        "subscriber_guide": "<p>Сеть супермаркетов \"Магнит\" является одной из крупнейших розничных сетей в России.</p>",
+        "subscriber_guide": "",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 64
+        "rsp": 56
       },
       "groups": [
         {
           "links_for_subscribers": [
             {
-              "id": 18928720,
-              "title": "Оформить заказ со скидкой в приложении Магнит",
-              "link": "https://mgntksm1.prfl.me/smart_zakupka/x0w8lh?source=js-widget&source_id=8842",
+              "id": 18894432,
+              "title": "Оформить первый заказ со скидкой в приложении Яндекс Аптек",
+              "link": "https://yaapteki.prfl.me/smart_zakupka/emzzc9?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
           "landing": [],
           "promocodes": [
             {
-              "project_id": 2548,
-              "code": "Декабрь",
+              "project_id": 2004,
+              "code": "NOV2HWT",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 41% от 1500 ₽ по промокоду на каждый заказ из подборки \"Магнит\" в разделе М.Косметик",
-              "date": "08.12.2026",
-              "group": "13683",
-              "is_hit": true,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 13683,
-              "is_universal": true,
-              "name": "Скидка 41% от 1500 ₽ по промокоду на каждый заказ из подборки \"Магнит\" в разделе М.Косметик",
-              "promo_terms": "<ul><li>Скидка 41% от 1500 ₽ действует на каждый заказ из подборки \"Магнит Доставка\".</li><li><span class=\"redactor-invisible-space\">Предложение не распространяется на товары с отметкой «Финальная цена».</span></li><li><span class=\"redactor-invisible-space\">Максимальный размер скидки - 2000 ₽.</span></li></ul>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17545041,
-              "ord_marker": "2Ranyo8umJk",
-              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
-              "discount": 41,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17545041&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 2548,
-              "code": "PK4GMWJUK",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 51% на первый заказ от 1500 ₽ в приложении \"Магнит Доставка\"",
-              "date": "31.12.2026 23:59",
+              "comment": "Скидка 350 ₽ от 1000 ₽ на первый заказ в приложении",
+              "date": "31.12.2026",
               "group": "",
               "is_hit": false,
               "is_hiting": false,
               "hit_custom_text": "",
               "hit_bg_color": null,
               "hit_color": null,
-              "bonus_id": 14884,
+              "bonus_id": 17605,
               "is_universal": false,
-              "name": "Скидка 51% на первый заказ от 1500 ₽ в приложении \"Магнит Доставка\"",
-              "promo_terms": "<ul><li>Предложение не распространяется на товары из раздела «Аптека», на товары с отметкой «Финальная цена». </li><li>Максимальный размер скидки - 1500 ₽.</li></ul>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17545041,
-              "ord_marker": "2Ranyo8umJk",
-              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
-              "discount": 51,
+              "name": "Скидка 350 ₽ от 1000 ₽ на первый заказ в приложении",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": null,
+              "post_id": 17513460,
+              "ord_marker": "2RanymuPXPa",
+              "ord_custom_text": "Реклама. ООО \"ЯНДЕКС.ЕДА\", ИНН 9705114405",
+              "discount": null,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17545041&widget_id=8842&user_id=861964&source=js-widget",
-              "expires": "31.12.2026 23:59"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17513460&widget_id=8842&user_id=861964&source=js-widget"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2Ranyo8umJk"
+          "widget_subscriber_codes": []
         }
       ]
     },
@@ -1468,7 +1438,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 410
+        "rsp": 405
       },
       "groups": [
         {
@@ -1551,75 +1521,106 @@
     },
     {
       "project": {
-        "id": 2004,
-        "logo": "https://s3sc.perfluence.net/logos/b/2/8/b2800671-d27c-4e0f-84be-8aa526fda055.jpeg",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/b/4/b/b4b200c4-9f65-4bd4-9333-26d64d516475.webp",
-        "name": "Яндекс Аптеки",
+        "id": 2548,
+        "logo": "https://s3sc.perfluence.net/logos/c/2/a/c2a51260-7355-4f04-8ee5-87ee38871cc8.jpeg",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/7/1/9/7194bb1d-61ef-495e-bbac-239e5f8c887b.png",
+        "name": "М.Косметик - Новое приложение",
         "type": "cpa",
-        "img": null,
-        "category_id": 302,
-        "category_name": "Аптеки",
-        "activeBloggers": 4035,
-        "product_info": "<p>Яндекс Аптеки — это приложение, которое помогает искать и заказывать лекарства, а также другие товары для здоровья: витамины, БАДы, медицинскую косметику.   </p>",
+        "img": "https://s3sc.perfluence.net/img_widget/d/d/f/ddfd5b02-189a-4218-b975-4181fddb8b07.png",
+        "category_id": 269,
+        "category_name": "Косметика и парфюмерия",
+        "activeBloggers": 8401,
+        "product_info": "<p>М.Косметик — одна из ведущих розничных сетей по продаже косметики, бытовой химии и товаров для дома в России. В ассортименте представлены популярные бюджетные бренды и эксклюзивные марки уходовой и декоративной косметики, также есть товары для детей, мужчин, животных, товары для дома, товары для здоровья и автотовары. В каталоге более 13 тысяч наименований товаров, среди которых популярные бренды декоративной косметики:  L'Oreal, Maybelline, LAF (собственная торговая марка Магнит Косметик), Beauty Bomb и многие другие.</p>",
         "subscribers_condition": "",
-        "site": "https://eda.yandex.ru/",
-        "info": "",
+        "site": "https://promokod.magnit.ru/",
+        "info": "<p>Сеть супермаркетов \"Магнит\" является одной из крупнейших розничных сетей в России.</p>",
         "advantages": [
-          "круглосуточная доставка из аптек в течение часа;",
-          "в сервисе собраны самые популярные сетевые аптеки;",
-          "возможность выбрать другого получателя и позаботиться о родственниках/друзьях;",
-          "в каждой аптеке есть раздел со скидками и акциями, условия бесплатной доставки, а также приблизительное время доставки;",
-          "цены как в аптеке, а через поиск можно посмотреть стоимость нужного лекарства во всех доступных аптеках и выбрать наиболее подходящую. "
+          "Возможность заказать в одном приложении все, что нужно для семьи и дома по выгодным ценам: декоративная и уходовая косметика, бытовая химия, товары для дома и детей, автотовары и товары для животных;",
+          "В каталоге более 13 тысяч наименований товаров, среди которых популярные бренды декоративной косметики: L'oreal, Maybelline, LAF (собственная торговая марка М.Косметик), Beauty Bomb и многие другие;",
+          "Списание средств за заказ происходит только после получения заказа, до этого момента сумма заблокирована на счету. Итоговая сумма к оплате формируется только после проверки заказа при получении;",
+          "Выгодная программа лояльности с начислением до 30% кешбэка при покупках в 3 выбранных категориях, бонусы можно списать на следующие покупки, 1 бонус - 1  ₽."
         ],
-        "subscriber_guide": "",
+        "subscriber_guide": "<p>Сеть супермаркетов \"Магнит\" является одной из крупнейших розничных сетей в России.</p>",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 79
+        "rsp": 57
       },
       "groups": [
         {
           "links_for_subscribers": [
             {
-              "id": 18894432,
-              "title": "Оформить первый заказ со скидкой в приложении Яндекс Аптек",
-              "link": "https://yaapteki.prfl.me/smart_zakupka/emzzc9?source=js-widget&source_id=8842",
+              "id": 18928720,
+              "title": "Оформить заказ со скидкой в приложении Магнит",
+              "link": "https://mgntksm1.prfl.me/smart_zakupka/x0w8lh?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
           "landing": [],
           "promocodes": [
             {
-              "project_id": 2004,
-              "code": "NOV2HWT",
+              "project_id": 2548,
+              "code": "Декабрь",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 350 ₽ от 1000 ₽ на первый заказ в приложении",
-              "date": "31.12.2026",
+              "comment": "Скидка 41% от 1500 ₽ по промокоду на каждый заказ из подборки \"Магнит\" в разделе М.Косметик",
+              "date": "08.12.2026",
+              "group": "13683",
+              "is_hit": true,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 13683,
+              "is_universal": true,
+              "name": "Скидка 41% от 1500 ₽ по промокоду на каждый заказ из подборки \"Магнит\" в разделе М.Косметик",
+              "promo_terms": "<ul><li>Скидка 41% от 1500 ₽ действует на каждый заказ из подборки \"Магнит Доставка\".</li><li><span class=\"redactor-invisible-space\">Предложение не распространяется на товары с отметкой «Финальная цена».</span></li><li><span class=\"redactor-invisible-space\">Максимальный размер скидки - 2000 ₽.</span></li></ul>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17545041,
+              "ord_marker": "2Ranyo8umJk",
+              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
+              "discount": 41,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17545041&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 2548,
+              "code": "PK4GMWJUK",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 51% на первый заказ от 1500 ₽ в приложении \"Магнит Доставка\"",
+              "date": "31.12.2026 23:59",
               "group": "",
               "is_hit": false,
               "is_hiting": false,
               "hit_custom_text": "",
               "hit_bg_color": null,
               "hit_color": null,
-              "bonus_id": 17605,
+              "bonus_id": 14884,
               "is_universal": false,
-              "name": "Скидка 350 ₽ от 1000 ₽ на первый заказ в приложении",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": null,
-              "post_id": 17513460,
-              "ord_marker": "2RanymuPXPa",
-              "ord_custom_text": "Реклама. ООО \"ЯНДЕКС.ЕДА\", ИНН 9705114405",
-              "discount": null,
+              "name": "Скидка 51% на первый заказ от 1500 ₽ в приложении \"Магнит Доставка\"",
+              "promo_terms": "<ul><li>Предложение не распространяется на товары из раздела «Аптека», на товары с отметкой «Финальная цена». </li><li>Максимальный размер скидки - 1500 ₽.</li></ul>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17545041,
+              "ord_marker": "2Ranyo8umJk",
+              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
+              "discount": 51,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17513460&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17545041&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "31.12.2026 23:59"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2Ranyo8umJk"
         }
       ]
     },
@@ -1633,7 +1634,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/e/d/1/ed1a0202-50e3-4134-9a59-8d3f90082c65.webp",
         "category_id": 250,
         "category_name": "Путешествия и туризм",
-        "activeBloggers": 14086,
+        "activeBloggers": 14087,
         "product_info": "<p>Яндекс Путешествия — один из самых удобных сервисов для онлайн-бронирования жилья, по мнению пользователей.Здесь можно забронировать номер и оплатить его без комиссии и переплаты, а еще купить авиа и ж/д билеты на разные направления.</p>",
         "subscribers_condition": "",
         "site": "https://travel.yandex.ru",
@@ -1648,7 +1649,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 121
+        "rsp": 108
       },
       "groups": [
         {
@@ -1779,7 +1780,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/4/d/a/4da72875-3db7-405b-a75f-624cc95ab304.webp",
         "category_id": 250,
         "category_name": "Путешествия и туризм",
-        "activeBloggers": 3587,
+        "activeBloggers": 3588,
         "product_info": "<p>Авито Путешествия — сервис онлайн-бронирования с более 300 тысячами доступных объектов частного жилья по всей России, который помогает быстро и безопасно снимать посуточно квартиры, дома и апартаменты.</p>",
         "subscribers_condition": "",
         "site": "https://www.avito.ru/moskva/travel",
@@ -1795,7 +1796,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 415
+        "rsp": 417
       },
       "groups": [
         {
@@ -1874,7 +1875,7 @@
         "img": null,
         "category_id": 303,
         "category_name": "Доставка из ресторанов",
-        "activeBloggers": 8632,
+        "activeBloggers": 8633,
         "product_info": "<p>Тануки – сеть ресторанов японской кухни. Не просто ресторан, а самобытная культура Японии на территории России, которой можно насладиться у себя дома. Это одна из самых быстрорастущих ресторанных сетей, которая насчитывает 74 заведения.</p>",
         "subscribers_condition": "",
         "site": "https://tanukifamily.ru",
@@ -1898,7 +1899,7 @@
           "Екатеринбург"
         ],
         "pf": 1,
-        "rsp": 190
+        "rsp": 198
       },
       "groups": [
         {
@@ -2041,7 +2042,7 @@
         "info": "",
         "advantages": [
           "Низкие цены на большинство направлений. Островок работает напрямую с тысячами отелей и может контролировать цены на номера.",
-          "Надёжно и безопасно. Все объекты проходят строгую проверку, чтобы вы могли отдыхать спокойно — только проверенные партнёры и высокие стандарты качества.",
+          "Надёжно и безопасно. Все объект�� проходят строгую проверку, чтобы вы могли отдыхать спокойно — только проверенные партнёры и высокие стандарты качества.",
           "Программа лояльности GURU: чем больше поездок, тем больше скидка, максимум 40%.",
           "Удобное приложение, в котором можно получить офлайн-доступ к совершенным бронированиям, а также бесплатно совершить интернет-звонки в службу поддержки из любой точки мира. Цены в приложении ниже, чем на сайте.",
           "Быстрая оплата бронирований онлайн через приложение или на сайте. А ещё зарубежные отели можно оплатить российской картой."
@@ -2051,7 +2052,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 87
+        "rsp": 101
       },
       "groups": [
         {
@@ -2071,7 +2072,7 @@
               "is_barcode": false,
               "image": "",
               "comment": "Скидка 7% на первое или одно повторное бронирование по всему миру на сайте и в приложении",
-              "date": "31.12.2026 00:59",
+              "date": "31.12.2026",
               "group": "",
               "is_hit": false,
               "is_hiting": false,
@@ -2089,14 +2090,12 @@
               "ord_custom_text": "Реклама. ООО \"Бронирование Гостиниц\", ИНН 7703389880.",
               "discount": 7,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17540547&widget_id=8842&user_id=861964&source=js-widget",
-              "expires": "31.12.2026 00:59"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17540547&widget_id=8842&user_id=861964&source=js-widget"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2Ranyo8umJk"
+          "widget_subscriber_codes": []
         }
       ]
     },
@@ -2110,7 +2109,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/7/f/7/7f72cd6f-d10a-48c5-8311-c5e799cc50b7.webp",
         "category_id": 252,
         "category_name": "Подписка на скидки",
-        "activeBloggers": 4997,
+        "activeBloggers": 4999,
         "product_info": "<p>Яндекс Плюс — единая мультиподписка на сервисы Яндекса, включая Кинопоиск, Яндекс Музыку и Яндекс Книги. Мультиподписка позволяет копить и тратить баллы Плюса. Баллами можно оплатить как часть, так и полную стоимость товаров, услуг и билетов в сервисах Яндекса: Яндекс Go (такси и самокаты), Драйв, Яндекс Афиша, Кинопоиск, Яндекс Маркет, Заправки, Еда, Лавка, Путешествия.</p>",
         "subscribers_condition": "<p>Условия мультиподписки Яндекс Плюс: clck.ru/FMQND. Условия использования промокода: уа.cc/pk. Предложение до 30.11.2025 г. Есть ограничения, подробнее <a href=\"https://clck.ru/3PrSsa\">здесь</a>. </p>",
         "site": "https://plus.yandex.ru",
@@ -2127,7 +2126,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 401
+        "rsp": 403
       },
       "groups": [
         {
@@ -2256,7 +2255,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/7/4/a/74a9243a-7ef5-412d-9f7d-d413d9e0f8c1.webp",
         "category_id": 309,
         "category_name": "Музыка",
-        "activeBloggers": 4530,
+        "activeBloggers": 4535,
         "product_info": "<p>Яндекс Музыка — сервис для поиска и прослушивания музыки и подкастов с рекомендациями для каждого пользователя. Можно слушать готовые подборки, или Моя Волна подберет музыку по вашим предпочтениям и фильтрам. Есть доступ к детским песням, сказкам и подкастам. </p><p>Яндекс Книги — сервис для чтения электронных книг и прослушивания аудиокниг с рекомендациями для каждого пользователя. В его каталоге более 250 тысяч электронных и аудиокниг: от классики и научпопа до фантастики и комиксов.<br /></p>",
         "subscribers_condition": "<p>Условия подписки Яндекс Плюс: clck.ru/FMQND. Условия использования промокода: ya.cc/pk. Предложение до 30.11.2025 г. Есть ограничения, подробнее <a href=\"https://clck.ru/3PrSsa\">https://clck.ru/3PrSsa</a></p>",
         "site": "https://music.yandex.ru/",
@@ -2274,7 +2273,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 412
+        "rsp": 420
       },
       "groups": [
         {
@@ -2401,7 +2400,7 @@
         "img": null,
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 8949,
+        "activeBloggers": 8952,
         "product_info": "<p>Яндекс Лавка – это быстрая доставка продуктов, готовой еды и товаров для дома. Ждать курьера с покупками недолго — от 15 минут. Многие Яндекс Лавки работают 24/7, даже ночью.</p>",
         "subscribers_condition": "",
         "site": "https://lavka.yandex/",
@@ -2409,7 +2408,7 @@
         "advantages": [
           "Доставка занимает от 15 минут, время доставки можно увидеть при формировании заказа.",
           "Режим реального времени: система точно знает, сколько товаров есть на полке. А ещё курьера с вашим заказом видно на карте в приложении.  ",
-          " У Лавки есть собственная торговая марка — «Из Лавки». Это лучшие продукты, выбранные из привычного ассортимента. Сыры, молоко, сметана, масло, мороженое, вода, яйца и стейки. А ещё «Из Лавки» — это и уникальные товары, которые вы нигде не найдёте. Например, пирожное медовейник. ��а многие позиции есть ежедневные акции и скидки.  Также доступен селективный бренд «Лавка 100» — с особенными, отобранными товарами от локальных производителей. Например, печень улитки или сыр с мытой корочкой.",
+          " У Лавки есть собственная торговая марка — «Из Лавки». Это лучшие продукты, выбранные из привычного ассортимента. Сыры, молоко, сметана, масло, мороженое, вода, яйца и стейки. А ещё «Из Лавки» — это и уникальные товары, которые вы нигде не найдёте. Например, пирожное медовейник. На многие позиции есть ежедневные акции и скидки.  Также доступен селективный бренд «Лавка 100» — с особенными, отобранными товарами от локальных производителей. Например, печень улитки или сыр с мытой корочкой.",
           "Можно заказать готовые блюда: завтраки, сэндвичи, супы и салаты, хлеб и выпечку, а также горячий кофе с доставкой, причем кофе доставят быстро — напиток не успеет остыть.",
           "Появилась функция дозаказа: если что-то забыл заказать сразу, есть возможность добавить в заказ, пока его не начали собирать.",
           "Можно заказать товары из аптек: курьер сначала заберет товары из даркстора Лавки, а затем заедет за лекарствами в аптеку и привезет все вместе. "
@@ -2434,7 +2433,7 @@
           "Челябинск"
         ],
         "pf": 1,
-        "rsp": 429
+        "rsp": 425
       },
       "groups": [
         {
@@ -2547,7 +2546,7 @@
         "img": null,
         "category_id": 303,
         "category_name": "Доставка из ресторанов",
-        "activeBloggers": 10447,
+        "activeBloggers": 10455,
         "product_info": "<p>Яндекс Еда Рестораны — сервис от Яндекса по доставке готовой еды из любимых кафе и ресторанов, где можно отбирать заведения по времени доставки, кухне, рейтингу и др. критериям, а также копить и тратить баллы Яндекс Плюса.</p>",
         "subscribers_condition": "",
         "site": "https://eda.yandex.ru/",
@@ -2565,7 +2564,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 362
+        "rsp": 384
       },
       "groups": [
         {
@@ -2682,7 +2681,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/0/e/1/0e1f0128-f495-4e80-b45d-bfe5a20fb6b9.webp",
         "category_id": 310,
         "category_name": "Онлайн кинотеатры",
-        "activeBloggers": 5277,
+        "activeBloggers": 5279,
         "product_info": "<p>Кинопоиск — онлайн-кинотеатр с доступом к тысячам фильмов, сериалов, мультфильмов и шоу. В сервисе представлены оригинальные проекты: \"Красная поляна\", \"Беспринципные в Питере\", \"Триггер\", \"Проект Анна Николаевна\", \"Мажор\".</p>",
         "subscribers_condition": "",
         "site": "https://www.kinopoisk.ru/",
@@ -2700,7 +2699,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 128
+        "rsp": 146
       },
       "groups": [
         {
@@ -2744,7 +2743,8 @@
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2Ranyo8umJk"
         }
       ]
     },
@@ -2758,7 +2758,7 @@
         "img": null,
         "category_id": 315,
         "category_name": "Цветы",
-        "activeBloggers": 3046,
+        "activeBloggers": 3047,
         "product_info": "",
         "subscribers_condition": "",
         "site": "https://flowwow.com/",
@@ -2820,85 +2820,6 @@
     },
     {
       "project": {
-        "id": 4264,
-        "logo": "https://s3sc.perfluence.net/logos/a/5/3/a535fe09-e18d-43e2-889f-2f40d41f073a.png",
-        "logo_widget": "",
-        "name": "Пятёрочка",
-        "type": "cpa",
-        "img": null,
-        "category_id": 304,
-        "category_name": "Доставка продуктов",
-        "activeBloggers": 5576,
-        "product_info": "<p>Пятёрочка - мобильное приложение, в котором можно заказать доставку продуктов и готовой еды от 30 минут более чем в 700 городах, воспользоваться общей бонусной картой системы лояльности «Х5 Клуба», быстро и удобно отслеживать акции и скидки.</p>",
-        "subscribers_condition": "",
-        "site": "https://5ka.ru/",
-        "info": "",
-        "advantages": [
-          "Быстрая экспресс-доставка от 30 минут;",
-          "Кешбэк до 20% за покупки в любимых категориях;",
-          "Предложения и акции на основе покупок;",
-          "Собственное производство и пекарня: всегда свежая выпечка и хлеб;",
-          "Можно добавить товары в заказ после оформления, если что-то забыли;",
-          "Собственная линейка ЗОЖ - Вкус & Польза."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 179
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18929904,
-              "title": "Оформить первый заказ со скидкой в приложении Пятёрочка",
-              "link": "https://pyaterochka.prfl.me/smart_zakupka/an8dri?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4264,
-              "code": "6wrhnueusp6",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 55% на первый заказ от 700 ₽ в приложении Пятёрочка Доставка",
-              "date": "13.12.2026 23:59",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16251,
-              "is_universal": false,
-              "name": "Скидка 55% на первый заказ от 700 ₽ в приложении Пятёрочка Доставка",
-              "promo_terms": "<ul><li>Максимальная сумма скидки 600 ₽</li><li>Суммируется с другими акциями</li><li>Промокоды работают и у тех, кто не совершал заказы более года</li></ul>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17546106,
-              "ord_marker": "2RanyoNKM96",
-              "ord_custom_text": "Реклама. ООО «Агроторг». ИНН 7825706086",
-              "discount": 55,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17546106&widget_id=8842&user_id=861964&source=js-widget",
-              "expires": "13.12.2026 23:59"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanyoNKM96"
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 3750,
         "logo": "https://s3sc.perfluence.net/logos/3/9/7/3975538b-66b4-45ff-ab19-07dd5c2364f2.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/1/3/313da5a4-346f-4b46-a511-57e9d1570665.png",
@@ -2924,7 +2845,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 169
+        "rsp": 158
       },
       "groups": [
         {
@@ -3001,190 +2922,80 @@
     },
     {
       "project": {
-        "id": 1341,
-        "logo": "https://s3sc.perfluence.net/logos/3/c/8/3c81cd39-b0c6-4b40-98fd-35b70dbdc178.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/0/0/0/000be91d-c539-42d3-8ddd-c8b20b47971f.png",
-        "name": "ВкусВилл Доставка",
+        "id": 4264,
+        "logo": "https://s3sc.perfluence.net/logos/a/5/3/a535fe09-e18d-43e2-889f-2f40d41f073a.png",
+        "logo_widget": "",
+        "name": "Пятёрочка",
         "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/9/5/d/95d45e2c-7b6b-4f85-9f4c-6fd986333efd.png",
+        "img": null,
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 15174,
-        "product_info": "<p>ВкусВилл — сеть магазинов вкусных и полезных продуктов с честным составом для здорового питания. Сейчас в сети более 1800 торговых точек в 157 городах России. Здесь продаются натуральные продукты, уходовая косметика, товары для дома, детей и животных, которые можно заказать с быстрой и бесплатной доставкой от 2х часов на дом. Также сервис бесплатно доставляет продукты за город!</p>",
+        "activeBloggers": 5584,
+        "product_info": "<p>Пятёрочка - мобильное приложение, в котором можно заказать доставку продуктов и готовой еды от 30 минут более чем в 700 городах, воспользоваться общей бонусной картой системы лояльности «Х5 Клуба», быстро и удобно отслеживать акции и скидки.</p>",
         "subscribers_condition": "",
-        "site": "https://vkusvill.ru",
+        "site": "https://5ka.ru/",
         "info": "",
         "advantages": [
-          "Бесплатная доставка от любой суммы даже ночью  – посмотрите на сайте или в приложении, возможна ли круглосуточная доставка по вашему адресу;",
-          "Собственный бренд продуктов ВкусВилл: только премиум-качество без красителей и консервантов, а также небольшой срок годности;",
-          "Собственная простая система лояльности: бонусная карта «Давай дружить» с накопительной скидкой до 10%, возможность выбрать «Любимый продукт» и получить на него скидку 20%, а также накопление бонусов для оплаты последующих заказов;",
-          "Вы можете вернуть деньги, если вас не устроит вкус или качество любого продукта бренда ВкусВилл. Вернуть стоимость товаров бонусами можно в приложении или на сайте в первые 3 дня после покупки без обращения в поддержку;",
-          "Есть раздел Кухня ВкусВилл \"Сгоряча\" -  доставка готовых блюд от ВкусВилл от 30 минут! Блюда привозят горячими, а время доставки меньше, чем во многих сервисах доставки из ресторанов и кафе;",
-          "Доставка за город: можно заказать товары в загородный дом, всё привезут бесплатно, время доставки обычно всего 2-4 часа."
+          "Быстрая экспресс-доставка от 30 минут;",
+          "Кешбэк до 20% за покупки в любимых категориях;",
+          "Предложения и акции на основе покупок;",
+          "Собственное производство и пекарня: всегда свежая выпечка и хлеб;",
+          "Можно добавить товары в заказ после оформления, если что-то забыли;",
+          "Собственная линейка ЗОЖ - Вкус & Польза."
         ],
         "subscriber_guide": "",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 214
+        "rsp": 170
       },
       "groups": [
         {
           "links_for_subscribers": [
             {
-              "id": 18918983,
-              "title": "Оформить заказ со скидкой на сайте или в приложении ВкусВилл",
-              "link": "https://vksvl.prfl.me/sites/2q5xu9?source=js-widget&source_id=8842",
+              "id": 18929904,
+              "title": "Оформить первый заказ со скидкой в приложении Пятёрочка",
+              "link": "https://pyaterochka.prfl.me/smart_zakupka/an8dri?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
           "landing": [],
           "promocodes": [
             {
-              "project_id": 1341,
-              "code": "VSTCLCZ",
+              "project_id": 4264,
+              "code": "6wrhnueusp6",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 600 ₽ от 3000 ₽ на первую покупку",
-              "date": "31.12.2026",
+              "comment": "Скидка 55% на первый заказ от 700 ₽ в приложении Пятёрочка Доставка",
+              "date": "13.12.2026 23:59",
               "group": "",
               "is_hit": false,
               "is_hiting": false,
               "hit_custom_text": "",
               "hit_bg_color": null,
               "hit_color": null,
-              "bonus_id": 16830,
+              "bonus_id": 16251,
               "is_universal": false,
-              "name": "Скидка 600 ₽ от 3000 ₽ на первую покупку",
-              "promo_terms": "",
+              "name": "Скидка 55% на первый заказ от 700 ₽ в приложении Пятёрочка Доставка",
+              "promo_terms": "<ul><li>Максимальная сумма скидки 600 ₽</li><li>Суммируется с другими акциями</li><li>Промокоды работают и у тех, кто не совершал заказы более года</li></ul>",
               "region_promo": [
                 "RU"
               ],
               "repeat_order": false,
-              "post_id": 17536324,
-              "ord_marker": "2RanyoADg4k",
-              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
-              "discount": null,
+              "post_id": 17546106,
+              "ord_marker": "2RanyoNKM96",
+              "ord_custom_text": "Реклама. ООО «Агроторг». ИНН 7825706086",
+              "discount": 55,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1341,
-              "code": "VSYGG5G",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 250 ₽ от 1250 ₽ на первую покупку",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 11637,
-              "is_universal": false,
-              "name": "Скидка 250 ₽ от 1250 ₽ на первую покупку",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17536324,
-              "ord_marker": "2RanyoADg4k",
-              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1341,
-              "code": "VSDJR76",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 200 ₽ от 1000 ₽ на первую покупку",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 14292,
-              "is_universal": false,
-              "name": "Скидка 200 ₽ от 1000 ₽ на первую покупку",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17536324,
-              "ord_marker": "2RanyoADg4k",
-              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1341,
-              "code": "35VEM5EY",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 350 ₽ от 2500 ₽ на первую покупку",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 10953,
-              "is_universal": false,
-              "name": "Скидка 350 ₽ от 2500 ₽ на первую покупку",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17536324,
-              "ord_marker": "2RanyoADg4k",
-              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1341,
-              "code": "30V8RX3X",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 300 ₽ от 1500 ₽ на первую покупку",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 10954,
-              "is_universal": false,
-              "name": "Скидка 300 ₽ от 1500 ₽ на первую покупку",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17536324,
-              "ord_marker": "2RanyoADg4k",
-              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17546106&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "13.12.2026 23:59"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanyoNKM96"
         }
       ]
     },
@@ -3198,7 +3009,7 @@
         "img": null,
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 8948,
+        "activeBloggers": 8953,
         "product_info": "<p>Онлайн-сервис доставки, в котором можно заказать товары из магазина «Магнит», узнать об акциях и скидках, участвовать в играх и использовать купоны. В приложении есть ваша карта лояльности и информация о доступных бонусах. Можно выбрать до 10 «Любимых категорий» и получать до 40% кешбэка бонусами.</p>",
         "subscribers_condition": "",
         "site": "https://dostavka.magnit.ru/",
@@ -3213,7 +3024,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 312
+        "rsp": 190
       },
       "groups": [
         {
@@ -3396,6 +3207,195 @@
     },
     {
       "project": {
+        "id": 1341,
+        "logo": "https://s3sc.perfluence.net/logos/3/c/8/3c81cd39-b0c6-4b40-98fd-35b70dbdc178.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/0/0/0/000be91d-c539-42d3-8ddd-c8b20b47971f.png",
+        "name": "ВкусВилл Доставка",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/9/5/d/95d45e2c-7b6b-4f85-9f4c-6fd986333efd.png",
+        "category_id": 304,
+        "category_name": "Доставка продуктов",
+        "activeBloggers": 15182,
+        "product_info": "<p>ВкусВилл — сеть магазинов вкусных и полезных продуктов с честным составом для здорового питания. Сейчас в сети более 1800 торговых точек в 157 городах России. Здесь продаются натуральные продукты, уходовая косметика, товары для дома, детей и животных, которые можно заказать с быстрой и бесплатной доставкой от 2х часов на дом. Также сервис бесплатно доставляет продукты за город!</p>",
+        "subscribers_condition": "",
+        "site": "https://vkusvill.ru",
+        "info": "",
+        "advantages": [
+          "Бесплатная доставка от любой суммы даже ночью  – посмотрите на сайте или в приложении, возможна ли круглосуточная доставка по вашему адресу;",
+          "Собственный бренд продуктов ВкусВилл: только премиум-качество без красителей и консервантов, а также небольшой срок годности;",
+          "Собственная простая система лояльности: бонусная карта «Давай дружить» с накопительной скидкой до 10%, возможность выбрать «Любимый продукт» и получить на него скидку 20%, а также накопление бонусов для оплаты последующих заказов;",
+          "Вы можете вернуть деньги, если вас не устроит вкус или качество любого продукта бренда ВкусВилл. Вернуть стоимость товаров бонусами можно в приложении или на сайте в первые 3 дня после покупки без обращения в поддержку;",
+          "Есть раздел Кухня ВкусВилл \"Сгоряча\" -  доставка готовых блюд от ВкусВилл от 30 минут! Блюда привозят горячими, а время доставки меньше, чем во многих сервисах доставки из ресторанов и кафе;",
+          "Доставка за город: можно заказать товары в загородный дом, всё привезут бесплатно, время доставки обычно всего 2-4 часа."
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 225
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18918983,
+              "title": "Оформить заказ со скидкой на сайте или в приложении ВкусВилл",
+              "link": "https://vksvl.prfl.me/sites/2q5xu9?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 1341,
+              "code": "VSTCLCZ",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 600 ₽ от 3000 ₽ на первую покупку",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 16830,
+              "is_universal": false,
+              "name": "Скидка 600 ₽ от 3000 ₽ на первую покупку",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17536324,
+              "ord_marker": "2RanyoADg4k",
+              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1341,
+              "code": "VSYGG5G",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 250 ₽ от 1250 ₽ на первую покупку",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 11637,
+              "is_universal": false,
+              "name": "Скидка 250 ₽ от 1250 ₽ на первую покупку",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17536324,
+              "ord_marker": "2RanyoADg4k",
+              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1341,
+              "code": "VSDJR76",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 200 ₽ от 1000 ₽ на первую покупку",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 14292,
+              "is_universal": false,
+              "name": "Скидка 200 ₽ от 1000 ₽ на первую покупку",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17536324,
+              "ord_marker": "2RanyoADg4k",
+              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1341,
+              "code": "35VEM5EY",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 350 ₽ от 2500 ₽ на первую покупку",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 10953,
+              "is_universal": false,
+              "name": "Скидка 350 ₽ от 2500 ₽ на первую покупку",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17536324,
+              "ord_marker": "2RanyoADg4k",
+              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1341,
+              "code": "30V8RX3X",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 300 ₽ от 1500 ₽ на первую покупку",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 10954,
+              "is_universal": false,
+              "name": "Скидка 300 ₽ от 1500 ₽ на первую покупку",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17536324,
+              "ord_marker": "2RanyoADg4k",
+              "ord_custom_text": "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536324&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 4579,
         "logo": "https://s3sc.perfluence.net/logos/c/0/b/c0bcdeaf-3b5a-4ef7-b3dd-06dd9ac6b36a.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/0/d/e/0deb9f9e-f1f1-4131-8121-e2e70e982852.webp",
@@ -3404,7 +3404,7 @@
         "img": null,
         "category_id": 315,
         "category_name": "Цветы",
-        "activeBloggers": 1115,
+        "activeBloggers": 1117,
         "product_info": "",
         "subscribers_condition": "",
         "site": "https://fmart-flowers.ru",
@@ -3415,7 +3415,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 356
+        "rsp": 164
       },
       "groups": [
         {
@@ -3526,7 +3526,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/0/a/1/0a104cdb-12e7-419e-8941-3de0307e4bcb.webp",
         "category_id": 303,
         "category_name": "Доставка из ресторанов",
-        "activeBloggers": 6220,
+        "activeBloggers": 6223,
         "product_info": "",
         "subscribers_condition": "",
         "site": "https://dodopizza.ru/",
@@ -3548,7 +3548,7 @@
           "Адлер"
         ],
         "pf": 1,
-        "rsp": 440
+        "rsp": 439
       },
       "groups": [
         {
@@ -3687,6 +3687,150 @@
     },
     {
       "project": {
+        "id": 4028,
+        "logo": "https://s3sc.perfluence.net/logos/7/2/2/722d9512-6eab-43d8-9910-58e991f4502e.png",
+        "logo_widget": "",
+        "name": "Fix Price",
+        "type": "cpa",
+        "img": null,
+        "category_id": 298,
+        "category_name": "Всё для дома",
+        "activeBloggers": 2141,
+        "product_info": "<p>Fix Price — крупнейшая сеть магазинов низких фиксированных цен, пионер и лидер рынка данного формата в России и СНГ, работающая почти 20 лет.</p>",
+        "subscribers_condition": "",
+        "site": "https://fix-price.com",
+        "info": "",
+        "advantages": [
+          "Широкий ассортимент товаров повседневного спроса по низким фиксированным ценам.",
+          "Регулярное обновление ассортимента к сезонам и праздникам, новые коллекции каждые 3 недели.",
+          "Раздел с азиатскими хитами по ценам ниже, чем в других магазинах."
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 326
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18904507,
+              "title": "Оформить заказ на сайте со скидкой",
+              "link": "https://fixprice.prfl.me/smart_zakupka/0iu84v?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4028,
+              "code": "E-FIX-DECK4CC",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 16785,
+              "is_universal": false,
+              "name": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
+              "promo_terms": "<p>Не суммируется с другими акциями и предложениями, суммируется с разделом <a href=\"https://fix-price.com/catalog/spets-tsena-po-karte\">\" Спец цена по карте\"</a></p>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17522881,
+              "ord_marker": "2Ranyk963h6",
+              "ord_custom_text": "Реклама. ООО «Бэст Прайс», ОГРН 1075047007496, 141401, Московская обл., г. Химки, ул. Победы, д. 11. Промокод действует не на все товары и заказы, подробные условия и сроки проведение акции доступны на сайте https://fix-price.com/",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522881&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
+        "id": 4526,
+        "logo": "https://s3sc.perfluence.net/logos/7/0/a/70a93ae0-8ee5-44f7-9afe-ab8642634a42.png",
+        "logo_widget": "",
+        "name": "Арнест ЮниРусь на Ozon",
+        "type": "cpa",
+        "img": null,
+        "category_id": 293,
+        "category_name": "Маркетплейсы",
+        "activeBloggers": 2000,
+        "product_info": "",
+        "subscribers_condition": "",
+        "site": "https://www.unirusgroup.ru",
+        "info": "<p>Арнест ЮниРусь — один из крупнейших российских производителей товаров повседневного спроса. В ассортименте: косметика, средства для дома, продукты питания и БАДы.</p>",
+        "advantages": [
+          ""
+        ],
+        "subscriber_guide": "<p>Арнест ЮниРусь — один из крупнейших российских производителей товаров повседневного спроса. В ассортименте: косметика, средства для дома, продукты питания и БАДы.</p>",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 349
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18909732,
+              "title": "Купить продукцию Чистая линия на Ozon",
+              "link": "https://pureline.prfl.me/sites/xva3bb?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4526,
+              "code": "20PUREL",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 20% на товары Чистая линия на первый и все повторные заказы на Ozon",
+              "date": "31.12.2026",
+              "group": "17620",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17620,
+              "is_universal": true,
+              "name": "Скидка 20% на товары Чистая линия на первый и все повторные заказы на Ozon",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": true,
+              "post_id": 17527768,
+              "ord_marker": "2RanyoK7bbz",
+              "ord_custom_text": "Реклама. ООО \"АРНЕСТ ЮНИРУСЬ\", ИНН 7705183476",
+              "discount": 20,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527768&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 2657,
         "logo": "https://s3sc.perfluence.net/logos/17117241389268.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/3/c/33cccb38-9a0a-4371-85b6-75532b3d8700.png",
@@ -3695,7 +3839,7 @@
         "img": null,
         "category_id": 269,
         "category_name": "Косметика и парфюмерия",
-        "activeBloggers": 6547,
+        "activeBloggers": 6548,
         "product_info": "",
         "subscribers_condition": "<p>Для покупок в магазинах покажите штрих-код на кассе. Советуем сделать скриншот экрана.</p>",
         "site": "https://www.podrygka.ru",
@@ -3712,7 +3856,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 364
+        "rsp": 379
       },
       "groups": [
         {
@@ -3795,150 +3939,6 @@
     },
     {
       "project": {
-        "id": 4526,
-        "logo": "https://s3sc.perfluence.net/logos/7/0/a/70a93ae0-8ee5-44f7-9afe-ab8642634a42.png",
-        "logo_widget": "",
-        "name": "Арнест ЮниРусь на Ozon",
-        "type": "cpa",
-        "img": null,
-        "category_id": 293,
-        "category_name": "Маркетплейсы",
-        "activeBloggers": 1998,
-        "product_info": "",
-        "subscribers_condition": "",
-        "site": "https://www.unirusgroup.ru",
-        "info": "<p>Арнест ЮниРусь — один из крупнейших российских производителей товаров повседневного спроса. В ассортименте: косметика, средства для дома, продукты питания и БАДы.</p>",
-        "advantages": [
-          ""
-        ],
-        "subscriber_guide": "<p>Арнест ЮниРусь — один из крупнейших российских производителей товаров повседневного спроса. В ассортименте: косметика, средства для дома, продукты питания и БАДы.</p>",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 376
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18909732,
-              "title": "Купить продукцию Чистая линия на Ozon",
-              "link": "https://pureline.prfl.me/sites/xva3bb?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4526,
-              "code": "20PUREL",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 20% на товары Чистая линия на первый и все повторные заказы на Ozon",
-              "date": "31.12.2026",
-              "group": "17620",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17620,
-              "is_universal": true,
-              "name": "Скидка 20% на товары Чистая линия на первый и все повторные заказы на Ozon",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": true,
-              "post_id": 17527768,
-              "ord_marker": "2RanyoK7bbz",
-              "ord_custom_text": "Реклама. ООО \"АРНЕСТ ЮНИРУСЬ\", ИНН 7705183476",
-              "discount": 20,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527768&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
-        "id": 4028,
-        "logo": "https://s3sc.perfluence.net/logos/7/2/2/722d9512-6eab-43d8-9910-58e991f4502e.png",
-        "logo_widget": "",
-        "name": "Fix Price",
-        "type": "cpa",
-        "img": null,
-        "category_id": 298,
-        "category_name": "Всё для дома",
-        "activeBloggers": 2141,
-        "product_info": "<p>Fix Price — крупнейшая сеть магазинов низких фиксированных цен, пионер и лидер рынка данного формата в России и СНГ, работающая почти 20 лет.</p>",
-        "subscribers_condition": "",
-        "site": "https://fix-price.com",
-        "info": "",
-        "advantages": [
-          "Широкий ассортимент товаров повседневного спроса по низким фиксированным ценам.",
-          "Регулярное обновление ассортимента к сезонам и праздникам, новые коллекции каждые 3 недели.",
-          "Раздел с азиатскими хитами по ценам ниже, чем в других магазинах."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 377
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18904507,
-              "title": "Оформить заказ на сайте со скидкой",
-              "link": "https://fixprice.prfl.me/smart_zakupka/0iu84v?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4028,
-              "code": "E-FIX-DECK4CC",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16785,
-              "is_universal": false,
-              "name": "Скидка 300 ₽ на один любой заказ от 1500 ₽",
-              "promo_terms": "<p>Не суммируется с другими акциями и предложениями, суммируется с разделом <a href=\"https://fix-price.com/catalog/spets-tsena-po-karte\">\" Спец цена по карте\"</a></p>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17522881,
-              "ord_marker": "2Ranyk963h6",
-              "ord_custom_text": "Реклама. ООО «Бэст Прайс», ОГРН 1075047007496, 141401, Московская обл., г. Химки, ул. Победы, д. 11. Промокод действует не на все товары и заказы, подробные условия и сроки проведение акции доступны на сайте https://fix-price.com/",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522881&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 1100,
         "logo": "https://s3sc.perfluence.net/logos/16772229726174.jpg",
         "logo_widget": "",
@@ -3947,7 +3947,7 @@
         "img": null,
         "category_id": 290,
         "category_name": "Ювелирные изделия",
-        "activeBloggers": 5297,
+        "activeBloggers": 5299,
         "product_info": "",
         "subscribers_condition": "",
         "site": "https://sunlight.net/",
@@ -3958,7 +3958,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 436
+        "rsp": 433
       },
       "groups": [
         {
@@ -4101,7 +4101,7 @@
         "img": null,
         "category_id": 293,
         "category_name": "Маркетплейсы",
-        "activeBloggers": 1106,
+        "activeBloggers": 1107,
         "product_info": "<ul><li>ART&amp;FACT — российский бренд уходовой косметики для лица и тела. В линейке: сыворотки, кремы, тоники, средства для очищения и ухода с активными компонентами. </li><li>Verifique — антивозрастная косметика с эффективными составами. Бренд предлагает сыворотки, кремы, тоники и средства для комплексного ухода за кожей. </li><li>Structura — профессиональный уход за волосами и кожей головы. Представлены средства для очищения, восстановления, увлажнения и защиты волос на каждом этапе ухода.</li></ul>",
         "subscribers_condition": "",
         "site": "https://www.ozon.ru/seller/carelygroup/",
@@ -4112,7 +4112,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 427
+        "rsp": 426
       },
       "groups": [
         {
@@ -4161,160 +4161,6 @@
     },
     {
       "project": {
-        "id": 1965,
-        "logo": "https://s3sc.perfluence.net/logos/16748253656362.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/e/b/1/eb154166-c573-4c85-ac29-a37eea7d417d.png",
-        "name": "Яндекс Афиша",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/4/a/c/4acd75ca-b9a6-4820-958a-b166b0009755.png",
-        "category_id": 253,
-        "category_name": "Кино и театр",
-        "activeBloggers": 4984,
-        "product_info": "<p> Яндекс Афиша - площадка для поиска билетов на развлекательные мероприятия: выставки, концерты исполнителей всех жанров, театры, мюзиклы, шоу и даже катки. </p>",
-        "subscribers_condition": "",
-        "site": "https://afisha.yandex.ru/",
-        "info": "",
-        "advantages": [
-          "Самая точная база расписаний",
-          "Возможность пользователей оставлять оценки и отзывы, а также отмечать мероприятия, которые они собираются посетить",
-          "Входит в экосистему Яндекса: доступ к пресейлам и специальным скидкам, накопление баллов Плюса, которые можно также тратить на билеты",
-          "Удобная оплата билетов: картой или со сплитом (стоимость билета делится на 4 части)",
-          "Подборки мероприятий"
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 378
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18918966,
-              "title": "Получить скидку на первую и повторную покупку билетов в приложении",
-              "link": "https://yaafisha.prfl.me/sites/8kbdrf?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 1965,
-              "code": "BWWE9549",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 400 ₽ на первую покупку билетов от 3 000 ₽ в приложении",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17519,
-              "is_universal": false,
-              "name": "Скидка 400 ₽ на первую покупку билетов от 3 000 ₽ в приложении",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": null,
-              "post_id": 17536307,
-              "ord_marker": "2RanynDN8dz",
-              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1965,
-              "code": "GPSJ9957",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 300 ₽ на первую покупку билетов от 2 000 ₽ в приложении",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17522,
-              "is_universal": false,
-              "name": "Скидка 300 ₽ на первую покупку билетов от 2 000 ₽ в приложении",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": null,
-              "post_id": 17536307,
-              "ord_marker": "2RanynDN8dz",
-              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1965,
-              "code": "KYWB8048",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 750 ₽ на первую покупку билетов от 5 000 ₽ в приложении",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17520,
-              "is_universal": false,
-              "name": "Скидка 750 ₽ на первую покупку билетов от 5 000 ₽ в приложении",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": null,
-              "post_id": 17536307,
-              "ord_marker": "2RanynDN8dz",
-              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1965,
-              "code": "GSPC5034",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 10% (не более 700 ₽) на первую и все повторные покупки билетов от 3 000 ₽ в приложении \r\n",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17521,
-              "is_universal": false,
-              "name": "Скидка 10% (не более 700 ₽) на первую и все повторные покупки билетов от 3 000 ₽ в приложении \r\n",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 17536307,
-              "ord_marker": "2RanynDN8dz",
-              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
-              "discount": 10,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 2417,
         "logo": "https://s3sc.perfluence.net/logos/17035151292304.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/f/1/1/f1194f35-15d1-4d0b-aae5-2b178ee41d89.png",
@@ -4340,7 +4186,7 @@
           "Москва"
         ],
         "pf": 0,
-        "rsp": 399
+        "rsp": 394
       },
       "groups": [
         {
@@ -4585,6 +4431,274 @@
     },
     {
       "project": {
+        "id": 1965,
+        "logo": "https://s3sc.perfluence.net/logos/16748253656362.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/e/b/1/eb154166-c573-4c85-ac29-a37eea7d417d.png",
+        "name": "Яндекс Афиша",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/4/a/c/4acd75ca-b9a6-4820-958a-b166b0009755.png",
+        "category_id": 253,
+        "category_name": "Кино и театр",
+        "activeBloggers": 4988,
+        "product_info": "<p> Яндекс Афиша - площадка для поиска билетов на развлекательные мероприятия: выставки, концерты исполнителей всех жанров, театры, мюзиклы, шоу и даже катки. </p>",
+        "subscribers_condition": "",
+        "site": "https://afisha.yandex.ru/",
+        "info": "",
+        "advantages": [
+          "Самая точная база расписаний",
+          "Возможность пользователей оставлять оценки и отзывы, а также отмечать мероприятия, которые они собираются посетить",
+          "Входит в экосистему Яндекса: доступ к пресейлам и специальным скидкам, накопление баллов Плюса, которые можно также тратить на билеты",
+          "Удобная оплата билетов: картой или со сплитом (стоимость билета делится на 4 части)",
+          "Подборки мероприятий"
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 395
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18918966,
+              "title": "Получить скидку на первую и повторную покупку билетов в приложении",
+              "link": "https://yaafisha.prfl.me/sites/8kbdrf?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 1965,
+              "code": "BWWE9549",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 400 ₽ на первую покупку билетов от 3 000 ₽ в приложении",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17519,
+              "is_universal": false,
+              "name": "Скидка 400 ₽ на первую покупку билетов от 3 000 ₽ в приложении",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": null,
+              "post_id": 17536307,
+              "ord_marker": "2RanynDN8dz",
+              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1965,
+              "code": "GPSJ9957",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 300 ₽ на первую покупку билетов от 2 000 ₽ в приложении",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17522,
+              "is_universal": false,
+              "name": "Скидка 300 ₽ на первую покупку билетов от 2 000 ₽ в приложении",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": null,
+              "post_id": 17536307,
+              "ord_marker": "2RanynDN8dz",
+              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1965,
+              "code": "KYWB8048",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 750 ₽ на первую покупку билетов от 5 000 ₽ в приложении",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17520,
+              "is_universal": false,
+              "name": "Скидка 750 ₽ на первую покупку билетов от 5 000 ₽ в приложении",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": null,
+              "post_id": 17536307,
+              "ord_marker": "2RanynDN8dz",
+              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1965,
+              "code": "GSPC5034",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 10% (не более 700 ₽) на первую и все повторные покупки билетов от 3 000 ₽ в приложении \r\n",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17521,
+              "is_universal": false,
+              "name": "Скидка 10% (не более 700 ₽) на первую и все повторные покупки билетов от 3 000 ₽ в приложении \r\n",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": null,
+              "post_id": 17536307,
+              "ord_marker": "2RanynDN8dz",
+              "ord_custom_text": "Реклама. ООО «ЯНДЕКС», ИНН 7736207543",
+              "discount": 10,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17536307&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
+        "id": 3716,
+        "logo": "https://s3sc.perfluence.net/logos/e/4/4/e44852b7-acbe-40ad-83cd-1f440ccfa1b4.jpg",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/b/f/3bf9bbab-bc32-45dd-ae9c-414774d1855b.png",
+        "name": "СберДевайсы",
+        "type": "cpa",
+        "img": null,
+        "category_id": 298,
+        "category_name": "Всё для дома",
+        "activeBloggers": 1125,
+        "product_info": "<p>СберДевайсы - больше, чем просто гаджеты. Это экосистема умных устройств и сервисов, которая делает жизнь проще, комфортнее и ярче: умные колонки и телевизоры, медиацентры, товары для умного дома.</p>",
+        "subscribers_condition": "",
+        "site": "https://sberdevices.ru/",
+        "info": "",
+        "advantages": [],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 410
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18903768,
+              "title": "Заказать СберДевайсы на Wildberries",
+              "link": "https://sberdevaysy1.prfl.me/sites/tv7vmk?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3716,
+              "code": "PFNWB1",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
+              "date": "31.12.2026",
+              "group": "16320",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 16320,
+              "is_universal": true,
+              "name": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
+              "promo_terms": "<ul><li>Скидка суммируется с акциями;</li><li>Действует на ТВ, боксы и умный дом;</li><li>Действует на любое количество заказов.</li></ul>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17522207,
+              "ord_marker": "2Ranykdr56C",
+              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
+              "discount": 10,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522207&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18903767,
+              "title": "Заказать СберДевайсы на сайте",
+              "link": "https://sberdevaysy1.prfl.me/sites/0s42r8?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3716,
+              "code": "Sberdv71",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 5% на все категории на каждый заказ",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17222,
+              "is_universal": false,
+              "name": "Скидка 5% на все категории на каждый заказ",
+              "promo_terms": "<p>Распространяется на все, кроме умного кольца и ЭУИ</p>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17522206,
+              "ord_marker": "2Ranykat6XW",
+              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
+              "discount": 5,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522206&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 3203,
         "logo": "https://s3sc.perfluence.net/logos/c/d/b/cdbf04a8-a631-43f3-9029-65123c282e2d.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/5/1/2/512ad605-9715-41c9-a538-b4204949ad36.png",
@@ -4609,7 +4723,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 405
+        "rsp": 412
       },
       "groups": [
         {
@@ -4660,6 +4774,380 @@
     },
     {
       "project": {
+        "id": 2332,
+        "logo": "https://s3sc.perfluence.net/logos/16897557412103.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/0/b/1/0b1c5095-840c-4497-8ab2-453afda4a88b.png",
+        "name": "Сберздоровье (Анализы)",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/c/6/8/c688fb31-f368-4323-912b-6c676785d49f.png",
+        "category_id": 268,
+        "category_name": "Здоровый образ жизни",
+        "activeBloggers": 5653,
+        "product_info": "<p>СберЗдоровье Анализы – это сервис поиска и подбора лабораторий для выгодной сдачи анализов. Сервис сотрудничает с более 3500 лабораториями-партнерами по всей России.</p>",
+        "subscribers_condition": "",
+        "site": "https://sberhealth.ru/",
+        "info": "<p>СберЗдоровье — компания №1 в сфере цифровой медицины, которая предоставляет услуги по поиску и подбору врачей, онлайн-консультациям с врачами, дистанционному мониторингу. Сервис также дает возможность записаться на анализы в лабораторию.</p>",
+        "advantages": [
+          " Возможность бесплатно проконсультироваться с врачом после сдачи анализа, чтобы получить расшифровку (стоимость услуги без сдачи анализов — 1990 рублей)",
+          "Возможность оплатить анализы сразу или сделать это после сдачи в лаборатории",
+          "Результаты анализов подгружаются автоматически в онлайн-медкарту"
+        ],
+        "subscriber_guide": "<p>СберЗдоровье — компания №1 в сфере цифровой медицины, которая предоставляет услуги по поиску и подбору врачей, онлайн-консультациям с врачами, дистанционному мониторингу. Сервис также дает возможность записаться на анализы в лабораторию.</p>",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 1,
+        "rsp": 89
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18889436,
+              "title": "Получить скидку 30% на первые и все повторные анализы для беременных",
+              "link": "https://sberanalizy.prfl.me/sites/4fkgs6?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 2332,
+              "code": "PERPREGA309361",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 30% на анализы для беременных от 1000 ₽ на первые и все повторные заказы",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17208,
+              "is_universal": false,
+              "name": "Скидка 30% на анализы для беременных от 1000 ₽ на первые и все повторные заказы",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17508968,
+              "ord_marker": "2RanynAWCDA",
+              "ord_custom_text": "Реклама. ООО Инновационная медицина, 115432, г.Москва, вн.тер.г. муниципальный округ Даниловский, пр-кт Андропова, д. 10, помещ. 115, ОГРН 1197746310618",
+              "discount": 30,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17508968&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
+        "id": 1483,
+        "logo": "https://s3sc.perfluence.net/logos/16511548706573.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/d/e/6/de6fa60e-9f2e-44d7-b269-fe7c40a1e4f2.png",
+        "name": "Ситидрайв",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/5/b/2/5b2ca061-a9f9-4172-bb0e-c4a8bdcafdc6.webp",
+        "category_id": 313,
+        "category_name": "Такси и каршеринг",
+        "activeBloggers": 7165,
+        "product_info": "<p>Ситидрайв — каршеринг, который предлагает аренду автомобилей с различными тарифами - от поминутного до суточного. Большое количество машин в хорошем состоянии по всему городу, что делает передвижение по крупным мегаполисам максимально удобным, а, главное, быстрым. Представлен в нескольких  городах страны — Москва, МО,  Санкт-Петербург, Сочи, Екатеринбург,  Нижний Новгород, Ростов-на-Дону, Краснодар.</p>",
+        "subscribers_condition": "",
+        "site": "https://citydrive.ru/",
+        "info": "",
+        "advantages": [
+          "Большой автопарк автомобилей разных ценовых категорий, более 40 марок автомобилей, доступных для проката, в том числе ретроавтомобили;",
+          "большой выбор тарифов: можно арендовать машину от нескольких минут до нескольких дней по цене от 10,8 ₽/ мин;",
+          "страхование жизни и здоровья включены, в Санкт-Петербурге и Сочи в стоимость аренды также включены бензин, ОСАГО и ТО. В Москве в дополнение к перечисленному входят еще и парковки;",
+          "программа лояльности, уровни и кешбэк до 15%, кешбэк 700 бонусов за две поездки друга;",
+          "простые требования к водителям: возраст от 18 лет, водительский стаж от года;",
+          "есть возможность арендовать авто людям с ограниченными возможностями."
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Сочи",
+          "Санкт-Петербург",
+          "Ростов-на-Дону",
+          "Нижний Новгород",
+          "Москва",
+          "Краснодар",
+          "Екатеринбург"
+        ],
+        "pf": 0,
+        "rsp": 415
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18875281,
+              "title": "Приложение Ситидрайв",
+              "link": "https://citydrive.prfl.me/sites/pz47ga?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 1483,
+              "code": "POEHALI92",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 200 ₽ на одну поездку, но не более 50%, для тех, кто не ездил более 30 дней",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17569,
+              "is_universal": false,
+              "name": "Скидка 200 ₽ на одну поездку, но не более 50%, для тех, кто не ездил более 30 дне��",
+              "promo_terms": "",
+              "region_promo": [
+                "Москва",
+                "Санкт-Петербург",
+                "Сочи",
+                "Екатеринбург",
+                "Нижний Новгород",
+                "Краснодар"
+              ],
+              "repeat_order": true,
+              "post_id": 17496042,
+              "ord_marker": "2RanynYt4h2",
+              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1483,
+              "code": "SAVE1480",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 50% на первые 2 поездки, максимум 500 ₽ на каждую",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 15080,
+              "is_universal": false,
+              "name": "Скидка 50% на первые 2 поездки, максимум 500 ₽ на каждую",
+              "promo_terms": "<p>Скидка 50% на 2 первые поездки в каршеринге  «Ситидрайв», но не более 500 ₽ на каждую. </p><p>Скидка предоставляется только для новых пользователей.</p>",
+              "region_promo": [
+                "Москва",
+                "Санкт-Петербург",
+                "Сочи",
+                "Екатеринбург",
+                "Нижний Новгород",
+                "Краснодар"
+              ],
+              "repeat_order": false,
+              "post_id": 17496042,
+              "ord_marker": "2RanynYt4h2",
+              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
+              "discount": 50,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1483,
+              "code": "BACK163",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 200 ₽ на повторную поездку для тех, кто не ездил более 60 дней",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17199,
+              "is_universal": false,
+              "name": "Скидка 200 ₽ на повторную поездку для тех, кто не ездил более 60 дней",
+              "promo_terms": "",
+              "region_promo": [],
+              "repeat_order": true,
+              "post_id": 17496042,
+              "ord_marker": "2RanynYt4h2",
+              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
+            },
+            {
+              "project_id": 1483,
+              "code": "1500DRIVE202",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 1 500 ₽ на первые 5 поездок (максимум 300 ₽ на каждую)",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 16817,
+              "is_universal": false,
+              "name": "Скидка 1 500 ₽ на первые 5 поездок (максимум 300 ₽ на каждую)",
+              "promo_terms": "",
+              "region_promo": [
+                "Москва",
+                "Санкт-Петербург",
+                "Сочи",
+                "Екатеринбург",
+                "Нижний Новгород",
+                "Краснодар"
+              ],
+              "repeat_order": false,
+              "post_id": 17496042,
+              "ord_marker": "2RanynYt4h2",
+              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
+        "id": 4362,
+        "logo": "https://s3sc.perfluence.net/logos/3/4/8/348457e2-b292-498b-93eb-37e63fcfc88e.png",
+        "logo_widget": "",
+        "name": "Плати по всему миру",
+        "type": "cpa",
+        "img": null,
+        "category_id": 260,
+        "category_name": "Финансовые услуги",
+        "activeBloggers": 1636,
+        "product_info": "<p>Плати по всему миру — это сервис, который выпускает виртуальные карты для оплаты в Amazon, Spotify, ChatGPT, Netflix и других зарубежных сервисах, а также для покупок в любой точке мира. Выпуск карты онлайн за 2 минуты через Telegram, с бесплатным первым годом обслуживания и пополнением рублями через СБП без комиссии.</p>",
+        "subscribers_condition": "",
+        "site": "https://platipomiru.com/",
+        "info": "",
+        "advantages": [
+          "Пополнение и оплата проходят моментально, рубли при внесении автоматически конвертируются в доллары или евро, можно пополнять даже с кредитной карты;",
+          "Открыть карту может любой, без визита в банк и без загранпаспорта;",
+          "Контроль баланса и всех операций через Telegram-бота или мобильное приложение;",
+          "Можно привязать виртуальную карту к Apple Pay или Google Pay за 1 минуту и платить в одно касание;",
+          "Служба заботы работает 24/7 и будет сопровождать вас на всех этапах использования карты."
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 1,
+        "rsp": 432
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18909825,
+              "title": "Оформить виртуальную зарубежную карту (сертификаты)",
+              "link": "https://platipomiru.prfl.me/sites/wm8rh9?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4362,
+              "code": "PRFLS-27NEA",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 800 ₽ на оформление карты для путешествий и подписок + кешбэк 5 $ после оформления карты + сертификат на 1000 ₽",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17589,
+              "is_universal": false,
+              "name": "Скидка 800 ₽ на оформление карты для путешествий и подписок + кешбэк 5 $ после оформления карты + сертификат на 1000 ₽",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17527860,
+              "ord_marker": "2RanykT6Ky6",
+              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527860&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18909827,
+              "title": "Оформить пластиковую зарубежную карту",
+              "link": "https://platipomiru.prfl.me/sites/g3crku?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4362,
+              "code": "PFPLPCGN",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17157,
+              "is_universal": false,
+              "name": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17527862,
+              "ord_marker": "2RanykW4JXn",
+              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527862&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 1977,
         "logo": "https://s3sc.perfluence.net/logos/17035052263751.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/2/c/6/2c6d807b-8711-478b-a0d9-88122f6512ef.png",
@@ -4668,7 +5156,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/d/f/6/df6cee33-7b3e-4658-a66a-1bbef0620910.webp",
         "category_id": 303,
         "category_name": "Доставка из ресторанов",
-        "activeBloggers": 3755,
+        "activeBloggers": 3756,
         "product_info": "<p>Важная Рыба — быстрая доставка японской еды по Санкт-Петербургу и области. Время доставки —от 30 минут. В меню — более 250 блюд японской кухни, приготовленных из отборных ингредиентов с авторским подходом к вкусу. </p>",
         "subscribers_condition": "",
         "site": "https://vipfish.ru/",
@@ -4685,7 +5173,7 @@
           "Санкт-Петербург"
         ],
         "pf": 0,
-        "rsp": 414
+        "rsp": 419
       },
       "groups": [
         {
@@ -4850,80 +5338,6 @@
     },
     {
       "project": {
-        "id": 2332,
-        "logo": "https://s3sc.perfluence.net/logos/16897557412103.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/0/b/1/0b1c5095-840c-4497-8ab2-453afda4a88b.png",
-        "name": "Сберздоровье (Анализы)",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/c/6/8/c688fb31-f368-4323-912b-6c676785d49f.png",
-        "category_id": 268,
-        "category_name": "Здоровый образ жизни",
-        "activeBloggers": 5652,
-        "product_info": "<p>СберЗдоровье Анализы – это сервис поиска и подбора лабораторий для выгодной сдачи анализов. Сервис сотрудничает с более 3500 лабораториями-партнерами по всей России.</p>",
-        "subscribers_condition": "",
-        "site": "https://sberhealth.ru/",
-        "info": "<p>СберЗдоровье — компания №1 в сфере цифровой медицины, которая предоставляет услуги по поиску и подбору врачей, онлайн-консультациям с врачами, дистанционному мониторингу. Сервис также дает возможность записаться на анализы в лабораторию.</p>",
-        "advantages": [
-          " Возможность бесплатно проконсультироваться с врачом после сдачи анализа, чтобы получить расшифровку (стоимость услуги без сдачи анализов — 1990 рублей)",
-          "Возможность оплатить анализы сразу или сделать это после сдачи в лаборатории",
-          "Результаты анализов подгружаются автоматически в онлайн-медкарту"
-        ],
-        "subscriber_guide": "<p>СберЗдоровье — компания №1 в сфере цифровой медицины, которая предоставляет услуги по поиску и подбору врачей, онлайн-консультациям с врачами, дистанционному мониторингу. Сервис также дает возможность записаться на анализы в лабораторию.</p>",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 1,
-        "rsp": 82
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18889436,
-              "title": "Получить скидку 30% на первые и все повторные анализы для беременных",
-              "link": "https://sberanalizy.prfl.me/sites/4fkgs6?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 2332,
-              "code": "PERPREGA309361",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 30% на анализы для беременных от 1000 ₽ на первые и все повторные заказы",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17208,
-              "is_universal": false,
-              "name": "Скидка 30% на анализы для беременных от 1000 ₽ на первые и все повторные заказы",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17508968,
-              "ord_marker": "2RanynAWCDA",
-              "ord_custom_text": "Реклама. ООО Инновационная медицина, 115432, г.Москва, вн.тер.г. муниципальный округ Даниловский, пр-кт Андропова, д. 10, помещ. 115, ОГРН 1197746310618",
-              "discount": 30,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17508968&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 3611,
         "logo": "https://s3sc.perfluence.net/logos/e/b/5/eb5ac0ac-7fa7-40c8-a947-fcafc8ffb3d2.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/d/0/9/d092f096-b21a-4abf-aeb5-e5ba61d1ab0d.png",
@@ -4933,7 +5347,7 @@
         "category_id": 293,
         "category_name": "Маркетплейсы",
         "activeBloggers": 3495,
-        "product_info": "<p>Мегамаркет — один из крупнейших в России маркетплейсов с миллионами товаров. Здесь можно купить все: от ручки до посудомойки. Можно заказать экспресс-доставку, есть доставка по клику. До 99% вы сможете оплатить бонусами Спасибо, а еще оформить покупку в рассрочку.</p>",
+        "product_info": "<p>Ме��амаркет — один из крупнейших в России маркетплейсов с миллионами товаров. Здесь можно купить все: от ручки до посудомойки. Можно заказать экспресс-доставку, есть доставка по клику. До 99% вы сможете оплатить бонусами Спасибо, а еще оформить покупку в рассрочку.</p>",
         "subscribers_condition": "",
         "site": "https://megamarket.ru/",
         "info": "",
@@ -4943,7 +5357,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 416
+        "rsp": 423
       },
       "groups": [
         {
@@ -5058,420 +5472,6 @@
     },
     {
       "project": {
-        "id": 4362,
-        "logo": "https://s3sc.perfluence.net/logos/3/4/8/348457e2-b292-498b-93eb-37e63fcfc88e.png",
-        "logo_widget": "",
-        "name": "Плати по всему миру",
-        "type": "cpa",
-        "img": null,
-        "category_id": 260,
-        "category_name": "Финансовые услуги",
-        "activeBloggers": 1636,
-        "product_info": "<p>Плати по всему миру — это сервис, который выпускает виртуальные карты для оплаты в Amazon, Spotify, ChatGPT, Netflix и других зарубежных сервисах, а также для покупок в любой точке мира. Выпуск карты онлайн за 2 минуты через Telegram, с бесплатным первым годом обслуживания и пополнением рублями через СБП без комиссии.</p>",
-        "subscribers_condition": "",
-        "site": "https://platipomiru.com/",
-        "info": "",
-        "advantages": [
-          "Пополнение и оплата проходят моментально, рубли при внесении автоматически конвертируются в доллары или евро, можно пополнять даже с кредитной карты;",
-          "Открыть карту может любой, без визита в банк и без загранпаспорта;",
-          "Контроль баланса и всех операций через Telegram-бота или мобильное приложение;",
-          "Можно привязать виртуальную карту к Apple Pay или Google Pay за 1 минуту и платить в одно касание;",
-          "Служба заботы работает 24/7 и будет сопровождать вас на всех этапах использования карты."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 1,
-        "rsp": 426
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18909825,
-              "title": "Оформить виртуальную зарубежную карту (сертификаты)",
-              "link": "https://platipomiru.prfl.me/sites/wm8rh9?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4362,
-              "code": "PRFLS-27NEA",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 800 ₽ на оформление карты для путешествий и подписок + кешбэк 5 $ после оформления карты + сертификат на 1000 ₽",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17589,
-              "is_universal": false,
-              "name": "Скидка 800 ₽ на оформление карты для путешествий и подписок + кешбэк 5 $ после оформления карты + сертификат на 1000 ₽",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17527860,
-              "ord_marker": "2RanykT6Ky6",
-              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527860&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18909827,
-              "title": "Оформить пластиковую зарубежную карту",
-              "link": "https://platipomiru.prfl.me/sites/g3crku?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4362,
-              "code": "PFPLPCGN",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17157,
-              "is_universal": false,
-              "name": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17527862,
-              "ord_marker": "2RanykW4JXn",
-              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527862&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
-        "id": 1483,
-        "logo": "https://s3sc.perfluence.net/logos/16511548706573.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/d/e/6/de6fa60e-9f2e-44d7-b269-fe7c40a1e4f2.png",
-        "name": "Ситидрайв",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/5/b/2/5b2ca061-a9f9-4172-bb0e-c4a8bdcafdc6.webp",
-        "category_id": 313,
-        "category_name": "Такси и каршеринг",
-        "activeBloggers": 7164,
-        "product_info": "<p>Ситидрайв — каршеринг, который предлагает аренду автомобилей с различными тарифами - от поминутного до суточного. Большое количество машин в хорошем состоянии по всему городу, что делает передвижение по крупным мегаполисам максимально удобным, а, главное, быстрым. Представлен в нескольких  городах страны — Москва, МО,  Санкт-Петербург, Сочи, Екатеринбург,  Нижний Новгород, Ростов-на-Дону, Краснодар.</p>",
-        "subscribers_condition": "",
-        "site": "https://citydrive.ru/",
-        "info": "",
-        "advantages": [
-          "Большой автопарк автомобилей разных ценовых категорий, более 40 марок автомобилей, доступных для проката, в том числе ретроавтомобили;",
-          "большой выбор тарифов: можно арендовать машину от нескольких минут до нескольких дней по цене от 10,8 ₽/ мин;",
-          "страхование жизни и здоровья включены, в Санкт-Петербурге и Сочи в стоимость аренды также включены бензин, ОСАГО и ТО. В Москве в дополнение к перечисленному входят еще и парковки;",
-          "программа лояльности, уровни и кешбэк до 15%, кешбэк 700 бонусов за две поездки друга;",
-          "простые требования к водителям: возраст от 18 лет, водительский стаж от года;",
-          "есть возможность арендовать авто людям с ограниченными возможностями."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Сочи",
-          "Санкт-Петербург",
-          "Ростов-на-Дону",
-          "Нижний Новгород",
-          "Москва",
-          "Краснодар",
-          "Екатеринбург"
-        ],
-        "pf": 0,
-        "rsp": 417
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18875281,
-              "title": "Приложение Ситидрайв",
-              "link": "https://citydrive.prfl.me/sites/pz47ga?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 1483,
-              "code": "POEHALI92",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 200 ₽ на одну поездку, но не более 50%, для тех, кто не ездил более 30 дней",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17569,
-              "is_universal": false,
-              "name": "Скидка 200 ₽ на одну поездку, но не более 50%, для тех, кто не ездил более 30 дней",
-              "promo_terms": "",
-              "region_promo": [
-                "Москва",
-                "Санкт-Петербург",
-                "Сочи",
-                "Екатеринбург",
-                "Нижний Новгород",
-                "Краснодар"
-              ],
-              "repeat_order": true,
-              "post_id": 17496042,
-              "ord_marker": "2RanynYt4h2",
-              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1483,
-              "code": "SAVE1480",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 50% на первые 2 поездки, максимум 500 ₽ на каждую",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 15080,
-              "is_universal": false,
-              "name": "Скидка 50% на первые 2 поездки, максимум 500 ₽ на каждую",
-              "promo_terms": "<p>Скидка 50% на 2 первые поездки в каршеринге  «Ситидрайв», но не более 500 ₽ на каждую. </p><p>Скидка предоставляется только для новых пользователей.</p>",
-              "region_promo": [
-                "Москва",
-                "Санкт-Петербург",
-                "Сочи",
-                "Екатеринбург",
-                "Нижний Новгород",
-                "Краснодар"
-              ],
-              "repeat_order": false,
-              "post_id": 17496042,
-              "ord_marker": "2RanynYt4h2",
-              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
-              "discount": 50,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1483,
-              "code": "BACK163",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 200 ₽ на повторную поездку для тех, кто не ездил более 60 дней",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17199,
-              "is_universal": false,
-              "name": "Скидка 200 ₽ на повторную поездку для тех, кто не ездил более 60 дней",
-              "promo_terms": "",
-              "region_promo": [],
-              "repeat_order": true,
-              "post_id": 17496042,
-              "ord_marker": "2RanynYt4h2",
-              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
-            },
-            {
-              "project_id": 1483,
-              "code": "1500DRIVE202",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 1 500 ₽ на первые 5 поездок (максимум 300 ₽ на каждую)",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16817,
-              "is_universal": false,
-              "name": "Скидка 1 500 ₽ на первые 5 поездок (максимум 300 ₽ на каждую)",
-              "promo_terms": "",
-              "region_promo": [
-                "Москва",
-                "Санкт-Петербург",
-                "Сочи",
-                "Екатеринбург",
-                "Нижний Новгород",
-                "Краснодар"
-              ],
-              "repeat_order": false,
-              "post_id": 17496042,
-              "ord_marker": "2RanynYt4h2",
-              "ord_custom_text": "Реклама. Рекламодатель: ООО «НТС», Москва, вн. тер. г. м. о. Филевский парк, пр-д Береговой, д. 5А, к. 1, помещ. 1/13 ИНН 7704314221, ОГРН 1157746368999, citydrive.ru — «Ситидрайв» сервис аренды автомобилей. 0+",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17496042&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
-        "id": 3716,
-        "logo": "https://s3sc.perfluence.net/logos/e/4/4/e44852b7-acbe-40ad-83cd-1f440ccfa1b4.jpg",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/b/f/3bf9bbab-bc32-45dd-ae9c-414774d1855b.png",
-        "name": "СберДевайсы",
-        "type": "cpa",
-        "img": null,
-        "category_id": 298,
-        "category_name": "Всё для дома",
-        "activeBloggers": 1124,
-        "product_info": "<p>СберДевайсы - больше, чем просто гаджеты. Это экосистема умных устройств и сервисов, которая делает жизнь проще, комфортнее и ярче: умные колонки и телевизоры, медиацентры, товары для умного дома.</p>",
-        "subscribers_condition": "",
-        "site": "https://sberdevices.ru/",
-        "info": "",
-        "advantages": [],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 423
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18903768,
-              "title": "Заказать СберДевайсы на Wildberries",
-              "link": "https://sberdevaysy1.prfl.me/sites/tv7vmk?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3716,
-              "code": "PFNWB1",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
-              "date": "31.12.2026",
-              "group": "16320",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16320,
-              "is_universal": true,
-              "name": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
-              "promo_terms": "<ul><li>Скидка суммируется с акциями;</li><li>Действует на ТВ, боксы и умный дом;</li><li>Действует на любое количество заказов.</li></ul>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17522207,
-              "ord_marker": "2Ranykdr56C",
-              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
-              "discount": 10,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522207&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18903767,
-              "title": "Заказать СберДевайсы на сайте",
-              "link": "https://sberdevaysy1.prfl.me/sites/0s42r8?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3716,
-              "code": "Sberdv71",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 5% на все категории на каждый заказ",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17222,
-              "is_universal": false,
-              "name": "Скидка 5% на все категории на каждый заказ",
-              "promo_terms": "<p>Распространяется на все, кроме умного кольца и ЭУИ</p>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17522206,
-              "ord_marker": "2Ranykat6XW",
-              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
-              "discount": 5,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522206&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 2288,
         "logo": "https://s3sc.perfluence.net/logos/17035059032830.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/7/9/5/795e889c-fd7a-4703-9c41-ed68083b54e0.svg",
@@ -5480,7 +5480,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/c/7/c/c7cb93aa-3815-43a1-a3a4-632f722ed26f.png",
         "category_id": 250,
         "category_name": "Путешествия и туризм",
-        "activeBloggers": 7061,
+        "activeBloggers": 7062,
         "product_info": "<p>Отелло - надежный сервис удобного бронирования отелей, апартаментов, гостевых домов и санаториев для ваших путешествий по России и за рубежом.</p>",
         "subscribers_condition": "",
         "site": "https://otello.2gis.ru/",
@@ -5496,7 +5496,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 433
+        "rsp": 434
       },
       "groups": [
         {
@@ -5664,7 +5664,7 @@
           "Москва"
         ],
         "pf": 0,
-        "rsp": 435
+        "rsp": 436
       },
       "groups": [
         {
@@ -5774,8 +5774,7 @@
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymrRYpt"
+          "widget_subscriber_codes": []
         },
         {
           "links_for_subscribers": [
@@ -5793,7 +5792,7 @@
               "code": "p29f8zk",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 20% на первый или один повто��ный заказ от 6990 ₽ на товары из раздела \"Хиты продаж\" в приложении (суммируется с акциями)",
+              "comment": "Скидка 20% на первый или один повторный заказ от 6990 ₽ на товары из раздела \"Хиты продаж\" в приложении (суммируется с акциями)",
               "date": "24.12.2026",
               "group": "",
               "is_hit": false,
@@ -5822,8 +5821,7 @@
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymrRYpt"
+          "widget_subscriber_codes": []
         }
       ]
     },
@@ -5878,7 +5876,7 @@
           "Горно-Алтайск"
         ],
         "pf": 0,
-        "rsp": 446
+        "rsp": 440
       },
       "groups": [
         {
@@ -5937,7 +5935,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/e/7/2/e72cbdff-2392-4c85-9fcf-6451628e6286.webp",
         "category_id": 304,
         "category_name": "Доставка продуктов",
-        "activeBloggers": 3273,
+        "activeBloggers": 3275,
         "product_info": "<p>Перекрёсток Доставка продуктов — мобильное приложение, где можно заказать доставку или оформить самовывоз продуктов, готовой еды, товаров для дома и зоотоваров из более чем 900 магазинов России. Внутри — более 35 000 позиций, бонусная карта системы лояльности «Х5 Клуба», а также персональные предложения и акции. </p>",
         "subscribers_condition": "",
         "site": "https://www.perekrestok.ru/",
@@ -5954,7 +5952,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 449
+        "rsp": 447
       },
       "groups": [
         {
@@ -6125,7 +6123,7 @@
         "img": "https://s3sc.perfluence.net/img_widget/0/c/d/0cd62661-b87c-46bb-aa9f-fcca7c110171.png",
         "category_id": 310,
         "category_name": "Онлайн кинотеатры",
-        "activeBloggers": 3090,
+        "activeBloggers": 3096,
         "product_info": "<p>Okko — один из крупнейших российских онлайн-кинотеатров. Здесь смотрят российские и зарубежные фильмы, сериалы, мультфильмы, ТВ-каналы, спорт и многое другое, в том числе оригинальный контент собственного производства.</p>",
         "subscribers_condition": "",
         "site": "https://okko.tv/",
@@ -46283,50 +46281,6 @@
         {
           "links_for_subscribers": [
             {
-              "id": 77839,
-              "title": "Скидка до 70%. Черная Пятница на любимые товары и полезные новинки",
-              "link": "https://go.2038.pro/3e7327a6b77c21a1?erid=2VfnxxHDseV&m=33",
-              "landing_terms": "Скидка до 70% Для всех пользователей. Действует на 1 покупку",
-              "date_end": "06.12.2026",
-              "erid": "2VfnxxHDseV",
-              "ord_custom_text": "Реклама. ООО ДОМАШНИЙ СТИЛЬ, ИНН 9707041350, erid: 2VfnxxHDseV"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8000912,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка до 70% Для всех пользователей. Действует на 1 покупку",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 77839,
-              "is_universal": true,
-              "name": "Скидка до 70%. Черная Пятница на любимые товары и полезные новинки",
-              "promo_terms": "Скидка до 70% Для всех пользователей. Действует на 1 покупку",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 77839,
-              "ord_marker": "2VfnxxHDseV",
-              "ord_custom_text": "Реклама. ООО ДОМАШНИЙ СТИЛЬ, ИНН 9707041350, erid: 2VfnxxHDseV",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/3e7327a6b77c21a1?erid=2VfnxxHDseV&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
               "id": 77840,
               "title": "Скидка 25% на текстиль",
               "link": "https://go.2038.pro/fc462552148a0f81?erid=2VfnxxLBrDB&m=33",
@@ -51691,50 +51645,6 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 50939,
-              "title": "Распродажа \"Черная Пятница\"! Скидки до 50% на обучение",
-              "link": "https://go.2038.pro/02b1f266dbf174e1?erid=LdtCKEJuM&m=33",
-              "landing_terms": "Время брать курс! Постоянные скидки: 1 курс → скидка 30% 2 курса → скидка 40% 3 и более курсов → скидка 50%Курс дня: Ежедневно выбирается один курс, на который действует скидка 50%",
-              "date_end": "06.12.2026",
-              "erid": "LdtCKEJuM",
-              "ord_custom_text": "Реклама. ИП Погожева Анастасия Андреевна, ИНН 504790802267, erid: LdtCKEJuM"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8000571,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Время брать курс! Постоянные скидки: 1 курс → скидка 30% 2 курса → скидка 40% 3 и более курсов → скидка 50%Курс дня: Ежедневно выбирается один курс, на который действует скидка 50%",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 50939,
-              "is_universal": true,
-              "name": "Распродажа \"Черная Пятница\"! Скидки до 50% на обучение",
-              "promo_terms": "Время брать курс! Постоянные скидки: 1 курс → скидка 30% 2 курса → скидка 40% 3 и более курсов → скидка 50%Курс дня: Ежедневно выбирается один курс, на который действует скидка 50%",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 50939,
-              "ord_marker": "LdtCKEJuM",
-              "ord_custom_text": "Реклама. ИП Погожева Анастасия Андреевна, ИНН 504790802267, erid: LdtCKEJuM",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/02b1f266dbf174e1?erid=LdtCKEJuM&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
         }
       ]
     },
@@ -54697,50 +54607,6 @@
               "discount": null,
               "btn_text": null,
               "link": "https://go.2038.pro/6693f262344fa7a1?erid=LdtCKgqif&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 81746,
-              "title": "Скидка 35%",
-              "link": "https://go.2038.pro/00defabf149f76f1?erid=2VfnxvsaZ4q&m=33",
-              "landing_terms": "Скидка 35% на все книги для зарегистрированных пользователей (за исключением книг, на которые установлена фиксированная акционная цена, и книг, не участвующих в акции). Без ограничений на количество покупок. Суммируется с другими акциями и промокодами. Действует на товары с акционной страницы. Максимально возможная суммарная скидка по акции и промокодам — 50%.",
-              "date_end": "06.12.2026",
-              "erid": "2VfnxvsaZ4q",
-              "ord_custom_text": "Реклама. ООО МАНН, ИВАНОВ И ФЕРБЕР, ИНН 7703809969, erid: 2VfnxvsaZ4q"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8000334,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 35% на все книги для зарегистрированных пользователей (за исключением книг, на которые установлена фиксированная акционная цена, и книг, не участвующих в акции). Без ограничений на количество покупок. Суммируется с другими акциями и промокодами. Действует на товары с акционной страницы. Максимально возможная суммарная скидка по акции и промокодам — 50%.",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 81746,
-              "is_universal": true,
-              "name": "Скидка 35%",
-              "promo_terms": "Скидка 35% на все книги для зарегистрированных пользователей (за исключением книг, на которые установлена фиксированная акционная цена, и книг, не участвующих в акции). Без ограничений на количество покупок. Суммируется с другими акциями и промокодами. Действует на товары с акционной страницы. Максимально возможная суммарная скидка по акции и промокодам — 50%.",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 81746,
-              "ord_marker": "2VfnxvsaZ4q",
-              "ord_custom_text": "Реклама. ООО МАНН, ИВАНОВ И ФЕРБЕР, ИНН 7703809969, erid: 2VfnxvsaZ4q",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/00defabf149f76f1?erid=2VfnxvsaZ4q&m=33"
             }
           ],
           "has_widget_subscribers_promo": false,
@@ -58111,47 +57977,6 @@
               "ord_marker": "2VfnxyFPwSr",
               "ord_custom_text": "Реклама. ЗАО ДИКСИ ЮГ, ИНН 5036045205, erid: 2VfnxyFPwSr",
               "discount": 20,
-              "btn_text": null,
-              "link": "https://go.2038.pro/7bea30e3bc594071?erid=2VfnxyFPwSr&m=34"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 149248,
-              "title": "Скидка 15% при покупке от 1500 рублей",
-              "link": "https://go.2038.pro/7bea30e3bc594071?erid=2VfnxyFPwSr&m=34",
-              "landing_terms": "Скидка 15% при покупке от 1500 рублей. Максимальный размер скидки по акции: 500 рублей. Возможно воспользоваться акцией: 1 раз. Скидка по Акции не суммируется с другими скидками; не действует на услуги сборки и доставки, соц товары, лотерейные билеты, алкогольную и табачную продукцию."
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 1030,
-              "code": "WEBADV1340",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 15% при покупке от 1500 рублей. Максимальный размер скидки по акции: 500 рублей. Возможно воспользоваться акцией: 1 раз. Скидка по Акции не суммируется с другими скидками; не действует на услуги сборки и доставки, соц товары, лотерейные билеты, алкогольную и табачную продукцию.",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 149248,
-              "is_universal": false,
-              "name": "Скидка 15% при покупке от 1500 рублей",
-              "promo_terms": "Скидка 15% при покупке от 1500 рублей. Максимальный размер скидки по акции: 500 рублей. Возможно воспользоваться акцией: 1 раз. Скидка по Акции не суммируется с другими скидками; не действует на услуги сборки и доставки, соц товары, лотерейные билеты, алкогольную и табачную продукцию.",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 0,
-              "ord_marker": "2VfnxyFPwSr",
-              "ord_custom_text": "Реклама. ЗАО ДИКСИ ЮГ, ИНН 5036045205, erid: 2VfnxyFPwSr",
-              "discount": 15,
               "btn_text": null,
               "link": "https://go.2038.pro/7bea30e3bc594071?erid=2VfnxyFPwSr&m=34"
             }
@@ -61836,50 +61661,6 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 56891,
-              "title": "Чёрная пятница. Скидка до 40% на весь ассортимент",
-              "link": "https://go.2038.pro/107793022dcf76e1?erid=2VfnxwLHHTs&m=33",
-              "landing_terms": "Дополнительная скидка до 40% на всё, включая меха.",
-              "date_end": "06.12.2026",
-              "erid": "2VfnxwLHHTs",
-              "ord_custom_text": "Реклама. СК ТРЕЙД, ИНН 7701599226, erid: 2VfnxwLHHTs"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8001067,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Дополнительная скидка до 40% на всё, включая меха.",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 56891,
-              "is_universal": true,
-              "name": "Чёрная пятница. Скидка до 40% на весь ассортимент",
-              "promo_terms": "Дополнительная скидка до 40% на всё, включая меха.",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 56891,
-              "ord_marker": "2VfnxwLHHTs",
-              "ord_custom_text": "Реклама. СК ТРЕЙД, ИНН 7701599226, erid: 2VfnxwLHHTs",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/107793022dcf76e1?erid=2VfnxwLHHTs&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
         }
       ]
     },
@@ -62375,6 +62156,50 @@
               "discount": null,
               "btn_text": null,
               "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2Vfnxw5dkcj&m=33"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 78892,
+              "title": "Скидка 25% на заказ на сайте и в приложении",
+              "link": "https://go.2038.pro/75f6ede3c19b99d1?erid=2VfnxvQxShB&m=33",
+              "landing_terms": "Скидка 25% на заказ на сайте и в приложении. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic. Без ограничения скидки.",
+              "date_end": "08.12.2026",
+              "erid": "2VfnxvQxShB",
+              "ord_custom_text": "Реклама. АО МЭЛОН ФЭШН ГРУП, ИНН 7839326623, erid: 2VfnxvQxShB"
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 8000406,
+              "code": "",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 25% на заказ на сайте и в приложении. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic. Без ограничения скидки.",
+              "date": "08.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "bonus_id": 78892,
+              "is_universal": true,
+              "name": "Скидка 25% на заказ на сайте и в приложении",
+              "promo_terms": "Скидка 25% на заказ на сайте и в приложении. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic. Без ограничения скидки.",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": null,
+              "post_id": 78892,
+              "ord_marker": "2VfnxvQxShB",
+              "ord_custom_text": "Реклама. АО МЭЛОН ФЭШН ГРУП, ИНН 7839326623, erid: 2VfnxvQxShB",
+              "discount": null,
+              "btn_text": null,
+              "link": "https://go.2038.pro/75f6ede3c19b99d1?erid=2VfnxvQxShB&m=33"
             }
           ],
           "has_widget_subscribers_promo": false,
@@ -66887,50 +66712,6 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 78743,
-              "title": "1+1=3 на аксессуары для сна",
-              "link": "https://go.2038.pro/0262b2392adcb1f1?erid=2VfnxwiPjAM&m=33",
-              "landing_terms": "Постельное белье, одеяла, подушки — выбирайте все для комфортного сна и уютной спальни. При покупке двух товаров третий — в подарок.",
-              "date_end": "06.12.2026",
-              "erid": "2VfnxwiPjAM",
-              "ord_custom_text": "Реклама. А ТОРГ, ИНН 9726067241, erid: 2VfnxwiPjAM"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8000998,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Постельное белье, одеяла, подушки — выбирайте все для комфортного сна и уютной спальни. При покупке двух товаров третий — в подарок.",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 78743,
-              "is_universal": true,
-              "name": "1+1=3 на аксессуары для сна",
-              "promo_terms": "Постельное белье, одеяла, подушки — выбирайте все для комфортного сна и уютной спальни. При покупке двух товаров третий — в подарок.",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 78743,
-              "ord_marker": "2VfnxwiPjAM",
-              "ord_custom_text": "Реклама. А ТОРГ, ИНН 9726067241, erid: 2VfnxwiPjAM",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/0262b2392adcb1f1?erid=2VfnxwiPjAM&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
         }
       ]
     },
@@ -67088,50 +66869,6 @@
               "discount": null,
               "btn_text": null,
               "link": "https://go.2038.pro/59fc6bb5ed2e4f81?erid=2VfnxxfEch3&m=33"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 78985,
-              "title": "Скидка 20% на товары для стирки на Ozon на любой заказ",
-              "link": "https://go.2038.pro/76ca5cf1bfcc4ec1?erid=2VfnxwieXBs&m=33",
-              "landing_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-              "date_end": "06.12.2026",
-              "erid": "2VfnxwieXBs",
-              "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxwieXBs"
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 8001188,
-              "code": "",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-              "date": "06.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "bonus_id": 78985,
-              "is_universal": true,
-              "name": "Скидка 20% на товары для стирки на Ozon на любой заказ",
-              "promo_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": null,
-              "post_id": 78985,
-              "ord_marker": "2VfnxwieXBs",
-              "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxwieXBs",
-              "discount": null,
-              "btn_text": null,
-              "link": "https://go.2038.pro/76ca5cf1bfcc4ec1?erid=2VfnxwieXBs&m=33"
             }
           ],
           "has_widget_subscribers_promo": false,
