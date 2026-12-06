@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCategories, getAllStores, getCoupons } from "@/lib/perfluence";
 import { getArticles } from "@/lib/articles";
 import { ACTIONS, isActionExpired } from "@/lib/actions";
-import { isStoreIndexable } from "@/lib/storeIndexing";
+import { isStoreIndexable, isStoreCatalogIndexable } from "@/lib/storeIndexing";
 import { MIN_TODAY_OFFERS, selectTodayOffers, todayOfferCount } from "@/lib/todayOffers";
 import { CITIES_SEO } from "@/lib/citiesSeo";
 import { COLLECTIONS, getCollectionCoupons, MIN_INDEXABLE_COLLECTION_OFFERS } from "@/lib/collections";
@@ -45,7 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Магазины: в sitemap включаются ТОЛЬКО страницы, которые сама страница отдаёт индексируемыми
   // (isStoreIndexable: общее правило с robots-метаданными, чтобы sitemap и noindex не расходились).
   const storeMap: MetadataRoute.Sitemap = stores
-    .filter((store) => Array.isArray(store.coupons) && isStoreIndexable(store.slug, store.coupons.length))
+    .filter(
+      (store) =>
+        Array.isArray(store.coupons) &&
+        isStoreIndexable(store.slug, store.coupons.length) &&
+        isStoreCatalogIndexable(store),
+    )
     .map((store) => ({
       url: `${SITE_URL}/store/${store.slug}`,
       ...(CATALOG_SYNC_DATE ? { lastModified: CATALOG_SYNC_DATE } : {}),

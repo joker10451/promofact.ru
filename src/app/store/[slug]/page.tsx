@@ -28,7 +28,7 @@ import { isRealPromoCode } from "@/lib/dedupe";
 import { formatStoreOfferTitle, formatPriorityStoreTitle, getStoreHeadlineOfferCounts, formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 import { CHANNELS, SITE_NAME, SITE_URL, telegramBotLink } from "@/lib/site";
-import { isStoreIndexable } from "@/lib/storeIndexing";
+import { isStoreIndexable, isStoreCatalogIndexable } from "@/lib/storeIndexing";
 
 // New site-scoped Admitad stores arrive after deployment. Do not 404 on
 // slugs absent from generateStaticParams at build time.
@@ -172,7 +172,7 @@ export async function generateMetadata({
     description: safeOgDescription,
     alternates: { canonical: pageUrl },
     robots: {
-      index: isStoreIndexable(slug, n),
+      index: isStoreIndexable(slug, n) && isStoreCatalogIndexable(store),
       follow: true,
     },
     openGraph: og,

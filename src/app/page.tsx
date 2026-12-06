@@ -16,7 +16,7 @@ import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { getCoupons, getStores, getUsesStats } from "@/lib/perfluence";
 import { pickExpiringDeals, offerKey, isPromoHighlightEligible } from "@/lib/hotDeals";
-import { buildSearchIndex } from "@/lib/searchIndex";
+import { buildHeroQuickIndex } from "@/lib/searchIndex";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { withoutForbiddenTravelCoPromotion, withoutForbiddenTanukiCoPromotion, withoutForbiddenFloristBeautyCoPromotion, withoutForbiddenGroceryCoPromotion, withoutForbiddenSberAnalizyCreditCardCoPromotion } from "@/lib/publisherPlacementRules";
 
@@ -47,12 +47,10 @@ export default async function Home() {
     .filter((c, index, list) => list.findIndex((item) => item.store.slug === c.store.slug) === index)
     .slice(0, 4);
 
-  // Поиск в шапке работает на клиенте, поэтому получает лёгкий индекс, а не
-  // полные объекты купонов и магазинов: иначе весь каталог уезжает в RSC-поток
-  // и скачивается вместе с HTML каждым посетителем и каждым роботом.
-  // Only published stores belong in the search index. Do not force an
-  // alcohol retailer with no eligible public offers into homepage search.
-  const searchIndex = buildSearchIndex(stores, coupons);
+  // На первый экран отдаём только 6 популярных магазинов для быстрых кнопок;
+  // живой поиск при вводе текста запрашивает /api/search, чтобы не тащить
+  // сотни КБ JSON-индекса внутрь HTML главной страницы.
+  const searchIndex = buildHeroQuickIndex(stores);
 
   const bfCol = COLLECTIONS.find((c) => c.slug === "black-friday");
   const shoppingCol = COLLECTIONS.find((c) => c.slug === "den-shopinga-11-11");

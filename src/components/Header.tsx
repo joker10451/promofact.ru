@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import MegaMenu, { type MegaMenuGroup } from "@/components/MegaMenu";
+import type { MegaMenuGroup } from "@/components/MegaMenu";
+import CatalogMenus from "@/components/CatalogMenus";
 import Icon from "@/components/Icon";
 import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
-import MobileCatalogMenu from "@/components/MobileCatalogMenu";
 import HeaderSearchTrigger from "@/components/HeaderSearchTrigger";
 import { getCategories } from "@/lib/perfluence";
 import {
@@ -87,8 +87,7 @@ export default async function Header() {
           </Link>
 
           {/* Навигация */}
-          <MegaMenu groups={groups} />
-          <MobileCatalogMenu groups={groups} seasonal={seasonal} />
+          <CatalogMenus groups={groups} seasonal={seasonal} />
 
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 text-[13px] xl:text-sm font-bold text-ink/70 shrink-0">
             {nav.map((item) => (

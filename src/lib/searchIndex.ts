@@ -39,6 +39,43 @@ export interface SearchIndex {
   coupons: SearchCoupon[];
 }
 
+export const HERO_PREFERRED_SLUGS = [
+  "pyaterochka",
+  "randewoo",
+  "letual",
+  "sunlight-ru",
+  "yandeks-afisha",
+  "dodo-pizza",
+];
+
+/**
+ * Минимальный срез для первого экрана главной: только до 6 быстрых кнопок
+ * популярных магазинов (~500 байт вместо сотен КБ полного каталога в HTML).
+ * Живые подсказки при вводе загружаются по запросу через /api/search.
+ */
+export function buildHeroQuickIndex(
+  stores: Array<Store & { coupons?: Coupon[] }>,
+): SearchIndex {
+  const preferred = HERO_PREFERRED_SLUGS
+    .map((slug) => stores.find((store) => store.slug === slug))
+    .filter((store): store is (typeof stores)[number] => Boolean(store));
+  const fallback = stores.filter(
+    (store) => !preferred.some((item) => item.slug === store.slug),
+  );
+  const quickStores = [...preferred, ...fallback].slice(0, 6);
+
+  return {
+    stores: quickStores.map((s) => ({
+      id: s.id,
+      name: s.name,
+      slug: s.slug,
+      logo: s.logo,
+      category: s.category,
+    })),
+    coupons: [],
+  };
+}
+
 export function buildSearchIndex(
   stores: Array<Store & { coupons?: Coupon[] }>,
   coupons: Coupon[],

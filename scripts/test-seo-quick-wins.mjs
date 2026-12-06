@@ -743,6 +743,7 @@ let passed = 0;
 // -----------------------------------------------------------------------------
 {
   const { STABLE_STORES } = await import("../src/lib/stableStores.ts");
+  const { isStoreCatalogIndexable } = await import("../src/lib/storeIndexing.ts");
   const sitemapMod = await import("../src/app/sitemap.ts");
   const sitemapFn = sitemapMod.default;
 
@@ -775,9 +776,9 @@ let passed = 0;
 
   for (const store of allStores) {
     const storeUrl = `${SITE_URL}/store/${store.slug}`;
-    const hasLiveCoupons = Array.isArray(store.coupons) && store.coupons.length > 0;
+    const shouldIndex = Array.isArray(store.coupons) && isStoreCatalogIndexable(store);
 
-    if (hasLiveCoupons) {
+    if (shouldIndex) {
       liveStoresCount++;
       assert.ok(
         sitemapStoreUrls.has(storeUrl),
@@ -787,7 +788,7 @@ let passed = 0;
       zeroStoresCount++;
       assert.ok(
         !sitemapStoreUrls.has(storeUrl),
-        `Магазин ${store.slug} с 0 купонов НЕ ДОЛЖЕН присутствовать в XML sitemap`
+        `Неиндексируемый/тонкий магазин ${store.slug} (${store.coupons.length} купонов) НЕ ДОЛЖЕН присутствовать в XML sitemap`
       );
     }
   }
@@ -799,16 +800,16 @@ let passed = 0;
       const htmlPath = path.join(appBuildDir, "store", `${store.slug}.html`);
       if (fs.existsSync(htmlPath)) {
         const html = fs.readFileSync(htmlPath, "utf-8");
-        const hasLiveCoupons = Array.isArray(store.coupons) && store.coupons.length > 0;
-        if (hasLiveCoupons) {
+        const shouldIndex = Array.isArray(store.coupons) && isStoreCatalogIndexable(store);
+        if (shouldIndex) {
           assert.ok(
             !html.includes('content="noindex'),
-            `Магазин с активными купонами ${store.slug} не должен содержать noindex`
+            `Индексируемый магазин ${store.slug} не должен содержать noindex`
           );
         } else {
           assert.ok(
             html.includes('content="noindex, follow"') || html.includes('content="noindex,follow"'),
-            `Магазин с 0 купонов ${store.slug} ОБЯЗАН иметь meta robots noindex, follow`
+            `Тонкий или пустой магазин ${store.slug} ОБЯЗАН иметь meta robots noindex, follow`
           );
         }
       }

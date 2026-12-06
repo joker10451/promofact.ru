@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ymReachGoal } from "@/components/YandexMetrika";
 import type { Coupon } from "@/lib/types";
-import type { SearchIndex } from "@/lib/searchIndex";
+import { HERO_PREFERRED_SLUGS, type SearchCoupon, type SearchIndex, type SearchStore } from "@/lib/searchIndex";
 import type { SeasonalPromo } from "@/lib/seasonalEvents";
 import { matchStoreSearch, normalizeSearchTerm, convertKeyboardLayout } from "@/lib/searchUtils";
 
@@ -40,8 +40,7 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
   const stores = search?.stores ?? [];
   const coupons = search?.coupons ?? [];
   // Suggested shops must really exist in our live index; no stale static names.
-  const preferredSlugs = ["pyaterochka", "randewoo", "letual", "sunlight-ru", "yandeks-afisha", "dodo-pizza"];
-  const preferred = preferredSlugs
+  const preferred = HERO_PREFERRED_SLUGS
     .map((slug) => stores.find((store) => store.slug === slug))
     .filter((store): store is (typeof stores)[number] => Boolean(store));
   const suggestions = [
@@ -52,34 +51,97 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
   const [q, setQ] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [remoteResults, setRemoteResults] = useState<{
+    query: string;
+    stores: SearchStore[];
+    coupons: SearchCoupon[];
+  }>({ query: "", stores: [], coupons: [] });
   const containerRef = useRef<HTMLDivElement>(null);
+  const hasInlineIndex = coupons.length > 0;
 
   const query = q.trim();
   const normQ = normalizeSearchTerm(query);
   const convertedQ = normalizeSearchTerm(convertKeyboardLayout(query));
 
-  const matchedStores = query
-    ? stores
-        .filter((s) => matchStoreSearch(s, query))
-        .slice(0, 5)
-    : [];
+  useEffect(() => {
+    if (!query || hasInlineIndex) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          stores?: Array<{ name: string; slug: string; logo: string | null; category: string }>;
+          coupons?: Array<{
+            id: number;
+            code: string;
+            bonusName: string | null;
+            storeName: string;
+            storeSlug: string;
+          }>;
+        };
+        setRemoteResults({
+          query,
+          stores: (data.stores ?? []).slice(0, 5).map((s, idx) => ({
+            id: idx + 1,
+            name: s.name,
+            slug: s.slug,
+            logo: s.logo,
+            category: s.category,
+          })),
+          coupons: (data.coupons ?? []).slice(0, 5).map((c) => ({
+            id: c.id,
+            store: c.storeName,
+            storeSlug: c.storeSlug,
+            code: c.code,
+            bonus: c.bonusName,
+          })),
+        });
+      } catch (err) {
+        if ((err as { name?: string })?.name !== "AbortError") {
+          setRemoteResults({ query, stores: [], coupons: [] });
+        }
+      }
+    }, 150);
 
-  const matchedCoupons = query
-    ? coupons
-        .filter((c) => {
-          const code = normalizeSearchTerm(c.code);
-          const store = normalizeSearchTerm(c.store);
-          const bonus = normalizeSearchTerm(c.bonus || "");
-          return (
-            code.includes(normQ) ||
-            store.includes(normQ) ||
-            bonus.includes(normQ) ||
-            (convertedQ && (code.includes(convertedQ) || store.includes(convertedQ) || bonus.includes(convertedQ))) ||
-            matchStoreSearch({ name: c.store, slug: c.storeSlug || "" }, query)
-          );
-        })
-        .slice(0, 5)
-    : [];
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, hasInlineIndex]);
+
+  const isSearchingRemote = Boolean(query) && !hasInlineIndex && remoteResults.query !== query;
+
+  const matchedStores = !query
+    ? []
+    : hasInlineIndex
+      ? stores.filter((s) => matchStoreSearch(s, query)).slice(0, 5)
+      : remoteResults.query === query
+        ? remoteResults.stores
+        : [];
+
+  const matchedCoupons = !query
+    ? []
+    : hasInlineIndex
+      ? coupons
+          .filter((c) => {
+            const code = normalizeSearchTerm(c.code);
+            const store = normalizeSearchTerm(c.store);
+            const bonus = normalizeSearchTerm(c.bonus || "");
+            return (
+              code.includes(normQ) ||
+              store.includes(normQ) ||
+              bonus.includes(normQ) ||
+              (convertedQ && (code.includes(convertedQ) || store.includes(convertedQ) || bonus.includes(convertedQ))) ||
+              matchStoreSearch({ name: c.store, slug: c.storeSlug || "" }, query)
+            );
+          })
+          .slice(0, 5)
+      : remoteResults.query === query
+        ? remoteResults.coupons
+        : [];
 
   const allItems = [
     ...matchedStores.map((s) => ({ type: "store" as const, data: s })),
@@ -184,7 +246,11 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
           {/* Подсказки автодополнения */}
           {isOpen && query && (
             <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-white p-3 text-left shadow-xl">
-              {!hasResults ? (
+              {isSearchingRemote && !hasResults ? (
+                <div className="py-4 px-2 text-center">
+                  <p className="text-xs sm:text-sm font-medium text-ink/50">Ищем магазины и промокоды…</p>
+                </div>
+              ) : !hasResults ? (
                 <div className="py-4 px-2 text-center">
                   <p className="text-xs sm:text-sm font-medium text-ink/60">
                     По запросу «{query}» ничего не найдено.
@@ -204,7 +270,7 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
                         const isSelected = selectedIndex === idx;
                         return (
                           <Link
-                            key={s.id}
+                            key={s.slug}
                             href={`/store/${s.slug}`}
                             onClick={() => {
                               setIsOpen(false);

@@ -7,7 +7,7 @@ export default async function Footer() {
   const categories = await getCategories();
 
   const footerLink =
-    "group/fl flex items-center gap-1.5 text-white/60 transition-all hover:text-white hover:translate-x-1";
+    "group/fl flex items-center gap-1.5 text-white/60 transition-all hover:text-white hover:translate-x-1 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-white/30 before:transition-colors hover:before:bg-yellow";
 
   return (
     <footer className="relative mt-10 bg-ink text-white">
@@ -47,7 +47,6 @@ export default async function Footer() {
               {categories.map((cat) => (
                 <li key={cat.slug}>
                   <Link href={`/category/${cat.slug}`} className={footerLink}>
-                    <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                     {cat.name}
                   </Link>
                 </li>
@@ -75,85 +74,71 @@ export default async function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <Link href="/promokody/segodnya" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Промокоды на сегодня
               </Link>
             </li>
             <li>
               <Link href="/collections/first-order" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Скидки на первый заказ
               </Link>
             </li>
             <li>
               <Link href="/collections/food-delivery" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Доставка еды и продуктов
               </Link>
             </li>
             <li>
               <Link href="/collections/exclusive" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Эксклюзивные промокоды
               </Link>
             </li>
             <li>
               <Link href="/collections/vecher-kino" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Кино, сериалы и подписки
               </Link>
             </li>
             <li>
               <Link href="/collections/krasota-i-parfyum" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Косметика и парфюмерия
               </Link>
             </li>
             <li>
               <Link href="/collections/vygodnye-oteli" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Отели и путешествия
               </Link>
             </li>
             <li>
               <Link href="/collections/marketpleysy" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Маркетплейсы и гипермаркеты
               </Link>
             </li>
             <li>
               <Link href="/akcii/den-shopinga-11-11" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Всемирный день шопинга 11.11
               </Link>
             </li>
             <li>
               <Link href="/collections/black-friday" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Чёрная Пятница 2026
               </Link>
             </li>
             <li>
               <Link href="/collections/novyy-god-2027" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Новый Год 2027
               </Link>
             </li>
             <li>
               <Link href="/collections/povtornyy-zakaz" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 На повторный заказ
               </Link>
             </li>
             <li>
               <Link href="/collections/akcii-bez-promokoda" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Акции без промокода
               </Link>
             </li>
             <li>
               <Link href="/collections/finansy-i-karty" className={footerLink}>
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Карты и вклады
               </Link>
             </li>
@@ -193,7 +178,6 @@ export default async function Footer() {
             ].map(([label, href]) => (
               <li key={href}>
                 <Link href={href} className={footerLink}>
-                  <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                   {label}
                 </Link>
               </li>
@@ -219,7 +203,6 @@ export default async function Footer() {
                 rel="noopener nofollow sponsored"
                 className={footerLink}
               >
-                <span className="h-1 w-1 rounded-full bg-white/30 transition-colors group-hover/fl:bg-yellow" />
                 Perfluence — CPA-сеть
               </a>
             </li>

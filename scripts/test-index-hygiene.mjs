@@ -1,16 +1,37 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-const { isStoreIndexable, isAutoImportedStore, MIN_OFFERS_AUTO_IMPORTED_STORE } = await import("../src/lib/storeIndexing.ts");
+const {
+  isStoreIndexable,
+  isStoreCatalogIndexable,
+  isAutoImportedStore,
+  MIN_OFFERS_AUTO_IMPORTED_STORE,
+} = await import("../src/lib/storeIndexing.ts");
 const { ACTIONS, isActionExpired } = await import("../src/lib/actions.ts");
 
-// Store pages: no live offers is never indexable; auto-imported Admitad stores need 2.
+// Store pages: no live offers is never indexable; auto-imported Admitad/CPA stores need 2.
 assert.equal(isStoreIndexable("ostrovok", 0), false);
 assert.equal(isStoreIndexable("ostrovok", 1), true, "Curated stores stay indexable with one offer");
+assert.equal(isStoreIndexable("tefal-old", 2), false, "Legacy archived -old slugs stay out of index");
 assert.equal(isStoreIndexable("admitad-39099-indiwd", 1), false, "Auto-imported store with one offer is thin");
 assert.equal(isStoreIndexable("admitad-39099-indiwd", MIN_OFFERS_AUTO_IMPORTED_STORE), true);
 assert.equal(isAutoImportedStore(" Admitad-1-x "), true);
 assert.equal(isAutoImportedStore("befree-ru"), false, "Named Admitad brands are curated, not auto-imported");
+assert.equal(
+  isStoreCatalogIndexable({ id: 9039099, slug: "indiwd", coupons: [{ promocode: { code: "ADM52" } }] }),
+  false,
+  "Auto-imported Adv.Cake store with one offer stays noindex",
+);
+assert.equal(
+  isStoreCatalogIndexable({ id: 9039099, slug: "indiwd", coupons: [{ promocode: { code: "ADM52" } }, { promocode: { code: "ADM10" } }] }),
+  true,
+  "Auto-imported Adv.Cake store with 2+ offers becomes indexable",
+);
+assert.equal(
+  isStoreCatalogIndexable({ id: 2271, slug: "ostrovok", coupons: [{ promocode: { code: "PFL7ALL1" } }] }),
+  true,
+  "Curated Perfluence store with one offer stays indexable",
+);
 
 // Seasonal pages leave the index after their last day (Moscow time).
 const summer = ACTIONS.find((a) => a.slug === "leto-2026");
