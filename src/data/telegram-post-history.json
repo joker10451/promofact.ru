@@ -365,5 +365,18 @@
       "6wrhnueusp6"
     ],
     "url": "https://pyaterochka.prfl.me/smart_zakupka/an8dri?erid=2RanyoNKM96"
+  },
+  {
+    "messageId": 160,
+    "store": "yandeks-eda-restorany",
+    "storeName": "Яндекс Еда Рестораны",
+    "storeId": 1384,
+    "date": "2026-12-06T16:24:03.110Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "nqs403"
+    ],
+    "url": "https://promofact.ru/store/yandeks-eda-restorany"
   }
 ]
