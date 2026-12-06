@@ -6,6 +6,7 @@ import { SBER_ANALIZY_NOV28_OFFERS, SBER_ANALIZY_OCT29_OFFERS } from "@/lib/perf
 import pampaduOffersData from "@/data/pampadu-offers.json";
 import { LETUAL_NOV30_WEBSITE_OFFERS } from "@/lib/perfluenceLetualNov30";
 import { PERFLUENCE_NOV24_OFFERS } from "@/lib/perfluenceNov24Offers";
+import { M_KOSMETIK_DEC06_OFFERS } from "@/lib/perfluenceMKosmetikDec06";
 import { YANDEX_PLUS_NOV30_WEBSITE_OFFER } from "@/lib/perfluenceYandexPlusNov30";
 
 /**
@@ -124,7 +125,8 @@ const GETBLOGGER_COUPONS: Coupon[] = [
 export const CUSTOM_COUPONS: Coupon[] = [
   YANDEX_PLUS_NOV30_WEBSITE_OFFER,
   ...LETUAL_NOV30_WEBSITE_OFFERS,
-  // Restore only the reviewed M.Kosmetik website placement, with its original expiry.
+  // Reviewed M.Kosmetik website placements with exact ERID and validity windows.
+  ...M_KOSMETIK_DEC06_OFFERS,
   ...PERFLUENCE_NOV24_OFFERS.filter(c => c.store.slug === "m-kosmetik" && c.id === 25482401),
   ...GETBLOGGER_COUPONS,
   ...PAMPADU_COUPONS,

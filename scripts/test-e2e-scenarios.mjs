@@ -822,8 +822,9 @@ async function run() {
             // must not demand it.
             const offers = [
               { code: "Чай", endsAt: "2026-10-22T23:59:59+03:00" },
-              // Renewed in the 1 November placement (perfluenceNov01Offers.ts) and 24 Nov (perfluenceNov24Offers.ts).
-              { code: "PK4GMWJUK", endsAt: "2026-11-30T23:59:59+03:00" },
+              // Renewed in the 6 December placement (perfluenceMKosmetikDec06.ts).
+              { code: "PK4GMWJUK", endsAt: "2026-12-31T23:59:59+03:00" },
+              { code: "Декабрь", endsAt: "2026-12-08T23:59:59+03:00" },
               { code: "PF21K0T5LF", endsAt: "2026-10-31T23:59:59+03:00" },
             ];
             const cards = page.locator('article[id^="coupon-"]');
@@ -837,7 +838,7 @@ async function run() {
             }
             assert.ok(await cards.count() >= active.length,
               "M.Kosmetik must keep its non-expired approved coupons");
-            const publisherDisclosure = page.getByText(/2Ranymz3211|2RanynNVHR5|2Ranynmu9Ba/);
+            const publisherDisclosure = page.getByText(/2Ranymz3211|2RanynNVHR5|2Ranynmu9Ba|2RanymwWofA/);
             assert.ok(await publisherDisclosure.count() >= active.length,
               "Active M.Kosmetik offers must display approved Perfluence ERID");
           }

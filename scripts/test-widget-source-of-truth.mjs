@@ -85,4 +85,15 @@ assert.equal(reviewed.affiliate.ordMarker, "2Ranynmu9Ba");
 assert.equal(isWebsiteChannelAllowed(reviewed), true);
 assert.ok(!getCustomCoupons(Date.parse("2026-12-01T00:00:00+03:00")).some(c => c.id === 25482401),
   "Restored website placement must not survive its original expiry");
+const dec06Offers = getCustomCoupons(Date.parse("2026-12-06T15:00:00+03:00")).filter(c => c.store.slug === "m-kosmetik");
+assert.deepEqual(dec06Offers.map(c => c.promocode.code).sort(), ["PK4GMWJUK", "Декабрь"].sort());
+for (const c of dec06Offers) {
+  assert.equal(c.affiliate.link, "https://mgntksm1.prfl.me/sites/6i3lek?erid=2RanymwWofA");
+  assert.equal(c.affiliate.ordMarker, "2RanymwWofA");
+  assert.equal(isWebsiteChannelAllowed(c), true);
+}
+assert.ok(!getCustomCoupons(Date.parse("2026-12-09T00:00:00+03:00")).some(c => c.id === 254812062),
+  "Dec 8 M.Kosmetik promo Декабрь must drop after 2026-12-08 23:59 MSK");
+assert.ok(getCustomCoupons(Date.parse("2026-12-09T00:00:00+03:00")).some(c => c.id === 254812061),
+  "Dec 31 M.Kosmetik promo PK4GMWJUK must remain active through year-end");
 console.log("Website placement: exact M.Kosmetik source, channel classification and expiry PASS");
