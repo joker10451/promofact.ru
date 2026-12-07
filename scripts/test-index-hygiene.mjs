@@ -32,6 +32,15 @@ assert.equal(
   true,
   "Curated Perfluence store with one offer stays indexable",
 );
+assert.equal(
+  isStoreCatalogIndexable({
+    id: 8000998,
+    slug: "askona",
+    coupons: [{ promocode: { code: "" }, affiliate: { ordMarker: "2VfnxxJXQLV", ordText: "Реклама, erid: 2VfnxxJXQLV" } }],
+  }),
+  true,
+  "Stable brand store with marked live CPA offer returns to index",
+);
 
 // Seasonal pages leave the index after their last day (Moscow time).
 const summer = ACTIONS.find((a) => a.slug === "leto-2026");

@@ -11,6 +11,7 @@
  * offer: Yandex shows e.g. the Ostrovok page, which has one.
  */
 import { isRealPromoCode } from "@/lib/dedupe";
+import { STABLE_STORES } from "@/lib/stableStores";
 
 export const MIN_OFFERS_AUTO_IMPORTED_STORE = 2;
 export const AUTO_IMPORTED_CPA_MIN_ID = 7_000_000;
@@ -37,7 +38,10 @@ export function isStoreIndexable(slug: string, liveOfferCount: number): boolean 
 export function isStoreCatalogIndexable(store: {
   id?: number;
   slug: string;
-  coupons: Array<{ promocode?: { code?: string | null; isBarcode?: boolean } }>;
+  coupons: Array<{
+    promocode?: { code?: string | null; isBarcode?: boolean };
+    affiliate?: { ordMarker?: string | null; ordText?: string | null };
+  }>;
 }): boolean {
   const n = Array.isArray(store.coupons) ? store.coupons.length : 0;
   if (!isStoreIndexable(store.slug, n)) return false;
@@ -45,6 +49,17 @@ export function isStoreCatalogIndexable(store: {
   const normSlug = store.slug.trim().toLowerCase();
   const isCpaFeedStore = typeof store.id === "number" && store.id >= AUTO_IMPORTED_CPA_MIN_ID;
   if (!isCpaFeedStore) return true;
+
+  // Известные исторические бренды из STABLE_STORES (например askona) при наличии
+  // хотя бы одного промаркированного живого оффера возвращаются в индекс.
+  if (Object.prototype.hasOwnProperty.call(STABLE_STORES, normSlug)) {
+    return store.coupons.some((c) => {
+      const code = c?.promocode?.code;
+      const hasCode = Boolean(code && isRealPromoCode(code) && !c?.promocode?.isBarcode);
+      const hasErid = Boolean(c?.affiliate?.ordMarker || c?.affiliate?.ordText);
+      return hasCode || hasErid;
+    });
+  }
 
   if (CURATED_AUTO_IMPORT_SLUGS.has(normSlug)) {
     return store.coupons.some((c) => {

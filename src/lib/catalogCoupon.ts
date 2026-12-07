@@ -35,6 +35,66 @@ export type CatalogCoupon = Omit<Coupon, "promocode" | "store" | "affiliate" | "
   affiliate: Omit<Affiliate, "ordMarker">;
 };
 
+export interface CatalogMeta {
+  totalCoupons: number;
+  totalStores: number;
+  categories: Array<{ slug: string; name: string; count: number }>;
+  regions: string[];
+}
+
+export function buildCatalogMeta(coupons: readonly Coupon[]): CatalogMeta {
+  const storeSlugs = new Set<string>();
+  const catMap = new Map<string, { slug: string; name: string; count: number }>();
+  const regionSet = new Set<string>();
+
+  for (const c of coupons) {
+    storeSlugs.add(c.store.slug);
+
+    const existingCat = catMap.get(c.store.categorySlug);
+    if (existingCat) {
+      existingCat.count += 1;
+    } else {
+      catMap.set(c.store.categorySlug, {
+        slug: c.store.categorySlug,
+        name: c.store.category,
+        count: 1,
+      });
+    }
+
+    const r = c.promocode.region;
+    if (r && r !== "RU" && r !== "Россия") {
+      for (const item of r.split(",")) {
+        const trimmed = item.trim();
+        if (trimmed) regionSet.add(trimmed);
+      }
+    }
+  }
+
+  return {
+    totalCoupons: coupons.length,
+    totalStores: storeSlugs.size,
+    categories: [...catMap.values()].sort((a, b) => a.name.localeCompare(b.name, "ru")),
+    regions: [...regionSet].sort((a, b) => a.localeCompare(b, "ru")),
+  };
+}
+
+/**
+ * Берёт первые `maxStoreGroups` уникальных магазинов вместе со всеми их купонами,
+ * чтобы первый экран /catalog рендерился полностью, не таща весь фид в HTML.
+ */
+export function selectInitialCatalogSlice(
+  coupons: readonly Coupon[],
+  maxStoreGroups = 18,
+): Coupon[] {
+  const includedSlugs = new Set<string>();
+  for (const c of coupons) {
+    if (includedSlugs.has(c.store.slug)) continue;
+    if (includedSlugs.size >= maxStoreGroups) continue;
+    includedSlugs.add(c.store.slug);
+  }
+  return coupons.filter((c) => includedSlugs.has(c.store.slug));
+}
+
 export function toCatalogCoupon(c: Coupon): CatalogCoupon {
   const { promocode: p, store: s, affiliate: a } = c;
   return {

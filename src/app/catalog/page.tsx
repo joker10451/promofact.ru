@@ -4,7 +4,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CouponGrid from "@/components/CouponGrid";
 import { getCoupons, getUsesStats } from "@/lib/perfluence";
-import { toCatalogCoupon } from "@/lib/catalogCoupon";
+import {
+  buildCatalogMeta,
+  selectInitialCatalogSlice,
+  toCatalogCoupon,
+} from "@/lib/catalogCoupon";
 import { SITE_URL } from "@/lib/site";
 
 // Always share the same live active offers with the homepage and store pages.
@@ -25,9 +29,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CatalogPage() {
-  const [coupons, uses] = await Promise.all([getCoupons(), getUsesStats()]);
+  const [allCoupons, uses] = await Promise.all([getCoupons(), getUsesStats()]);
   const proofsByCode = Object.fromEntries(uses.usesByCode);
   const proofsByStore = Object.fromEntries(uses.usesByStore);
+  const catalogMeta = buildCatalogMeta(allCoupons);
+  const coupons = selectInitialCatalogSlice(allCoupons, 18);
 
   return (
     <>
@@ -56,6 +62,7 @@ export default async function CatalogPage() {
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
           <CouponGrid
             coupons={coupons.map(toCatalogCoupon)}
+            catalogMeta={catalogMeta}
             proofsByCode={proofsByCode}
             proofsByStore={proofsByStore}
           />

@@ -2,9 +2,9 @@
 
 import Icon from "@/components/Icon";
 
-import { useMemo, useState, useEffect } from "react";
+import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import CouponTicket from "@/components/CouponTicket";
-import type { CatalogCoupon } from "@/lib/catalogCoupon";
+import type { CatalogCoupon, CatalogMeta } from "@/lib/catalogCoupon";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { useCouponClock } from "@/lib/useCouponClock";
@@ -14,25 +14,53 @@ type SortOrder = "hits" | "discount" | "expiring";
 
 export default function CouponGrid({
   coupons: allCoupons,
+  catalogMeta,
   proofsByCode,
   proofsByStore,
   excludeOfferKeys,
   initialQuery = "",
 }: {
   coupons: CatalogCoupon[];
+  catalogMeta?: CatalogMeta;
   initialQuery?: string;
   proofsByCode?: Record<string, number>;
   proofsByStore?: Record<number, number>;
   excludeOfferKeys?: string[];
 }) {
+  const [fullCoupons, setFullCoupons] = useState<CatalogCoupon[] | null>(null);
+  const [catalogLoadFailed, setCatalogLoadFailed] = useState(false);
+  const fetchPromiseRef = useRef<Promise<void> | null>(null);
+  const hasMoreOnServer = Boolean(catalogMeta && catalogMeta.totalCoupons > allCoupons.length);
+  const sourceCoupons = fullCoupons ?? allCoupons;
+
+  const ensureFullCatalog = useCallback(async () => {
+    if (!hasMoreOnServer || fullCoupons !== null || fetchPromiseRef.current) return;
+    fetchPromiseRef.current = (async () => {
+      try {
+        const res = await fetch("/api/catalog");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as { coupons?: CatalogCoupon[] };
+        if (Array.isArray(data.coupons)) {
+          setFullCoupons(data.coupons);
+          setCatalogLoadFailed(false);
+        }
+      } catch {
+        setCatalogLoadFailed(true);
+      } finally {
+        fetchPromiseRef.current = null;
+      }
+    })();
+    return fetchPromiseRef.current;
+  }, [hasMoreOnServer, fullCoupons]);
+
   // Cached SSR can still contain an offer whose deadline elapsed since render.
   // After hydration hide it and refresh both the visible and total counters.
   const clientNow = useCouponClock();
   const currentCoupons = useMemo(
     () => clientNow === null
-      ? allCoupons
-      : allCoupons.filter((c) => isCouponActive(c.promocode.expires, clientNow)),
-    [allCoupons, clientNow],
+      ? sourceCoupons
+      : sourceCoupons.filter((c) => isCouponActive(c.promocode.expires, clientNow)),
+    [sourceCoupons, clientNow],
   );
 
   // Исключаем купоны из «Спецпредложений дня» — они уже показаны выше, а иначе
@@ -68,10 +96,30 @@ export default function CouponGrid({
   }, []);
   const [expandedStores, setExpandedStores] = useState<Record<number, boolean>>({});
   const [visibleLimit, setVisibleLimit] = useState(12);
+  const [showAllRequested, setShowAllRequested] = useState(false);
+
+  const needsFullCatalog =
+    hasMoreOnServer &&
+    fullCoupons === null &&
+    !catalogLoadFailed &&
+    (filter !== "all" ||
+      quickFilter !== "all" ||
+      selectedRegion !== "all" ||
+      sortBy !== "hits" ||
+      query.trim().length > 0 ||
+      visibleLimit > 12 ||
+      showAllRequested);
+
+  useEffect(() => {
+    if (needsFullCatalog) void ensureFullCatalog();
+  }, [needsFullCatalog, ensureFullCatalog]);
 
   // Сброс лимита при изменении фильтров
   useEffect(() => {
-    queueMicrotask(() => setVisibleLimit(12));
+    queueMicrotask(() => {
+      setVisibleLimit(12);
+      setShowAllRequested(false);
+    });
   }, [filter, quickFilter, query, selectedRegion, sortBy]);
 
   useEffect(() => {
@@ -100,6 +148,7 @@ export default function CouponGrid({
   }, []);
 
   const regionsList = useMemo(() => {
+    if (fullCoupons === null && catalogMeta) return catalogMeta.regions;
     const set = new Set<string>();
     for (const c of coupons) {
       const r = c.promocode.region;
@@ -111,18 +160,31 @@ export default function CouponGrid({
       }
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b, "ru"));
-  }, [coupons]);
+  }, [coupons, fullCoupons, catalogMeta]);
 
   const cats = useMemo(() => {
+    if (fullCoupons === null && catalogMeta) {
+      return catalogMeta.categories.map(({ slug, name }) => ({ slug, name }));
+    }
     const map = new Map<string, string>();
     for (const c of coupons) map.set(c.store.categorySlug, c.store.category);
     return [...map.entries()]
       .map(([slug, name]) => ({ slug, name }))
       .sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  }, [coupons]);
+  }, [coupons, fullCoupons, catalogMeta]);
+
+  const metaCatCounts = useMemo(() => {
+    if (!catalogMeta) return null;
+    return new Map(catalogMeta.categories.map((c) => [c.slug, c.count]));
+  }, [catalogMeta]);
 
   const countByCat = (slug: string) =>
-    coupons.filter((c) => c.store.categorySlug === slug).length;
+    fullCoupons === null && metaCatCounts
+      ? metaCatCounts.get(slug) ?? 0
+      : coupons.filter((c) => c.store.categorySlug === slug).length;
+
+  const allCategoryCouponCount =
+    fullCoupons === null && catalogMeta ? catalogMeta.totalCoupons : coupons.length;
 
   const extractDiscountValue = (bonus: string | null): number => {
     if (!bonus) return 0;
@@ -196,6 +258,16 @@ export default function CouponGrid({
 
   const isFiltered = filter !== "all" || quickFilter !== "all" ||
     selectedRegion !== "all" || query.trim().length > 0;
+  const isCatalogSyncing = Boolean(needsFullCatalog);
+  const displayTotalCoupons =
+    fullCoupons === null && catalogMeta ? catalogMeta.totalCoupons : currentCoupons.length;
+  const displayTotalStores =
+    fullCoupons === null && catalogMeta ? catalogMeta.totalStores : totalStoreCount;
+  const effectiveVisibleLimit = showAllRequested && fullCoupons !== null
+    ? groupedStoreList.length
+    : visibleLimit;
+  const totalAvailableStoreGroups =
+    fullCoupons === null && catalogMeta ? catalogMeta.totalStores : groupedStoreList.length;
 
   const quickChipCls = (active: boolean) =>
     `rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -205,7 +277,7 @@ export default function CouponGrid({
     }`;
 
   return (
-    <section id="catalog" className="scroll-mt-20">
+    <section id="catalog" className="scroll-mt-20" onMouseEnter={() => void ensureFullCatalog()}>
       {/* Заголовок секции */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -213,15 +285,22 @@ export default function CouponGrid({
             Купоны на сегодня
           </h2>
           <p className="mt-1 text-xs font-semibold text-ink/70 sm:text-sm">
-            Всего в текущем каталоге: {currentCoupons.length} предложений от {totalStoreCount} магазинов
+            Всего в текущем каталоге: {displayTotalCoupons} предложений от {displayTotalStores} магазинов
           </p>
           <p className="mt-1 text-xs text-ink/55" aria-live="polite">
-            {isFiltered ? "По выбранным фильтрам: " : "В каталоге ниже: "}
-            {filteredCoupons.length} предложений от {groupedStoreList.length} магазинов
-            {featuredCount > 0 && (
-              <> · <a href="#expiring" className="font-semibold text-red hover:underline">
-                ещё {featuredCount} в подборке выше
-              </a></>
+            {isCatalogSyncing ? (
+              "Загружаем весь каталог предложений..."
+            ) : (
+              <>
+                {isFiltered ? "По выбранным фильтрам: " : "В каталоге ниже: "}
+                {isFiltered ? filteredCoupons.length : displayTotalCoupons} предложений от{" "}
+                {isFiltered ? groupedStoreList.length : displayTotalStores} магазинов
+                {featuredCount > 0 && (
+                  <> · <a href="#expiring" className="font-semibold text-red hover:underline">
+                    ещё {featuredCount} в подборке выше
+                  </a></>
+                )}
+              </>
             )}
           </p>
         </div>
@@ -336,7 +415,7 @@ export default function CouponGrid({
               : "bg-white border border-line text-ink/70"
           }`}
         >
-          Все · {coupons.length}
+          Все · {allCategoryCouponCount}
         </button>
         {cats.map(({ slug, name }) => (
           <button
@@ -373,7 +452,7 @@ export default function CouponGrid({
           >
             <span className="flex items-center gap-1.5"><Icon name="tag" size={13} />Все направления</span>
             <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${filter === "all" ? "bg-white/20 text-white" : "bg-paper text-ink/60"}`}>
-              {coupons.length}
+              {allCategoryCouponCount}
             </span>
           </button>
           {cats.map(({ slug, name }) => {
@@ -421,7 +500,11 @@ export default function CouponGrid({
           )}
 
           {/* Бесшовный Masonry-каталог купонов без пустот и перекосов */}
-          {groupedStoreList.length === 0 ? (
+          {isCatalogSyncing ? (
+            <div className="rounded-2xl border border-line bg-white px-6 py-14 text-center">
+              <p className="font-bold text-ink/70">Ищем среди всех предложений каталога...</p>
+            </div>
+          ) : groupedStoreList.length === 0 ? (
             <div className="rounded-2xl border-2 border-dashed border-line bg-white px-6 py-14 text-center">
               <div className="font-display text-5xl font-extrabold text-ink/15">
                 :(
@@ -447,7 +530,7 @@ export default function CouponGrid({
           ) : (
             <>
               <div className="columns-1 md:columns-2 gap-6">
-                {groupedStoreList.slice(0, visibleLimit).map(({ store, primaryCoupon, otherCoupons }) => {
+                {groupedStoreList.slice(0, effectiveVisibleLimit).map(({ store, primaryCoupon, otherCoupons }) => {
                   const isExpanded = !!expandedStores[store.id];
 
                   return (
@@ -504,25 +587,32 @@ export default function CouponGrid({
               </div>
 
               {/* Кнопки пагинации / Показать ещё */}
-              {groupedStoreList.length > visibleLimit && (
+              {totalAvailableStoreGroups > effectiveVisibleLimit && (
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={() => setVisibleLimit((prev) => prev + 12)}
+                    onClick={() => {
+                      void ensureFullCatalog();
+                      setVisibleLimit((prev) => prev + 12);
+                    }}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-ink px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer"
                   >
                     <span>Показать ещё 12 предложений</span>
                     <span className="text-xs text-white/60 font-normal">
-                      (осталось {groupedStoreList.length - visibleLimit})
+                      (осталось {totalAvailableStoreGroups - effectiveVisibleLimit})
                     </span>
                     <span>↓</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => setVisibleLimit(groupedStoreList.length)}
+                    onClick={() => {
+                      void ensureFullCatalog();
+                      setShowAllRequested(true);
+                      setVisibleLimit(totalAvailableStoreGroups);
+                    }}
                     className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl border border-line bg-white px-5 py-3.5 text-xs sm:text-sm font-bold text-ink/70 hover:text-ink hover:border-ink/40 transition-colors cursor-pointer"
                   >
-                    Показать все ({groupedStoreList.length})
+                    Показать все ({totalAvailableStoreGroups})
                   </button>
                 </div>
               )}
