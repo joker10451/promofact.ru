@@ -285,7 +285,11 @@ export default function CouponGrid({
             Купоны на сегодня
           </h2>
           <p className="mt-1 text-xs font-semibold text-ink/70 sm:text-sm">
-            Всего в текущем каталоге: {displayTotalCoupons} предложений от {displayTotalStores} магазинов
+            {fullCoupons === null && catalogMeta ? (
+              <>Всего в текущем каталоге: {catalogMeta.totalCoupons} предложений от {catalogMeta.totalStores} магазинов</>
+            ) : (
+              <>Всего в текущем каталоге: {currentCoupons.length} предложений от {totalStoreCount} магазинов</>
+            )}
           </p>
           <p className="mt-1 text-xs text-ink/55" aria-live="polite">
             {isCatalogSyncing ? (
