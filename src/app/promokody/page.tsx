@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import StoreLogo from "@/components/StoreLogo";
+import StoreLogoStatic from "@/components/StoreLogoStatic";
 import { plural } from "@/lib/format";
 import { getStores } from "@/lib/perfluence";
 import { withoutLegacyTwins } from "@/lib/storeDisplayName";
+import { isStoreCatalogIndexable } from "@/lib/storeIndexing";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { currentMonthYear, getMaxDiscount } from "@/lib/seoArticles";
 
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
 };
 
 export default async function PromokodyIndexPage() {
-  const stores = withoutLegacyTwins(await getStores());
+  const stores = withoutLegacyTwins(await getStores()).filter(
+    (store) => Array.isArray(store.coupons) && isStoreCatalogIndexable(store),
+  );
 
   const sorted = [...stores].sort(
     (a, b) => b.coupons.length - a.coupons.length
@@ -85,7 +88,7 @@ export default async function PromokodyIndexPage() {
               className="group -ml-px -mt-px flex items-start gap-4 border border-line bg-white p-5 transition-colors hover:bg-paper"
             >
               <div className="flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-line/50 bg-white p-1">
-                <StoreLogo
+                <StoreLogoStatic
                   slug={store.slug}
                   name={store.name}
                   logo={store.logo}
