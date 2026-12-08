@@ -283,36 +283,49 @@ export async function fetchScheduledPosts(cookieHeader: string): Promise<{
   const posts: ScheduledPostItem[] = [];
   const seen = new Set<string>();
 
-  for (let page = 1; page <= 4; page++) {
-    const res = await pfFetch(`/posts/list/scheduled?page=${page}`, cookieHeader);
-    if (res.sessionExpired) return { sessionExpired: true, posts: [] };
-    if (!res.ok) break;
+  for (const listPath of ["/posts/list/scheduled", "/posts/list/approved"]) {
+    for (let page = 1; page <= 4; page++) {
+      const res = await pfFetch(`${listPath}?page=${page}`, cookieHeader);
+      if (res.sessionExpired) return { sessionExpired: true, posts: [] };
+      if (!res.ok) break;
 
-    const tiles = res.html.split('<div class="post-tile-widget').slice(1);
-    if (tiles.length === 0) break;
+      const tiles = res.html.split('<div class="post-tile-widget').slice(1);
+      if (tiles.length === 0) break;
 
-    let addedThisPage = 0;
-    for (const tile of tiles) {
-      const postId = tile.match(/href="\/posts\/(?:update|add-screenshot)\/(\d+)/i)?.[1];
-      if (!postId || seen.has(postId)) continue;
-      seen.add(postId);
-      addedThisPage++;
+      let addedThisPage = 0;
+      for (const tile of tiles) {
+        const postId = tile.match(/href="\/posts\/(?:update|add-screenshot)\/(\d+)/i)?.[1];
+        if (!postId || seen.has(postId)) continue;
+        seen.add(postId);
+        addedThisPage++;
 
-      const projMatch = tile.match(/href="\/project\/(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
-      const projectId = Number(projMatch?.[1] || 0);
-      const projectName = decodeHtml(projMatch?.[2] || "").replace(/<[^>]+>/g, "").trim();
-      const accMatch = tile.match(/title="Аккаунт ([^"]+)"/i) || tile.match(/(promofact\.ru|smart_zakupka)/i);
-      const accountName = (accMatch?.[1] || "").trim();
-      const accountId = accountName.includes("promofact.ru")
-        ? WEBSITE_ACCOUNT_ID
-        : accountName.includes("smart_zakupka")
-          ? TELEGRAM_ACCOUNT_ID
-          : "";
-      const actionHref = tile.match(/href="(\/posts\/(?:update|add-screenshot)\/\d+[^"]*)"/i)?.[1] || `/posts/update/${postId}`;
+        const projMatches = [...tile.matchAll(/href="\/project\/(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)];
+        const projWithText = projMatches
+          .map((m) => ({
+            id: Number(m[1] || 0),
+            name: decodeHtml(m[2] || "").replace(/<[^>]+>/g, "").trim(),
+          }))
+          .find((m) => m.id > 0 && m.name.length > 0);
+        const firstProj = projMatches[0];
+        const projectId = projWithText?.id ?? Number(firstProj?.[1] || 0);
+        const projectName = projWithText?.name ?? decodeHtml(firstProj?.[2] || "").replace(/<[^>]+>/g, "").trim();
 
-      posts.push({ postId, projectId, projectName, accountName, accountId, actionHref });
+        const accMatch = tile.match(/title="Аккаунт ([^"]+)"/i) || tile.match(/(promofact\.ru|smart_zakupka)/i);
+        const accHrefId = tile.match(/href="\/profile\/update-account-new\/(\d+)"/i)?.[1] || "";
+        const accountName = (accMatch?.[1] || "").trim();
+        const accountId = accountName.includes("promofact.ru")
+          ? WEBSITE_ACCOUNT_ID
+          : accountName.includes("smart_zakupka")
+            ? TELEGRAM_ACCOUNT_ID
+            : accHrefId === WEBSITE_ACCOUNT_ID || accHrefId === TELEGRAM_ACCOUNT_ID
+              ? accHrefId
+              : "";
+        const actionHref = tile.match(/href="(\/posts\/(?:update|add-screenshot)\/\d+[^"]*)"/i)?.[1] || `/posts/update/${postId}`;
+
+        posts.push({ postId, projectId, projectName, accountName, accountId, actionHref });
+      }
+      if (addedThisPage === 0) break;
     }
-    if (addedThisPage === 0) break;
   }
 
   return { sessionExpired: false, posts };

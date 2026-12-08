@@ -171,7 +171,7 @@ try {
         { status: 200 },
       );
     }
-    if (u.includes("/posts/list/scheduled?page=")) return new Response("<html></html>", { status: 200 });
+    if (u.includes("/posts/list/scheduled?page=") || u.includes("/posts/list/approved?page=")) return new Response("<html></html>", { status: 200 });
     if (u.includes("/posts/list/pending_removal?page=")) return new Response("<html></html>", { status: 200 });
     if (u.includes("https://mock.widget/data")) return new Response(JSON.stringify({ data: [] }), { status: 200 });
     if (u.includes("/notifications/block")) return new Response(JSON.stringify({ data: [] }), { status: 200 });
@@ -235,7 +235,7 @@ try {
   const tgActivated = [];
   globalThis.fetch = async (url, init) => {
     const u = String(url);
-    if (u.includes("/posts/list/scheduled?page=")) return new Response("<html></html>", { status: 200 });
+    if (u.includes("/posts/list/scheduled?page=") || u.includes("/posts/list/approved?page=")) return new Response("<html></html>", { status: 200 });
     if (u.includes("/posts/list/pending_removal?page=")) return new Response("<html></html>", { status: 200 });
     if (u.includes("https://mock.widget/data")) {
       return new Response(
@@ -518,7 +518,11 @@ try {
         { status: 200 },
       );
     }
-    if (u.includes("/posts/list/scheduled?page=") || u.includes("/posts/list/pending_removal?page=")) {
+    if (
+      u.includes("/posts/list/scheduled?page=") ||
+      u.includes("/posts/list/approved?page=") ||
+      u.includes("/posts/list/pending_removal?page=")
+    ) {
       return new Response("<html></html>", { status: 200 });
     }
     if (u.includes("/notifications/block")) {
@@ -611,6 +615,67 @@ try {
   else process.env.PERFLUENCE_SESSION_B64 = prevSess12;
   if (prevSessDep12 !== undefined) process.env.PERFLUENCE_SESSION_B64_DEPLOYED = prevSessDep12;
   if (prevWidget12 !== undefined) process.env.PERFLUENCE_WIDGET_URL = prevWidget12;
+}
+
+// 13. Approved tab (/posts/list/approved) is scanned alongside /posts/list/scheduled and parses tiles with <img> logo link first
+const prevSess13 = process.env.PERFLUENCE_SESSION_B64;
+const origFetch13 = globalThis.fetch;
+try {
+  process.env.PERFLUENCE_SESSION_B64 = Buffer.from(
+    JSON.stringify({ cookies: [{ domain: ".perfluence.net", name: "_pf_test13", value: "1" }] }),
+  ).toString("base64");
+  const submittedUrls13 = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes("/posts/list/approved?page=1")) {
+      return new Response(
+        `<div class="post-tile-widget"><div class="card-post-approved">
+          <a href="/project/2576/view"><img src="https://s3sc.perfluence.net/logo.png" alt=""></a>
+          <a href="/project/2576/view">СберПрайм</a>
+          <a href="/profile/update-account-new/3074542">promofact.ru</a>
+          <a href="/posts/update/17536311">Детали</a>
+        </div></div>`,
+        { status: 200 },
+      );
+    }
+    if (u.includes("/posts/list/") || u.includes("/notifications/block") || u.includes("/projects")) {
+      return new Response("<html></html>", { status: 200 });
+    }
+    if (u.includes("/store/sberprime")) {
+      return new Response('<a href="https://sberprime.prfl.me/sites/abc?erid=2RanynKJ5mN">erid: 2RanynKJ5mN</a>', {
+        status: 200,
+      });
+    }
+    if (u.includes("/posts/update/17536311")) {
+      if (init?.method === "POST") {
+        submittedUrls13.push(String(init.body || ""));
+        return new Response("", { status: 302, headers: { location: "/posts" } });
+      }
+      return new Response('<form><input name="_csrf" value="tok13"><input name="Post[post_link]"></form>', {
+        status: 200,
+      });
+    }
+    throw new Error("Unexpected URL in Test 13: " + u);
+  };
+  const approvedCycle = await runPerfluenceAutopilotCycle({
+    dryRun: false,
+    enablePendingRemovalSync: false,
+    enableTakeAvailable: false,
+    enableActivateNewLandings: false,
+    enableRepeatMissing: false,
+    enableTelegramCleanup: false,
+  });
+  assert.equal(approvedCycle.scheduledPosts.length, 1);
+  assert.equal(approvedCycle.scheduledPosts[0].postId, "17536311");
+  assert.equal(approvedCycle.scheduledPosts[0].projectName, "СберПрайм");
+  assert.equal(approvedCycle.scheduledPosts[0].accountId, WEBSITE_ACCOUNT_ID);
+  assert.equal(approvedCycle.reportedSitePosts.length, 1);
+  assert.equal(approvedCycle.reportedSitePosts[0].slug, "sberprime");
+  assert.ok(submittedUrls13[0].includes("promofact.ru%2Fstore%2Fsberprime"));
+} finally {
+  globalThis.fetch = origFetch13;
+  if (prevSess13 === undefined) delete process.env.PERFLUENCE_SESSION_B64;
+  else process.env.PERFLUENCE_SESSION_B64 = prevSess13;
 }
 
 console.log("PASS: Perfluence autopilot parsing, safety denylist, API auth, Yii2 validation, Netprint pause, TG cap, #post-screen_post upload, HTTP screenshot upload, modal rejection & idle alert suppression");
