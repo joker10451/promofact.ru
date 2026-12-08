@@ -152,6 +152,48 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
       },
     ],
   },
+  "vkusvill-dostavka": {
+    requiredActiveCodes: ["VSTCLCZ", "30V8RX3X", "VSDJR76"],
+    customTitle: (monthRu) =>
+      `Промокоды ВкусВилл на ${monthRu}: до 600 ₽ на первый заказ`,
+    customDescription: (monthRu) =>
+      `Промокоды ВкусВилл Доставка на ${monthRu}: −200 ₽ (VSDJR76 от 1 000 ₽), −300 ₽ (30V8RX3X от 1 500 ₽) и −600 ₽ (VSTCLCZ от 3 000 ₽) до 31.12.2026.`,
+  },
+  "magnit-dostavka": {
+    requiredActiveCodes: ["PRF519RYTF", "DSMM10LW33", "PTFQKBI47"],
+    customTitle: (monthRu) =>
+      `Промокоды Магнит Доставка на ${monthRu}: −51%, −50% и −500 ₽`,
+    customDescription: (monthRu) =>
+      `Промокоды Магнит Доставка на ${monthRu}: PRF519RYTF (−51% от 1 000 ₽ в «Мигом»), DSMM10LW33 (−50%), PTFQKBI47 (−500 ₽ от 1 390 ₽) и коды на повторные.`,
+  },
+  "perekrestok-dostavka": {
+    requiredActiveCodes: ["220y3kk2d", "2163JK6UN"],
+    customTitle: (monthRu) =>
+      `Промокоды Перекрёсток Доставка на ${monthRu}: −750 ₽ и −40%`,
+    customDescription: (monthRu) =>
+      `Промокоды Перекрёсток Доставка на ${monthRu}: 220y3kk2d (−750 ₽ от 1 500 ₽ до 31.12), 2163JK6UN (−40% в приложении), 222x4rz30 (−300 ₽) и еда −99%.`,
+  },
+  kinopoisk: {
+    requiredActiveCodes: ["5XJQZDJZKE"],
+    customTitle: (monthRu) =>
+      `Промокод Кинопоиск на ${monthRu}: 45 дней бесплатно или 30 дней за 1 ₽`,
+    customDescription: (monthRu) =>
+      `Промокод Кинопоиск на ${monthRu}: 5XJQZDJZKE — 45 дней бесплатно новым пользователям или 30 дней за 1 ₽ без мультиподписки Яндекс Плюс до 31.12.2026.`,
+  },
+  otello: {
+    requiredActiveCodes: ["NVPF-XE5", "WAVE-QBAY"],
+    customTitle: (monthRu) =>
+      `Промокоды Отелло на ${monthRu}: −15% на первый и −7% на повторный`,
+    customDescription: (monthRu) =>
+      `Промокоды Отелло на ${monthRu}: NVPF-XE5 (−15% до 2 500 ₽ на первое бронирование) и WAVE-QBAY (−7% до 4 000 ₽ на повторное) до 31 декабря 2026.`,
+  },
+  letual: {
+    requiredActiveCodes: ["ZF121A16WYM"],
+    customTitle: (monthRu) =>
+      `Промокод ЛЭТУАЛЬ на ${monthRu}: скидка до 40% от 4 000 ₽`,
+    customDescription: (monthRu) =>
+      `Промокод ЛЭТУАЛЬ на ${monthRu}: ZF121A16WYM — скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽ на косметику и парфюмерию до 31.12.2026.`,
+  },
 };
 
 export function getStoreExtra(slug: string): StoreExtra | undefined {
