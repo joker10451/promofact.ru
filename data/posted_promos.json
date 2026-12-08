@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1796751274630,
+      "sourceType": "perfluence",
+      "code": "PTFQKBI47",
+      "store": "Магнит Доставка",
+      "storeSlug": "magnit-dostavka",
+      "storeId": 2582,
+      "messageId": 161,
+      "postUrl": "https://t.me/smart_zakupka/161",
+      "expires": "31.12.2026",
+      "date": "2026-12-08T17:34:34.630Z"
+    },
+    {
       "id": 1796574243109,
       "sourceType": "perfluence",
       "code": "nqs403",

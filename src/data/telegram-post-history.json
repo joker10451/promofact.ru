@@ -378,5 +378,18 @@
       "nqs403"
     ],
     "url": "https://promofact.ru/store/yandeks-eda-restorany"
+  },
+  {
+    "messageId": 161,
+    "store": "magnit-dostavka",
+    "storeName": "Магнит Доставка",
+    "storeId": 2582,
+    "date": "2026-12-08T17:34:34.630Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "PTFQKBI47"
+    ],
+    "url": "https://promofact.ru/store/magnit-dostavka"
   }
 ]
