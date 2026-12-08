@@ -66,12 +66,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Короткие адреса для роликов (Дзен, YouTube Shorts): ссылки в описаниях
-      // там часто не кликаются, адрес набирают вручную с экрана. Временный
-      // редирект — страницу назначения можно поменять под новую акцию.
+      // там часто не кликаются, адрес набирают вручную с экрана. Постоянный
+      // 308-редирект консолидирует поисковый вес (включая /dodo -> /store/dodo-pizza)
+      // на канонические страницы магазинов.
       ...Object.entries(SHORT_LINKS).map(([from, to]) => ({
         source: `/${from}`,
         destination: to,
-        permanent: false,
+        permanent: true,
       })),
       {
         source: "/actions/:slug",
