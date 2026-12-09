@@ -66,8 +66,20 @@ jobs:
   deploy:
     needs: gate
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
       - name: Configure SSH
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -79,7 +91,6 @@ jobs:
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
       # Секрет, которым GitHub-задачи (радар Perfluence, проверка купонов, постинг) стучатся в API сайта.
-      # На Vercel он был в настройках проекта; на VPS его не было, и эти задачи получали 401.
       # Next.js читает .env.production.local при сборке и запуске, но переменные из systemd
       # (/etc/promofact.env) имеют приоритет, а там старое значение. Поэтому отдельное имя,
       # которое API принимает наравне с TELEGRAM_POSTING_SECRET.
@@ -103,33 +114,58 @@ jobs:
             [ -z "$TELEGRAM_BOT_WEBHOOK_SECRET" ] || printf 'TELEGRAM_BOT_WEBHOOK_SECRET=%s\n' "$(printf '%s' "$TELEGRAM_BOT_WEBHOOK_SECRET" | tr -d '\r\n')"
             [ -z "$NEXT_PUBLIC_TELEGRAM_BOT_USERNAME" ] || printf 'NEXT_PUBLIC_TELEGRAM_BOT_USERNAME=%s\n' "$(printf '%s' "$NEXT_PUBLIC_TELEGRAM_BOT_USERNAME" | tr -d '\r\n')"
           } | ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes app@"$VPS_HOST" \
-                'umask 077; cat > /srv/promofact/.env.production.local'
+                'mkdir -p /srv/promofact; umask 077; cat > /srv/promofact/.env.production.local'
 
-      - name: Build and restart on the server
+      # Сборка выполняется в GitHub Actions (а не на VPS), чтобы не требовать 2 ГБ RAM на сервере:
+      # рабочий Next.js на VPS спокойно работает на тарифе 1 ГБ RAM без swap для сборки.
+      - name: Build production bundle on GitHub Actions
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          PERFLUENCE_WIDGET_URL: ${{ secrets.PERFLUENCE_WIDGET_URL }}
+          PERFLUENCE_RESULTS_URL: ${{ secrets.PERFLUENCE_RESULTS_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: ${{ secrets.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME }}
+          ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
+          ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
+          ADMITAD_WEBSITE_ID: ${{ secrets.ADMITAD_WEBSITE_ID }}
+          NEXT_PUBLIC_SITE_URL: https://promofact.ru
+          NEXT_PUBLIC_YM_ID: "111247117"
+        run: |
+          umask 077
+          ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes app@"$VPS_HOST" \
+            "grep -hE '^(NEXT_PUBLIC_|YANDEX_VERIFICATION|GOOGLE_VERIFICATION|PERFLUENCE_VERIFICATION|BING_VERIFICATION|ADMITAD_WEBSITE_HOST)=' /srv/promofact/.env.production.local /etc/promofact.env 2>/dev/null || true" \
+            > .env.production.local || true
+          NODE_OPTIONS=--max-old-space-size=3072 npm run build
+          rm -f .env.production.local
+          npm prune --omit=dev --no-audit --no-fund
+          tar -czf /tmp/promofact-build.tar.gz \
+            --exclude='.next/cache/webpack' \
+            --exclude='.next/cache/turbopack' \
+            .next node_modules
+
+      - name: Upload bundle and restart on the server
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
+          scp -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes \
+            /tmp/promofact-build.tar.gz app@"$VPS_HOST":/tmp/promofact-build.tar.gz
+          rm -f /tmp/promofact-build.tar.gz
+
           ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes app@"$VPS_HOST" 'bash -se' <<'REMOTE'
           set -euo pipefail
           cd /srv/promofact
           git fetch --depth 1 origin main
           set -a
-          . /etc/promofact.env
+          [ -f /etc/promofact.env ] && . /etc/promofact.env
           [ -f /srv/promofact/.env.production.local ] && . /srv/promofact/.env.production.local
           set +a
 
-          # Zero-downtime сборка в .build-stage: не трогаем живой .next/static,
-          # пока не завершится 8-минутный npm ci + next build.
           rm -rf /srv/promofact/.build-stage
           mkdir -p /srv/promofact/.build-stage
-          git archive origin/main | tar -x -C /srv/promofact/.build-stage
-          [ -f /srv/promofact/.env.production.local ] && cp /srv/promofact/.env.production.local /srv/promofact/.build-stage/.env.production.local
+          tar -xzf /tmp/promofact-build.tar.gz -C /srv/promofact/.build-stage
+          rm -f /tmp/promofact-build.tar.gz
 
-          cd /srv/promofact/.build-stage
-          npm ci --include=dev --no-audit --no-fund
-          NODE_OPTIONS=--max-old-space-size=1536 npm run build
-
-          cd /srv/promofact
           git reset --hard origin/main
           rm -rf /srv/promofact/.next.old /srv/promofact/node_modules.old
           [ -d /srv/promofact/.next ] && mv /srv/promofact/.next /srv/promofact/.next.old
@@ -149,5 +185,5 @@ jobs:
           chmod +x /srv/promofact/scripts/vps-autopilot-cron.sh
           CRON_LINE="*/20 * * * * /bin/bash /srv/promofact/scripts/vps-autopilot-cron.sh >> /tmp/promofact-autopilot.log 2>&1 # PROMOFACT_LIVE_AUTOPILOT"
           (crontab -l 2>/dev/null | grep -v 'PROMOFACT_LIVE_AUTOPILOT' || true; echo "$CRON_LINE") | crontab -
-          echo "installed VPS live autopilot cron + deployed $(git rev-parse --short HEAD)"
+          echo "installed VPS live autopilot cron + deployed prebuilt $(git rev-parse --short HEAD)"
           REMOTE

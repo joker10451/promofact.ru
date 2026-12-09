@@ -14,6 +14,7 @@ import { isRealPromoCode } from "@/lib/dedupe";
 import { STABLE_STORES } from "@/lib/stableStores";
 
 export const MIN_OFFERS_AUTO_IMPORTED_STORE = 2;
+export const MIN_OFFERS_CODE_FREE_AUTO_STORE = 4;
 export const AUTO_IMPORTED_CPA_MIN_ID = 7_000_000;
 
 const CURATED_AUTO_IMPORT_SLUGS = new Set([
@@ -68,5 +69,15 @@ export function isStoreCatalogIndexable(store: {
     });
   }
 
-  return n >= MIN_OFFERS_AUTO_IMPORTED_STORE;
+  const hasRealOnlineCode = store.coupons.some((c) => {
+    const code = c?.promocode?.code;
+    return Boolean(code && isRealPromoCode(code) && !c?.promocode?.isBarcode);
+  });
+
+  // Автоимпортированные карточки без единого реального промокода при 2–3 общих акциях
+  // Яндекс отбрасывает как «малоценные», поэтому держим в индексе либо магазины с кодами (>=2),
+  // либо крупные витрины акций (>=4 офферов).
+  return hasRealOnlineCode
+    ? n >= MIN_OFFERS_AUTO_IMPORTED_STORE
+    : n >= MIN_OFFERS_CODE_FREE_AUTO_STORE;
 }
