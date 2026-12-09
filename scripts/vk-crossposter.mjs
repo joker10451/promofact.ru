@@ -136,27 +136,26 @@ export function formatVkPostText({
       : "https://promofact.ru";
 
   if (flashDeal && !flashDeal.isInternalOnly && flashDeal.audienceDesc) {
-    lines.push(`⚡ ${flashDeal.badge}: ${flashDeal.title.toUpperCase()}!`);
-    if (flashDeal.audienceDesc) lines.push(`📢 ${flashDeal.audienceDesc}\n`);
+    lines.push(`${flashDeal.title}: ${flashDeal.audienceDesc}\n`);
   }
 
-  lines.push(`🔥 ${storeName} — ${bonus}\n`);
-  lines.push(`🎟 Промокод: ${code}`);
-  lines.push(`(скопируйте промокод и вставьте в корзине при заказе)\n`);
+  lines.push(`${storeName} — ${bonus}\n`);
+  lines.push(`Промокод: ${code}`);
 
   if (terms) {
     const cleanTerms = terms.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
-    lines.push(`📌 Условия: ${cleanTerms}\n`);
+    lines.push(`Условия: ${cleanTerms}`);
   }
 
+  lines.push("");
   if (!siteMode && affUrl) {
-    lines.push(`👉 Активировать скидку: ${affUrl}`);
+    lines.push(`Перейти к заказу: ${affUrl}`);
   }
-  lines.push(`🌐 Все коды и условия: ${sitePage}\n`);
+  lines.push(`Все промокоды и условия: ${sitePage}\n`);
 
-  // Хештеги
+  // Лаконичные хештеги для поиска внутри ВК (без переспама)
   const cleanTag = storeName.replace(/[^a-zA-Z0-9а-яА-Я]/g, "").toLowerCase();
-  lines.push(`#скидки #промокод #${cleanTag} #акции #промофакт`);
+  lines.push(`#${cleanTag} #промокод`);
 
   // Маркировка нужна только там, где стоит партнёрская ссылка
   if (!siteMode) {
