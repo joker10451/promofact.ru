@@ -2415,7 +2415,7 @@ export function getArticles(now: number = Date.now()): Article[] {
     ...ARTICLES,
   ];
   for (const a of merged) {
-    if (!a?.slug || a.slug === "promokody-dodo-pizza" || seen.has(a.slug)) continue;
+    if (!a?.slug || seen.has(a.slug)) continue;
     seen.add(a.slug);
     if (publishMs(a) <= now) {
       combined.push(a);
