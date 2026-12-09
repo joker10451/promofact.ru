@@ -96,8 +96,9 @@ export async function generateMetadata({
   const storeExtra = getStoreExtra(slug);
 
   // Кастомные SEO-метаданные с конкретными условиями разрешено применять ТОЛЬКО если
-  // все требуемые промокоды действительно активны (не истекли) среди купонов магазина.
-  const useCustomMetadata = hasActiveRequiredCoupons(storeExtra, store.coupons);
+  // все требуемые промокоды действительно активны (не истекли) среди купонов магазина,
+  // а при отсутствии купонов кастомный оффер-заголовок не используется.
+  const useCustomMetadata = n > 0 && hasActiveRequiredCoupons(storeExtra, store.coupons);
 
   // Бренд к заголовку добавляет шаблон в layout («%s — ПромоФакт»), поэтому
   // сам заголовок его не содержит — иначе в выдаче получалось «… | ПромоФакт
@@ -106,9 +107,9 @@ export async function generateMetadata({
   const priorityTitle = formatPriorityStoreTitle({
     slug, month: monthRu, codes: realCodeCount, codeFree: codeFreeCount,
   });
-  const title = priorityTitle ?? (useCustomMetadata && storeExtra?.customTitle
+  const title = (useCustomMetadata && storeExtra?.customTitle
     ? storeExtra.customTitle(monthRu, monthYear)
-    : n > 0
+    : priorityTitle) ?? (n > 0
       ? formatStoreOfferTitle({
           name: store.name,
           month: monthRu,

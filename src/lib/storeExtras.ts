@@ -45,6 +45,11 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
     ],
   },
   "dodo-pizza": {
+    requiredActiveCodes: ["J8NIMGRGK9", "ZJ90DNLU8D", "UVTBG1DV24"],
+    customTitle: (monthRu) =>
+      `Промокоды Додо Пицца на ${monthRu}: −25%, −20% и пицца в подарок`,
+    customDescription: (monthRu) =>
+      `Рабочие промокоды Додо Пицца на ${monthRu}: J8NIMGRGK9 (−25% самовывоз), ZJ90DNLU8D (−25% первый), UVTBG1DV24 (пицца в подарок) и 72CVVN52RD (−20%) до 17.12.`,
     faq: [
       {
         q: "Где вводить промокод в Додо Пицце?",
@@ -193,6 +198,47 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
       `Промокод ЛЭТУАЛЬ на ${monthRu}: скидка до 40% от 4 000 ₽`,
     customDescription: (monthRu) =>
       `Промокод ЛЭТУАЛЬ на ${monthRu}: ZF121A16WYM — скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽ на косметику и парфюмерию до 31.12.2026.`,
+  },
+  "yandex-eda": {
+    requiredActiveCodes: ["nqs403"],
+    customTitle: (monthRu) =>
+      `Промокоды Яндекс Еда на ${monthRu}: −550 ₽ от 800 ₽ на первый заказ`,
+    customDescription: (monthRu) =>
+      `Промокоды Яндекс Еда Рестораны на ${monthRu}: nqs403 (−550 ₽ на первый заказ от 800 ₽ до 31.01.2027) и SFZGV0 (−520 ₽ от 800 ₽ до 17.12).`,
+  },
+  netprint: {
+    requiredActiveCodes: ["ALL35_4OBWEAPSJ"],
+    customTitle: (monthRu) =>
+      `Промокод Netprint на ${monthRu}: −35% на первый заказ фотопечати`,
+    customDescription: (monthRu) =>
+      `Промокод Netprint на ${monthRu}: ALL35_4OBWEAPSJ даёт скидку 35% на первый заказ фотокниг, календарей и печати фотографий до 31.12.2026.`,
+  },
+  tanukifamily: {
+    requiredActiveCodes: ["20ME1293", "15ME1293"],
+    customTitle: (monthRu) =>
+      `Промокоды Тануки на ${monthRu}: −20% на первый и −15% повторно`,
+    customDescription: (monthRu) =>
+      `Рабочие промокоды Тануки на ${monthRu}: 20ME1293 (−20% от 1 090 ₽ на первый заказ), 15ME1293 (−15% от 1 490 ₽ на повторные) и ролл в подарок.`,
+  },
+  sberprime: {
+    customTitle: (monthRu) =>
+      `СберПрайм на ${monthRu}: подписка до 1 года за 1 ₽ и кешбэк`,
+    customDescription: (monthRu) =>
+      `Акция СберПрайм на ${monthRu}: до 1 года подписки за 1 ₽, кешбэк до 10 000 бонусов Спасибо и бесплатная доставка продуктов.`,
+  },
+  "zolotoe-yabloko": {
+    requiredActiveCodes: ["СТАРТ"],
+    customTitle: (monthRu) =>
+      `Промокод Золотое Яблоко на ${monthRu}: до −20% на первый заказ`,
+    customDescription: (monthRu) =>
+      `Промокод Золотое Яблоко на ${monthRu}: СТАРТ даёт скидку до 20% на первый онлайн-заказ от 500 ₽ в интернет-магазине до 31.12.2026.`,
+  },
+  megamarket: {
+    requiredActiveCodes: ["PRF1"],
+    customTitle: (monthRu) =>
+      `Промокоды Мегамаркет на ${monthRu}: −15% до 10 000 ₽ на первый заказ`,
+    customDescription: (monthRu) =>
+      `Промокод Мегамаркет на ${monthRu}: PRF1 — скидка 15% (до 10 000 ₽) на первый заказ плюс акции на повторные покупки до 31.12.2026.`,
   },
 };
 
