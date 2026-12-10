@@ -89,6 +89,29 @@ try {
   assert.throws(() => saveLiveWidgetSnapshot(fixture("SYNTHETIC_B"), 3, other), /SUSPICIOUS_WIDGET_SHRINK/);
   assert.equal(readLiveWidgetSnapshot(other).validatedCount, 20);
   assert.equal(fs.readdirSync(dir).some(f => f.endsWith(".tmp")), false);
+
+  // Live website widget codes must automatically supersede stale manual Perfluence entries
+  // sharing the same (store, prfl.me host), e.g. letu.prfl.me.
+  const prevCalls = calls;
+  const letualErid = "2RanyLiveLetu1";
+  body = JSON.stringify({ data: [{
+    project: { id: 266, name: "ЛЭТУАЛЬ", category: "Косметика и парфюмерия" },
+    groups: [{
+      promocodes: [{ id: 266999, code: "LIVE_LETUAL_ROTATED", name: "Скидка до 40%",
+        date: "2026-12-31T23:59:59+03:00", ord_marker: letualErid,
+        ord_custom_text: "Реклама. ООО «Алькор и Ко». erid: " + letualErid }],
+      landing: [{ link: "https://letu.prfl.me/sites/live-rotated?erid=" + letualErid }],
+    }],
+  }] });
+  responseStatus = 200;
+  const letualRes = await POST(request());
+  assert.equal(letualRes.status, 200);
+  assert.equal(calls, prevCalls + 1);
+  const letualCatalog = await getCoupons();
+  assert.ok(letualCatalog.some(c => c.store.slug === "letual" && c.promocode.code === "LIVE_LETUAL_ROTATED"),
+    "Live widget code for letual must publish immediately");
+  assert.ok(!letualCatalog.some(c => c.store.slug === "letual" && c.promocode.code === "ZF121A16WYM"),
+    "Stale manual Perfluence code ZF121A16WYM on letu.prfl.me must be superseded by live widget");
 } finally {
   Date.now = originalNow;
   globalThis.fetch = originalFetch;

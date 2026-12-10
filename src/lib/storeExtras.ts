@@ -193,11 +193,11 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
       `Промокоды Отелло на ${monthRu}: NVPF-XE5 (−15% до 2 500 ₽ на первое бронирование) и WAVE-QBAY (−7% до 4 000 ₽ на повторное) до 31 декабря 2026.`,
   },
   letual: {
-    requiredActiveCodes: ["ZF121A16WYM"],
+    requiredActiveCodes: ["DD2K0NKPTYD"],
     customTitle: (monthRu) =>
       `Промокод ЛЭТУАЛЬ на ${monthRu}: скидка до 40% от 4 000 ₽`,
     customDescription: (monthRu) =>
-      `Промокод ЛЭТУАЛЬ на ${monthRu}: ZF121A16WYM — скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽ на косметику и парфюмерию до 31.12.2026.`,
+      `Промокод ЛЭТУАЛЬ на ${monthRu}: DD2K0NKPTYD — скидка 20% от 4 000 ₽, 30% от 7 000 ₽ и 40% от 12 000 ₽ на косметику и парфюмерию до 31.12.2026.`,
   },
   "yandex-eda": {
     requiredActiveCodes: ["nqs403"],

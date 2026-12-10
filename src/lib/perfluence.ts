@@ -1001,9 +1001,28 @@ async function getBaseSourceBuckets(): Promise<BaseSourceBucket[]> {
   return buckets;
 }
 
+function perfluenceSiteHostKey(coupon: Coupon): string | null {
+  if (!isPerfluencePartnerLink(coupon.affiliate.link)) return null;
+  try {
+    const url = new URL(coupon.affiliate.link);
+    return `${coupon.store.slug}::${url.hostname.toLowerCase()}`;
+  } catch {
+    return null;
+  }
+}
+
+function isLiveWebsiteWidgetOffer(coupon: Coupon): boolean {
+  try {
+    const url = new URL(coupon.affiliate.link);
+    return isPerfluencePartnerLink(coupon.affiliate.link) && url.pathname.startsWith("/sites/");
+  } catch {
+    return false;
+  }
+}
+
 export async function getCombinedCoupons(): Promise<Coupon[]> {
   const baseBuckets = await getBaseSourceBuckets();
-  const { dedupeCoupons } = await import("@/lib/dedupe");
+  const { dedupeCoupons, isRealPromoCode } = await import("@/lib/dedupe");
 
   // Custom partner offers must always come from the CURRENT server bundle.
   // Historical unstable_cache snapshots can outlive code deployments on Vercel.
@@ -1041,6 +1060,41 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       !carriesOverduePlacement(coupon) &&
       !isExhaustedCode(coupon)
     );
+  }
+
+  // When the runtime VPS live widget snapshot is active and already serves
+  // fresh /sites/ promo codes for a Perfluence host (e.g. letu.prfl.me,
+  // cozyhome.prfl.me, yaplus45.prfl.me), drop stale manual Perfluence entries
+  // for that same (store, prfl.me host) so rotated codes/erids never linger.
+  const liveSnapshotActive =
+    process.env.NODE_ENV === "production" &&
+    !process.env.VERCEL &&
+    process.env.E2E_FIXTURES !== "true" &&
+    Boolean(readLiveWidgetSnapshot());
+  if (liveSnapshotActive) {
+    const perfluenceBucket = sources.find((s) => s.source === "perfluence");
+    const customBucket = sources.find((s) => s.source === "custom");
+    if (perfluenceBucket && customBucket) {
+      const liveSiteHostKeys = new Set<string>();
+      for (const coupon of perfluenceBucket.coupons) {
+        if (
+          isLiveWebsiteWidgetOffer(coupon) &&
+          isCouponActive(coupon.promocode.expires) &&
+          isRealPromoCode(coupon.promocode.code) &&
+          isPublishableWidgetOffer(coupon)
+        ) {
+          const key = perfluenceSiteHostKey(coupon);
+          if (key) liveSiteHostKeys.add(key);
+        }
+      }
+      if (liveSiteHostKeys.size > 0) {
+        customBucket.coupons = customBucket.coupons.filter((coupon) => {
+          if (!isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+          const key = perfluenceSiteHostKey(coupon);
+          return !(key && liveSiteHostKeys.has(key));
+        });
+      }
+    }
   }
 
   const { coupons, stats } = dedupeCoupons(sources);
