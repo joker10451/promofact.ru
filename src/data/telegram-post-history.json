@@ -391,5 +391,109 @@
       "PTFQKBI47"
     ],
     "url": "https://promofact.ru/store/magnit-dostavka"
+  },
+  {
+    "messageId": 162,
+    "store": "letual",
+    "storeName": "ЛЭТУАЛЬ",
+    "storeId": 266,
+    "date": "2026-12-10T12:23:33.746Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "DD2K0NKPTYD"
+    ],
+    "url": "https://promofact.ru/store/letual"
+  },
+  {
+    "messageId": 163,
+    "store": "podruzhka",
+    "storeName": "Подружка",
+    "storeId": 2657,
+    "date": "2026-12-10T12:23:36.126Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "2921129857246"
+    ],
+    "url": "https://promofact.ru/store/podruzhka"
+  },
+  {
+    "messageId": 164,
+    "store": "kassir-ru",
+    "storeName": "KASSIR.RU",
+    "storeId": 2533,
+    "date": "2026-12-10T12:23:38.680Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "NGP101"
+    ],
+    "url": "https://promofact.ru/store/kassir-ru"
+  },
+  {
+    "messageId": 165,
+    "store": "otello",
+    "storeName": "Отелло",
+    "storeId": 2288,
+    "date": "2026-12-10T12:23:40.802Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "otello"
+    ],
+    "url": "https://promofact.ru/store/otello"
+  },
+  {
+    "messageId": 166,
+    "store": "carte-blanche",
+    "storeName": "Carte Blanche",
+    "storeId": 4447,
+    "date": "2026-12-10T12:23:42.894Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "SZHM93427848"
+    ],
+    "url": "https://promofact.ru/store/carte-blanche"
+  },
+  {
+    "messageId": 167,
+    "store": "cozy-home",
+    "storeName": "Cozy Home",
+    "storeId": 3641,
+    "date": "2026-12-10T12:23:45.060Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "НОВЫЙГОД44"
+    ],
+    "url": "https://promofact.ru/store/cozy-home"
+  },
+  {
+    "messageId": 168,
+    "store": "megamarket",
+    "storeName": "Мегамаркет",
+    "storeId": 3611,
+    "date": "2026-12-10T12:23:47.221Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "megamarket"
+    ],
+    "url": "https://promofact.ru/store/megamarket"
+  },
+  {
+    "messageId": 169,
+    "store": "m-kosmetik",
+    "storeName": "М.Косметик",
+    "storeId": 2548,
+    "date": "2026-12-10T12:23:49.339Z",
+    "channel": "-1004383696245",
+    "sourceType": "perfluence",
+    "codes": [
+      "PK4GMWJUK"
+    ],
+    "url": "https://promofact.ru/store/m-kosmetik"
   }
 ]
