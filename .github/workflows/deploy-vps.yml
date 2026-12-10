@@ -188,6 +188,30 @@ jobs:
           CRON_AUTOPILOT="*/20 * * * * /bin/bash /srv/promofact/scripts/vps-autopilot-cron.sh >> /tmp/promofact-autopilot.log 2>&1 # PROMOFACT_LIVE_AUTOPILOT"
           CRON_CATALOG="*/15 * * * * /bin/bash /srv/promofact/scripts/vps-live-catalog-cron.sh >> /tmp/promofact-live-catalog.log 2>&1 # PROMOFACT_LIVE_CATALOG_REFRESH"
           (crontab -l 2>/dev/null | grep -v 'PROMOFACT_LIVE_AUTOPILOT' | grep -v 'PROMOFACT_LIVE_CATALOG_REFRESH' || true; echo "$CRON_AUTOPILOT"; echo "$CRON_CATALOG") | crontab -
-          /bin/bash /srv/promofact/scripts/vps-live-catalog-cron.sh || echo "⚠ initial live catalog refresh failed; using existing snapshot"
+          if ! /bin/bash /srv/promofact/scripts/vps-live-catalog-cron.sh; then
+            if [ -f /srv/promofact/data/local/perfluence-live-widget.json ]; then
+              STALE_SNAP=$(node -e '
+                const fs = require("fs");
+                try {
+                  const snap = JSON.parse(fs.readFileSync("/srv/promofact/data/local/perfluence-live-widget.json", "utf8"));
+                  const meta = JSON.parse(fs.readFileSync("/srv/promofact/src/data/sync-meta.json", "utf8"));
+                  const snapMs = Date.parse(snap.updatedAt || "");
+                  const metaMs = Date.parse(meta.lastSuccessSync || "");
+                  console.log(Number.isFinite(snapMs) && Number.isFinite(metaMs) && snapMs < metaMs ? "stale" : "fresh");
+                } catch { console.log("stale"); }
+              ')
+              if [ "$STALE_SNAP" = "stale" ]; then
+                echo "⚠ removing stale perfluence-live-widget.json older than sync-meta.json and restarting"
+                rm -f /srv/promofact/data/local/perfluence-live-widget.json
+                sudo /bin/systemctl restart promofact
+                sleep 5
+                curl -fsS -o /dev/null -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/
+              else
+                echo "⚠ initial live catalog refresh failed; keeping newer existing snapshot"
+              fi
+            else
+              echo "⚠ initial live catalog refresh failed; using bundled feed"
+            fi
+          fi
           echo "installed VPS crons + refreshed live snapshot + deployed prebuilt $(git rev-parse --short HEAD)"
           REMOTE

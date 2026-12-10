@@ -6,14 +6,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  actions: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -27,12 +30,34 @@ jobs:
           mkdir -p data
           [ -n "$PERFLUENCE_SESSION_B64" ] && echo "$PERFLUENCE_SESSION_B64" | base64 -d > data/perfluence_session.json || echo "no session"
       - name: Auto-clean 30-day Telegram posts and sync overdue ERIDs
+        id: overdue_sync
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID || '@smart_zakupka' }}
-        run: node scripts/sync-overdue-erids.mjs
+        run: |
+          node scripts/sync-overdue-erids.mjs
+          if git diff --quiet -- src/data/dynamic-overdue-erids.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Read the removal list
         run: node scripts/check-pending-removal.mjs
+      - name: Cleanup Perfluence session
+        if: always()
+        run: rm -f data/perfluence_session.json
+      - name: Commit overdue ERID updates and trigger deploy
+        if: success() && steps.overdue_sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/dynamic-overdue-erids.json
+          git commit -m "chore(catalog): автообновление просроченных erid из pending_removal"
+          git pull --rebase origin main
+          git push origin main
+          gh workflow run deploy-vps.yml --ref main -f feed_sync=true
       - name: Open or update the issue
         env:
           GH_TOKEN: ${{ github.token }}
