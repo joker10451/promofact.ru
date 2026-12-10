@@ -1,17 +1,17 @@
 {
-  "lastSuccessSync": "2026-12-09T12:39:54.904Z",
-  "lastAttemptAt": "2026-12-09T12:39:54.904Z",
+  "lastSuccessSync": "2026-12-10T04:07:02.624Z",
+  "lastAttemptAt": "2026-12-10T04:07:02.624Z",
   "status": "success",
   "source": "perfluence-api",
-  "projectCount": 356,
-  "totalPromos": 1680,
-  "activePromos": 1680,
+  "projectCount": 357,
+  "totalPromos": 1686,
+  "activePromos": 1686,
   "expiredPromos": 0,
-  "totalLinkOffers": 1592,
-  "activeLinkOffers": 1592,
+  "totalLinkOffers": 1601,
+  "activeLinkOffers": 1601,
   "expiredLinkOffers": 0,
-  "totalOffers": 114,
-  "activeOffers": 114,
+  "totalOffers": 115,
+  "activeOffers": 115,
   "expiredOffers": 0,
-  "updatedAt": "2026-12-09T12:39:54.904Z"
+  "updatedAt": "2026-12-10T04:07:02.624Z"
 }
