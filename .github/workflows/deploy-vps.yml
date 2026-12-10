@@ -103,6 +103,7 @@ jobs:
           TELEGRAM_PUBLIC_BOT_TOKEN: ${{ secrets.TELEGRAM_PUBLIC_BOT_TOKEN }}
           TELEGRAM_BOT_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_BOT_WEBHOOK_SECRET }}
           NEXT_PUBLIC_TELEGRAM_BOT_USERNAME: ${{ secrets.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME }}
+          PERFLUENCE_WIDGET_URL: ${{ secrets.PERFLUENCE_WIDGET_URL }}
         run: |
           [ -n "$TELEGRAM_POSTING_SECRET" ] || { echo "TELEGRAM_POSTING_SECRET not set, skipping"; exit 0; }
           {
@@ -113,6 +114,7 @@ jobs:
             [ -z "$TELEGRAM_PUBLIC_BOT_TOKEN" ] || printf 'TELEGRAM_PUBLIC_BOT_TOKEN=%s\n' "$(printf '%s' "$TELEGRAM_PUBLIC_BOT_TOKEN" | tr -d '\r\n')"
             [ -z "$TELEGRAM_BOT_WEBHOOK_SECRET" ] || printf 'TELEGRAM_BOT_WEBHOOK_SECRET=%s\n' "$(printf '%s' "$TELEGRAM_BOT_WEBHOOK_SECRET" | tr -d '\r\n')"
             [ -z "$NEXT_PUBLIC_TELEGRAM_BOT_USERNAME" ] || printf 'NEXT_PUBLIC_TELEGRAM_BOT_USERNAME=%s\n' "$(printf '%s' "$NEXT_PUBLIC_TELEGRAM_BOT_USERNAME" | tr -d '\r\n')"
+            [ -z "$PERFLUENCE_WIDGET_URL" ] || printf 'PERFLUENCE_WIDGET_URL=%s\n' "$(printf '%s' "$PERFLUENCE_WIDGET_URL" | tr -d '\r\n')"
           } | ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes app@"$VPS_HOST" \
                 'mkdir -p /srv/promofact; umask 077; cat > /srv/promofact/.env.production.local'
 
@@ -181,9 +183,11 @@ jobs:
           if [ -n "${TELEGRAM_BOT_TOKEN_DEPLOYED:-}" ] || [ -n "${TELEGRAM_BOT_TOKEN:-}" ] || [ -n "${TELEGRAM_PUBLIC_BOT_TOKEN:-}" ]; then
             node scripts/setup-telegram-bot.mjs --apply
           fi
-          sed -i 's/\r$//' /srv/promofact/scripts/vps-autopilot-cron.sh
-          chmod +x /srv/promofact/scripts/vps-autopilot-cron.sh
-          CRON_LINE="*/20 * * * * /bin/bash /srv/promofact/scripts/vps-autopilot-cron.sh >> /tmp/promofact-autopilot.log 2>&1 # PROMOFACT_LIVE_AUTOPILOT"
-          (crontab -l 2>/dev/null | grep -v 'PROMOFACT_LIVE_AUTOPILOT' || true; echo "$CRON_LINE") | crontab -
-          echo "installed VPS live autopilot cron + deployed prebuilt $(git rev-parse --short HEAD)"
+          sed -i 's/\r$//' /srv/promofact/scripts/vps-autopilot-cron.sh /srv/promofact/scripts/vps-live-catalog-cron.sh
+          chmod +x /srv/promofact/scripts/vps-autopilot-cron.sh /srv/promofact/scripts/vps-live-catalog-cron.sh
+          CRON_AUTOPILOT="*/20 * * * * /bin/bash /srv/promofact/scripts/vps-autopilot-cron.sh >> /tmp/promofact-autopilot.log 2>&1 # PROMOFACT_LIVE_AUTOPILOT"
+          CRON_CATALOG="*/15 * * * * /bin/bash /srv/promofact/scripts/vps-live-catalog-cron.sh >> /tmp/promofact-live-catalog.log 2>&1 # PROMOFACT_LIVE_CATALOG_REFRESH"
+          (crontab -l 2>/dev/null | grep -v 'PROMOFACT_LIVE_AUTOPILOT' | grep -v 'PROMOFACT_LIVE_CATALOG_REFRESH' || true; echo "$CRON_AUTOPILOT"; echo "$CRON_CATALOG") | crontab -
+          /bin/bash /srv/promofact/scripts/vps-live-catalog-cron.sh || echo "⚠ initial live catalog refresh failed; using existing snapshot"
+          echo "installed VPS crons + refreshed live snapshot + deployed prebuilt $(git rev-parse --short HEAD)"
           REMOTE

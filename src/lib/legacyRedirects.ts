@@ -8,6 +8,8 @@ export const LEGACY_STORE_REDIRECTS: Record<string, string> = {
   "yandex-practicum": "/category/onlayn-obrazovanie",
   "admitad-23526-start": "/store/start-ru",
   "admitad-29791-hollyshop": "/store/hollyshop",
+  "admitad-14394-kassir": "/store/kassir-ru",
+  kassir: "/store/kassir-ru",
   foodband: "/store/food-band",
   polza: "/store/polzaru",
   "polza-ru": "/store/polzaru",
