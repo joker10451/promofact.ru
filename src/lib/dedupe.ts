@@ -44,7 +44,10 @@ export function normalizeCode(code: string): string {
   return code.trim().toUpperCase();
 }
 
-/** Маркеры отсутствия реального промокода (скидка по ссылке, акции, условия перехода) */
+/**
+ * Маркеры отсутствия реального промокода: значение совпадает с маркером целиком.
+ * Сюда идут фразы, которые сами по себе однозначно означают «кода нет».
+ */
 const NO_CODE_MARKERS = new Set([
   "",
   "НЕ НУЖЕН",
@@ -66,13 +69,114 @@ const NO_CODE_MARKERS = new Set([
   "NOT_NEEDED",
   "НЕТ",
   "АКЦИЯ",
+  // Слова-заглушки, которые рекламодатели пишут вместо кода.
+  "SKIDKA",
+  "СКИДКА",
+  "COUPONS",
+  "КУПОНЫ",
+  "AFFILIATES",
+  "ПАРТНЕР",
+  "PARTNER",
+  "BONUS",
+  "БОНУС",
+  "FREE",
+  "БЕСПЛАТНО",
+  "SALE",
+  "PROMOKOD",
+  "ПРОМОКОД",
+  "TEST",
+  "GIFTVOUCHER",
+  "ПОДАРОК",
 ]);
+
+/**
+ * Названия партнёрских сетей и их сокращения.
+ *
+ * Рекламодатели в фидах CPA-сетей оставляют название сети в поле `code`,
+ * когда реального промокода нет и скидка применяется по партнёрской ссылке.
+ * Показывать такое значение нельзя: покупатель вводит его на сайте магазина
+ * и получает отказ — это хуже, чем честное «скидка по ссылке».
+ *
+ * Проверка идёт по вхождению, а не по точному совпадению, потому что в фидах
+ * встречаются составные значения: `admitad2024Lacoste`, `DEC-Admitad-F7T`,
+ * `Befree.ru` с кодами `*admitadTRD`, `advcake3%`, кириллическое `адмитад10`.
+ * Точное сравнение все эти варианты пропускало.
+ *
+ * Внимание: маркеры короткие и могут встретиться внутри настоящего кода,
+ * поэтому дополнительно требуется, чтобы значение НЕ походило на нормальный
+ * промокод (см. looksLikeGeneratedCode).
+ */
+const NETWORK_MARKERS = [
+  "ADVCAKE",
+  "ADV.CAKE",
+  "ADMITAD",
+  "PERFLUENCE",
+  "PAMPADU",
+  "SALESDOUBLER",
+  "GETBLOGGER",
+  "CITYADS",
+  "AD1.RU",
+  // Кириллические написания: `адмитад10`, `адвкейк`.
+  "АДМИТАД",
+  "АДВКЕЙК",
+  "АДВКАЙК",
+  "ПЕРФЛЮЕНС",
+  "ПАМПАДУ",
+] as const;
+
+/** Кириллица в коде допустима, но вместе с названием сети — уже заглушка. */
+function hasNetworkMarker(normalized: string): boolean {
+  return NETWORK_MARKERS.some((marker) => normalized.includes(marker));
+}
+
+/**
+ * Похоже ли значение на нормально сгенерированный промокод.
+ *
+ * Настоящие коды выглядят как `NEWTRD`, `U15IWQ`, `TEACH2024`, `1000R` —
+ * короткие, без служебных слов. Если после вычитания названия сети остаётся
+ * такой остаток, значит рекламодатель вписал в поле код, а сеть добавил
+ * для внутренней аналитики. Такие значения трогать нельзя.
+ */
+function looksLikeGeneratedCode(rest: string): boolean {
+  const cleaned = rest.replace(/[^A-Z0-9А-Я]/g, "");
+  // Остаток из 1–2 символов — это маркер с номером (`admitad10`, `advcake26`),
+  // а не код.
+  if (cleaned.length < 3) return false;
+  // Словарные слова, приклеенные к названию сети: `TEACH2024ADMITAD`.
+  if (WORD_LIKE_TAILS.some((tail) => cleaned.includes(tail))) return false;
+  return true;
+}
+
+/** Осмысленные части, которые остаются после вычитания названия сети. */
+const WORD_LIKE_TAILS = [
+  "LACOSTE",
+  "SUPER",
+  "FASHION",
+  "TRD",
+  "BF",
+  "KZ",
+  "RB",
+  "VYGODA",
+  "SKIDKA",
+  "PROMO",
+  "SALE",
+] as const;
 
 /** Проверяет, является ли значение реальным промокодом или плейсхолдером отсутствия кода */
 export function isRealPromoCode(code: string | null | undefined): boolean {
   if (!code) return false;
   const normalized = normalizeCode(code);
-  return normalized !== "" && !NO_CODE_MARKERS.has(normalized);
+  if (normalized === "") return false;
+  if (NO_CODE_MARKERS.has(normalized)) return false;
+  if (!hasNetworkMarker(normalized)) return true;
+
+  // Название сети найдено — смотрим, не является ли это настоящим кодом
+  // с названием сети внутри. Вычитаем все маркеры и оцениваем остаток.
+  let rest = normalized;
+  for (const marker of NETWORK_MARKERS) {
+    rest = rest.split(marker).join("");
+  }
+  return looksLikeGeneratedCode(rest);
 }
 
 /**

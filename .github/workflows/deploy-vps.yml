@@ -175,11 +175,43 @@ jobs:
           [ -d /srv/promofact/node_modules ] && mv /srv/promofact/node_modules /srv/promofact/node_modules.old
           mv /srv/promofact/.build-stage/node_modules /srv/promofact/node_modules
           sudo /bin/systemctl restart promofact
-          rm -rf /srv/promofact/.next.old /srv/promofact/node_modules.old /srv/promofact/.build-stage
-          sleep 5
-          curl -fsS -o /dev/null -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/
+
+          # Health-check выполняется ДО удаления предыдущего релиза: если новый
+          # билд не поднялся, возвращаем .next.old на место и перезапускаем сервис.
+          # Раньше `rm -rf .next.old` стоял выше проверки, и откатываться было
+          # некуда — сайт оставался на сломанном релизе.
+          health_ok=0
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            sleep 5
+            if curl -fsS -o /dev/null --max-time 10 -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/; then
+              health_ok=1
+              echo "health-check OK (попытка $attempt)"
+              break
+            fi
+            echo "health-check не прошёл (попытка $attempt/12), ждём"
+          done
+
+          if [ "$health_ok" -ne 1 ]; then
+            echo "::error::Новый релиз не прошёл health-check — откат на предыдущий"
+            if [ -d /srv/promofact/.next.old ]; then
+              rm -rf /srv/promofact/.next
+              mv /srv/promofact/.next.old /srv/promofact/.next
+            fi
+            if [ -d /srv/promofact/node_modules.old ]; then
+              rm -rf /srv/promofact/node_modules
+              mv /srv/promofact/node_modules.old /srv/promofact/node_modules
+            fi
+            sudo /bin/systemctl restart promofact
+            sleep 5
+            curl -fsS -o /dev/null --max-time 10 -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/ \
+              && echo "откат успешен, сайт на предыдущем релизе" \
+              || echo "::error::откат не помог — нужен ручной разбор"
+            exit 1
+          fi
+
           curl -fsS -H "Host: promofact.ru" -H "X-Forwarded-Proto: https" http://127.0.0.1:3000/api/telegram/bot
           echo ""
+          rm -rf /srv/promofact/.next.old /srv/promofact/node_modules.old /srv/promofact/.build-stage
           if [ -n "${TELEGRAM_BOT_TOKEN_DEPLOYED:-}" ] || [ -n "${TELEGRAM_BOT_TOKEN:-}" ] || [ -n "${TELEGRAM_PUBLIC_BOT_TOKEN:-}" ]; then
             node scripts/setup-telegram-bot.mjs --apply
           fi
