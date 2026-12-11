@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import PopularStores from "@/components/PopularStores";
@@ -24,6 +25,28 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
 
 export const revalidate = 3600; // Обновление не реже чем раз в час; клиент дополнительно скрывает истёкшие купоны.
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [coupons, stores] = await Promise.all([getCoupons(), getStores()]);
+  const now = new Date();
+  const months = [
+    "январь", "февраль", "март", "апрель", "май", "июнь",
+    "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь",
+  ];
+  const monthRu = `${months[now.getMonth()]} ${now.getFullYear()}`;
+  const title = `Промокоды и купоны на ${monthRu}: скидки в ${stores.length}+ магазинах`;
+  const description = `${coupons.length}+ проверенных промокодов и акций на ${monthRu} в ${stores.length} магазинах: доставка еды и продуктов, подписки, маркетплейсы и путешествия.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: SITE_URL },
+    openGraph: {
+      title: `${title} — ${SITE_NAME}`,
+      description,
+      url: SITE_URL,
+    },
+  };
+}
 
 export default async function Home() {
   const [coupons, stores, uses] = await Promise.all([

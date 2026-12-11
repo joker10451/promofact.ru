@@ -47,7 +47,7 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
   "dodo-pizza": {
     requiredActiveCodes: ["J8NIMGRGK9", "ZJ90DNLU8D", "UVTBG1DV24"],
     customTitle: (monthRu) =>
-      `Промокоды Додо Пицца на ${monthRu}: −25%, −20% и пицца в подарок`,
+      `Промокоды Додо Пицца (${monthRu}): −25% и пицца в подарок`,
     customDescription: (monthRu) =>
       `Рабочие промокоды Додо Пицца на ${monthRu}: J8NIMGRGK9 (−25% самовывоз), ZJ90DNLU8D (−25% первый), UVTBG1DV24 (пицца в подарок) и 72CVVN52RD (−20%) до 17.12.`,
     faq: [
