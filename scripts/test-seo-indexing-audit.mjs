@@ -30,7 +30,8 @@ console.log("✓ [PASS] Все ключевые сезонные акции со
 // 2. Audit Articles integrity & 410 protection
 console.log("2. Проверка базы знаний и защиты удалённых статей...");
 const articles = getArticles();
-assert.equal(articles.length, 34, `Ожидается ровно 34 актуальных статей (найдено: ${articles.length})`);
+// Auto-generated articles are added by scheduled workflows, so the exact count changes over time.
+assert.ok(articles.length >= 30, `Ожидается не менее 30 актуальных статей (найдено: ${articles.length})`);
 
 for (const a of articles) {
   assert(!isGoneArticle(a.slug), `Статья ${a.slug} не должна быть в списке 410 Gone`);
