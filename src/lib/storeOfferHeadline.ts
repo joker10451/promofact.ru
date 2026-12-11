@@ -5,9 +5,13 @@ export function getStoreHeadlineOfferCounts(
   coupons: readonly { promocode: { code: string | null | undefined; isBarcode?: boolean; group?: string | null; productType?: string | null } }[],
 ) {
   const offers = coupons.length;
-  const barcodes = coupons.filter((coupon) => coupon.promocode.isBarcode && isRealPromoCode(coupon.promocode.code)).length;
+  // Значение без контекста оффера: если рекламодатель назвал код в условиях,
+  // такая карточка уже прошла фильтр и сюда попадает с заполненным кодом.
+  const hasCode = (coupon: (typeof coupons)[number]) =>
+    Boolean(coupon.promocode.code) && isRealPromoCode(coupon.promocode.code);
+  const barcodes = coupons.filter((coupon) => coupon.promocode.isBarcode && hasCode(coupon)).length;
   const codes = coupons.filter(
-    (coupon) => !(coupon.promocode.group === "pampadu" && Boolean(coupon.promocode.productType)) && !coupon.promocode.isBarcode && isRealPromoCode(coupon.promocode.code),
+    (coupon) => !(coupon.promocode.group === "pampadu" && Boolean(coupon.promocode.productType)) && !coupon.promocode.isBarcode && hasCode(coupon),
   ).length;
   const codeFree = offers - codes - barcodes;
   return { offers, codes, codeFree, barcodes };

@@ -17,6 +17,7 @@ import { isApprovedOct26WebsitePlacement } from "@/lib/perfluenceOct26Website";
 import { isApprovedOct28PublisherPlacement } from "@/lib/perfluenceOct28Website";
 import { isPausedPublisherStore, withoutPausedPublisherOffers } from "@/lib/publisherPauses";
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
+import { isRealPromoCode } from "@/lib/dedupe";
 import bundledFeed from "@/data/perfluence-feed.json";
 import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
@@ -371,9 +372,14 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Повторный заказ возможен";
       }
 
+      // Контекст оффера: если рекламодатель называет код в условиях или
+      // комментарии, это настоящий код, а не заглушка сети.
+      const codeContext = `${p.name || ""} ${p.comment || ""} ${p.promo_terms || ""} ${p.terms || ""}`;
+      const rawCode = str(p.code).trim();
+
       const promocode: Promocode = {
         id: promoId,
-        code: str(p.code).trim(),
+        code: isRealPromoCode(rawCode, codeContext) ? rawCode : "",
         bonusName: cleanBonus,
         terms: stripHtml(p.promo_terms || p.terms) || null,
         expires: isoDate(p.date || p.expires),

@@ -22,7 +22,7 @@ const row = (id, code, bonus_name, discount, terms, expires = null) => ({
 
 const rows = [
   row(678330,"Admitad","на по купону","−10%",
-    "Действует на чай и кофе, кроме сортов недели и месяца, мин. сумма заказа - 1000 р.", "2026-12-31"),
+    "Промокод Admitad действует на чай и кофе, кроме сортов недели и месяца, мин. сумма заказа - 1000 р.", "2026-12-31"),
   row(942125,"TKPRDM-UYVG1GJO","на весь ассортимент","−15%","Скидка 15%","2027-04-29"),
   row(462917,"не нужен","При заказе от 6 ₽","Скидка","при покупке от 6 пачек кофе по 250 г"),
   row(462918,"не нужен","по промокоду при оформлении","Скидка","при покупке 6 пачек чая по 250 г"),
@@ -36,7 +36,10 @@ const rows = [
 const coupons=rows.map(rowToCoupon);
 assert(coupons.every(Boolean));
 const [ten,fifteen,coffee,tea,loyalty,categories,categoryTea] = coupons;
-assert.equal(ten.promocode.code, "Admitad", "Publisher code 'Admitad' is legitimate and must be preserved");
+// Сеть подставляет своё имя в поле code, когда настоящего промокода нет.
+// Показывать «Admitad» покупателю нельзя: он введёт его на кассе и получит отказ.
+assert.equal(ten.promocode.code, "", "Network name must not be shown as a promo code");
+assert.equal(refineOffer(ten.promocode.bonusName, ten.promocode.terms, ten.promocode.code, "Tasty Coffee", false).isNoCode, true);
 assert.equal(ten.promocode.bonusName,"−10%");
 assert.equal(fifteen.promocode.code,"TKPRDM-UYVG1GJO");
 assert.equal(fifteen.promocode.bonusName,"на весь ассортимент");
@@ -51,7 +54,7 @@ assert.doesNotMatch(categories.promocode.terms,/Вввод|из категори
 assert.equal(coffee.promocode.code,"");
 assert.equal(tea.promocode.code,"");
 assert.equal(categories.promocode.code,"");
-assert.deepEqual(getStoreHeadlineOfferCounts(coupons),{offers:7,codes:2,codeFree:5,barcodes:0});
+assert.deepEqual(getStoreHeadlineOfferCounts(coupons),{offers:7,codes:1,codeFree:6,barcodes:0});
 
 for(const c of coupons) {
   assert.equal(c.affiliate.link,common.affiliate_link);
@@ -90,4 +93,4 @@ assert.ok(!table.includes("lastDay = new Date(now.getFullYear()"));
 assert.ok(!table.includes("Обновлено сегодня"));
 const seo=fs.readFileSync("src/lib/storeSeoContent.ts","utf8");
 assert.ok(seo.includes("для акций без даты уточняйте актуальность"));
-console.log("PASS: Tasty Coffee 2 codes + 5 deals, source-verified discount, no fake 6-ruble saving, no false promo warning, honest dates, source ERID preserved");
+console.log("PASS: Tasty Coffee 1 real code + 6 deals, source-verified discount, no fake 6-ruble saving, no false promo warning, honest dates, source ERID preserved");

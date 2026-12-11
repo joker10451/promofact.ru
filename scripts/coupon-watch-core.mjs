@@ -25,7 +25,8 @@ export function inspectCoupons(coupons, source, now = Date.now()) {
       continue;
     }
     activeCount++;
-    const realCode = isRealPromoCode(p.code);
+    // Контекст оффера: код, названный рекламодателем в условиях, настоящий.
+    const realCode = isRealPromoCode(p.code, `${toStr(p.bonusName)} ${toStr(p.terms)}`);
     const kind = p.isBarcode ? "barcode" : realCode ? "code" : "deal";
     if (kind === "code") codeCount++;
     else noCodeCount++;

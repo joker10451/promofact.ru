@@ -79,7 +79,7 @@ const unsafe = inspectCoupons([coupon(1, "SAVE15", "2026-10-31", { link: "javasc
   "manual", timestamp);
 assert(unsafe.findings.some(f => f.detail.includes("HTTP")));
 
-const duplicates = inspectCoupons([coupon(1, "SALE"), coupon(2, "sale", "2026-10-31", {
+const duplicates = inspectCoupons([coupon(1, "SPRING25"), coupon(2, "spring25", "2026-10-31", {
   link: "https://store.prfl.me/sites/other?erid=2RanykEXAMPLE",
 })], "perfluence", timestamp);
 assert(duplicates.findings.some(f => f.detail.includes("Одинаковый код")));

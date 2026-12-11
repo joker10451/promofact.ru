@@ -162,13 +162,62 @@ const WORD_LIKE_TAILS = [
   "SALE",
 ] as const;
 
-/** Проверяет, является ли значение реальным промокодом или плейсхолдером отсутствия кода */
-export function isRealPromoCode(code: string | null | undefined): boolean {
+/**
+ * Значение — это только название сети, без приставок и цифр: `Admitad`, `advcake`.
+ *
+ * Такой оффер точно без промокода. Сеть подставляет имя программы в поле `code`,
+ * и отличить его от настоящего кода по контексту нельзя: в условиях почти всегда
+ * есть фраза «промокод Admitad», хотя вводить на кассе нечего.
+ * `15admitadTRD` и `SEP-Admitad-N1M` под это правило не попадают.
+ */
+export function isNetworkOnlyCode(code: string | null | undefined): boolean {
+  if (!code) return false;
+  const normalized = normalizeCode(code).replace(/[^A-Z0-9А-Я]/g, "");
+  if (normalized === "") return false;
+  return NETWORK_MARKERS.some((marker) => {
+    const clean = marker.replace(/[^A-Z0-9А-Я]/g, "");
+    return clean !== "" && normalized === clean;
+  });
+}
+
+/**
+ * Рекламодатель прямо назвал код в тексте оффера.
+ *
+ * Самый надёжный признак настоящего кода — когда сеть сама пишет его в условиях:
+ * «8. Промокод ADMITAD300», «введите PRF1 в корзине». Такие коды могут выглядеть
+ * как заглушка (`ADMITAD3`, `ADMITAD`), но они рабочие, и терять их нельзя.
+ *
+ * Ищем код целым словом: `ADMITAD` не должен подтверждаться текстом
+ * «промокод ADMITAD300», и наоборот.
+ */
+function isCodeNamedInContext(normalized: string, context: string | null | undefined): boolean {
+  if (!context) return false;
+  const upper = context.toUpperCase();
+  if (!upper.includes(normalized)) return false;
+  let from = 0;
+  for (;;) {
+    const at = upper.indexOf(normalized, from);
+    if (at === -1) return false;
+    const before = at === 0 ? "" : upper[at - 1];
+    const after = upper[at + normalized.length] ?? "";
+    if (!/[A-Z0-9А-Я]/.test(before) && !/[A-Z0-9А-Я]/.test(after)) return true;
+    from = at + 1;
+  }
+}
+
+/**
+ * Проверяет, является ли значение реальным промокодом или плейсхолдером отсутствия кода.
+ *
+ * `context` — текст оффера (условия, название, комментарий). Если код в нём
+ * назван явно, значение считается настоящим даже при названии сети внутри.
+ */
+export function isRealPromoCode(code: string | null | undefined, context?: string | null): boolean {
   if (!code) return false;
   const normalized = normalizeCode(code);
   if (normalized === "") return false;
   if (NO_CODE_MARKERS.has(normalized)) return false;
   if (!hasNetworkMarker(normalized)) return true;
+  if (isCodeNamedInContext(normalized, context)) return true;
 
   // Название сети найдено — смотрим, не является ли это настоящим кодом
   // с названием сети внутри. Вычитаем все маркеры и оцениваем остаток.

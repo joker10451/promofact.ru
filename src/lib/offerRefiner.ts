@@ -35,7 +35,9 @@ export function refineOffer(
   const terms = (rawTerms || "").trim()
     .replace(/(^|[\s,.:;!?-])на\s+се(?=[\s,.:;!?-]|$)/gi, "$1на все")
     .replace(/(^|[\s,.:;!?-])се(?=[\s,.:;!?-]|$)/gi, "$1все");
-  const isNoCode = !isRealPromoCode(code);
+  // Условия и заголовок оффера — контекст для проверки: рекламодатель может
+  // явно назвать код в тексте, и тогда это настоящий код, а не заглушка сети.
+  const isNoCode = !isRealPromoCode(code, `${title} ${terms}`);
 
   // Multi-tier discounts must retain the actual thresholds in every card
   // and comparison table. No brand/code allowlist and no inferred amounts.

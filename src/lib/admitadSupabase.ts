@@ -5,7 +5,7 @@ import { proxiedLogo } from "@/lib/logoProxy";
 import { getSupabase, getSupabaseAdmin } from "@/lib/supabase";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isPublicAdmitadRow } from "@/lib/admitadPublicVisibility";
-import { isRealPromoCode } from "@/lib/dedupe";
+import { isNetworkOnlyCode, isRealPromoCode } from "@/lib/dedupe";
 import { cleanStoreName } from "@/lib/storeDisplayName";
 import { resolveAdmitadOfferHeadline } from "@/lib/admitadOfferHeadline";
 import { resolveCustomerType } from "@/lib/admitadNormalizer";
@@ -53,7 +53,13 @@ export function isNotExpired(expires: string | null): boolean {
 
 export function rowToCoupon(row: Record<string, unknown>): Coupon | null {
   const rawCode = str(row.code);
-  const code = isRealPromoCode(rawCode) ? rawCode : "";
+  // Рекламодатель иногда прямо называет код в условиях («8. Промокод ADMITAD300»):
+  // такой код настоящий, даже если выглядит как заглушка сети.
+  const codeContext = [str(row.terms), str(row.bonus_name), str(row.name), str(row.comment)]
+    .filter(Boolean)
+    .join(" ");
+  const networkOnly = isNetworkOnlyCode(rawCode);
+  const code = !networkOnly && isRealPromoCode(rawCode, codeContext) ? rawCode : "";
   const rawStoreName = str(row.store).replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
   const storeName = cleanStoreName(rawStoreName) || "Магазин";
   // Slug — из сырого имени: чистка отображения не должна сдвигать URL и sitemap.
