@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import CouponTicket from "@/components/CouponTicket";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import FaqList from "@/components/FaqList";
+import { buildFaqJsonLd, getCityFaq } from "@/lib/geoFaq";
 import { getCoupons, getUsesStats, getCategories } from "@/lib/perfluence";
 import { CITIES_SEO } from "@/lib/citiesSeo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -120,28 +122,8 @@ export default async function CityPage({
     ],
   };
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `Какие сервисы доставки работают со скидкой ${city.inCity}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `В ${city.name} со скидками и промокодами работают Самокат, Пятёрочка Доставка, Яндекс Маркет, Магнит, Золотое Яблоко и другие популярные сервисы.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Как применить промокод на заказ ${city.inCity}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Скопируйте промокод на сайте ПромоФакт, перейдите в приложение или на сайт магазина и вставьте код в поле «Промокод» при оформлении заказа.`,
-        },
-      },
-    ],
-  };
+  const faqItems = getCityFaq(city.name, city.inCity);
+  const faqJsonLd = buildFaqJsonLd(faqItems);
 
   return (
     <>
@@ -257,6 +239,9 @@ export default async function CityPage({
               </p>
             </div>
           </div>
+
+          {/* Тот же массив, что и в FAQPage выше: разметка без видимого текста недопустима */}
+          <FaqList items={faqItems} title={`Частые вопросы о промокодах ${city.inCity}`} />
         </div>
       </main>
 

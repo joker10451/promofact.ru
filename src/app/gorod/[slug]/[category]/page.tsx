@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CouponTicket from "@/components/CouponTicket";
 import JsonLd from "@/components/JsonLd";
+import FaqList from "@/components/FaqList";
+import { buildFaqJsonLd, getCityCategoryFaq } from "@/lib/geoFaq";
 import OtherCategories from "@/components/OtherCategories";
 import YandexAdBlock from "@/components/YandexAdBlock";
 import { getCategories, getCoupons, getUsesStats } from "@/lib/perfluence";
@@ -133,29 +135,8 @@ export default async function CityCategoryPage({
     ],
   };
 
-  const faqJsonLd: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `Где искать промокоды на ${cat.name.toLowerCase()} ${city.inCity}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Все актуальные купоны на ${cat.name.toLowerCase()} ${city.inCity} собраны на этой странице. Новые предложения появляются по мере запуска акций партнёров, а истёкшие снимаются автоматически по сроку.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Как применить промокод на ${cat.name.toLowerCase()} ${city.inCity}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text:
-            "Скопируйте код кнопкой «Копировать» на карточке, перейдите в магазин по нашей ссылке и вставьте код в поле «Промокод» на этапе оплаты. Скидка применится сразу.",
-        },
-      },
-    ],
-  };
+  const faqItems = getCityCategoryFaq(city.name, city.inCity, cat.name);
+  const faqJsonLd = buildFaqJsonLd(faqItems);
 
   const listing: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -269,42 +250,11 @@ export default async function CityCategoryPage({
           </p>
         </article>
 
-        <section className="mt-12 max-w-3xl" aria-label="Частые вопросы">
-          <h2 className="font-display text-xl font-extrabold">
-            Частые вопросы про купоны на {cat.name.toLowerCase()} {city.inCity}
-          </h2>
-          <div className="mt-5 space-y-3">
-            <details className="group rounded-2xl border border-line bg-white px-5 py-4">
-              <summary className="cursor-pointer list-none font-bold text-ink">
-                Где искать промокоды на {cat.name.toLowerCase()} {city.inCity}?
-                <span className="float-right text-red group-open:hidden">+</span>
-                <span className="float-right text-red hidden group-open:inline">
-                  −
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                Все актуальные купоны на {cat.name.toLowerCase()} {city.inCity}{" "}
-                собраны на этой странице. Новые предложения появляются по мере
-                запуска акций партнёров, а истёкшие снимаются автоматически по
-                сроку.
-              </p>
-            </details>
-            <details className="group rounded-2xl border border-line bg-white px-5 py-4">
-              <summary className="cursor-pointer list-none font-bold text-ink">
-                Как применить промокод на {cat.name.toLowerCase()} {city.inCity}?
-                <span className="float-right text-red group-open:hidden">+</span>
-                <span className="float-right text-red hidden group-open:inline">
-                  −
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                Скопируйте код кнопкой «Копировать» на карточке, перейдите в
-                магазин по нашей ссылке и вставьте код в поле «Промокод» на
-                этапе оплаты. Скидка применится сразу.
-              </p>
-            </details>
-          </div>
-        </section>
+        {/* Тот же массив, что и в FAQPage: разметка обязана совпадать с видимым текстом */}
+        <FaqList
+          items={faqItems}
+          title={`Частые вопросы про купоны на ${cat.name.toLowerCase()} ${city.inCity}`}
+        />
       </div>
     </main>
   );
