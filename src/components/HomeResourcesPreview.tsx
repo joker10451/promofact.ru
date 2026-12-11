@@ -25,6 +25,21 @@ const RESOURCES = [
   },
 ] as const;
 
+const POPULAR_GUIDES = [
+  {
+    href: "/sovety/promokody-vkusvill",
+    title: "Промокоды ВкусВилл до 600 ₽",
+  },
+  {
+    href: "/sovety/promokody-kinopoisk-ivi-premier-2026",
+    title: "Кинопоиск, PREMIER и Okko за 0–1 ₽",
+  },
+  {
+    href: "/sovety/chto-takoe-promokod",
+    title: "Что такое промокод и как его применить",
+  },
+] as const;
+
 export default function HomeResourcesPreview() {
   return (
     <section aria-labelledby="home-resources-heading" id="how">
@@ -49,6 +64,19 @@ export default function HomeResourcesPreview() {
             <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-red group-hover:underline">
               {resource.action} <span aria-hidden="true">→</span>
             </span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs sm:text-sm">
+        <span className="font-bold text-ink/60">Популярные гайды:</span>
+        {POPULAR_GUIDES.map((guide) => (
+          <Link
+            key={guide.href}
+            href={guide.href}
+            className="font-bold text-ink underline-offset-4 transition-colors hover:text-red hover:underline"
+          >
+            {guide.title} →
           </Link>
         ))}
       </div>

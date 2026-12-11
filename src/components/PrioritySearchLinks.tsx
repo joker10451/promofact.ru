@@ -9,6 +9,10 @@ import type { StoreInfo } from "@/lib/perfluence";
  * FMART is an explicit separate publisher placement frequently confused with Flowwow.
  */
 const PRIORITIES = [
+  { slug: "dodo-pizza", label: "Додо Пицца", description: "Пицца в подарок и скидки до 25%" },
+  { slug: "vkusvill-dostavka", label: "ВкусВилл Доставка", description: "Промокоды на первый заказ" },
+  { slug: "kinopoisk", label: "Кинопоиск", description: "Подписки и фильмы бесплатно" },
+  { slug: "kassir-ru", label: "KASSIR.RU", description: "Билеты на концерты и шоу" },
   { slug: "yandex-eda", label: "Яндекс Еда", description: "Доставка готовой еды" },
   { slug: "pyaterochka", label: "Пятёрочка Доставка", description: "Доставка продуктов" },
   { slug: "sberprime", label: "СберПрайм", description: "Подписки и сервисы" },
