@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797057910677,
+      "sourceType": "perfluence",
+      "code": "GHG34CF1",
+      "store": "Унисон на WB",
+      "storeSlug": "unison-na-wb",
+      "storeId": 4572,
+      "messageId": 171,
+      "postUrl": "https://t.me/smart_zakupka/171",
+      "expires": "12.12.2026",
+      "date": "2026-12-12T06:45:10.677Z"
+    },
+    {
       "id": 1796971525508,
       "sourceType": "perfluence",
       "code": "EXE1C2LR",
