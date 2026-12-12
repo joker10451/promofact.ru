@@ -192,7 +192,7 @@ export default function AdminClient({ supabaseReady }: { supabaseReady: boolean 
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead>
-                <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/45">
+                <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/60">
                   <th className="px-3 py-2">Магазин</th>
                   <th className="px-3 py-2">Код</th>
                   <th className="px-3 py-2">Скидка</th>

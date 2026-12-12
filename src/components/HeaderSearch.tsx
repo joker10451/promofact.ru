@@ -92,7 +92,7 @@ export default function HeaderSearch() {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={handleFocus}
           placeholder="Поиск магазина или промокода…"
-          className="w-full rounded-full border-2 border-line bg-white/90 px-4 py-1.5 pl-9 pr-8 text-xs sm:text-sm text-ink outline-none transition-all placeholder:text-ink/40 focus:border-red focus:bg-white focus:shadow-md"
+          className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full rounded-full border-2 border-line bg-white/90 px-4 py-1.5 pl-9 pr-8 text-xs sm:text-sm text-ink outline-none transition-all placeholder:text-ink/40 focus:border-red focus:bg-white focus:shadow-md"
         />
         <svg
           viewBox="0 0 24 24"
@@ -115,7 +115,7 @@ export default function HeaderSearch() {
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-ink/40 hover:text-ink"
+            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-ink/40 hover:text-ink"
           >
             <Icon name="close" size={12} />
           </button>
@@ -138,7 +138,7 @@ export default function HeaderSearch() {
 
           {!loading && stores.length > 0 && (
             <div className="mb-3">
-              <div className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-ink/45">
+              <div className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-ink/60">
                 {query ? "Магазины" : "Популярные магазины"}
               </div>
               <div className="space-y-1">
@@ -180,7 +180,7 @@ export default function HeaderSearch() {
 
           {!loading && coupons.length > 0 && (
             <div>
-              <div className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-ink/45">
+              <div className="mb-1.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-ink/60">
                 Промокоды и купоны
               </div>
               <div className="space-y-1">

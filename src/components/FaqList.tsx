@@ -26,7 +26,7 @@ export default function FaqList({
           >
             <summary className="flex cursor-pointer items-center justify-between gap-4 font-display text-sm font-bold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red/40 focus-visible:ring-offset-2 rounded-md">
               {item.q}
-              <span className="shrink-0 text-xs text-ink/40 transition-transform group-open:rotate-180" aria-hidden="true">
+              <span className="shrink-0 text-xs text-ink/60 transition-transform group-open:rotate-180" aria-hidden="true">
                 ▼
               </span>
             </summary>

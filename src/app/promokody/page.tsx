@@ -57,7 +57,7 @@ export default async function PromokodyIndexPage() {
 
       <nav
         aria-label="Хлебные крошки"
-        className="text-xs font-semibold text-ink/45"
+        className="text-xs font-semibold text-ink/60"
       >
         <Link href="/" className="hover:text-ink transition-colors">
           Главная
@@ -101,7 +101,7 @@ export default async function PromokodyIndexPage() {
                 <h2 className="truncate font-display text-base font-extrabold group-hover:text-red transition-colors">
                   {store.name}
                 </h2>
-                <p className="mt-1 text-xs text-ink/45">{store.category}</p>
+                <p className="mt-1 text-xs text-ink/60">{store.category}</p>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="text-xs font-bold tabular-nums text-ink">
                     {n} {plural(n, "код", "кода", "кодов")}

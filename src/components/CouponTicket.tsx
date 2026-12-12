@@ -515,7 +515,7 @@ export default function CouponTicket({
               setShowDetailsModal(true);
               ymReachGoal("coupon_terms_open", getAnalyticsContext());
             }}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1 py-1 text-xs font-semibold text-ink/75 underline underline-offset-2 transition-colors hover:text-red"
+            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red inline-flex shrink-0 cursor-pointer items-center gap-1 py-1 text-xs font-semibold text-ink/75 underline underline-offset-2 transition-colors hover:text-red"
           >
             Условия акции
           </button>
@@ -547,7 +547,7 @@ export default function CouponTicket({
               target="_blank"
               rel="noopener sponsored nofollow"
               onClick={handleDirectCtaClick}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
             >
               <span className="truncate">
                 {promocode.productType === "loan"
@@ -581,7 +581,7 @@ export default function CouponTicket({
                   onFocus={(e) => e.target.select()}
                   onClick={(e) => (e.target as HTMLInputElement).select()}
                   aria-label="Промокод для ручного копирования"
-                  className="w-full font-mono font-bold text-center text-xs sm:text-sm bg-white border border-amber-300 rounded-lg py-1.5 px-2 select-all focus:outline-hidden focus:ring-2 focus:ring-amber-500"
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full font-mono font-bold text-center text-xs sm:text-sm bg-white border border-amber-300 rounded-lg py-1.5 px-2 select-all focus:outline-hidden focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             )}
@@ -610,7 +610,7 @@ export default function CouponTicket({
                     <Icon name="copy" size={12} className={copied ? "text-mint-dark" : "text-ink/40"} />
                     Показать на кассе
                   </span>
-                  <span className={copied ? "text-mint-dark font-extrabold" : "text-ink/40"}>
+                  <span className={copied ? "text-mint-dark font-extrabold" : "text-ink/60"}>
                     {copied ? "штрихкод скопирован!" : copyError ? "нажмите для повтора" : "нажмите для копирования"}
                   </span>
                 </div>
@@ -619,7 +619,7 @@ export default function CouponTicket({
               <button
                 type="button"
                 onClick={() => copyCode(promocode.code)}
-                className="flex w-full min-w-0 items-center gap-2.5 rounded-lg border border-dashed border-mint bg-mint/5 px-3 py-3 text-left transition-colors hover:border-mint-dark"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red flex w-full min-w-0 items-center gap-2.5 rounded-lg border border-dashed border-mint bg-mint/5 px-3 py-3 text-left transition-colors hover:border-mint-dark"
                 title="Нажмите, чтобы скопировать промокод ещё раз"
                 aria-label={`Скопировать промокод ${promocode.code}`}
               >
@@ -637,7 +637,7 @@ export default function CouponTicket({
                 target="_blank"
                 rel="noopener sponsored nofollow"
                 onClick={(e) => copyAndOpen(e, promocode.code)}
-                className="group flex w-full min-w-0 items-center justify-between gap-2.5 rounded-lg border border-dashed border-red/40 bg-red/[0.03] px-3 py-2.5 text-left transition-all hover:border-red hover:bg-red/[0.08] cursor-pointer"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red group flex w-full min-w-0 items-center justify-between gap-2.5 rounded-lg border border-dashed border-red/40 bg-red/[0.03] px-3 py-2.5 text-left transition-all hover:border-red hover:bg-red/[0.08] cursor-pointer"
                 title="Нажмите, чтобы показать промокод и перейти в магазин"
                 aria-label="Показать промокод и перейти в магазин"
               >
@@ -661,7 +661,7 @@ export default function CouponTicket({
                   target="_blank"
                   rel="noopener sponsored nofollow"
                   onClick={handleDirectCtaClick}
-                  className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-mint-dark hover:bg-ink text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-mint-dark hover:bg-ink text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
                 >
                   <CheckIcon className="h-4 w-4" />
                   <span className="truncate">
@@ -675,7 +675,7 @@ export default function CouponTicket({
                   target="_blank"
                   rel="noopener nofollow"
                   onClick={() => ymReachGoal("tg_subscribe_click", { source: "card_copied", store: store.name })}
-                  className="mt-2 flex items-center justify-between gap-2 border-t border-line/60 pt-2 text-xs transition-colors hover:text-ink"
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-2 flex items-center justify-between gap-2 border-t border-line/60 pt-2 text-xs transition-colors hover:text-ink"
                 >
                   <span className="flex items-center gap-2 text-ink/80 text-[11px] font-medium min-w-0">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0088cc] text-white">
@@ -692,7 +692,7 @@ export default function CouponTicket({
               <button
                 type="button"
                 onClick={() => copyCode(promocode.code)}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
               >
                 <Icon name="copy" size={16} />
                 <span className="truncate">Повторить копирование</span>
@@ -705,7 +705,7 @@ export default function CouponTicket({
                 target="_blank"
                 rel="noopener sponsored nofollow"
                 onClick={(e) => copyAndOpen(e, promocode.code)}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
               >
                 <Icon name="copy" size={16} />
                 <span className="truncate">
@@ -721,7 +721,7 @@ export default function CouponTicket({
               target="_blank"
               rel="noopener sponsored nofollow"
               onClick={handleDirectCtaClick}
-              className="flex items-center justify-center gap-1 py-1.5 text-center text-xs font-semibold leading-snug text-ink/70 transition-colors hover:text-red hover:underline"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red flex items-center justify-center gap-1 py-1.5 text-center text-xs font-semibold leading-snug text-ink/70 transition-colors hover:text-red hover:underline"
             >
               <span>{store.slug === "magnit-dostavka" ? "Перейти к предложению «Магнит» →" : `Перейти на сайт ${store.name} →`}</span>
             </a>
@@ -748,7 +748,7 @@ export default function CouponTicket({
               target="_blank"
               rel="noopener sponsored nofollow"
               onClick={handleDirectCtaClick}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-ink hover:bg-red text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4 shadow-xs"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-ink hover:bg-red text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4 shadow-xs"
             >
               <span>{store.slug === "avito-puteshestviya" ? "Проверить скидку в Авито →" : "Перейти к акции →"}</span>
             </a>
@@ -771,7 +771,7 @@ export default function CouponTicket({
               type="button"
               onClick={() => handleFeedback("positive")}
               disabled={voted !== null}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold transition-all ${
+              className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold transition-all ${
                 voted === "positive"
                   ? "bg-mint text-white"
                   : "bg-white border border-line/70 hover:border-mint text-ink/80 hover:text-mint-dark active:scale-95 cursor-pointer"
@@ -787,7 +787,7 @@ export default function CouponTicket({
               type="button"
               onClick={() => handleFeedback("negative")}
               disabled={voted !== null}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold transition-all ${
+              className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold transition-all ${
                 voted === "negative"
                   ? "bg-red text-white"
                   : "bg-white border border-line/70 hover:border-red text-ink/80 hover:text-red active:scale-95 cursor-pointer"
@@ -804,7 +804,7 @@ export default function CouponTicket({
         )}
 
         {/* 5. Мета-данные и реклама */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-1 text-[11px] font-medium leading-relaxed text-ink/65">
+        <div className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-3 flex flex-wrap items-center justify-between gap-1 text-[11px] font-medium leading-relaxed text-ink/65">
           <span>
             {promocode.customerTypeLabel || (promocode.isFirstOrderOnly ? "Первый заказ" : "Уточните условия")}
             {/* Всероссийские акции не печатаем как «· Россия»: это шум в каждой карточке,
@@ -864,7 +864,7 @@ export default function CouponTicket({
               <button
                 type="button"
                 onClick={() => setShowDetailsModal(false)}
-                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink/60 hover:bg-paper/80 hover:text-ink transition-colors cursor-pointer"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink/60 hover:bg-paper/80 hover:text-ink transition-colors cursor-pointer"
                 aria-label="Закрыть"
               >
                 <Icon name="close" size={13} />
@@ -905,7 +905,7 @@ export default function CouponTicket({
                   <button
                     type="button"
                     onClick={() => copyCode(promocode.code)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl bg-white border border-mint/40 px-4 py-3 text-left transition-colors hover:border-mint-dark cursor-pointer"
+                    className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red flex w-full items-center justify-between gap-3 rounded-xl bg-white border border-mint/40 px-4 py-3 text-left transition-colors hover:border-mint-dark cursor-pointer"
                     title="Нажмите, чтобы скопировать промокод ещё раз"
                   >
                     <span className="font-mono text-base sm:text-lg font-black tracking-wider text-ink break-all">
@@ -924,7 +924,7 @@ export default function CouponTicket({
                           type="button"
                           onClick={() => handleFeedback("positive")}
                           disabled={voted !== null}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                          className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                             voted === "positive"
                               ? "bg-mint text-white"
                               : "bg-white border border-line/70 hover:border-mint text-ink/80 cursor-pointer"
@@ -936,7 +936,7 @@ export default function CouponTicket({
                           type="button"
                           onClick={() => handleFeedback("negative")}
                           disabled={voted !== null}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                          className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                             voted === "negative"
                               ? "bg-red text-white"
                               : "bg-white border border-line/70 hover:border-red text-ink/80 cursor-pointer"
@@ -952,7 +952,7 @@ export default function CouponTicket({
 
               {/* Отображение штрихкода для кассы розничного магазина */}
               {promocode.isBarcode && promocode.code && (
-                <div className="mt-4 rounded-2xl bg-white p-4 border-2 border-line text-center shadow-xs">
+                <div className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-4 rounded-2xl bg-white p-4 border-2 border-line text-center shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink/60 mb-2">
                     Штрихкод для кассы в магазине «{store.name}»
                   </div>
@@ -990,13 +990,13 @@ export default function CouponTicket({
 
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-line/50 text-[11px]">
                   <div>
-                    <span className="text-ink/45 block">Действует:</span>
+                    <span className="text-ink/60 block">Действует:</span>
                     <span className="font-bold text-ink">
                       {promocode.expires ? `до ${formatExpires(promocode.expires)}` : "Срок не указан"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-ink/45 block">Для кого:</span>
+                    <span className="text-ink/60 block">Для кого:</span>
                     <span className="font-bold text-ink">
                       {promocode.customerTypeLabel || (promocode.isFirstOrderOnly ? "Только новый клиент" : "Уточните условия акции")}
                     </span>
@@ -1031,7 +1031,7 @@ export default function CouponTicket({
                     setTimeout(() => setShowDetailsModal(false), 150);
                     copyAndOpen(e, promocode.code, true);
                   }}
-                  className="w-full rounded-lg bg-red hover:bg-red-dark py-3.5 px-4 text-center text-sm font-bold text-white transition-all cursor-pointer block"
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full rounded-lg bg-red hover:bg-red-dark py-3.5 px-4 text-center text-sm font-bold text-white transition-all cursor-pointer block"
                 >
                   {promocode.code
                     ? promocode.isBarcode
@@ -1052,6 +1052,7 @@ export default function CouponTicket({
         createPortal(
           <div
             role="status"
+            aria-live="polite"
             className="fixed bottom-5 left-4 right-4 z-[9999] mx-auto max-w-md rounded-2xl border-2 border-yellow bg-ink p-4 text-white shadow-xl sm:left-auto sm:right-6 sm:bottom-6 sm:w-[380px]"
           >
             <div className="flex items-start justify-between gap-3">
@@ -1077,7 +1078,7 @@ export default function CouponTicket({
               <button
                 type="button"
                 onClick={() => setToast(false)}
-                className="text-xs font-bold text-white/40 hover:text-white p-1"
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red text-xs font-bold text-white/70 hover:text-white p-1"
                 aria-label="Закрыть уведомление"
               >
                 <Icon name="close" size={13} />
@@ -1097,7 +1098,7 @@ export default function CouponTicket({
                 ymReachGoal("tg_subscribe_click", { source: "copy_toast", store: store.name });
                 setToast(false);
               }}
-              className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-white/10 px-3 py-2.5 text-xs transition-colors hover:bg-white/15"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-3 flex items-center justify-between gap-3 rounded-xl bg-white/10 px-3 py-2.5 text-xs transition-colors hover:bg-white/15"
             >
               <span className="flex items-center gap-2">
                 <Icon name="send" size={14} />

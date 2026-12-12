@@ -103,13 +103,13 @@ function PromoBannerBody({ banner }: { banner: PromoBannerData }) {
         </div>
         {medicalWarning ? (
           <div className="mt-2 space-y-1">
-            <p className="text-[11px] leading-snug text-ink/45">{legalText}</p>
+            <p className="text-[11px] leading-snug text-ink/60">{legalText}</p>
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink/70">
               {medicalWarning}
             </p>
           </div>
         ) : (
-          <p className="mt-2 text-[11px] leading-snug text-ink/45">{banner.ordText}</p>
+          <p className="mt-2 text-[11px] leading-snug text-ink/60">{banner.ordText}</p>
         )}
       </aside>
     );
@@ -181,13 +181,13 @@ function PromoBannerBody({ banner }: { banner: PromoBannerData }) {
         const { legalText, medicalWarning } = parseOrdAndWarning(banner.ordText);
         return medicalWarning ? (
           <div className="mt-2 space-y-1">
-            <p className="text-[11px] leading-snug text-ink/45">{legalText}</p>
+            <p className="text-[11px] leading-snug text-ink/60">{legalText}</p>
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink/70">
               {medicalWarning}
             </p>
           </div>
         ) : (
-          <p className="mt-2 text-[11px] leading-snug text-ink/45">{banner.ordText}</p>
+          <p className="mt-2 text-[11px] leading-snug text-ink/60">{banner.ordText}</p>
         );
       })()}
     </aside>

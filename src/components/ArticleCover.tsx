@@ -31,7 +31,7 @@ export default function ArticleCover({
     const logoSize = Math.min(64, Math.round(iconSize * 1.3));
     return (
       <div
-        className={`relative flex items-center justify-center gap-4 overflow-hidden rounded-lg border border-line bg-paper text-ink/45 ${className}`}
+        className={`relative flex items-center justify-center gap-4 overflow-hidden rounded-lg border border-line bg-paper text-ink/60 ${className}`}
         aria-hidden
       >
         <span className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-white p-1.5">

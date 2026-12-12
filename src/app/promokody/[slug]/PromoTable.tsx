@@ -136,7 +136,7 @@ export default function PromoTable({
             </div>
             <div className="mt-2 text-sm font-semibold">{row.bonus}</div>
             <div className="mt-1 text-xs text-ink/50">{row.terms}</div>
-            <div className="mt-1 text-xs text-ink/40">До: {row.expires}</div>
+            <div className="mt-1 text-xs text-ink/60">До: {row.expires}</div>
             <a
               href={row.affiliateLink}
               target="_blank"

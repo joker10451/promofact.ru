@@ -35,12 +35,12 @@ export default async function AdminLoginPage({
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-12">
       <div className="rounded-2xl border border-line bg-white p-8 shadow-[0_6px_0_rgba(11,16,43,0.08)]">
-        <p className="text-xs font-bold uppercase tracking-widest text-ink/45">ПромоФакт</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-ink/60">ПромоФакт</p>
         <h1 className="mt-1 font-display text-2xl font-extrabold">Админ — вход</h1>
         <p className="mt-2 text-sm text-ink/50">Тот же пароль что и для /stats (STATS_PASSWORD).</p>
         <form action={loginAction} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="password" className="mb-1 block text-xs font-bold uppercase tracking-widest text-ink/45">
+            <label htmlFor="password" className="mb-1 block text-xs font-bold uppercase tracking-widest text-ink/60">
               Пароль
             </label>
             <input id="password" name="password" type="password" required autoFocus className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-sm outline-none focus:border-ink/40" />

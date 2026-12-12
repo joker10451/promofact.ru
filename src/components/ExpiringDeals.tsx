@@ -123,7 +123,7 @@ export default function ExpiringDeals({ coupons }: ExpiringDealsProps) {
                   <button
                     type="button"
                     onClick={() => copy(coupon)}
-                    className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                    className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
                       isCopied ? "bg-mint-dark text-white" : "border border-line bg-white text-ink hover:border-ink/40"
                     }`}
                   aria-label={isCopied ? "Промокод скопирован" : `Скопировать промокод ${coupon.store.name}`}
@@ -146,12 +146,12 @@ export default function ExpiringDeals({ coupons }: ExpiringDealsProps) {
                      ymReachGoal("affiliate_click", homeCouponAnalyticsContext(coupon, "expiring_deals"));
                      ymReachGoal("click_expiring_store", { store: coupon.store.name });
                    }}
-                  className="block w-full rounded-lg bg-ink py-2 text-center text-xs font-bold text-white transition-colors hover:bg-red"
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red block w-full rounded-lg bg-ink py-2 text-center text-xs font-bold text-white transition-colors hover:bg-red"
                 >
                   В магазин →
                 </a>
 
-                <p className="min-h-[3.5rem] text-[10px] leading-snug text-ink/45">
+                <p className="min-h-[3.5rem] text-[10px] leading-snug text-ink/60">
                   {coupon.affiliate.ordText || "\u00A0"}
                 </p>
               </div>

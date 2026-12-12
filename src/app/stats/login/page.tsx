@@ -36,7 +36,7 @@ export default async function StatsLoginPage({
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-12">
       <div className="rounded-2xl border border-line bg-white p-8 shadow-[0_6px_0_rgba(11,16,43,0.08)]">
-        <p className="text-xs font-bold uppercase tracking-widest text-ink/45">
+        <p className="text-xs font-bold uppercase tracking-widest text-ink/60">
           Приватный дашборд
         </p>
         <h1 className="mt-1 font-display text-2xl font-extrabold">Вход</h1>
@@ -48,7 +48,7 @@ export default async function StatsLoginPage({
           <div>
             <label
               htmlFor="password"
-              className="mb-1 block text-xs font-bold uppercase tracking-widest text-ink/45"
+              className="mb-1 block text-xs font-bold uppercase tracking-widest text-ink/60"
             >
               Пароль
             </label>

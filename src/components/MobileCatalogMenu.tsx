@@ -134,7 +134,7 @@ export default function MobileCatalogMenu({
                       className="flex w-full items-center justify-between gap-3 px-2 py-3.5 text-left"
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon name={g.id} size={19} className="text-ink/45" />
+                        <Icon name={g.id} size={19} className="text-ink/60" />
                         <span className="text-sm font-bold text-ink">{g.label}</span>
                       </span>
                       <span className="flex items-center gap-2">

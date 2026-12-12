@@ -65,7 +65,7 @@ export default async function VisualCategoryTiles() {
         <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => (
             <div key={g.id}>
-              <h3 className="mb-2.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-ink/45">
+              <h3 className="mb-2.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-ink/60">
                 <Icon name={g.id} size={15} className="text-ink/40" />
                 <span>{g.label}</span>
               </h3>
@@ -116,7 +116,7 @@ export default async function VisualCategoryTiles() {
                 href={`/collections/${col.slug}`}
                 className="group inline-flex items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-ink shadow-2xs transition-all hover:border-red hover:text-red hover:shadow-xs"
               >
-                <Icon name={col.slug} size={15} className="text-ink/45 transition-colors group-hover:text-red" />
+                <Icon name={col.slug} size={15} className="text-ink/60 transition-colors group-hover:text-red" />
                 <span>{col.name}</span>
                 <span className="text-xs text-ink/35 transition-colors group-hover:text-red" aria-hidden>→</span>
               </Link>

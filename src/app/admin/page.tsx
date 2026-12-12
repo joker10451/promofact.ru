@@ -22,7 +22,7 @@ export default async function AdminPage() {
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-ink/45">ПромоФакт — приват</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-ink/60">ПромоФакт — приват</p>
           <h1 className="mt-1 font-display text-3xl font-extrabold">Админ — купоны</h1>
           <p className="mt-2 max-w-2xl text-sm text-ink/50">
             Автозалив без деплоя. Perfluence льётся сам (ISR 10 мин). Здесь — твои эксклюзивы с erid (Кинопоиск и т.д.).

@@ -81,7 +81,7 @@ export default async function StatsPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <header>
-        <p className="text-xs font-bold uppercase tracking-widest text-ink/45">
+        <p className="text-xs font-bold uppercase tracking-widest text-ink/60">
           Приватный дашборд
         </p>
         <h1 className="mt-1 font-display text-3xl font-extrabold">Статистика партнёрок</h1>
@@ -103,7 +103,7 @@ export default async function StatsPage() {
             key={c.label}
             className="rounded-2xl border border-line bg-white p-5 shadow-[0_6px_0_rgba(11,16,43,0.08)]"
           >
-            <div className="text-[11px] font-bold uppercase tracking-widest text-ink/45">
+            <div className="text-[11px] font-bold uppercase tracking-widest text-ink/60">
               {c.label}
             </div>
             <div className="mt-2 font-display text-2xl font-extrabold">{c.value}</div>
@@ -130,7 +130,7 @@ export default async function StatsPage() {
         <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/45">
+              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/60">
                 <th className="px-5 py-3 font-bold">Магазин</th>
                 <th className="px-5 py-3 font-bold">Количество из фида</th>
                 <th className="px-5 py-3 font-bold">Значение fee</th>
@@ -172,7 +172,7 @@ export default async function StatsPage() {
         <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/45">
+              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/60">
                 <th className="px-5 py-3 font-bold">Промокод</th>
                 <th className="px-5 py-3 font-bold">Количество из фида</th>
                 <th className="px-5 py-3 font-bold">Значение fee</th>
@@ -199,7 +199,7 @@ export default async function StatsPage() {
         <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
           <table className="w-full min-w-[540px] text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/45">
+              <tr className="border-b border-line text-[11px] uppercase tracking-widest text-ink/60">
                 <th className="px-5 py-3 font-bold">Банк</th>
                 <th className="px-5 py-3 font-bold">Продукт</th>
                 <th className="px-5 py-3 font-bold">ERID</th>

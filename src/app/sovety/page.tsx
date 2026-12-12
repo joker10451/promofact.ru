@@ -40,7 +40,7 @@ export default function SovetyPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav
             aria-label="Хлебные крошки"
-            className="text-xs font-semibold text-ink/45"
+            className="text-xs font-semibold text-ink/60"
           >
             <Link href="/" className="hover:text-ink transition-colors">
               Главная
@@ -102,7 +102,7 @@ export default function SovetyPage() {
                   </span>
                   {/* Вместо «Актуально» на каждой карточке — настоящая дата публикации, если она есть. */}
                   {a.published && /^\d{4}-\d{2}-\d{2}$/.test(a.published) && (
-                    <time dateTime={a.published} className="text-[11px] font-semibold text-ink/45">
+                    <time dateTime={a.published} className="text-[11px] font-semibold text-ink/60">
                       {new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Europe/Moscow" }).format(new Date(`${a.published}T12:00:00+03:00`))}
                     </time>
                   )}

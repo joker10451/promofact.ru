@@ -313,7 +313,7 @@ export default function CouponGrid({
         <div className="flex flex-wrap items-center gap-2">
           {regionsList.length > 0 && (
             <div className="relative flex items-center">
-              <Icon name="pin" size={13} className="absolute left-3 text-ink/45 pointer-events-none" />
+              <Icon name="pin" size={13} className="absolute left-3 text-ink/60 pointer-events-none" />
               <select
                 value={selectedRegion}
                 onChange={(e) => handleCityChange(e.target.value)}
@@ -332,7 +332,7 @@ export default function CouponGrid({
           )}
 
           <div className="relative flex items-center">
-            <Icon name="sort" size={13} className="absolute left-3 text-ink/45 pointer-events-none" />
+            <Icon name="sort" size={13} className="absolute left-3 text-ink/60 pointer-events-none" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOrder)}
@@ -556,7 +556,7 @@ export default function CouponGrid({
                             className="w-full flex items-center justify-between py-2 px-3 rounded-xl bg-white border border-line/50 hover:border-ink/20 text-xs font-bold text-ink transition-all cursor-pointer shadow-2xs"
                           >
                             <span className="flex items-center gap-1.5">
-                              <Icon name="tag" size={14} className="text-ink/45" />
+                              <Icon name="tag" size={14} className="text-ink/60" />
                               <span>
                                 {isExpanded
                                   ? `Скрыть другие промокоды (${otherCoupons.length})`

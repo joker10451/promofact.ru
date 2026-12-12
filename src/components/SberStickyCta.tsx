@@ -37,7 +37,7 @@ export default function SberStickyCta({ affiliateUrl }: SberStickyCtaProps) {
           <p className="truncate text-xs font-bold text-ink/70 sm:text-sm">
             <Icon name="card" size={15} className="inline" /> Кредитная СберКарта — доставка уже сегодня
           </p>
-          <p className="text-[11px] text-ink/45 sm:text-xs">
+          <p className="text-[11px] text-ink/60 sm:text-xs">
             до 120 дней без процентов
           </p>
         </div>

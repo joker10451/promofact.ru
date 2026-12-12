@@ -277,7 +277,7 @@ export default function GlobalSearchModal() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Магазин, банк, категория или условие (ВТБ, Халва, 120 дней, РКО)..."
-            className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-ink/40 outline-none"
+            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-ink/40 outline-none"
           />
           {query ? (
             <button
@@ -286,7 +286,7 @@ export default function GlobalSearchModal() {
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="p-1.5 text-ink/40 hover:text-ink transition-colors mr-1 cursor-pointer"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red p-1.5 text-ink/40 hover:text-ink transition-colors mr-1 cursor-pointer"
               aria-label="Очистить поиск"
             >
               ✕
@@ -295,7 +295,7 @@ export default function GlobalSearchModal() {
           <button
             type="button"
             onClick={closeSearch}
-            className="rounded-xl bg-paper border border-line px-2.5 py-1 text-xs font-bold text-ink/60 hover:text-ink hover:border-ink/40 transition-all cursor-pointer shrink-0 ml-1"
+            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-xl bg-paper border border-line px-2.5 py-1 text-xs font-bold text-ink/60 hover:text-ink hover:border-ink/40 transition-all cursor-pointer shrink-0 ml-1"
           >
             ESC
           </button>
@@ -343,7 +343,7 @@ export default function GlobalSearchModal() {
                     key={tag}
                     type="button"
                     onClick={() => setQuery(tag)}
-                    className="rounded-full bg-paper border border-line px-3 py-1 text-xs font-bold text-ink/75 hover:border-red hover:text-red transition-all cursor-pointer"
+                    className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-full bg-paper border border-line px-3 py-1 text-xs font-bold text-ink/75 hover:border-red hover:text-red transition-all cursor-pointer"
                   >
                     {tag}
                   </button>

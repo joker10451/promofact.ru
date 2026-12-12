@@ -233,7 +233,7 @@ export default async function CollectionPage({
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
         <nav
           aria-label="Хлебные крошки"
-          className="text-xs font-semibold text-ink/45"
+          className="text-xs font-semibold text-ink/60"
         >
           <Link href="/" className="hover:text-ink transition-colors">
             Главная
