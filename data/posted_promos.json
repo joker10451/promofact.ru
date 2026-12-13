@@ -20,7 +20,9 @@
       "messageId": 171,
       "postUrl": "https://t.me/smart_zakupka/171",
       "expires": "12.12.2026",
-      "date": "2026-12-12T06:45:10.677Z"
+      "date": "2026-12-12T06:45:10.677Z",
+      "deleted": true,
+      "deletedAt": "2026-12-13T05:19:34.838Z"
     },
     {
       "id": 1796971525508,
