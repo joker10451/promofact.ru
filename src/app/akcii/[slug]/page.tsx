@@ -63,6 +63,18 @@ export default async function ActionPage({
   const todayIso = new Date().toISOString();
 
   const allCoupons = await getCoupons();
+  const kassirCodes = new Set(
+    slug === "novogodnie-skidki-2027"
+      ? allCoupons
+          .filter(({ store }) => store.slug === "kassir-ru")
+          .map(({ promocode }) => promocode.code.toUpperCase())
+      : [],
+  );
+  const kassirOffers = [
+    { code: "NSP529", expires: "2026-12-31", text: "До 31 декабря: скидка 50% на сервисный сбор, а не на стоимость билета." },
+    { code: "NGP101", expires: "2026-12-27", text: "До 27 декабря: скидка 20% на подборку детских представлений в Санкт-Петербурге." },
+  ].filter((offer) => kassirCodes.has(offer.code) && !isActionExpired(offer));
+
   let sampleCoupons: Coupon[] = [];
   if (action.targetCollectionSlug) {
     const col = COLLECTIONS.find((c) => c.slug === action.targetCollectionSlug);
@@ -146,6 +158,23 @@ export default async function ActionPage({
               {action.intro}
             </p>
           </header>
+
+          {kassirOffers.length > 0 && (
+            <section aria-labelledby="kassir-holiday-heading" className="mt-8 rounded-3xl border border-line bg-white p-6 sm:p-8 shadow-xs">
+              <h2 id="kassir-holiday-heading" className="font-display text-lg font-extrabold text-ink sm:text-xl">
+                Билеты на праздники: предложения KASSIR.RU
+              </h2>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink/75">
+                {kassirOffers.map(({ code, text }) => <li key={code}>{text}</li>)}
+              </ul>
+              <Link
+                href="/sovety/promokody-kassir-ru-dekabr-2026"
+                className="mt-4 inline-block text-sm font-bold text-red underline underline-offset-2"
+              >
+                Промокоды KASSIR.RU и условия применения
+              </Link>
+            </section>
+          )}
 
           {/* Рекомендации и советы */}
           <section className="mt-8 rounded-3xl border border-line bg-white p-6 sm:p-8 shadow-xs">
