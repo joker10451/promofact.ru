@@ -14,9 +14,11 @@ export const DELIMOBIL_PAUSED_FROM = "2026-10-16T14:11:00+03:00";
 // Keep historic records in the repository for audit, not on public surfaces.
 // Perfluence 24 October 2026, 08:00 MSK: Dodo Pizza South campaign paused.
 // Perfluence 30 Nov – 1 Dec 2026: Ulybatl, Gazprombank savings paused (Poizon resumed Dec 2, Netprint resumed Dec 4).
+// Perfluence 11-12 Dec 2026: Fix Price (4028) paused.
 const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
   "delimobil",
   "winlab",
+  "fix-price",
   "admitad-25914-yandex",
   "admitad-23526-start",
   "ulybatl-oplata-ulybkoy",
@@ -24,9 +26,8 @@ const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
   "gazprombank-nakopitelnyy-schet",
 ]);
 
-// Perfluence notices 30 November 2026: Ulybatl halted; Gazprombank savings
-// temporarily unavailable for technical reasons. These notices supersede prior dates.
-const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791]);
+// Perfluence notices 30 Nov – 12 Dec 2026: Ulybatl (4676), Gazprombank (3791), Fix Price (4028) halted.
+const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028]);
 
 export function isPausedPublisherProject(projectId: number): boolean {
   return PAUSED_PROJECT_IDS.has(projectId);
