@@ -139,14 +139,16 @@ jobs:
 
       # 4b. Мгновенное обновление live-виджета на VPS без ожидания пересборки
       - name: Instant live snapshot refresh on VPS
-        if: success() && secrets.TELEGRAM_POSTING_SECRET != ''
+        if: success()
         continue-on-error: true
         env:
           AUTH_SECRET: ${{ secrets.TELEGRAM_POSTING_SECRET }}
         run: |
           TOKEN=$(printf '%s' "$AUTH_SECRET" | tr -d '\r\n')
-          curl -fsS -X POST "https://promofact.ru/api/perfluence-live/refresh" \
-            -H "Authorization: Bearer $TOKEN" || echo "⚠️ Live refresh skipped"
+          if [ -n "$TOKEN" ]; then
+            curl -fsS -X POST "https://promofact.ru/api/perfluence-live/refresh" \
+              -H "Authorization: Bearer $TOKEN" || echo "⚠️ Live refresh skipped"
+          fi
 
       # 5. Only feed-relevant tests: this job changes data, not code (code on
       # main is already gated by CI). Date-bound campaign tests once blocked
