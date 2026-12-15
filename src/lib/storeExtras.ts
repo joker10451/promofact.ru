@@ -14,6 +14,10 @@ export interface StoreExtra {
   customTitle?: (monthRu: string, monthYear?: string) => string;
   /** Кастомный Description. */
   customDescription?: (monthRu: string, monthYear?: string) => string;
+  /** Короткое условие над карточками, только при активном целевом предложении. */
+  offerIntro?: string;
+  /** Проверка, что активный код по-прежнему даёт указанную выгоду. */
+  requiredOfferHeadline?: RegExp;
   /** Раздел «в вашем городе». */
   cities?: { heading: string; text: string; list: string[] };
   /** Дополнительные вопросы в FAQ (попадают и в разметку FAQPage). */
@@ -233,6 +237,14 @@ const STORE_EXTRAS: Record<string, StoreExtra> = {
     customDescription: (monthRu) =>
       `Промокод Золотое Яблоко на ${monthRu}: СТАРТ даёт скидку до 20% на первый онлайн-заказ от 500 ₽ в интернет-магазине до 31.12.2026.`,
   },
+  premier: {
+    requiredActiveCodes: ["55fnncd8"],
+    requiredOfferHeadline: /45\s*дн[^\d]{0,80}за\s*1\s*₽/iu,
+    customTitle: () => "Промокод PREMIER + RUTUBE: 45 дней за 1 ₽",
+    customDescription: () =>
+      "PREMIER + RUTUBE: 45 дней за 1 ₽ для пользователей без активной подписки более 30 дней. Проверьте срок и условия в карточке промокода.",
+    offerIntro: "45 дней PREMIER + RUTUBE за 1 ₽, если активной подписки не было более 30 дней. Срок и условия указаны в карточке.",
+  },
   megamarket: {
     requiredActiveCodes: ["PRF1"],
     customTitle: (monthRu) =>
@@ -252,7 +264,7 @@ export function getStoreExtra(slug: string): StoreExtra | undefined {
  */
 export function hasActiveRequiredCoupons(
   storeExtra: StoreExtra | undefined,
-  coupons: Array<{ promocode: { code: string | null; expires: string | null } }>,
+  coupons: Array<{ promocode: { code: string | null; expires: string | null; bonusName?: string | null } }>,
   now: number = Date.now(),
 ): boolean {
   if (!storeExtra?.requiredActiveCodes || storeExtra.requiredActiveCodes.length === 0) {
@@ -262,6 +274,9 @@ export function hasActiveRequiredCoupons(
     coupons.some((c) => {
       const codeMatches = c.promocode.code?.trim().toUpperCase() === reqCode.trim().toUpperCase();
       if (!codeMatches) return false;
+      if (storeExtra.requiredOfferHeadline && (
+        !c.promocode.expires || !storeExtra.requiredOfferHeadline.test(c.promocode.bonusName ?? "")
+      )) return false;
       return isCouponActive(c.promocode.expires, now);
     }),
   );
