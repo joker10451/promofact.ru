@@ -87,6 +87,17 @@ const nextConfig: NextConfig = {
         destination: "/store/:slug",
         permanent: true,
       },
+      // Старые адреса магазинов из отчёта Search Console.
+      {
+        source: "/store/admitad-185231-maksavit",
+        destination: "/store/maksavit-ru",
+        permanent: true,
+      },
+      {
+        source: "/store/admitad-34245-netology",
+        destination: "/store/netology",
+        permanent: true,
+      },
       // Статья держалась на одном промокоде, который Пятёрочка сняла, а
       // аккаунт сайта в этом проекте не одобрен — рекламировать нечего.
       // Постоянный редирект сохраняет вес адреса в поиске.
