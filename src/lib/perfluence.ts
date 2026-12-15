@@ -537,9 +537,12 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
         c.affiliate.ordText.includes("ИНН 9705114405");
     }
     // Approved Gold Apple placement (TG smart_zakupka or Pampadu official offer).
+    // Для отклонённых на сайте проектов разрешаем актуальный ТГ-виджет с валидным ERID,
+    // сохраняя отсев поддельных кодов (BOGUS) и чужих доменов.
     if (c.store.slug === "zolotoe-yabloko") {
       if (c.promocode.group === "pampadu") return true;
       const code = c.promocode.code.trim().toUpperCase();
+      if (!code || code === "BOGUS") return false;
       const isDec15 = code === "PERF" &&
         c.affiliate.link === "https://gldppl.prfl.me/smart_zakupka/bde117?erid=2RanykZL6TN" &&
         c.affiliate.ordMarker === "2RanykZL6TN" &&
@@ -548,7 +551,11 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
         c.affiliate.link === "https://gldppl.prfl.me/smart_zakupka/lr8e4c?erid=2Ranyo8yEMy" &&
         c.affiliate.ordMarker === "2Ranyo8yEMy" &&
         c.affiliate.ordText.includes("erid: 2Ranyo8yEMy");
-      return isDec15 || isOct21;
+      const isLiveTgPlacement = isPublicPerfluenceWidgetCoupon(c) &&
+        c.affiliate.link.startsWith("https://gldppl.prfl.me/smart_zakupka/") &&
+        Boolean(c.affiliate.ordMarker) &&
+        c.affiliate.ordText.includes(`erid: ${c.affiliate.ordMarker}`);
+      return isDec15 || isOct21 || isLiveTgPlacement;
     }
 
     // Fail closed: old Perfluence widgets may contain still-working codes but
@@ -1003,6 +1010,10 @@ export function byScore(a: Coupon, b: Coupon): number {
   const bCode = EARNED_CODE_RANK.get(b.promocode.code.trim().toUpperCase()) ?? UNRANKED;
   if (aCode !== bCode) return aCode - bCode;
 
+  const aHasCode = a.promocode.code.trim() ? 1 : 0;
+  const bHasCode = b.promocode.code.trim() ? 1 : 0;
+  if (aHasCode !== bHasCode) return bHasCode - aHasCode;
+
   const aCpa = PAMPADU_CPA_BY_ID.get(a.id) ?? 0;
   const bCpa = PAMPADU_CPA_BY_ID.get(b.id) ?? 0;
   if (aCpa !== bCpa) return bCpa - aCpa;
@@ -1010,7 +1021,7 @@ export function byScore(a: Coupon, b: Coupon): number {
   const ah = a.promocode.isHit ? 1 : 0;
   const bh = b.promocode.isHit ? 1 : 0;
   if (ah !== bh) return bh - ah;
-  return (b.promocode.code ? 1 : 0) - (a.promocode.code ? 1 : 0);
+  return 0;
 }
 
 /* ---------- публичное API ---------- */

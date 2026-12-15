@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import dynamicPausedProjects from "@/data/dynamic-paused-projects.json";
 
 /**
  * Publisher halt — Perfluence Delimobil announcement, 2026-10-16 14:11 MSK.
@@ -14,7 +15,14 @@ export const DELIMOBIL_PAUSED_FROM = "2026-10-16T14:11:00+03:00";
 // Keep historic records in the repository for audit, not on public surfaces.
 // Perfluence 24 October 2026, 08:00 MSK: Dodo Pizza South campaign paused.
 // Perfluence 30 Nov – 1 Dec 2026: Ulybatl, Gazprombank savings paused (Poizon resumed Dec 2, Netprint resumed Dec 4).
-// Perfluence 11-12 Dec 2026: Fix Price (4028) paused.
+// Perfluence 11-12 Dec 2026: Fix Price (4028) paused + dynamic auto-synced pauses.
+const DYNAMIC_PAUSED_SLUGS = Array.isArray(dynamicPausedProjects?.pausedSlugs)
+  ? dynamicPausedProjects.pausedSlugs.map((s) => String(s).trim().toLowerCase()).filter(Boolean)
+  : [];
+const DYNAMIC_PAUSED_IDS = Array.isArray(dynamicPausedProjects?.pausedProjectIds)
+  ? dynamicPausedProjects.pausedProjectIds.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0)
+  : [];
+
 const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
   "delimobil",
   "winlab",
@@ -24,10 +32,11 @@ const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
   "ulybatl-oplata-ulybkoy",
   "ulybatl",
   "gazprombank-nakopitelnyy-schet",
+  ...DYNAMIC_PAUSED_SLUGS,
 ]);
 
 // Perfluence notices 30 Nov – 12 Dec 2026: Ulybatl (4676), Gazprombank (3791), Fix Price (4028) halted.
-const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028]);
+const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028, ...DYNAMIC_PAUSED_IDS]);
 
 export function isPausedPublisherProject(projectId: number): boolean {
   return PAUSED_PROJECT_IDS.has(projectId);

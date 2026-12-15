@@ -822,6 +822,11 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
       score -= 1000;
     }
 
+    // Бонус проектам, где сайт promofact.ru отклонён: ТГ-посты питают сайт свежими кодами
+    if (["золотое яблоко", "ёёёёёёё", "ёбидоёби", "туту", "randewoo"].some(b => storeLower.includes(b))) {
+      score += 150;
+    }
+
     // Бонус проектам с повышенными ставками / высокой конверсией
     if (HIGH_PRIORITY_BRANDS.some(b => c.storeName.includes(b))) {
       score += 40;

@@ -136,6 +136,11 @@ export default function CouponTicket({
     promocode.isFirstOrderOnly
   );
   const isFinanceOffer = promocode.group === "pampadu" && Boolean(promocode.productType);
+  // Скрываем прямые внешние трекинг-ссылки (Admitad, GetBlogger и др.) из SSR HTML,
+  // чтобы поисковые боты и краулеры не накручивали пустые клики; живым пользователям
+  // href подставляется мгновенно при наведении, фокусе, касании или клике.
+  const isBotProtectedExternal = !isFinanceOffer && !targetUrl.includes("prfl.me");
+  const botSafeHref = isBotProtectedExternal ? `#coupon-${coupon.id}` : outgoingUrl;
 
   const activeClickIdRef = useRef<string | undefined>(undefined);
 
@@ -330,7 +335,12 @@ export default function CouponTicket({
   // The original affiliate href, including the approved ERID and SubIDs, is
   // always present in server-rendered markup as a safe fallback.
   const prepareNativeAffiliateLink = (anchor: HTMLAnchorElement) => {
-    if (!isAdmitad) return;
+    if (!isAdmitad) {
+      if (isBotProtectedExternal && anchor.getAttribute("href") !== outgoingUrl) {
+        anchor.href = outgoingUrl;
+      }
+      return;
+    }
     try {
       const clickId = generateClickId();
       activeClickIdRef.current = clickId;
@@ -343,6 +353,12 @@ export default function CouponTicket({
       anchor.href = withTeleportPilot(classicUrl, clickId);
     } catch {
       activeClickIdRef.current = undefined;
+    }
+  };
+
+  const revealExternalHref = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
+    if (isBotProtectedExternal) {
+      prepareNativeAffiliateLink(e.currentTarget);
     }
   };
 
@@ -633,9 +649,12 @@ export default function CouponTicket({
               </button>
             ) : (
               <a
-                href={outgoingUrl}
+                href={botSafeHref}
                 target="_blank"
                 rel="noopener sponsored nofollow"
+                onMouseEnter={revealExternalHref}
+                onFocus={revealExternalHref}
+                onTouchStart={revealExternalHref}
                 onClick={(e) => copyAndOpen(e, promocode.code)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red group flex w-full min-w-0 items-center justify-between gap-2.5 rounded-lg border border-dashed border-red/40 bg-red/[0.03] px-3 py-2.5 text-left transition-all hover:border-red hover:bg-red/[0.08] cursor-pointer"
                 title="Нажмите, чтобы показать промокод и перейти в магазин"
@@ -657,9 +676,12 @@ export default function CouponTicket({
             {copied || revealed ? (
               <>
                 <a
-                  href={outgoingUrl}
+                  href={botSafeHref}
                   target="_blank"
                   rel="noopener sponsored nofollow"
+                  onMouseEnter={revealExternalHref}
+                  onFocus={revealExternalHref}
+                  onTouchStart={revealExternalHref}
                   onClick={handleDirectCtaClick}
                   className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-mint-dark hover:bg-ink text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4"
                 >
@@ -701,9 +723,12 @@ export default function CouponTicket({
               // One tap copies the code AND opens the partner link, so the
               // affiliate cookie is set even if the shopper never comes back.
               <a
-                href={outgoingUrl}
+                href={botSafeHref}
                 target="_blank"
                 rel="noopener sponsored nofollow"
+                onMouseEnter={revealExternalHref}
+                onFocus={revealExternalHref}
+                onTouchStart={revealExternalHref}
                 onClick={(e) => copyAndOpen(e, promocode.code)}
                 className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-red hover:bg-red-dark text-white text-xs sm:text-sm font-extrabold transition-all cursor-pointer px-4 shadow-xs hover:shadow-md"
               >
@@ -717,9 +742,12 @@ export default function CouponTicket({
 
             {/* Прямой переход по ссылке */}
             <a
-              href={outgoingUrl}
+              href={botSafeHref}
               target="_blank"
               rel="noopener sponsored nofollow"
+              onMouseEnter={revealExternalHref}
+              onFocus={revealExternalHref}
+              onTouchStart={revealExternalHref}
               onClick={handleDirectCtaClick}
               className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red flex items-center justify-center gap-1 py-1.5 text-center text-xs font-semibold leading-snug text-ink/70 transition-colors hover:text-red hover:underline"
             >
@@ -744,9 +772,12 @@ export default function CouponTicket({
               </span>
             </div>
             <a
-              href={outgoingUrl}
+              href={botSafeHref}
               target="_blank"
               rel="noopener sponsored nofollow"
+              onMouseEnter={revealExternalHref}
+              onFocus={revealExternalHref}
+              onTouchStart={revealExternalHref}
               onClick={handleDirectCtaClick}
               className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-ink hover:bg-red text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer px-4 shadow-xs"
             >

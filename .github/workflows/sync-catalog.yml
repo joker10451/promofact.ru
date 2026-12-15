@@ -73,6 +73,20 @@ jobs:
             node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"
           fi
 
+      # 2b-bis. Авто-паузы и авто-продление сайт-размещений promofact.ru
+      - name: Sync Perfluence pauses & site placements
+        id: state_sync
+        if: env.PERFLUENCE_SESSION_B64 != ''
+        env:
+          PERFLUENCE_SESSION_B64: ${{ secrets.PERFLUENCE_SESSION_B64 }}
+        run: |
+          node scripts/sync-perfluence-state.mjs
+          if git diff --quiet -- src/data/dynamic-paused-projects.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # 2c. Сдача отчётов сайта со скриншотами (только promofact.ru) до синхронизации фида
       - name: Submit pending website screenshots to Perfluence
         if: env.PERFLUENCE_SESSION_B64 != ''
@@ -123,6 +137,17 @@ jobs:
         id: verify_sync
         run: node scripts/verify-sync-status.mjs
 
+      # 4b. Мгновенное обновление live-виджета на VPS без ожидания пересборки
+      - name: Instant live snapshot refresh on VPS
+        if: success() && secrets.TELEGRAM_POSTING_SECRET != ''
+        continue-on-error: true
+        env:
+          AUTH_SECRET: ${{ secrets.TELEGRAM_POSTING_SECRET }}
+        run: |
+          TOKEN=$(printf '%s' "$AUTH_SECRET" | tr -d '\r\n')
+          curl -fsS -X POST "https://promofact.ru/api/perfluence-live/refresh" \
+            -H "Authorization: Bearer $TOKEN" || echo "⚠️ Live refresh skipped"
+
       # 5. Only feed-relevant tests: this job changes data, not code (code on
       # main is already gated by CI). Date-bound campaign tests once blocked
       # the feed for three weeks, so they must not gate it again.
@@ -162,18 +187,18 @@ jobs:
 
       # 11. Автоматический коммит и пуш в main при наличии подтвержденных изменений каталога
       - name: Commit and push changes directly to main
-        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true')
+        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/perfluence-feed.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json
+          git add src/data/perfluence-feed.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
           git commit -m "chore(catalog): регулярное автообновление каталога партнерских предложений"
           git push origin main
 
       # Пуш от github-actions[bot] (GITHUB_TOKEN) не запускает workflow по push, поэтому
       # «Deploy to VPS» сам не стартует и новый фид не доезжал до сайта. Запускаем деплой явно.
       - name: Deploy the new feed to the VPS
-        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true')
+        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-vps.yml --ref main -f feed_sync=true
