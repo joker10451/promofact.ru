@@ -536,14 +536,19 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
         c.affiliate.ordMarker === "2RanymUUzAF" &&
         c.affiliate.ordText.includes("ИНН 9705114405");
     }
-    // Approved Gold Apple placement 21 October 2026 or Pampadu official offer.
+    // Approved Gold Apple placement (TG smart_zakupka or Pampadu official offer).
     if (c.store.slug === "zolotoe-yabloko") {
       if (c.promocode.group === "pampadu") return true;
       const code = c.promocode.code.trim().toUpperCase();
-      return ["МИНУС", "ПРАЗДНИК", "PERF", "ПЯТНИЦА"].includes(code) &&
+      const isDec15 = code === "PERF" &&
+        c.affiliate.link === "https://gldppl.prfl.me/smart_zakupka/bde117?erid=2RanykZL6TN" &&
+        c.affiliate.ordMarker === "2RanykZL6TN" &&
+        c.affiliate.ordText.includes("erid: 2RanykZL6TN");
+      const isOct21 = ["МИНУС", "ПРАЗДНИК", "PERF", "ПЯТНИЦА"].includes(code) &&
         c.affiliate.link === "https://gldppl.prfl.me/smart_zakupka/lr8e4c?erid=2Ranyo8yEMy" &&
         c.affiliate.ordMarker === "2Ranyo8yEMy" &&
         c.affiliate.ordText.includes("erid: 2Ranyo8yEMy");
+      return isDec15 || isOct21;
     }
 
     // Fail closed: old Perfluence widgets may contain still-working codes but
