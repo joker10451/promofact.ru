@@ -27,6 +27,8 @@ import { getOfferSchema, getOfferDisplayName, getStoreAggregateOfferSchema } fro
 import { isRealPromoCode } from "@/lib/dedupe";
 import { formatStoreOfferTitle, formatPriorityStoreTitle, getStoreHeadlineOfferCounts, formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
+import { isNationwideRegion } from "@/lib/geoIndexing";
+import type { Coupon } from "@/lib/types";
 import { CHANNELS, SITE_NAME, SITE_URL, telegramBotLink } from "@/lib/site";
 import { isStoreIndexable, isStoreCatalogIndexable } from "@/lib/storeIndexing";
 
@@ -76,6 +78,25 @@ const TODAY_RU = new Date().toLocaleDateString("ru-RU", {
   year: "numeric",
 });
 
+const DODO_STORE = "dodo-pizza";
+const DODO_OFFER_HELP =
+  "Сначала проверьте город и тип заказа. В карточке промокода указаны ограничения, минимальная сумма и срок, если их сообщил партнёр.";
+
+function getDodoPromoTitle(slug: string, coupons: Coupon[]): string | null {
+  if (slug !== DODO_STORE) return null;
+  const codes = coupons.filter(({ promocode }) =>
+    !promocode.isBarcode && isRealPromoCode(promocode.code, promocode.group)
+  );
+  if (!codes.length) return null;
+  const audiences = new Set(codes.map(({ promocode }) => getCouponAudience(promocode)));
+  const hasFirst = audiences.has("first-order") || audiences.has("universal");
+  const hasRepeat = audiences.has("repeat-order") || audiences.has("universal");
+  const suffix = hasFirst && hasRepeat
+    ? ": на первый и повторный заказ"
+    : hasFirst ? ": на первый заказ" : hasRepeat ? ": на повторный заказ" : "";
+  return `Промокоды Додо Пиццы${suffix}`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -107,7 +128,8 @@ export async function generateMetadata({
   const priorityTitle = formatPriorityStoreTitle({
     slug, month: monthRu, codes: realCodeCount, codeFree: codeFreeCount,
   });
-  const title = (useCustomMetadata && storeExtra?.customTitle
+  const dodoTitle = getDodoPromoTitle(slug, store.coupons);
+  const title = dodoTitle ?? (useCustomMetadata && storeExtra?.customTitle
     ? storeExtra.customTitle(monthRu, monthYear)
     : priorityTitle) ?? (n > 0
       ? formatStoreOfferTitle({
@@ -122,7 +144,7 @@ export async function generateMetadata({
       : `Скидки и акции ${store.name} на ${monthYear}`);
   const titleWithBrand = `${title} | ${SITE_NAME}`;
   const description =
-    useCustomMetadata && storeExtra?.customDescription
+    dodoTitle ? DODO_OFFER_HELP : useCustomMetadata && storeExtra?.customDescription
       ? storeExtra.customDescription(monthRu, monthYear)
       : buildStoreDescription({
           name: store.name,
@@ -200,6 +222,13 @@ export default async function StorePage({
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
   const offerCountLabel = formatStoreOfferCounts(realCodeCount, codeFreeCount, barcodeCount);
+  const dodoTitle = getDodoPromoTitle(slug, store.coupons);
+  const dodoCities = dodoTitle
+    ? [...new Set(store.coupons
+        .flatMap(({ promocode }) => (promocode.region ?? "").split(/[,;]+/))
+        .map((city) => city.trim())
+        .filter((city) => !isNationwideRegion(city)))]
+    : [];
   const avitoByLink = slug === "avito-puteshestviya" && realCodeCount === 0 && codeFreeCount > 0;
   const noKnownExpiry = store.coupons.length > 0 && store.coupons.every(c => !c.promocode.expires);
   const storeProofCount = uses.usesByStore.get(store.id) ?? 0;
@@ -534,13 +563,18 @@ export default async function StorePage({
             </div>
             <div className="min-w-0 flex-1">
               <h1 className="font-display text-lg sm:text-2xl md:text-3xl font-extrabold leading-tight text-ink break-words">
-                {`${barcodeCount > 0 ? "Промокоды и штрихкоды" : realCodeCount > 0 ? (codeFreeCount > 0 ? "Промокоды и акции" : "Промокоды") : "Акции"} ${store.name} на ${monthYear}${avitoByLink ? " — 1 000 ₽ на жильё / 5% на отели" : maxDisc ? ` — скидки ${maxDisc}` : ""}`}
+                {dodoTitle ?? `${barcodeCount > 0 ? "Промокоды и штрихкоды" : realCodeCount > 0 ? (codeFreeCount > 0 ? "Промокоды и акции" : "Промокоды") : "Акции"} ${store.name} на ${monthYear}${avitoByLink ? " — 1 000 ₽ на жильё / 5% на отели" : maxDisc ? ` — скидки ${maxDisc}` : ""}`}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-ink/60">
-                {offerCountLabel
+                {dodoTitle ? DODO_OFFER_HELP : offerCountLabel
                   ? `${offerCountLabel}. ${noKnownExpiry ? "Срок действия партнёром не указан — проверьте в магазине." : "Срок действия указан в карточке."}`
                   : "Актуальные предложения в похожих магазинах категории смотрите ниже."}
               </p>
+              {dodoCities.length > 0 && (
+                <p className="mt-1 text-xs sm:text-sm text-ink/60">
+                  Среди городов в условиях: {dodoCities.slice(0, 5).join(", ")}{dodoCities.length > 5 ? " и другие" : ""}. Доступность зависит от промокода.
+                </p>
+              )}
               {/* Плашка «Сроки и ограничения — в карточках» повторяла строку выше
                   и на телефоне отодвигала первый купон за первый экран. */}
               {storeProofCount > 0 && (
