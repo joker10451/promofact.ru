@@ -323,12 +323,21 @@ export function dedupeCoupons(buckets: SourceBucket[]): {
     }
   }
 
+  // Если у магазина есть хотя бы одно размещение под сайт (/sites/),
+  // убираем все Telegram-размещения (/smart_zakupka/) этого магазина.
+  const storesWithSitePlacement = new Set(
+    coupons.filter(isSitePlacementLink).map((c) => c.store.slug),
+  );
+  const filteredCoupons = coupons.filter(
+    (c) => !(storesWithSitePlacement.has(c.store.slug) && isTelegramChannelLink(c)),
+  );
+
   return {
-    coupons,
+    coupons: filteredCoupons,
     stats: {
       total,
-      kept: coupons.length,
-      dropped: total - coupons.length,
+      kept: filteredCoupons.length,
+      dropped: total - filteredCoupons.length,
       droppedBySource,
     },
   };

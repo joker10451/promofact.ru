@@ -718,6 +718,61 @@ export async function getPerfluenceAuditCoupons(): Promise<Coupon[]> {
   return withoutPausedPublisherOffers(await fetchData()).filter(isApprovedOct16PublisherOffer).filter(isApprovedOct18WebsitePlacement);
 }
 
+/**
+ * Одобренные сайт-размещения promofact.ru (accountId 3074542), для которых виджет
+ * Perfluence временно отдаёт /smart_zakupka/ после свежего ТГ-поста.
+ * Подставляются только при отсутствии /sites/ в ссылке и в пределах срока атрибуции.
+ */
+const APPROVED_SITE_PLACEMENT_OVERRIDES: Readonly<Record<string, {
+  link: string;
+  ordMarker: string;
+  validUntil: string;
+}>> = {
+  "yandex-eda": {
+    link: "https://edayandex.prfl.me/sites/pn5olo?erid=2RanymHjTbS",
+    ordMarker: "2RanymHjTbS",
+    validUntil: "2027-01-01T23:59:59+03:00",
+  },
+  "tanukifamily": {
+    link: "https://tanukifamily.prfl.me/sites/uh93jf?erid=2RanymcFHsJ",
+    ordMarker: "2RanymcFHsJ",
+    validUntil: "2027-01-01T23:59:59+03:00",
+  },
+  "fmart": {
+    link: "https://fmart-flowers.prfl.me/sites/rdq0vz?erid=2RanynYbHT2",
+    ordMarker: "2RanynYbHT2",
+    validUntil: "2027-01-03T23:59:59+03:00",
+  },
+  "yandeks-apteki": {
+    link: "https://yaapteki.prfl.me/sites/awg6qy?erid=2Ranym3T9SC",
+    ordMarker: "2Ranym3T9SC",
+    validUntil: "2026-12-29T23:59:59+03:00",
+  },
+};
+
+function applyApprovedSitePlacementFallback(coupon: Coupon): Coupon {
+  const override = APPROVED_SITE_PLACEMENT_OVERRIDES[coupon.store.slug];
+  if (!override) return coupon;
+  const link = `${coupon.affiliate.link || ""} ${coupon.affiliate.landingLink || ""}`;
+  if (!/\/smart_zakupka\//i.test(link)) return coupon;
+  const validUntilMs = Date.parse(override.validUntil);
+  if (!Number.isFinite(validUntilMs) || Date.now() > validUntilMs) return coupon;
+  const oldErid = coupon.affiliate.ordMarker;
+  const nextOrdText = oldErid && coupon.affiliate.ordText.includes(oldErid)
+    ? coupon.affiliate.ordText.replaceAll(oldErid, override.ordMarker)
+    : coupon.affiliate.ordText;
+  return {
+    ...coupon,
+    affiliate: {
+      ...coupon.affiliate,
+      link: override.link,
+      landingLink: override.link,
+      ordMarker: override.ordMarker,
+      ordText: nextOrdText,
+    },
+  };
+}
+
 /** Strip source-only URLs before returning publishable coupons to site components. */
 function withoutPerfluenceAuditMetadata(coupon: Coupon): Coupon {
   if (!coupon.affiliate.sourceLink) return coupon;
@@ -1045,6 +1100,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
         ? b.coupons
             .filter(isPublicPerfluenceWidgetCoupon)
             .map(withoutPerfluenceAuditMetadata)
+            .map(applyApprovedSitePlacementFallback)
         : b.coupons,
     })),
   ];
