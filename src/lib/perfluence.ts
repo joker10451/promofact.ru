@@ -23,6 +23,7 @@ import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
+import { isTravelDec16Standalone } from "@/lib/perfluenceTravelDec16";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
 const RESULTS_URL = process.env.PERFLUENCE_RESULTS_URL ?? "";
@@ -1212,6 +1213,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // when ERID + prfl.me are valid; medicine still gated by meetsMandatoryDisclaimers).
   const viaWidgetRule = (c: Coupon) => widgetCoupons.has(c) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
   return withoutPausedPublisherOffers(coupons)
+    .filter((c) => !isTravelDec16Standalone(c))
     .filter((c) => viaWidgetRule(c)
       ? isPublishableWidgetOffer(c)
       : isApprovedOct16PublisherOffer(c) && isApprovedOct18WebsitePlacement(c) &&
