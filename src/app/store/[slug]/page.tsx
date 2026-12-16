@@ -9,6 +9,9 @@ import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import PromoBanner from "@/components/PromoBanner";
 import { getActivePromoBanners } from "@/lib/promoBanners";
 import HowToApply from "@/components/HowToApply";
+import CouponTicket from "@/components/CouponTicket";
+import CampaignExpiryGate from "@/components/CampaignExpiryGate";
+import { travelDec16Offer, TRAVEL_DEC16_TERMS } from "@/lib/perfluenceTravelDec16";
 import JsonLd from "@/components/JsonLd";
 import OtherStores from "@/components/OtherStores";
 import YandexAdBlock from "@/components/YandexAdBlock";
@@ -232,6 +235,7 @@ export default async function StorePage({
   const avitoByLink = slug === "avito-puteshestviya" && realCodeCount === 0 && codeFreeCount > 0;
   const noKnownExpiry = store.coupons.length > 0 && store.coupons.every(c => !c.promocode.expires);
   const storeProofCount = uses.usesByStore.get(store.id) ?? 0;
+  const holidayTravel = travelDec16Offer(store);
   const monthYear = getCapitalizedMonthYear();
   const monthRu = getMonthRuPrep();
   const maxDisc = getMaxVerifiedDiscount(store.coupons);
@@ -639,6 +643,22 @@ export default async function StorePage({
           <p className="mt-4 rounded-xl border border-line bg-paper/60 px-4 py-3 text-xs leading-relaxed text-ink/75 sm:text-sm">
             {storeExtra.offerIntro}
           </p>
+        )}
+
+        {holidayTravel && (
+          <CampaignExpiryGate endsAt="2027-01-09">
+            <section aria-labelledby="holiday-travel-offer" className="mt-4 rounded-xl border border-line bg-paper/60 px-4 py-4">
+              <h2 id="holiday-travel-offer" className="font-display text-lg font-bold text-ink">
+                {holidayTravel.pending ? "С 29 декабря: скидка 15% на бронирование отеля" : "Скидка 15% на бронирование отеля"}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">До 2 000 ₽ на одно бронирование. {TRAVEL_DEC16_TERMS}</p>
+              {holidayTravel.pending ? (
+                <p className="mt-2 text-xs text-ink/65">{holidayTravel.coupon.affiliate.ordText}</p>
+              ) : (
+                <div className="mt-3 max-w-lg"><CouponTicket coupon={holidayTravel.coupon} placement="store_coupon" /></div>
+              )}
+            </section>
+          </CampaignExpiryGate>
         )}
 
         {/* 1. ГЛАВНЫЙ БЛОК: АКТИВНЫЕ КУПОНЫ И ПРОМОКОДЫ (СРАЗУ НА 1-М ЭКРАНЕ) */}

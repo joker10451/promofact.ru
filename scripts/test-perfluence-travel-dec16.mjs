@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { isTravelDec16Standalone, travelDec16Offer, TRAVEL_DEC16_TERMS } from "../src/lib/perfluenceTravelDec16.ts";
+const store = { id: 1135, slug: "yandeks-puteshestviya", name: "Яндекс Путешествия" };
+const at = (msk) => Date.parse(msk + "+03:00");
+assert.equal(travelDec16Offer(store, at("2026-12-16T14:00:00")).pending, true);
+assert.equal(travelDec16Offer(store, at("2026-12-28T23:59:59")).pending, true);
+const start = travelDec16Offer(store, at("2026-12-29T00:00:00"));
+assert.equal(start.pending, false);
+assert.equal(start.coupon.promocode.code, "PF-CHUDO27-ASVQH");
+assert.equal(isTravelDec16Standalone(start.coupon), true);
+assert.equal(isTravelDec16Standalone({ ...start.coupon, store: { slug: "unrelated" } }), false);
+assert.equal(new URL(start.coupon.affiliate.link).searchParams.get("erid"), start.coupon.affiliate.ordMarker);
+assert.match(TRAVEL_DEC16_TERMS, /9 января 2027.*10 января 2027.*Яндекс Плюс/);
+assert.equal(travelDec16Offer(store, at("2027-01-10T00:00:00")), null);
+assert.equal(travelDec16Offer({ ...store, slug: "dodo-pizza" }, at("2026-12-29T00:00:00")), null);
+console.log("Travel website placement: early notice, activation, distinct dates, ERID and expiry PASS");
