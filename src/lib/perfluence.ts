@@ -360,7 +360,17 @@ export function parsePayload(payloadJson: string): Coupon[] {
         str(p.code).trim().toLowerCase() === "55fnncd8" &&
         /без\s+активной\s+подписки\s+более\s+30\s+дней/iu.test(combinedText) &&
         !explicitFirstOrder;
-      if (isConfirmedPremierOffer) {
+      // Two approved Poizon site codes are repeat-only despite repeat_order=false.
+      const isConfirmedPoizonRepeatOffer =
+        projectId === 4176 &&
+        /^(?:enceky55m|encer8xkx)$/iu.test(str(p.code).trim()) &&
+        /^скидка\s+8\s*%\s*\([^)]*\)\s+на\s+каждый\s+повторный\s+заказ(?:\s|$)/iu.test(
+          str(p.name || p.comment).trim(),
+        ) &&
+        !explicitFirstOrder;
+      if (isConfirmedPoizonRepeatOffer) {
+        customerTypeLabel = "На повторный заказ";
+      } else if (isConfirmedPremierOffer) {
         customerTypeLabel = "Без активной подписки более 30 дней";
       } else if (
         combinedText.includes("не пользовался") ||
@@ -393,7 +403,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         terms: stripHtml(p.promo_terms || p.terms) || null,
         expires: isoDate(p.date || p.expires),
         isHit: bool(p.is_hit),
-        isUniversal: !isConfirmedPremierOffer && customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
+        isUniversal: !isConfirmedPoizonRepeatOffer && !isConfirmedPremierOffer && customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
         isFirstOrderOnly: customerTypeLabel === "1-й заказ",
         customerTypeLabel,
         region: regionStr(p.region_promo ?? p.region),

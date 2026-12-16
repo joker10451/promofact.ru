@@ -56,6 +56,23 @@ assert.equal(parsePremier("55fnncd8", premierTerms, 999).isFirstOrderOnly, true)
 assert.equal(parsePremier("55fnncd8", "Скидка только на первый заказ").isFirstOrderOnly, true);
 assert.equal(parsePremier("55fnncd8", premierTerms + ". Только на первый заказ.").isFirstOrderOnly, true);
 
+const poizonRepeat = "Скидка 8% (не более 4 000 ₽) на каждый повторный заказ на сайте и в приложении по промокоду";
+function parsePoizon(code, comment, projectId = 4176, promo_terms = "") {
+  return parsePayload(JSON.stringify({ data: [{ project: { id: projectId, name: "Poizon (ДЭВУ)" },
+    promocodes: [{ id: 9, code, comment, promo_terms, repeat_order: false, is_universal: true }] }] }))[0].promocode;
+}
+for (const code of ["ENCEKY55M", "ENCER8XKX"]) {
+  const promo = parsePoizon(code, poizonRepeat, 4176, "Ограничение по промокоду — 3 повторных заказа.");
+  assert.equal(promo.customerTypeLabel, "На повторный заказ");
+  assert.equal(promo.isFirstOrderOnly, false);
+  assert.equal(promo.isUniversal, false);
+  assert.match(promo.terms, /3 повторных заказа/);
+}
+assert.equal(parsePoizon("PERF79WJXX5E", "Скидка 12% на первый заказ").isFirstOrderOnly, true);
+assert.equal(parsePoizon("OTHER123", poizonRepeat).isFirstOrderOnly, true);
+assert.equal(parsePoizon("ENCEKY55M", poizonRepeat, 999).isFirstOrderOnly, true);
+assert.equal(parsePoizon("ENCEKY55M", poizonRepeat, 4176, "Только на первый заказ.").isFirstOrderOnly, true);
+
 // Captured contradiction from the public November feed; independent of future code renewals.
 const [tempura] = parsePayload(JSON.stringify({ data: [{ project: { id: 1977, name: "Важная Рыба" },
   promocodes: [{ id: 7, code: "ТЕМПУРА291", repeat_order: true, is_universal: true,
