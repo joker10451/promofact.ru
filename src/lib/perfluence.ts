@@ -353,7 +353,16 @@ export function parsePayload(payloadJson: string): Coupon[] {
       const negatedFirstOrder = new RegExp(`не\\s+(?:только\\s+)?(?:на\\s+)?${firstOrdinal}\\s+${orderNoun}`, "iu").test(combinedText);
       // Missing repeat_order is unknown, never proof of a first-order-only offer.
       const hasRepeatOrderFlag = p.repeat_order !== undefined && p.repeat_order !== null && String(p.repeat_order).trim() !== "";
-      if (
+      // PREMIER confirms a subscription-gap condition for this exact offer;
+      // repeat_order=false in the widget is not an acquisition-only rule here.
+      const isConfirmedPremierOffer =
+        projectId === 812 &&
+        str(p.code).trim().toLowerCase() === "55fnncd8" &&
+        /без\s+активной\s+подписки\s+более\s+30\s+дней/iu.test(combinedText) &&
+        !explicitFirstOrder;
+      if (isConfirmedPremierOffer) {
+        customerTypeLabel = "Без активной подписки более 30 дней";
+      } else if (
         combinedText.includes("не пользовался") ||
         combinedText.includes("не заказывал") ||
         combinedText.includes("более года") ||
@@ -384,7 +393,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         terms: stripHtml(p.promo_terms || p.terms) || null,
         expires: isoDate(p.date || p.expires),
         isHit: bool(p.is_hit),
-        isUniversal: customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
+        isUniversal: !isConfirmedPremierOffer && customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
         isFirstOrderOnly: customerTypeLabel === "1-й заказ",
         customerTypeLabel,
         region: regionStr(p.region_promo ?? p.region),

@@ -41,6 +41,21 @@ assert.equal(getCouponAudience(parsePromo("Условия акции", null)), "
 assert.equal(parsePromo("Условия акции", false).isFirstOrderOnly, true, "Keep explicit first-order flag semantics");
 assert.equal(parsePromo("Не заказывали больше года: скидка на первый заказ").customerTypeLabel, "Не заказывали >1 года");
 
+// The site placement for this PREMIER code has an explicit subscription-gap rule.
+const premierTerms = "45 дней доступа к сервисам RUTUBE + PREMIER за 1 ₽ для пользователей без активной подписки более 30 дней";
+function parsePremier(code, comment = premierTerms, projectId = 812) {
+  return parsePayload(JSON.stringify({ data: [{ project: { id: projectId, name: "PREMIER" },
+    promocodes: [{ id: 8, code, comment, repeat_order: false, is_universal: true }] }] }))[0].promocode;
+}
+const currentPremier = parsePremier("55FNNCD8");
+assert.equal(currentPremier.customerTypeLabel, "Без активной подписки более 30 дней");
+assert.equal(currentPremier.isFirstOrderOnly, false);
+assert.equal(currentPremier.isUniversal, false);
+assert.equal(parsePremier("ANOTHERCODE").isFirstOrderOnly, true);
+assert.equal(parsePremier("55fnncd8", premierTerms, 999).isFirstOrderOnly, true);
+assert.equal(parsePremier("55fnncd8", "Скидка только на первый заказ").isFirstOrderOnly, true);
+assert.equal(parsePremier("55fnncd8", premierTerms + ". Только на первый заказ.").isFirstOrderOnly, true);
+
 // Captured contradiction from the public November feed; independent of future code renewals.
 const [tempura] = parsePayload(JSON.stringify({ data: [{ project: { id: 1977, name: "Важная Рыба" },
   promocodes: [{ id: 7, code: "ТЕМПУРА291", repeat_order: true, is_universal: true,

@@ -635,6 +635,12 @@ export default async function StorePage({
           </p>
         )}
 
+        {storeExtra?.offerIntro && hasActiveRequiredCoupons(storeExtra, store.coupons) && (
+          <p className="mt-4 rounded-xl border border-line bg-paper/60 px-4 py-3 text-xs leading-relaxed text-ink/75 sm:text-sm">
+            {storeExtra.offerIntro}
+          </p>
+        )}
+
         {/* 1. ГЛАВНЫЙ БЛОК: АКТИВНЫЕ КУПОНЫ И ПРОМОКОДЫ (СРАЗУ НА 1-М ЭКРАНЕ) */}
         <div id="offers" className="mt-6 scroll-mt-24">
           {store.coupons.length === 0 ? (
