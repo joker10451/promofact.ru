@@ -88,6 +88,11 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const [allCoupons, uses, stores] = await Promise.all([getCoupons(), getUsesStats(), getAllStores()]);
+  // The KASSIR guide explains distinct eligibility by section and sends readers to the merchant page for codes.
+  const isKassirDecemberGuide = slug === "promokody-kassir-ru-dekabr-2026";
+  const articleCouponPool = isKassirDecemberGuide
+    ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")
+    : allCoupons;
 
   // Магазин может уйти из фида партнёра. Ссылка на его /store/ без страницы — битая
   // и останавливает SEO-аудит в автосинхронизации каталога, поэтому её не выводим.
@@ -120,10 +125,10 @@ export default async function ArticlePage({
   };
 
   const relevantCoupons = (() => {
-    const isSingleStoreGuide = relatedStoreOrder.length === 1;
+    const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
-    const scored = allCoupons
+    const scored = articleCouponPool
       .map((c) => {
         let score = 0;
         const slugRank = relatedStoreRank.get(c.store.slug);
@@ -168,7 +173,7 @@ export default async function ArticlePage({
     }
 
     // Для нефинансовых обзорных статей при малом числе совпадений аккуратно добираем совместимые хиты
-    const hits = allCoupons.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
+    const hits = articleCouponPool.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
     for (const c of hits) {
       if (picked.length >= 3) break;
       if ((perStoreCount.get(c.store.slug) ?? 0) >= 1) continue;
@@ -179,7 +184,7 @@ export default async function ArticlePage({
     return picked;
   })();
 
-  const inlinePromo = pickInlineArticlePromo(article.body, relevantCoupons);
+  const inlinePromo = pickInlineArticlePromo(article.body, isKassirDecemberGuide ? [] : relevantCoupons);
   const rawAdIndex = findNonHeadingParagraphIndex(
     article.body,
     Math.max(3, Math.floor(article.body.length / 2)),
