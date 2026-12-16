@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797444044884,
+      "sourceType": "perfluence",
+      "code": "NSP529",
+      "store": "KASSIR.RU",
+      "storeSlug": "kassir-ru",
+      "storeId": 2533,
+      "messageId": 180,
+      "postUrl": "https://t.me/smart_zakupka/180",
+      "expires": "31.12.2026",
+      "date": "2026-12-16T18:00:44.884Z"
+    },
+    {
       "id": 1797403543757,
       "sourceType": "perfluence",
       "code": "ZF6437F13313",

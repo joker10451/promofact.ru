@@ -546,5 +546,18 @@
       "ZF6437F13313"
     ],
     "url": "https://promofact.ru/store/carte-blanche-gala"
+  },
+  {
+    "messageId": 180,
+    "store": "kassir-ru",
+    "storeName": "KASSIR.RU",
+    "storeId": 2533,
+    "date": "2026-12-16T18:00:44.884Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "NSP529"
+    ],
+    "url": "https://promofact.ru/store/kassir-ru"
   }
 ]
