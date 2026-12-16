@@ -135,3 +135,22 @@ assert.match(restricted.fullTerms, /только в приложении/);
 const noCode = refineOffer(percentTitle + " по промокоду", "", "", "Другой магазин", false);
 assert.equal(noCode.missingCodeClaim, true);
 console.log("Shared discount ladders: multiple thresholds, source restrictions, SEO maxima and unsafe formats PASS");
+
+const { withDec16SitePlacement, isDentalPlacementLive, DENTAL_SITE_AFFILIATE } =
+  await import("../src/lib/perfluenceDec16SitePlacements.ts");
+const launchDec16 = Date.parse("2026-12-16T13:00:00+03:00");
+const afterDec31 = Date.parse("2027-01-01T00:00:00+03:00");
+for (const [slug, code, first] of [["m-kosmetik", "MKDFPXX17", false], ["kassir-ru", "NPP1580", true]]) {
+  const store = { slug, coupons: [] };
+  const attached = withDec16SitePlacement(store, launchDec16);
+  assert.equal(attached.coupons[0].promocode.code, code);
+  assert.equal(attached.coupons[0].promocode.isFirstOrderOnly, first);
+  assert.equal(withDec16SitePlacement(attached, launchDec16).coupons.length, 1);
+  assert.match(attached.coupons[0].affiliate.link, /\/sites\/.+\?erid=[a-z0-9]+$/i);
+  assert.match(attached.coupons[0].promocode.terms, first ? /не на стоимость билета/ : /1 100 ₽/);
+  assert.equal(withDec16SitePlacement(store, afterDec31), store);
+}
+assert.equal(withDec16SitePlacement({ slug: "dodo-pizza", coupons: [] }, launchDec16).coupons.length, 0);
+assert.equal(isDentalPlacementLive(launchDec16), true);
+assert.equal(isDentalPlacementLive(afterDec31), false);
+assert.match(DENTAL_SITE_AFFILIATE.link, /\/sites\/.+\?erid=[a-z0-9]+$/i);

@@ -18,6 +18,7 @@ import StoreCouponBrowser from "@/components/StoreCouponBrowser";
 import StoreSummaryTable from "@/components/StoreSummaryTable";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllStores, getUsesStats } from "@/lib/perfluence";
+import { withDec16SitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { buildStoreArticle, buildStoreDescription } from "@/lib/storeSeoContent";
 import { getStoreBuyerGuide } from "@/lib/storeBuyerGuides";
 import { getMaxVerifiedDiscount, hasGiftOffer } from "@/lib/storeDiscount";
@@ -105,8 +106,9 @@ export async function generateMetadata({
   const { slug } = await params;
   if (isPausedPublisherStore(slug)) notFound();
   const stores = await getAllStores();
-  const store = stores.find((s) => s.slug === slug);
-  if (!store) return {};
+  const baseStore = stores.find((s) => s.slug === slug);
+  if (!baseStore) return {};
+  const store = withDec16SitePlacement(baseStore);
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const n = store.coupons.length;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
@@ -216,8 +218,9 @@ export default async function StorePage({
   const { slug } = await params;
   if (isPausedPublisherStore(slug)) notFound();
   const [stores, uses] = await Promise.all([getAllStores(), getUsesStats()]);
-  const store = stores.find((s) => s.slug === slug);
-  if (!store) notFound();
+  const baseStore = stores.find((s) => s.slug === slug);
+  if (!baseStore) notFound();
+  const store = withDec16SitePlacement(baseStore);
 
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
