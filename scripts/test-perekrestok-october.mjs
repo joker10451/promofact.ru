@@ -5,7 +5,11 @@ import {
 } from "../src/lib/perfluenceRotatedOffers.ts";
 import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
-import { isApprovedPublicCouponPlacement } from "../src/lib/perfluence.ts";
+import { getAllStores, getCoupons, getPerfluenceAuditCoupons, getPerfluenceCoupons,
+  isApprovedPublicCouponPlacement, isPublishableWidgetOffer } from "../src/lib/perfluence.ts";
+import { getArticle } from "../src/lib/articles.ts";
+import { isPausedPublisherProject, isPausedPublisherStore,
+  isPausedWebsitePerfluenceOffer } from "../src/lib/publisherPauses.ts";
 
 const approved = {
   "171LREDEY": { amount:"30%", expires:"2026-10-31T23:59:59+03:00" },
@@ -59,3 +63,43 @@ assert.equal(isApprovedPublicCouponPlacement(stale), true, "Approved Perekrestok
 assert.equal(isApprovedPublicCouponPlacement(old), false, "Stale js-widget Perekrestok offer without matching erid must be blocked");
 assert.equal(isApprovedPublicCouponPlacement(nonSitePerekrestok), false, "Non-site Perekrestok link must be blocked");
 console.log("PEREKRESTOK 19 OCT: approved site URL/ERID, 3 codes, expiry, conservative claims, dedupe and old-link suppression PASS");
+
+// The Dec 17 website campaign stop overrides dates, not the catalogue URL
+// or other channels. Keep the approved historical URL test above independent.
+assert.equal(isPausedWebsitePerfluenceOffer(stale), true);
+assert.equal(isPublishableWidgetOffer(stale), false);
+assert.equal(isPausedPublisherStore("perekrestok-dostavka"), false, "Keep the neutral store page");
+assert.equal(isPausedPublisherProject(4328), false, "Do not change the Telegram/autopilot project gate");
+const otherProject = { ...stale, store: { ...stale.store, id: 4329, slug: "fresh-test-store" } };
+assert.equal(isPausedWebsitePerfluenceOffer(otherProject), false);
+assert.equal(isPublishableWidgetOffer(otherProject), true);
+assert.equal(isPausedWebsitePerfluenceOffer({
+  ...stale, affiliate: { ...stale.affiliate, link: "https://example.test/other-network" },
+}), false, "Do not halt a different network");
+const pausedCodes = /220y3kk2d|2163JK6UN|222x4rz30|224J5JWMP/i;
+for (const slug of ["promokody-perekrestok-dostavka", "promokody-dostavka-edy-osen-2026"]) {
+  const article = getArticle(slug);
+  assert(article);
+  assert.doesNotMatch(JSON.stringify(article), pausedCodes,
+    "No paused codes in metadata, article body, CTA, or visible/schema FAQ");
+  assert(article.related.some(link => link.href === "/store/perekrestok-dostavka"));
+}
+const guide = getArticle("promokody-perekrestok-dostavka");
+assert.equal(guide.ctaButton.href, "/store/perekrestok-dostavka");
+assert.match(guide.description, /на паузе/);
+
+const realNow = Date.now;
+try {
+  Date.now = () => Date.parse("2026-12-17T15:00:00+03:00");
+  assert((await getPerfluenceAuditCoupons()).some(c => c.store.id === 4328), "Raw input remains diagnostic");
+  for (const offers of [await getPerfluenceCoupons(), await getCoupons()]) {
+    assert(!offers.some(c => c.store.id === 4328), "Hide paused project from public feed and catalogue");
+    assert(offers.length > 10, "Other projects remain in the catalogue");
+  }
+  const store = (await getAllStores()).find(s => s.slug === "perekrestok-dostavka");
+  assert(store, "Keep the store on its ordinary URL");
+  assert.deepEqual(store.coupons, []);
+} finally {
+  Date.now = realNow;
+}
+console.log("PEREKRESTOK 17 DEC: website-only pause, public feed, neutral URL and both guides PASS");
