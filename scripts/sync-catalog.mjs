@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import https from "node:https";
+import retiredAdmitadXmlProjects from "../src/data/retired-admitad-xml-projects.json" with { type: "json" };
 
 // Загрузка локальных переменных окружения (без сторонних зависимостей)
 function loadEnv() {
@@ -176,6 +177,7 @@ export function filterExpiredOffers(data, referenceTime = Date.now()) {
 
   for (const projectItem of data.data) {
     if (!projectItem || typeof projectItem !== "object") continue;
+    if (retiredAdmitadXmlProjects.includes(Number(projectItem.project?.id ?? projectItem.project_id))) continue;
     const cleanGroups = [];
     const rawGroups = Array.isArray(projectItem.groups) ? projectItem.groups : [projectItem];
 
@@ -641,7 +643,7 @@ export async function runCatalogSync(options = {}) {
             const existingMap = new Map(cleanData.data.map((p) => [p.project?.id || p.project_id, p]));
             for (const item of supp) {
               const projId = item.project?.id || item.project_id;
-              if (!projId) continue;
+              if (!projId || retiredAdmitadXmlProjects.includes(Number(projId))) continue;
               const existing = existingMap.get(projId);
               if (!existing) {
                 // Проекта нет в live API: фильтруем акции из supplemental по сроку действия

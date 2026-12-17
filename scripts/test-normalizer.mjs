@@ -6,6 +6,7 @@
  */
 
 import assert from "node:assert";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -965,3 +966,67 @@ const realMetaContentBefore = fs.readFileSync("src/data/sync-meta.json", "utf-8"
 }
 
 console.log(`\n🎉 ВСЕ ${passed}/36 ТЕСТОВ (24 Admitad + 12 Регрессий/Hotfix) УСПЕШНО ПРОЙДЕНЫ! (PASS)`);
+
+// Admitad has moved Tefal program 14113 to 182750. Test stale snapshots
+// and repeated imports even when the XML still advertises both programs.
+{
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "promofact-tefal-retirement-"));
+  const xmlImporter = path.resolve("scripts/import-admitad-xml.mjs");
+  const retired = 9014113;
+  const replacement = 9182750;
+  const base = "https://affiliate.example.invalid";
+  const oldLink = `${base}/legacy?erid=fixtureOld123`;
+  const newLink = `${base}/new?erid=fixtureNew123`;
+  const project = (id, link, marker) => ({
+    project: { id, name: String(id) },
+    groups: [{ promocodes: [], links_for_subscribers: [{ id, link, title: "Test", ord_marker: marker }] }],
+  });
+  const oldProject = project(String(retired), oldLink, "fixtureOld123");
+  const newProject = project(replacement, newLink, "fixtureNew123");
+  const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+  try {
+    const dataDir = path.join(cwd, "src/data");
+    fs.mkdirSync(dataDir, { recursive: true });
+    const supp = path.join(dataDir, "supplemental-projects.json");
+    const feed = path.join(dataDir, "perfluence-feed.json");
+    const meta = path.join(dataDir, "sync-meta.json");
+    const xml = path.join(cwd, "test.xml");
+    const coupon = (program, label, link) => `<coupon id="${program}"><advcampaign_id>${program}</advcampaign_id><advcampaign_name>${label}</advcampaign_name><name>Test</name><gotolink>${link.replaceAll("&", "&amp;")}</gotolink></coupon>`;
+    fs.writeFileSync(xml, `<coupons>${coupon(14113, "Tefal (old)", oldLink)}${coupon(182750, "TefalRU", newLink)}</coupons>`);
+    fs.writeFileSync(supp, JSON.stringify([oldProject, newProject]));
+    for (let pass = 0; pass < 2; pass++) {
+      execFileSync(process.execPath, [xmlImporter, "--file", xml], { cwd });
+      const output = read(supp);
+      assert.deepEqual(output.map((p) => p.project.id), [replacement]);
+      assert.equal(output[0].groups[0].links_for_subscribers[0].link, newLink);
+      assert.equal(output[0].groups[0].promocodes[0].ord_marker, "fixtureNew123");
+    }
+    const { runCatalogSync } = await import("./sync-catalog.mjs");
+    for (let pass = 0; pass < 2; pass++) {
+      // Reintroduce a stale supplemental file every time, independent of the importer.
+      fs.writeFileSync(supp, JSON.stringify([oldProject, newProject]));
+      const result = await runCatalogSync({
+        rawFeed: { data: [oldProject, newProject] },
+        feedPath: feed, metaPath: meta, supplementalPath: supp, sessionPath: path.join(cwd, "no-session"),
+      });
+      assert.equal(result.status, "success");
+      assert.deepEqual(read(feed).data.map((p) => p.project.id), [replacement]);
+      assert.equal(read(feed).data[0].groups[0].links_for_subscribers[0].link, newLink);
+    }
+    const supplementalOnly = await runCatalogSync({
+      rawFeed: { data: [project(999, "https://other.example.invalid", "fixtureOther123")] },
+      feedPath: feed, metaPath: meta, supplementalPath: supp, sessionPath: path.join(cwd, "no-session"),
+    });
+    assert.equal(supplementalOnly.status, "success");
+    assert.deepEqual(read(feed).data.map((p) => p.project.id), [999, replacement]);
+    assert.equal(read(feed).data[1].groups[0].links_for_subscribers[0].link, newLink);
+    const { getCoupons, getAllStores } = await import("@/lib/perfluence");
+    const [coupons, stores] = await Promise.all([getCoupons(), getAllStores()]);
+    assert.ok(!coupons.some((c) => c.store.id === retired));
+    assert.ok(!stores.some((s) => s.id === retired));
+    assert.ok(stores.find((s) => s.id === replacement)?.coupons.length, "Replacement storefront stays available");
+    console.log("PASS: retired Admitad Tefal is absent after repeated XML import, sync, and public catalog load");
+  } finally {
+    fs.rmSync(cwd, { force: true, recursive: true });
+  }
+}
