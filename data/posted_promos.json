@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1797532555639,
+      "sourceType": "digest",
+      "code": "digest-food-basket",
+      "store": "Обеденная корзина: скидки на доставку продуктов и еды сегодн",
+      "storeSlug": "digest-food-basket",
+      "messageId": 182,
+      "postUrl": "https://t.me/smart_zakupka/182",
+      "expires": null,
+      "date": "2026-12-17T18:35:55.639Z"
+    },
+    {
       "id": 1797517340179,
       "sourceType": "perfluence",
       "code": "pfl534127",
