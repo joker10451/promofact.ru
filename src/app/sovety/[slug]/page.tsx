@@ -91,7 +91,8 @@ export default async function ArticlePage({
   // The KASSIR guide explains distinct eligibility by section and sends readers to the merchant page for codes.
   const isKassirDecemberGuide = slug === "promokody-kassir-ru-dekabr-2026";
   const isPerekrestokPauseGuide = slug === "promokody-perekrestok-dostavka";
-  const articleCouponPool = isPerekrestokPauseGuide
+  const isPyaterochkaDeliveryGuide = slug === "kak-vygodno-zakazyvat-v-pyaterochke";
+  const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide
     ? []
     : isKassirDecemberGuide
       ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")

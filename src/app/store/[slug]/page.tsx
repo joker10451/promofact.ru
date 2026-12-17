@@ -659,6 +659,13 @@ export default async function StorePage({
                   ? "Мы получили новые коды ВинЛаб от партнёрской сети, но для их публикации ещё нужно проверить рекламную маркировку. Старые коды не показываем. Магазин остаётся в каталоге."
                   : "На данный момент у нас нет подтверждённых действующих предложений этого магазина. Проверяйте ассортимент и цены на официальном сайте."}
               </p>
+              {slug === "pyaterochka" && (
+                <p className="mt-4 text-sm">
+                  <Link href="/sovety/kak-vygodno-zakazyvat-v-pyaterochke" className="font-bold text-ink underline underline-offset-2">
+                    Как сэкономить на первом заказе без промокода
+                  </Link>
+                </p>
+              )}
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href={`/category/${canonicalCategorySlug(store.categorySlug)}`}
