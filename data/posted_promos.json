@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797517340179,
+      "sourceType": "perfluence",
+      "code": "pfl534127",
+      "store": "Мегамаркет СРА",
+      "storeSlug": "megamarket-sra",
+      "storeId": 3611,
+      "messageId": 181,
+      "postUrl": "https://t.me/smart_zakupka/181",
+      "expires": "20.12.2026",
+      "date": "2026-12-17T14:22:20.179Z"
+    },
+    {
       "id": 1797444044884,
       "sourceType": "perfluence",
       "code": "NSP529",

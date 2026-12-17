@@ -559,5 +559,18 @@
       "NSP529"
     ],
     "url": "https://promofact.ru/store/kassir-ru"
+  },
+  {
+    "messageId": 181,
+    "store": "megamarket-sra",
+    "storeName": "Мегамаркет СРА",
+    "storeId": 3611,
+    "date": "2026-12-17T14:22:20.179Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "pfl534127"
+    ],
+    "url": "https://promofact.ru/store/megamarket-sra"
   }
 ]
