@@ -494,12 +494,20 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 }
 
 
+// The SberHealth consultation placement is in the widget but not reviewed
+// for this catalog. Keep it available in diagnostics, not on public surfaces.
+function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
+  return c.store.slug === "sberzdorovie" &&
+    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434";
+}
+
 /**
  * One publication approval policy shared by the merged site catalog and
  * the Perfluence public snapshot. Diagnostic /api/perfluence-audit does NOT
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
+  if (isQuarantinedSberHealthPlacement(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
@@ -733,6 +741,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
+  if (isQuarantinedSberHealthPlacement(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
