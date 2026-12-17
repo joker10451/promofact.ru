@@ -90,9 +90,10 @@ export default async function ArticlePage({
   const [allCoupons, uses, stores] = await Promise.all([getCoupons(), getUsesStats(), getAllStores()]);
   // The KASSIR guide explains distinct eligibility by section and sends readers to the merchant page for codes.
   const isKassirDecemberGuide = slug === "promokody-kassir-ru-dekabr-2026";
+  const isPyaterochkaDeliveryGuide = slug === "kak-vygodno-zakazyvat-v-pyaterochke";
   const articleCouponPool = isKassirDecemberGuide
     ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")
-    : allCoupons;
+    : isPyaterochkaDeliveryGuide ? [] : allCoupons;
 
   // Магазин может уйти из фида партнёра. Ссылка на его /store/ без страницы — битая
   // и останавливает SEO-аудит в автосинхронизации каталога, поэтому её не выводим.
