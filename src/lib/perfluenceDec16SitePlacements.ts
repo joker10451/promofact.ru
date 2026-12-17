@@ -60,6 +60,54 @@ export function withDec16SitePlacement<T extends Store & { coupons: Coupon[] }>(
   return { ...store, coupons: [coupon, ...existingCoupons.filter(c => c.promocode.code.trim().toUpperCase() !== p.code)] };
 }
 
+const ASHAN_FROM = Date.parse("2026-12-17T00:00:00+03:00");
+const ASHAN_EXPIRES = "2026-12-20T23:59:59+03:00";
+const ASHAN_SITE = siteAffiliate(
+  "https://auchan.prfl.me/sites/nk2iaq", "2RanykZ81Gg", 'Реклама. ООО "Ашан", ИНН 7703270067.',
+);
+const ASHAN_OLD_LINK = "https://auchan.prfl.me/sites/o4g824?erid=2Ranyo181Me";
+const ASHAN_CODES = {
+  PFWD0EFK: { percent: 30, minimum: 1500, limit: 550, first: true },
+  PFFD0EFK: { percent: 15, minimum: 3000, limit: 600, first: false },
+} as const;
+
+// Re-link only the two existing site cards, never a Telegram or other network row.
+export function withReviewedAshanSitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  if (store.slug !== "ashan" || now < ASHAN_FROM ||
+      !isCouponActive(ASHAN_EXPIRES, now) || isPausedPublisherStore(store.slug) ||
+      isPausedPublisherProject(1790) || carriesOverduePlacement({ affiliate: ASHAN_SITE }) ||
+      perfluencePlacementChannel(ASHAN_SITE.link) !== "website" ||
+      !isPublicPerfluenceWidgetCoupon({ affiliate: ASHAN_SITE })) return store;
+
+  const seen = new Set<string>();
+  const coupons = store.coupons.flatMap((coupon) => {
+    const code = coupon.promocode.code.trim().toUpperCase();
+    const offer = ASHAN_CODES[code as keyof typeof ASHAN_CODES];
+    if (!offer || coupon.store.id !== 1790 ||
+        (coupon.affiliate.link !== ASHAN_OLD_LINK && coupon.affiliate.link !== ASHAN_SITE.link) ||
+        isExhaustedCode(coupon)) return [coupon];
+    if (seen.has(code)) return [];
+    seen.add(code);
+    const order = offer.first ? "первый заказ" : "один повторный заказ";
+    return [{
+      ...coupon,
+      affiliate: ASHAN_SITE,
+      extraLinks: [],
+      promocode: {
+        ...coupon.promocode,
+        bonusName: `Скидка ${offer.percent}% на ${order} от ${offer.minimum.toLocaleString("ru-RU")} ₽`,
+        terms: `Максимальная скидка ${offer.limit} ₽. Только онлайн-доставка при заказе на сайте или в приложении iOS/Android. Товары со скидкой, алкоголь и социальные товары исключены.`,
+        expires: ASHAN_EXPIRES,
+        isFirstOrderOnly: offer.first,
+        isUniversal: false,
+        customerTypeLabel: offer.first ? "Первый заказ" : "Повторный заказ",
+        minimumOrder: { value: offer.minimum, currency: "RUB" },
+      },
+    }];
+  });
+  return seen.size ? { ...store, coupons } : store;
+}
+
 export const DENTAL_SITE_AFFILIATE = siteAffiliate(
   "https://sberanalizy.prfl.me/sites/owp2ch",
   "2RanynaPkyi",
