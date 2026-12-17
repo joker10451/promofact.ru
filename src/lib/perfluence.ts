@@ -15,7 +15,7 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
 import { isApprovedOct26WebsitePlacement } from "@/lib/perfluenceOct26Website";
 import { isApprovedOct28PublisherPlacement } from "@/lib/perfluenceOct28Website";
-import { isPausedPublisherStore, withoutPausedPublisherOffers } from "@/lib/publisherPauses";
+import { isPausedPublisherStore, isPausedWebsitePerfluenceOffer, withoutPausedPublisherOffers } from "@/lib/publisherPauses";
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import { isRealPromoCode } from "@/lib/dedupe";
 import bundledFeed from "@/data/perfluence-feed.json";
@@ -494,12 +494,20 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 }
 
 
+// The SberHealth consultation placement is in the widget but not reviewed
+// for this catalog. Keep it available in diagnostics, not on public surfaces.
+function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
+  return c.store.slug === "sberzdorovie" &&
+    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434";
+}
+
 /**
  * One publication approval policy shared by the merged site catalog and
  * the Perfluence public snapshot. Diagnostic /api/perfluence-audit does NOT
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
+  if (isQuarantinedSberHealthPlacement(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
@@ -733,11 +741,13 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
+  if (isQuarantinedSberHealthPlacement(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
   }
-  return (isPublicPerfluenceWidgetCoupon(c) || isVerifiedExternalFeedCoupon(c)) &&
+  return !isPausedWebsitePerfluenceOffer(c) &&
+    (isPublicPerfluenceWidgetCoupon(c) || isVerifiedExternalFeedCoupon(c)) &&
     !WIDGET_BLOCKED_STORES.has(c.store.slug) &&
     // Medical offers remain blocked unless the advertiser supplies the mandatory warning.
     meetsMandatoryDisclaimers(c);
@@ -818,6 +828,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
+    .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
 }
 
@@ -1147,6 +1158,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
       coupon.promocode.group !== "admitad" &&
+      !isPausedWebsitePerfluenceOffer(coupon) &&
       isWebsiteChannelAllowed(coupon) &&
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
         isPampaduPartnerLink(coupon.affiliate.link) ||

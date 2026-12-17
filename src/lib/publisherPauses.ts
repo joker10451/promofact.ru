@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import { isPerfluencePartnerLink } from "@/lib/perfluenceAffiliateSafety";
 import dynamicPausedProjects from "@/data/dynamic-paused-projects.json";
 
 /**
@@ -37,6 +38,13 @@ const PAUSED_STORE_SLUGS: ReadonlySet<string> = new Set([
 
 // Perfluence notices 30 Nov – 12 Dec 2026: Ulybatl (4676), Gazprombank (3791), Fix Price (4028) halted.
 const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028, ...DYNAMIC_PAUSED_IDS]);
+
+// Perfluence notice 118488 (17 Dec 2026): project 4328 paused. No restart date.
+// Keep this gate in website publishing only: the store URL and Telegram
+// workflows are not part of this stop. Retire only after confirmation.
+export function isPausedWebsitePerfluenceOffer(coupon: Pick<Coupon, "store" | "affiliate">): boolean {
+  return coupon.store.id === 4328 && isPerfluencePartnerLink(coupon.affiliate.link);
+}
 
 export function isPausedPublisherProject(projectId: number): boolean {
   return PAUSED_PROJECT_IDS.has(projectId);
