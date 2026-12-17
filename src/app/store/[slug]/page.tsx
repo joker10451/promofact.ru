@@ -18,7 +18,7 @@ import StoreCouponBrowser from "@/components/StoreCouponBrowser";
 import StoreSummaryTable from "@/components/StoreSummaryTable";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllStores, getUsesStats } from "@/lib/perfluence";
-import { withDec16SitePlacement } from "@/lib/perfluenceDec16SitePlacements";
+import { withDec16SitePlacement, withReviewedAshanSitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { buildStoreArticle, buildStoreDescription } from "@/lib/storeSeoContent";
 import { getStoreBuyerGuide } from "@/lib/storeBuyerGuides";
 import { getMaxVerifiedDiscount, hasGiftOffer } from "@/lib/storeDiscount";
@@ -108,7 +108,7 @@ export async function generateMetadata({
   const stores = await getAllStores();
   const baseStore = stores.find((s) => s.slug === slug);
   if (!baseStore) return {};
-  const store = withDec16SitePlacement(baseStore);
+  const store = withReviewedAshanSitePlacement(withDec16SitePlacement(baseStore));
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const n = store.coupons.length;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
@@ -220,7 +220,7 @@ export default async function StorePage({
   const [stores, uses] = await Promise.all([getAllStores(), getUsesStats()]);
   const baseStore = stores.find((s) => s.slug === slug);
   if (!baseStore) notFound();
-  const store = withDec16SitePlacement(baseStore);
+  const store = withReviewedAshanSitePlacement(withDec16SitePlacement(baseStore));
 
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
