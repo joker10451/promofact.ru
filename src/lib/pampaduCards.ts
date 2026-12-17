@@ -15,6 +15,7 @@ export function getFinanceComparisonCards(now = Date.now()): FinanceComparisonCa
       const meta = STABLE_STORES[o.storeSlug];
       return {
         id: o.id,
+        affiliateNetwork: "pampadu",
         storeSlug: o.storeSlug,
         bankName: meta?.name ?? o.storeSlug,
         logo: meta?.logo ?? null,

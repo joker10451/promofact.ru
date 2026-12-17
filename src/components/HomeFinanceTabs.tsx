@@ -112,6 +112,7 @@ export default function HomeFinanceTabs({
                 href={card.link}
                 storeSlug={card.storeSlug}
                 couponId={card.id}
+                affiliateNetwork={card.affiliateNetwork}
                 placement="home_finance"
                 pageType="home"
                 sourceComponent="home_finance_showcase"

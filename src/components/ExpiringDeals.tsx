@@ -1,5 +1,7 @@
 "use client";
 
+import { couponAffiliateNetwork } from "@/lib/affiliateNetwork";
+
 import Icon from "@/components/Icon";
 import { nbspMoney } from "@/lib/format";
 import { useState } from "react";
@@ -143,7 +145,7 @@ export default function ExpiringDeals({ coupons }: ExpiringDealsProps) {
                      }
                      prepareAttributedCouponClick(event.currentTarget, coupon, "expiring_deal", "home");
                      // A direct affiliate click; do not count it as an internal navigation.
-                     ymReachGoal("affiliate_click", homeCouponAnalyticsContext(coupon, "expiring_deals"));
+                     ymReachGoal("affiliate_click", homeCouponAnalyticsContext(coupon, "expiring_deals"), couponAffiliateNetwork(coupon));
                      ymReachGoal("click_expiring_store", { store: coupon.store.name });
                    }}
                   className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red block w-full rounded-lg bg-ink py-2 text-center text-xs font-bold text-white transition-colors hover:bg-red"

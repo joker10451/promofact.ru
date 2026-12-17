@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { getConsent, onConsentChange } from "@/lib/cookieConsent";
 import { sanitizeAnalyticsPath, AUTOMATED_UA_PATTERN } from "@/lib/analyticsSafety";
 
+import type { AffiliateNetwork } from "@/lib/affiliateNetwork";
+
 const YM_ID = Number(process.env.NEXT_PUBLIC_YM_ID ?? "111247117");
 
 // Crawlers, speed checkers and headless browsers never get the counter: they filled the
@@ -66,10 +68,12 @@ export default function YandexMetrika() {
 }
 
 /** Хелпер для вызова целей Метрики из любого клиентского кода. */
-export function ymReachGoal(goal: string, params?: Record<string, unknown>) {
+export function ymReachGoal(goal: string, params?: Record<string, unknown>, affiliateNetwork?: AffiliateNetwork) {
   // The counter may stay on window after the visitor declines cookies.
   // Never send goals after an explicit opt-out.
-  if (typeof window === "undefined" || getConsent() === "declined") return;
+  if (typeof window === "undefined") return;
+  const consent = getConsent();
+  if (consent === "declined") return;
   const w = window as unknown as {
     ym?: (id: number, method: string, goal: string, params?: Record<string, unknown>) => void;
   };
@@ -77,6 +81,13 @@ export function ymReachGoal(goal: string, params?: Record<string, unknown>) {
     // Безопасность: никогда не передаём сырые поисковые строки, значения промокодов,
     // персональные данные или секреты в параметры целей Яндекс.Метрики
     const safeParams = params ? { ...params } : undefined;
+    if (safeParams && goal === "affiliate_click") {
+      // Preserve the existing goal without a network label before explicit opt-in.
+      delete safeParams.affiliate_network;
+      if (consent === "accepted" && (affiliateNetwork === "advcake" || affiliateNetwork === "pampadu" || affiliateNetwork === "admitad")) {
+        safeParams.affiliate_network = affiliateNetwork;
+      }
+    }
     if (safeParams) {
       const sensitiveKeys = [
         "code", "promocode", "promoCode", "query", "q", "search",

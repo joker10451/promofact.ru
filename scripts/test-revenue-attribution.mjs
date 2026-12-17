@@ -1,5 +1,7 @@
 import assert from "node:assert";
 import fs from "node:fs";
+import ts from "typescript";
+import { runInNewContext } from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,7 +76,7 @@ console.log("✓ Helper getAnalyticsContext содержит все требуе
 
 // 1.3 Проверка обогащения всех вороночных событий
 const eventsToCheck = [
-  { event: "affiliate_click", pattern: /ymReachGoal\("affiliate_click",\s*getAnalyticsContext\(\)\)/ },
+  { event: "affiliate_click", pattern: /ymReachGoal\("affiliate_click",\s*getAnalyticsContext\(\),\s*couponAffiliateNetwork\(coupon\)\)/ },
   { event: "copy_code", pattern: /ymReachGoal\("copy_code",\s*ctx\)/ },
   { event: "promo_show", pattern: /ymReachGoal\("promo_show",\s*ctx\)/ },
   { event: "copy_and_open", pattern: /ymReachGoal\("copy_and_open",\s*getAnalyticsContext\(\)\)/ },
@@ -175,7 +177,7 @@ assert.match(homeContext, /page_type: "home"/);
 assert.match(homeContext, /source_component: surface/);
 assert.doesNotMatch(homeContext, /code: coupon.promocode.code|promocode: coupon.promocode.code/);
 assert.match(homepageUrgent, /ymReachGoal\("copy_code", homeCouponAnalyticsContext\(coupon, "expiring_deals"\)\)/);
-assert.match(homepageUrgent, /ymReachGoal\("affiliate_click", homeCouponAnalyticsContext\(coupon, "expiring_deals"\)\)/);
+assert.match(homepageUrgent, /ymReachGoal\("affiliate_click", homeCouponAnalyticsContext\(coupon, "expiring_deals"\), couponAffiliateNetwork\(coupon\)\)/);
 assert.match(homepageUrgent, /prepareAttributedCouponClick\(event.currentTarget, coupon, "expiring_deal", "home"\)/);
 assert.match(homepageUrgent, /ymReachGoal\("expiring_deal_copy"/);
 assert.match(homepagePreview, /ymReachGoal\("home_offer_open", homeCouponAnalyticsContext\(coupon, "home_offers_preview"\)\)/);
@@ -184,3 +186,57 @@ assert.match(homepagePreview, /event.preventDefault\(\)/);
 console.log("PASS: homepage copy, affiliate clicks, and internal navigation use distinct funnel goals");
 
 console.log("🎉 Все проверки Revenue Attribution P1.1 успешно пройдены!");
+
+// Exercise the real compiled classifier and goal dispatcher without rendering
+// the component, contacting a partner, or invoking the actual Metrika counter.
+let consent = null;
+const ymCalls = [];
+function loadTypeScript(file, dependencies = {}) {
+  const { outputText } = ts.transpileModule(fs.readFileSync(path.join(rootDir, file), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+    fileName: file,
+  });
+  const exports = {};
+  runInNewContext(outputText, {
+    exports,
+    process: { env: {} },
+    window: { ym: (...args) => ymCalls.push(args) },
+    require: (id) => dependencies[id] ?? {},
+  });
+  return exports;
+}
+const { couponAffiliateNetwork } = loadTypeScript("src/lib/affiliateNetwork.ts");
+const { ymReachGoal } = loadTypeScript("src/components/YandexMetrika.tsx", {
+  "@/lib/cookieConsent": { getConsent: () => consent },
+});
+const classify = (id, group = "") => couponAffiliateNetwork({ store: { id }, promocode: { group } });
+assert.equal(classify(8_000_753), "advcake");
+assert.equal(classify(9_017_220), "admitad");
+assert.equal(classify(1, "admitad"), "admitad");
+assert.equal(classify(-100_033, "pampadu"), "pampadu");
+assert.equal(classify(7_000_753), undefined); // GetBlogger, not AdvCake.
+assert.equal(classify(2333), undefined); // Unknown to this attribution rollout.
+assert.equal(classify(8_000_000), undefined); // Offset, not a campaign.
+const context = { coupon_id: 123, placement: "store_coupon", code: "never-send", affiliate_network: "forged" };
+ymReachGoal("affiliate_click", context, "advcake");
+assert.equal(ymCalls.at(-1)[3].affiliate_network, undefined);
+assert.equal(ymCalls.at(-1)[3].coupon_id, 123); // Preserve historical unknown-consent event.
+consent = "declined";
+const prior = ymCalls.length;
+ymReachGoal("affiliate_click", context, "advcake");
+assert.equal(ymCalls.length, prior);
+consent = "accepted";
+for (const network of ["advcake", "admitad", "pampadu", undefined, "invalid"]) {
+  ymReachGoal("affiliate_click", context, network);
+  const [, method, goal, params] = ymCalls.at(-1);
+  assert.equal(method, "reachGoal");
+  assert.equal(goal, "affiliate_click");
+  assert.equal(params.affiliate_network, network === "invalid" ? undefined : network);
+  assert.equal(params.coupon_id, 123);
+  assert.equal(params.placement, "store_coupon");
+  assert.equal(params.code, undefined);
+}
+ymReachGoal("copy_code", { coupon_id: 123 }, "pampadu");
+assert.equal(ymCalls.at(-1)[3].affiliate_network, undefined);
+assert.equal(context.affiliate_network, "forged"); // No mutation of callers' context.
+console.log("PASS: verified network sources, consent gate, existing context, and no new fields on other goals");
