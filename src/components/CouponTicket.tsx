@@ -1,5 +1,7 @@
 "use client";
 
+import { couponAffiliateNetwork } from "@/lib/affiliateNetwork";
+
 import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -328,7 +330,7 @@ export default function CouponTicket({
   };
 
   const handleAffiliateClick = () => {
-    ymReachGoal("affiliate_click", getAnalyticsContext());
+    ymReachGoal("affiliate_click", getAnalyticsContext(), couponAffiliateNetwork(coupon));
   };
 
   // Leave native navigation intact: blocked scripted popups must not lose clicks.

@@ -1,5 +1,6 @@
 "use client";
 
+import type { AffiliateNetwork } from "@/lib/affiliateNetwork";
 import type { ReactNode } from "react";
 import { ymReachGoal } from "@/components/YandexMetrika";
 
@@ -7,6 +8,7 @@ interface TrackedAffiliateLinkProps {
   href: string;
   storeSlug: string;
   couponId: number;
+  affiliateNetwork?: AffiliateNetwork;
   placement: string;
   pageType: string;
   offerType?: string;
@@ -24,6 +26,7 @@ export default function TrackedAffiliateLink({
   href,
   storeSlug,
   couponId,
+  affiliateNetwork,
   placement,
   pageType,
   offerType = "finance_card",
@@ -42,7 +45,7 @@ export default function TrackedAffiliateLink({
       page_type: pageType,
       offer_type: offerType,
       source_component: sourceComponent,
-    });
+    }, affiliateNetwork);
   };
 
   return (

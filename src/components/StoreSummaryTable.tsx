@@ -1,5 +1,7 @@
 "use client";
 
+import { couponAffiliateNetwork } from "@/lib/affiliateNetwork";
+
 import Icon from "@/components/Icon";
 import { useState } from "react";
 import type { Coupon } from "@/lib/types";
@@ -203,7 +205,7 @@ export default function StoreSummaryTable({
                           page_type: "store",
                           offer_type: "promo",
                           source_component: "store_summary",
-                        });
+                        }, couponAffiliateNetwork(coupon));
                       }}
                     />
                   </td>
@@ -252,7 +254,7 @@ export default function StoreSummaryTable({
                           page_type: "store",
                           offer_type: code ? "promo" : "deal",
                           source_component: "store_summary",
-                        });
+                        }, couponAffiliateNetwork(coupon));
                       }}
                        target="_blank"
                       rel="nofollow sponsored noopener"

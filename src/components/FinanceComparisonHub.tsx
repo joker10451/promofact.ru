@@ -1,5 +1,6 @@
 "use client";
 
+import type { AffiliateNetwork } from "@/lib/affiliateNetwork";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import StoreLogo from "@/components/StoreLogo";
@@ -7,6 +8,7 @@ import TrackedAffiliateLink from "@/components/TrackedAffiliateLink";
 
 export interface FinanceComparisonCard {
   id: number;
+  affiliateNetwork?: AffiliateNetwork;
   storeSlug: string;
   bankName: string;
   logo: string | null;
@@ -211,6 +213,7 @@ export default function FinanceComparisonHub({
                     href={c.link}
                     storeSlug={c.storeSlug}
                     couponId={c.id}
+                    affiliateNetwork={c.affiliateNetwork}
                     placement={placement}
                     pageType={pageType}
                     sourceComponent="finance_comparison_hub"
@@ -249,6 +252,7 @@ export default function FinanceComparisonHub({
               href={c.link}
               storeSlug={c.storeSlug}
               couponId={c.id}
+              affiliateNetwork={c.affiliateNetwork}
               placement={placement}
               pageType={pageType}
               sourceComponent="finance_comparison_hub"
