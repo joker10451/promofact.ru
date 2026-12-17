@@ -15,6 +15,7 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
 import { isApprovedOct26WebsitePlacement } from "@/lib/perfluenceOct26Website";
 import { isApprovedOct28PublisherPlacement } from "@/lib/perfluenceOct28Website";
+import retiredAdmitadXmlProjects from "@/data/retired-admitad-xml-projects.json";
 import { isPausedPublisherStore, isPausedWebsitePerfluenceOffer, withoutPausedPublisherOffers } from "@/lib/publisherPauses";
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import { isRealPromoCode } from "@/lib/dedupe";
@@ -194,6 +195,8 @@ export function parsePayload(payloadJson: string): Coupon[] {
     const project = asRec(item.project ?? item.shop ?? item);
 
     const projectId = num(project.id ?? project.project_id);
+    // Admitad confirmed 14113 moved to 182750. Never publish an old XML snapshot.
+    if (retiredAdmitadXmlProjects.includes(projectId)) continue;
     const alias = STORE_ALIASES[projectId];
     const rawName = str(project.name || project.store_name).trim() || "Магазин";
     const baseSlug = alias?.slug || translit(rawName) || "magazin";

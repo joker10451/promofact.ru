@@ -13,6 +13,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import retiredAdmitadXmlProjects from "../src/data/retired-admitad-xml-projects.json" with { type: "json" };
 
 function decodeXmlEntities(str) {
   if (!str) return "";
@@ -217,7 +218,10 @@ async function main() {
   }
 
   const existingSupp = fs.existsSync(suppPath) ? JSON.parse(fs.readFileSync(suppPath, "utf8")) : [];
-  const suppById = new Map(existingSupp.map((p) => [String(p.project?.id || p.project_id), p]));
+  const retainedSupp = existingSupp.filter((p) =>
+    !retiredAdmitadXmlProjects.includes(Number(p.project?.id ?? p.project_id)),
+  );
+  const suppById = new Map(retainedSupp.map((p) => [String(p.project?.id || p.project_id), p]));
 
   let addedProjects = 0;
   let totalCodes = 0;
@@ -233,6 +237,7 @@ async function main() {
     camp.promocodes = filteredPromos;
 
     const syntheticId = 9000000 + (Number(camp.campaignId) || Math.floor(Math.random() * 100000));
+    if (retiredAdmitadXmlProjects.includes(syntheticId)) continue;
     totalCodes += camp.promocodes.length;
     totalLinks += camp.links.length;
 
@@ -308,7 +313,7 @@ async function main() {
   console.log(`Разобрано кампаний из XML: ${parsed.length}`);
   console.log(`Новых кампаний (без дублей с Perfluence): ${addedProjects}, кодов: ${totalCodes}, акций: ${totalLinks}`);
 
-  if (!dryRun && suppById.size > 0) {
+  if (!dryRun && (suppById.size > 0 || retainedSupp.length !== existingSupp.length)) {
     const out = Array.from(suppById.values());
     fs.writeFileSync(suppPath, JSON.stringify(out, null, 2), "utf8");
     console.log(`Сохранено в ${suppPath}`);
