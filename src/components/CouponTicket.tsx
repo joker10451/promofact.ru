@@ -107,15 +107,20 @@ export default function CouponTicket({
   coupon,
   proofCount = 0,
   placement = "unknown",
+  neutralFinanceCodeCopy = false,
 }: {
   coupon: CatalogCoupon;
   proofCount?: number;
   storeProofCount?: number;
   placement?: CouponTicketPlacement;
+  neutralFinanceCodeCopy?: boolean;
   /** Страницы старого маршрута передают флаг для обратной совместимости. */
   isDetailPage?: boolean;
 }) {
   const { promocode, store, affiliate } = coupon;
+  const usesOfferCardTerms = store.slug === "t-bank"
+    && (placement === "store_coupon" || neutralFinanceCodeCopy)
+    && /\b(?:DRIVE2026|VZLET)\b/i.test([promocode.code, promocode.terms].join(" "));
 
   const targetUrl = affiliate.link || affiliate.landingLink || store.site || "#";
   const isAdmitad =
@@ -578,7 +583,9 @@ export default function CouponTicket({
               </span>
             </a>
             <div className="text-center text-[11px] font-medium text-ink/55">
-              {promocode.productType === "loan"
+              {usesOfferCardTerms
+                ? "Условия акции указаны в карточке предложения."
+                : promocode.productType === "loan"
                 ? "Без ввода промокода · официальная онлайн-заявка"
                 : "Без ввода промокода · переход на официальную страницу банка"}
             </div>

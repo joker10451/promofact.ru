@@ -333,7 +333,7 @@ export default async function CollectionPage({
         )}
 
         {col.slug === "finansy-i-karty" && financeCards.length > 0 && (
-          <FinanceComparisonHub cards={financeCards} />
+          <FinanceComparisonHub cards={financeCards} intro="Условия акции указаны в карточке предложения." />
         )}
 
         {list.length === 0 && (
@@ -354,6 +354,7 @@ export default async function CollectionPage({
                 key={`${coupon.id}-${coupon.promocode.code}`}
                 coupon={coupon}
                 placement="collection_coupon"
+                neutralFinanceCodeCopy={col.slug === "finansy-i-karty"}
                 proofCount={uses.usesByCode.get(coupon.promocode.code) ?? 0}
                 storeProofCount={uses.usesByStore.get(coupon.store.id) ?? 0}
               />
