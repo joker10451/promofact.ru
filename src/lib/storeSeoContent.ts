@@ -166,7 +166,7 @@ function isFinanceCardOffer(c: { group?: string | null; productType?: string | n
 }
 
 /** Число активных купонов и названия кодов в тексте. */
-function codesSentence(input: StoreArticleInput): string {
+function codesSentence(input: StoreArticleInput, neutralFinance = false): string {
   const financeOffers = input.coupons.filter(isFinanceCardOffer);
   const active = input.coupons.filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code));
   const barcodes = input.coupons.filter((c) => c.isBarcode && isRealPromoCode(c.code));
@@ -175,7 +175,7 @@ function codesSentence(input: StoreArticleInput): string {
       .slice(0, 3)
       .map((c) => c.bonusName || "Карта по условиям партнёра")
       .join("; ");
-    return `У ${input.name} сейчас действует ${financeOffers.length} ${financeOffers.length === 1 ? "предложение" : "предложения"} по оформлению карт без промокода: ${summary}. Подробные условия и ограничения смотрите в карточках ниже.`;
+    return `У ${input.name} сейчас действует ${financeOffers.length} ${financeOffers.length === 1 ? "предложение" : "предложения"} по оформлению карт${neutralFinance ? "" : " без промокода"}: ${summary}. Подробные условия и ограничения смотрите в карточках ниже.`;
   }
   if (active.length === 0) {
     if (input.name === "Авито Путешествия") {
@@ -307,7 +307,9 @@ function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
 
   // 2. Категорийный угол (выбирается по хэшу слоуга — два магазина одной категории различаются).
   const buyerGuide = getStoreBuyerGuide(slug);
-  const angle = buyerGuide
+  const angle = slug === "t-bank"
+    ? "Условия акции указаны в карточке предложения."
+    : buyerGuide
     ? buyerGuide.intro
     : realCodes === 0 && noCodeDeals > 0
       ? `Акции ${input.name} действуют по указанным в карточках условиям: проверьте ограничения, сроки и итоговую выгоду перед покупкой. Вводить промокод для этих предложений не нужно.`
@@ -319,11 +321,13 @@ function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
 
   // 3. Коды / бонусы — реальные данные конкретного магазина. Абзац сознательно
   // оставлен голыми данными: пояснение про условия дублировало абзац 4.
-  const codes = codesSentence(input);
+  const codes = codesSentence(input, slug === "t-bank");
 
   // 4. Первый заказ / условия.
   let order: string;
-  if (realCodes === 0) {
+  if (slug === "t-bank") {
+    order = "Перед оформлением проверьте условия выбранного предложения.";
+  } else if (realCodes === 0) {
     order = `Для акций ${input.name} без кода проверяйте требования к заказу и способ получения скидки на стороне магазина. Условия индивидуальных предложений могут отличаться.`;
   } else if (input.isFirstOrder) {
     order = `Некоторые промокоды ${input.name} предназначены для первого заказа. Проверяйте отметку в карточке, минимальную сумму и ограничения по товарам перед применением.`;

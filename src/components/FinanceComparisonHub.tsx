@@ -30,6 +30,7 @@ interface FinanceComparisonHubProps {
   pageType?: string;
   anchorHref?: string;
   anchorLabel?: string;
+  intro?: string;
 }
 
 type FinanceTab = "all" | "credit" | "installment" | "debit" | "business" | "free";
@@ -49,6 +50,7 @@ export default function FinanceComparisonHub({
   pageType = "collection",
   anchorHref,
   anchorLabel,
+  intro = "Выберите сценарий — оформление проходит напрямую на сайте банка без ввода промокода",
 }: FinanceComparisonHubProps) {
   const [tab, setTab] = useState<FinanceTab>("all");
   const [sortBy, setSortBy] = useState<FinanceSort>("recommended");
@@ -112,7 +114,7 @@ export default function FinanceComparisonHub({
             Сравнение и подбор банковских карт
           </h2>
           <p className="mt-1 text-xs text-ink/65 sm:text-sm">
-            Выберите сценарий — оформление проходит напрямую на сайте банка без ввода промокода
+            {intro}
           </p>
         </div>
         {anchorHref && anchorLabel ? (

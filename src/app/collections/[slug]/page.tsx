@@ -333,7 +333,7 @@ export default async function CollectionPage({
         )}
 
         {col.slug === "finansy-i-karty" && financeCards.length > 0 && (
-          <FinanceComparisonHub cards={financeCards} />
+          <FinanceComparisonHub cards={financeCards} intro="Условия акции указаны в карточке предложения." />
         )}
 
         {list.length === 0 && (
