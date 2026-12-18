@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797617943116,
+      "sourceType": "perfluence",
+      "code": "PRFLS-27NEA",
+      "store": "Плати по всему миру",
+      "storeSlug": "plati-po-vsemu-miru",
+      "storeId": 4362,
+      "messageId": 184,
+      "postUrl": "https://t.me/smart_zakupka/184",
+      "expires": "31.12.2026",
+      "date": "2026-12-18T18:19:03.116Z"
+    },
+    {
       "id": 1797602055541,
       "sourceType": "perfluence",
       "code": "FLBVH",

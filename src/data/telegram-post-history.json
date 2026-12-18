@@ -595,5 +595,18 @@
       "FLBVH"
     ],
     "url": "https://promofact.ru/store/eeeeeee-ex-ebidoebi"
+  },
+  {
+    "messageId": 184,
+    "store": "plati-po-vsemu-miru",
+    "storeName": "Плати по всему миру",
+    "storeId": 4362,
+    "date": "2026-12-18T18:19:03.116Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "PRFLS-27NEA"
+    ],
+    "url": "https://promofact.ru/store/plati-po-vsemu-miru"
   }
 ]
