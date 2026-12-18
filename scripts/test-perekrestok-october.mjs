@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { saveLiveWidgetSnapshot } from "../src/lib/perfluenceLiveSnapshot.ts";
+import { readLiveWidgetSnapshot, saveLiveWidgetSnapshot } from "../src/lib/perfluenceLiveSnapshot.ts";
 import {
   PEREKRESTOK_OCT16_OFFERS, PEREKRESTOK_OCT16_LINK, PEREKRESTOK_OCT16_ERID,
 } from "../src/lib/perfluenceRotatedOffers.ts";
@@ -115,7 +115,18 @@ try {
   globalThis.fetch = async () => { throw new Error("The regression must not use the network"); };
   const marker = "2RanyFixture123";
   const pausedFixtureCode = "TESTPAUSED4328";
+  const flash = "40V97ATT";
+  const ordinary = ["VSTCLCZ", "VSYGG5G", "VSDJR76"];
+  const vkusMarker = "2Ranyo4Q812";
+  const vkusLink = "https://vksvl.prfl.me/sites/v1ru4d?erid=" + vkusMarker;
+  const vkus = fixtureRow(1341, "ВкусВилл Доставка", flash, vkusLink, vkusMarker);
+  vkus.groups[0].promocodes.push(...ordinary.map((code, index) => ({
+    ...vkus.groups[0].promocodes[0], code, id: 134100 + index + 2,
+    name: ["Скидка 600 ₽ от 3000 ₽", "Скидка 250 ₽ от 1250 ₽", "Скидка 200 ₽ от 1000 ₽"][index],
+  })));
   const fixture = [
+    vkus,
+    fixtureRow(501233, "Same code different project", flash, "https://fixture.prfl.me/sites/other?erid=" + marker, marker),
     fixtureRow(4328, "Перекрёсток Доставка", pausedFixtureCode, PEREKRESTOK_OCT16_LINK, PEREKRESTOK_OCT16_ERID),
     ...Array.from({ length: 12 }, (_, i) => fixtureRow(501234 + i, "Fixture " + i,
       "TESTCONTROLCODE" + i, "https://fixture.prfl.me/sites/local-test?erid=" + marker, marker)),
@@ -123,7 +134,16 @@ try {
   saveLiveWidgetSnapshot(JSON.stringify({ data: fixture }), fixture.length);
   Date.now = () => Date.parse("2026-12-17T15:00:00+03:00");
   assert((await getPerfluenceAuditCoupons()).some(c => c.store.id === 4328 && c.promocode.code === pausedFixtureCode), "Raw input remains diagnostic");
-  for (const offers of [await getPerfluenceCoupons(), await getCoupons()]) {
+  const rawBefore = readLiveWidgetSnapshot().payload;
+  assert(JSON.parse(rawBefore).data.some(row => row.project.id === 1341 &&
+    row.groups.some(group => group.promocodes.some(c => c.code === flash))),
+    "Flash is present in the original widget snapshot");
+  const combined = await getCoupons();
+  for (const offers of [await getPerfluenceCoupons(), combined]) {
+    assert(!offers.some(c => c.store.id === 1341 && c.promocode.code === flash),
+      "Hide only the exact VkusVill flash from both public readers");
+    assert(offers.some(c => c.store.id === 501233 && c.promocode.code === flash),
+      "The same code from another project remains public");
     assert(!offers.some(c => c.store.id === 4328), "Hide paused project from public feed and catalogue");
     assert(offers.length > 10, "Other projects remain in the catalogue");
     assert(offers.some(c => c.promocode.code === "TESTCONTROLCODE0"), "The fixture drives both public readers");
@@ -131,6 +151,16 @@ try {
   const store = (await getAllStores()).find(s => s.slug === "perekrestok-dostavka");
   assert(store, "Keep the store on its ordinary URL");
   assert.deepEqual(store.coupons, []);
+    for (const code of ordinary) {
+      const offer = combined.find(c => c.store.id === 1341 && c.promocode.code === code);
+      assert(offer && offer.affiliate.link === vkusLink && offer.affiliate.ordMarker === vkusMarker,
+        "Preserve ordinary code and marking: " + code);
+    }
+  const vkusStore = (await getAllStores()).find(s => s.id === 1341);
+  assert(vkusStore && !vkusStore.coupons.some(c => c.promocode.code === flash), "Hide flash from store reader");
+  assert(ordinary.every(code => vkusStore.coupons.some(c => c.promocode.code === code)),
+    "Store retains all three ordinary codes");
+  assert.equal(readLiveWidgetSnapshot().payload, rawBefore, "Public quarantine never rewrites raw snapshot");
 } finally {
   Date.now = realNow;
   globalThis.fetch = realFetch;
