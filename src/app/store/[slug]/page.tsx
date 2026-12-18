@@ -112,7 +112,8 @@ export async function generateMetadata({
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const n = store.coupons.length;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
-  const maxDisc = getMaxVerifiedDiscount(store.coupons);
+  // KASSIR.RU percentages apply to different bases; do not aggregate them.
+  const maxDisc = slug === "kassir-ru" ? null : getMaxVerifiedDiscount(store.coupons);
   const hasGift = hasGiftOffer(store.coupons);
   const monthYear = getCapitalizedMonthYear();
   const monthRu = getMonthRuPrep();
@@ -237,7 +238,8 @@ export default async function StorePage({
   const storeProofCount = uses.usesByStore.get(store.id) ?? 0;
   const monthYear = getCapitalizedMonthYear();
   const monthRu = getMonthRuPrep();
-  const maxDisc = getMaxVerifiedDiscount(store.coupons);
+  // KASSIR.RU percentages apply to different bases; do not aggregate them.
+  const maxDisc = slug === "kassir-ru" ? null : getMaxVerifiedDiscount(store.coupons);
   const hasGift = hasGiftOffer(store.coupons);
 
   const firstOrderPromo = store.coupons.find((c) =>
@@ -429,6 +431,8 @@ export default async function StorePage({
       a:
         maxDisc && maxDisc !== null
           ? `На ${monthYear} максимальная выгода по промокодам в ${store.name} составляет ${maxDisc}. Истёкшие коды убираются со страницы автоматически; перед заказом сверьте условия в карточке купона.`
+          : slug === "kassir-ru" && store.coupons.length > 0
+            ? "Скидка на сервисный сбор не уменьшает цену билета. Скидки на билеты могут действовать только на выбранные представления; проверьте условия в карточке."
           : store.coupons.length > 0
             ? `Для ${store.name} есть ${store.coupons.length} действующих предложений. Размер выгоды не указан в виде фиксированной денежной скидки; проверьте условия в карточках.`
             : `Сейчас для ${store.name} нет опубликованных действующих промокодов. Не используйте истёкшие коды без проверки на сайте магазина.`,
@@ -574,7 +578,9 @@ export default async function StorePage({
                 {dodoTitle ?? `${barcodeCount > 0 ? "Промокоды и штрихкоды" : realCodeCount > 0 ? (codeFreeCount > 0 ? "Промокоды и акции" : "Промокоды") : "Акции"} ${store.name} на ${monthYear}${avitoByLink ? " — 1 000 ₽ на жильё / 5% на отели" : maxDisc ? ` — скидки ${maxDisc}` : ""}`}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-ink/60">
-                {dodoTitle ? DODO_OFFER_HELP : offerCountLabel
+                {slug === "kassir-ru" && offerCountLabel
+                  ? `${offerCountLabel}. Скидка на сервисный сбор не уменьшает цену билета. Условия скидок на отдельные представления указаны в карточках.`
+                  : dodoTitle ? DODO_OFFER_HELP : offerCountLabel
                   ? `${offerCountLabel}. ${noKnownExpiry ? "Срок действия партнёром не указан — проверьте в магазине." : "Срок действия указан в карточке."}`
                   : "Актуальные предложения в похожих магазинах категории смотрите ниже."}
               </p>
