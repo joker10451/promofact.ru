@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { saveLiveWidgetSnapshot } from "../src/lib/perfluenceLiveSnapshot.ts";
 import {
   PEREKRESTOK_OCT16_OFFERS, PEREKRESTOK_OCT16_LINK, PEREKRESTOK_OCT16_ERID,
 } from "../src/lib/perfluenceRotatedOffers.ts";
@@ -88,18 +91,53 @@ const guide = getArticle("promokody-perekrestok-dostavka");
 assert.equal(guide.ctaButton.href, "/store/perekrestok-dostavka");
 assert.match(guide.description, /на паузе/);
 
+// A dated campaign can disappear from the bundled feed. Exercise both
+// diagnostic and public readers against the same controlled production snapshot.
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "promofact-perekrestok-test-"));
+const keys = ["NODE_ENV", "VERCEL", "E2E_FIXTURES", "PERFLUENCE_LIVE_SNAPSHOT_PATH"];
+const oldEnv = Object.fromEntries(keys.map(key => [key, process.env[key]]));
 const realNow = Date.now;
+const realFetch = globalThis.fetch;
+const fixtureRow = (id, name, code, link, marker) => ({
+  project: { id, name, category: "Другое" },
+  groups: [{
+    promocodes: [{ id: id * 100 + 1, code, name: "Fixture discount",
+      date: "2026-12-31T23:59:59+03:00", ord_marker: marker,
+      ord_custom_text: "Реклама. erid: " + marker }],
+    landing: [{ link }],
+  }],
+});
 try {
+  process.env.NODE_ENV = "production";
+  delete process.env.VERCEL;
+  delete process.env.E2E_FIXTURES;
+  process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH = path.join(dir, "snapshot.json");
+  globalThis.fetch = async () => { throw new Error("The regression must not use the network"); };
+  const marker = "2RanyFixture123";
+  const pausedFixtureCode = "TESTPAUSED4328";
+  const fixture = [
+    fixtureRow(4328, "Перекрёсток Доставка", pausedFixtureCode, PEREKRESTOK_OCT16_LINK, PEREKRESTOK_OCT16_ERID),
+    ...Array.from({ length: 12 }, (_, i) => fixtureRow(501234 + i, "Fixture " + i,
+      "TESTCONTROLCODE" + i, "https://fixture.prfl.me/sites/local-test?erid=" + marker, marker)),
+  ];
+  saveLiveWidgetSnapshot(JSON.stringify({ data: fixture }), fixture.length);
   Date.now = () => Date.parse("2026-12-17T15:00:00+03:00");
-  assert((await getPerfluenceAuditCoupons()).some(c => c.store.id === 4328), "Raw input remains diagnostic");
+  assert((await getPerfluenceAuditCoupons()).some(c => c.store.id === 4328 && c.promocode.code === pausedFixtureCode), "Raw input remains diagnostic");
   for (const offers of [await getPerfluenceCoupons(), await getCoupons()]) {
     assert(!offers.some(c => c.store.id === 4328), "Hide paused project from public feed and catalogue");
     assert(offers.length > 10, "Other projects remain in the catalogue");
+    assert(offers.some(c => c.promocode.code === "TESTCONTROLCODE0"), "The fixture drives both public readers");
   }
   const store = (await getAllStores()).find(s => s.slug === "perekrestok-dostavka");
   assert(store, "Keep the store on its ordinary URL");
   assert.deepEqual(store.coupons, []);
 } finally {
   Date.now = realNow;
+  globalThis.fetch = realFetch;
+  for (const key of keys) {
+    if (oldEnv[key] === undefined) delete process.env[key];
+    else process.env[key] = oldEnv[key];
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
 }
 console.log("PEREKRESTOK 17 DEC: website-only pause, public feed, neutral URL and both guides PASS");

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { saveLiveWidgetSnapshot } from "../src/lib/perfluenceLiveSnapshot.ts";
 import pampaduOffersData from "../src/data/pampadu-offers.json" with { type: "json" };
 import { CUSTOM_COUPONS } from "../src/lib/customCoupons.ts";
 import { buildStoreDescription } from "../src/lib/storeSeoContent.ts";
@@ -78,25 +80,57 @@ assert.ok(ticketSrc.includes('promocode.group === "pampadu"'), "CouponTicket mus
 assert.ok(ticketSrc.includes("Оформить карту"), "Finance cards must render direct bank application CTA");
 
 // 7. VkusVill custom overrides removed so live feed's distinct ladder (600/350/300/250/200) + erid win cleanly
-const { getAllStores } = await import("../src/lib/perfluence.ts");
+const { getAllStores, invalidatePerfluenceRuntimeCache } = await import("../src/lib/perfluence.ts");
+const envKeys = ["NODE_ENV", "VERCEL", "E2E_FIXTURES", "PERFLUENCE_LIVE_SNAPSHOT_PATH"];
+const oldEnv = Object.fromEntries(envKeys.map((key) => [key, process.env[key]]));
+const realNow = Date.now;
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "promofact-vkusvill-test-"));
+try {
+  // A rotating catalogue need not have the historical ladder on any given day.
+  process.env.NODE_ENV = "production";
+  delete process.env.VERCEL;
+  delete process.env.E2E_FIXTURES;
+  process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH = path.join(dir, "snapshot.json");
+  Date.now = () => Date.parse("2026-12-17T15:00:00+03:00");
+  const marker = "2RanyFixture123";
+  const rows = [600, 350, 300, 250, 200, 900].map((amount, i) => ({
+    id: 50123400 + i, code: "TESTVV" + amount, name: "Скидка " + amount + " ₽ на заказ",
+    date: i === 5 ? "2026-12-16T23:59:59+03:00" : "2026-12-31T23:59:59+03:00",
+    ord_marker: marker, ord_custom_text: "Реклама. erid: " + marker,
+  }));
+  saveLiveWidgetSnapshot(JSON.stringify({ data: [{
+    project: { id: 1341, name: "ВкусВилл Доставка", category: "Доставка продуктов" },
+    groups: [{ promocodes: rows, landing: [{ link: "https://vksvl.prfl.me/sites/test-fixture?erid=" + marker }] }],
+  }] }), rows.length);
+  const fixtureStores = await getAllStores();
+  const vkusvill = fixtureStores.find((s) => s.slug === "vkusvill-dostavka");
+  assert.ok(vkusvill && vkusvill.coupons.length === 5, "VkusVill must keep 5 active offers from live Perfluence feed");
+  assert.equal(new Set(vkusvill.coupons.map((c) => c.id)).size, 5, "All 5 VkusVill coupons must have distinct coupon IDs");
+  const vkusvillAmounts = new Set(vkusvill.coupons.map((c) => c.promocode.bonusName.match(/(\d+)\s*₽/)?.[1]).filter(Boolean));
+  assert.deepEqual(vkusvillAmounts, new Set(["600", "350", "300", "250", "200"]), "VkusVill must not regress to duplicate nominal amounts");
+  const vkusvillMarkers = new Set(vkusvill.coupons.map((c) => c.affiliate.ordMarker).filter(Boolean));
+  assert.equal(vkusvillMarkers.size, 1, "VkusVill must carry a single unified renewed website ERID across all 5 offers");
+  assert.ok(
+    vkusvill.coupons.every(
+      (c) =>
+        c.affiliate.ordMarker !== "2RanynjH547" &&
+        c.affiliate.link.startsWith("https://vksvl.prfl.me/sites/") &&
+        c.affiliate.link.includes(`erid=${c.affiliate.ordMarker}`) &&
+        c.affiliate.ordText.includes(`erid: ${c.affiliate.ordMarker}`),
+    ),
+    "VkusVill offers must carry valid /sites/ links and consistent ERID marking",
+  );
+  assert.ok(vkusvill.coupons.every((c) => c.affiliate.ordMarker === marker), "Every retained placement came from the test snapshot");
+} finally {
+  Date.now = realNow;
+  for (const key of envKeys) {
+    if (oldEnv[key] === undefined) delete process.env[key];
+    else process.env[key] = oldEnv[key];
+  }
+  invalidatePerfluenceRuntimeCache();
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 const stores = await getAllStores();
-const vkusvill = stores.find((s) => s.slug === "vkusvill-dostavka");
-assert.ok(vkusvill && vkusvill.coupons.length === 5, "VkusVill must keep 5 active offers from live Perfluence feed");
-assert.equal(new Set(vkusvill.coupons.map((c) => c.id)).size, 5, "All 5 VkusVill coupons must have distinct coupon IDs");
-const vkusvillAmounts = new Set(vkusvill.coupons.map((c) => c.promocode.bonusName.match(/(\d+)\s*₽/)?.[1]).filter(Boolean));
-assert.deepEqual(vkusvillAmounts, new Set(["600", "350", "300", "250", "200"]), "VkusVill must not regress to duplicate nominal amounts");
-const vkusvillMarkers = new Set(vkusvill.coupons.map((c) => c.affiliate.ordMarker).filter(Boolean));
-assert.equal(vkusvillMarkers.size, 1, "VkusVill must carry a single unified renewed website ERID across all 5 offers");
-assert.ok(
-  vkusvill.coupons.every(
-    (c) =>
-      c.affiliate.ordMarker !== "2RanynjH547" &&
-      c.affiliate.link.startsWith("https://vksvl.prfl.me/sites/") &&
-      c.affiliate.link.includes(`erid=${c.affiliate.ordMarker}`) &&
-      c.affiliate.ordText.includes(`erid: ${c.affiliate.ordMarker}`),
-  ),
-  "VkusVill offers must carry valid /sites/ links and consistent ERID marking",
-);
 
 // 8. Offer refiner never misclassifies explicit ruble discounts mentioning "подарков"/"роллов" as gifts
 const { refineOffer } = await import("../src/lib/offerRefiner.ts");
