@@ -582,5 +582,18 @@
     "sourceType": "digest",
     "codes": [],
     "url": "https://promofact.ru/category/dostavka-produktov"
+  },
+  {
+    "messageId": 183,
+    "store": "eeeeeee-ex-ebidoebi",
+    "storeName": "Ёёёёёёё (ex. Ёбидоёби)",
+    "storeId": 2584,
+    "date": "2026-12-18T13:54:15.542Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "FLBVH"
+    ],
+    "url": "https://promofact.ru/store/eeeeeee-ex-ebidoebi"
   }
 ]

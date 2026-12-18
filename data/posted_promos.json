@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797602055541,
+      "sourceType": "perfluence",
+      "code": "FLBVH",
+      "store": "Ёёёёёёё (ex. Ёбидоёби)",
+      "storeSlug": "eeeeeee-ex-ebidoebi",
+      "storeId": 2584,
+      "messageId": 183,
+      "postUrl": "https://t.me/smart_zakupka/183",
+      "expires": "24.12.2026",
+      "date": "2026-12-18T13:54:15.541Z"
+    },
+    {
       "id": 1797532555639,
       "sourceType": "digest",
       "code": "digest-food-basket",
