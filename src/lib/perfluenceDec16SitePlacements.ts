@@ -108,6 +108,38 @@ export function withReviewedAshanSitePlacement<T extends Store & { coupons: Coup
   return seen.size ? { ...store, coupons } : store;
 }
 
+const VKUSVILL_FROM = Date.parse("2026-12-18T00:00:00+03:00");
+const VKUSVILL_EXPIRES = "2026-12-31";
+const VKUSVILL_OLD = "https://vksvl.prfl.me/sites/2q5xu9?erid=2RanyoADg4k";
+const VKUSVILL_SITE = siteAffiliate(
+  "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812",
+  "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru.",
+);
+const VKUSVILL_REVIEWED_CODES: ReadonlySet<string> = new Set(["VSTCLCZ", "VSYGG5G", "VSDJR76"]);
+
+// Relink only the existing, verified first-order website cards on the standalone store route.
+export function withReviewedVkusVillSitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  if (store.slug !== "vkusvill-dostavka" || now < VKUSVILL_FROM || !isCouponActive(VKUSVILL_EXPIRES, now) ||
+      isPausedPublisherStore(store.slug) || isPausedPublisherProject(1341) ||
+      carriesOverduePlacement({ affiliate: VKUSVILL_SITE }) ||
+      perfluencePlacementChannel(VKUSVILL_SITE.link) !== "website" ||
+      !isPublicPerfluenceWidgetCoupon({ affiliate: VKUSVILL_SITE })) return store;
+
+  const seen = new Set<string>();
+  const coupons = store.coupons.flatMap((coupon) => {
+    const code = coupon.promocode.code.trim().toUpperCase();
+    if (!VKUSVILL_REVIEWED_CODES.has(code) || coupon.store.id !== 1341 ||
+        (coupon.affiliate.link !== VKUSVILL_OLD && coupon.affiliate.link !== VKUSVILL_SITE.link) ||
+        coupon.promocode.isFirstOrderOnly !== true || !coupon.promocode.expires ||
+        !isCouponActive(coupon.promocode.expires, now) ||
+        isExhaustedCode({ promocode: coupon.promocode, affiliate: VKUSVILL_SITE })) return [coupon];
+    if (seen.has(code)) return [];
+    seen.add(code);
+    return [{ ...coupon, affiliate: VKUSVILL_SITE, extraLinks: [] }];
+  });
+  return seen.size ? { ...store, coupons } : store;
+}
+
 export const DENTAL_SITE_AFFILIATE = siteAffiliate(
   "https://sberanalizy.prfl.me/sites/owp2ch",
   "2RanynaPkyi",
