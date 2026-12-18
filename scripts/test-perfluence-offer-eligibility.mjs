@@ -145,7 +145,7 @@ for (const [slug, code, first] of [["m-kosmetik", "MKDFPXX17", false], ["kassir-
   const attached = withDec16SitePlacement(store, launchDec16);
   assert.equal(attached.coupons[0].promocode.code, code);
   assert.equal(attached.coupons[0].promocode.isFirstOrderOnly, first);
-  assert.equal(withDec16SitePlacement(attached, launchDec16).coupons.length, 1);
+  assert.equal(withDec16SitePlacement(attached, launchDec16).coupons.length, slug === "kassir-ru" ? 2 : 1);
   assert.match(attached.coupons[0].affiliate.link, /\/sites\/.+\?erid=[a-z0-9]+$/i);
   assert.match(attached.coupons[0].promocode.terms, first ? /не на стоимость билета/ : /1 100 ₽/);
   assert.equal(withDec16SitePlacement(store, afterDec31), store);
@@ -154,3 +154,52 @@ assert.equal(withDec16SitePlacement({ slug: "dodo-pizza", coupons: [] }, launchD
 assert.equal(isDentalPlacementLive(launchDec16), true);
 assert.equal(isDentalPlacementLive(afterDec31), false);
 assert.match(DENTAL_SITE_AFFILIATE.link, /\/sites\/.+\?erid=[a-z0-9]+$/i);
+
+// Regression: the repeat code is supplied by the widget only for Telegram,
+// which dedupe drops as soon as the store has a separate website code.
+const kassir = { id: 2533, slug: "kassir-ru", name: "KASSIR.RU", coupons: [] };
+const siteOnly = withDec16SitePlacement(kassir, launchDec16);
+const repeat = siteOnly.coupons.find((c) => c.promocode.code === "NSP529");
+assert.ok(repeat);
+assert.equal(repeat.id, 1756778909724);
+assert.equal(repeat.affiliate.link, "https://kssr.prfl.me/sites/svofmw?erid=2Ranykj8R3S");
+assert.equal(repeat.affiliate.landingLink, repeat.affiliate.link);
+assert.equal(repeat.affiliate.ordMarker, "2Ranykj8R3S");
+assert.match(repeat.affiliate.ordText, /ИНН 7841075409.*erid: 2Ranykj8R3S/);
+assert.match(repeat.promocode.terms, /не на стоимость билета.*исключения в отдельных городах/);
+for (const exception of ["Егор Крид", "МОТ", "The Hatters", "XOLIDAYBOY", "Дима Билан", "Филипп Киркоров", "Медиа Баскет", "РФС", "Любовь без памяти", "Ленинград", "Zivert", "Sqwoz Bab", "Олег Газманов"]) {
+  assert.ok(repeat.promocode.terms.includes(exception), `Missing KASSIR exclusion: ${exception}`);
+}
+assert.equal(repeat.promocode.minimumOrder, null);
+assert.equal(getCouponAudience(repeat.promocode), "repeat-order");
+const telegram = {
+  ...repeat,
+  promocode: { ...repeat.promocode, code: " nsp529 " },
+  affiliate: {
+    link: "https://kssr.prfl.me/smart_zakupka/oza0xk?erid=2RanynG6MJ4",
+    landingLink: "https://kssr.prfl.me/smart_zakupka/oza0xk?erid=2RanynG6MJ4",
+    ordMarker: "2RanynG6MJ4", ordText: "Реклама. erid: 2RanynG6MJ4",
+  },
+};
+const unrelated = { ...repeat, promocode: { ...repeat.promocode, code: "NGP101" } };
+const onlyWrongChannel = { ...kassir, coupons: [unrelated, telegram, telegram] };
+const repaired = withDec16SitePlacement(onlyWrongChannel, launchDec16);
+assert.deepEqual(repaired.coupons.map((c) => c.promocode.code), ["NPP1580", "NSP529", "NGP101"]);
+assert.equal(repaired.coupons[2], unrelated);
+assert.equal(onlyWrongChannel.coupons[1], telegram);
+assert.deepEqual(withDec16SitePlacement(repaired, launchDec16).coupons.map((c) => c.id), repaired.coupons.map((c) => c.id));
+assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-31T23:59:59+03:00")).coupons.map((c) => c.promocode.code), ["NPP1580", "NSP529", "NGP101"]);
+assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, afterDec31).coupons, [unrelated]);
+assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-15T23:59:59+03:00")).coupons, [unrelated]);
+const freshHref = "https://kssr.prfl.me/sites/test-renewal?erid=TESTKASSIR123";
+const freshSite = {
+  ...repeat,
+  promocode: { ...repeat.promocode, expires: "2027-01-02T23:59:59+03:00" },
+  affiliate: { link: freshHref, landingLink: freshHref, ordMarker: "TESTKASSIR123", ordText: "Реклама. erid: TESTKASSIR123" },
+};
+for (const time of [launchDec16, afterDec31]) {
+  const output = withDec16SitePlacement({ ...kassir, coupons: [telegram, freshSite, freshSite, unrelated] }, time);
+  assert.deepEqual(output.coupons.filter((c) => c.promocode.code === "NSP529"), [freshSite]);
+  assert.ok(output.coupons.includes(unrelated));
+}
+console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID, feed rotation, dedupe and Moscow expiry PASS");
