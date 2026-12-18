@@ -188,7 +188,8 @@ export default async function ArticlePage({
     return picked;
   })();
 
-  const inlinePromo = pickInlineArticlePromo(article.body, isKassirDecemberGuide ? [] : relevantCoupons);
+  const hideGenericInlinePromo = isKassirDecemberGuide || slug === "promokody-kassir-ru-novogodnie-elki-2027";
+  const inlinePromo = pickInlineArticlePromo(article.body, hideGenericInlinePromo ? [] : relevantCoupons);
   const rawAdIndex = findNonHeadingParagraphIndex(
     article.body,
     Math.max(3, Math.floor(article.body.length / 2)),
