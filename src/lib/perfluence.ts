@@ -825,9 +825,17 @@ function withoutPerfluenceAuditMetadata(coupon: Coupon): Coupon {
   return { ...coupon, affiliate };
 }
 
+// Hide only the unapproved VkusVill flash code on the website. Raw diagnostics stay intact.
+function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
+  return !(coupon.store.id === 1341 &&
+    coupon.promocode.code.trim().toUpperCase() === "40V97ATT" &&
+    isPerfluencePartnerLink(coupon.affiliate.link));
+}
+
 /** Public fallback snapshot: only active, verified Perfluence widget offers. */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   return (await getPerfluenceAuditCoupons())
+    .filter(isPublicWebsiteVkusVillOffer)
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
@@ -1161,6 +1169,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
       coupon.promocode.group !== "admitad" &&
+      isPublicWebsiteVkusVillOffer(coupon) &&
       !isPausedWebsitePerfluenceOffer(coupon) &&
       isWebsiteChannelAllowed(coupon) &&
       (isPerfluencePartnerLink(coupon.affiliate.link) ||
