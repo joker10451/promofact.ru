@@ -193,13 +193,27 @@ assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, afterDec31).coupons, [
 assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-15T23:59:59+03:00")).coupons, [unrelated]);
 const freshHref = "https://kssr.prfl.me/sites/test-renewal?erid=TESTKASSIR123";
 const freshSite = {
-  ...repeat,
-  promocode: { ...repeat.promocode, expires: "2027-01-02T23:59:59+03:00" },
+  ...repeat, id: 1777777709724,
+  promocode: { ...repeat.promocode, id: 1777777709724, expires: "2027-01-02T23:59:59+03:00" },
   affiliate: { link: freshHref, landingLink: freshHref, ordMarker: "TESTKASSIR123", ordText: "Реклама. erid: TESTKASSIR123" },
 };
 for (const time of [launchDec16, afterDec31]) {
   const output = withDec16SitePlacement({ ...kassir, coupons: [telegram, freshSite, freshSite, unrelated] }, time);
   assert.deepEqual(output.coupons.filter((c) => c.promocode.code === "NSP529"), [freshSite]);
   assert.ok(output.coupons.includes(unrelated));
+}
+const oldWithLongerFeedExpiry = { ...repeat, promocode: { ...repeat.promocode, expires: "2027-01-03T23:59:59+03:00" } };
+const mismatchedLanding = { ...freshSite, affiliate: { ...freshSite.affiliate, landingLink: "https://kssr.prfl.me/sites/test-renewal?erid=OTHERKASSIR123" } };
+const parsedAsOldByPath = {
+  ...freshSite,
+  affiliate: { ...freshSite.affiliate, link: "https://kssr.prfl.me/sites/svofmw?erid=TESTKASSIR123" },
+};
+const parsedAsOldByPostId = { ...freshSite, id: 17567789 };
+for (const unsafe of [oldWithLongerFeedExpiry, mismatchedLanding, parsedAsOldByPath, parsedAsOldByPostId]) {
+  const incoming = { ...kassir, coupons: [unsafe, unrelated] };
+  assert.deepEqual(withDec16SitePlacement(incoming, afterDec31).coupons, [unrelated]);
+  const chosen = withDec16SitePlacement(incoming, launchDec16).coupons.find((c) => c.promocode.code === "NSP529");
+  assert.equal(chosen.affiliate.link, repeat.affiliate.link);
+  assert.equal(chosen.promocode.expires, "2026-12-31T23:59:59+03:00");
 }
 console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID, feed rotation, dedupe and Moscow expiry PASS");
