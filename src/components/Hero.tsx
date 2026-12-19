@@ -7,9 +7,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ymReachGoal } from "@/components/YandexMetrika";
 import type { Coupon } from "@/lib/types";
-import { HERO_PREFERRED_SLUGS, type SearchCoupon, type SearchIndex, type SearchStore } from "@/lib/searchIndex";
+import { HERO_PREFERRED_SLUGS, type SearchCoupon, type SearchIndex, type StoreSuggestion } from "@/lib/searchIndex";
 import type { SeasonalPromo } from "@/lib/seasonalEvents";
 import { matchStoreSearch, normalizeSearchTerm, convertKeyboardLayout } from "@/lib/searchUtils";
+
+import { useSearchStores } from "@/lib/useSearchStores";
 
 interface HeroProps {
   featured?: Coupon;
@@ -52,26 +54,28 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [remoteResults, setRemoteResults] = useState<{
+    failed?: boolean;
     query: string;
-    stores: SearchStore[];
+    stores: StoreSuggestion[];
     coupons: SearchCoupon[];
   }>({ query: "", stores: [], coupons: [] });
   const containerRef = useRef<HTMLDivElement>(null);
   const hasInlineIndex = coupons.length > 0;
+  const localStores = useSearchStores(isOpen && !hasInlineIndex);
 
   const query = q.trim();
   const normQ = normalizeSearchTerm(query);
   const convertedQ = normalizeSearchTerm(convertKeyboardLayout(query));
 
   useEffect(() => {
-    if (!query || hasInlineIndex) return;
+    if (!query || !isOpen || hasInlineIndex) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
-          signal: controller.signal,
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]),
         });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error("Search unavailable");
         const data = (await res.json()) as {
           stores?: Array<{ name: string; slug: string; logo: string | null; category: string }>;
           coupons?: Array<{
@@ -82,15 +86,10 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
             storeSlug: string;
           }>;
         };
+        if (controller.signal.aborted) return;
         setRemoteResults({
           query,
-          stores: (data.stores ?? []).slice(0, 5).map((s, idx) => ({
-            id: idx + 1,
-            name: s.name,
-            slug: s.slug,
-            logo: s.logo,
-            category: s.category,
-          })),
+          stores: (data.stores ?? []).slice(0, 5),
           coupons: (data.coupons ?? []).slice(0, 5).map((c) => ({
             id: c.id,
             store: c.storeName,
@@ -100,8 +99,8 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
           })),
         });
       } catch (err) {
-        if ((err as { name?: string })?.name !== "AbortError") {
-          setRemoteResults({ query, stores: [], coupons: [] });
+        if (!controller.signal.aborted && (err as { name?: string })?.name !== "AbortError") {
+          setRemoteResults({ query, stores: [], coupons: [], failed: true });
         }
       }
     }, 150);
@@ -110,7 +109,7 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, hasInlineIndex]);
+  }, [query, isOpen, hasInlineIndex]);
 
   const isSearchingRemote = Boolean(query) && !hasInlineIndex && remoteResults.query !== query;
 
@@ -118,9 +117,9 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
     ? []
     : hasInlineIndex
       ? stores.filter((s) => matchStoreSearch(s, query)).slice(0, 5)
-      : remoteResults.query === query
+      : remoteResults.query === query && !remoteResults.failed
         ? remoteResults.stores
-        : [];
+        : (localStores ?? suggestions).filter((s) => matchStoreSearch(s, query)).slice(0, 5);
 
   const matchedCoupons = !query
     ? []
@@ -223,9 +222,15 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
               <input
                 type="search"
                 value={q}
-                onFocus={() => setIsOpen(true)}
+                onFocus={() => {
+                  if (!isOpen) setRemoteResults({ query: "", stores: [], coupons: [] });
+                  setIsOpen(true);
+                }}
                 onKeyDown={handleKeyDown}
                 onChange={(e) => {
+                  if (e.target.value.trim() !== query) {
+                    setRemoteResults({ query: "", stores: [], coupons: [] });
+                  }
                   setQ(e.target.value);
                   setIsOpen(true);
                   setSelectedIndex(0);
@@ -253,7 +258,9 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
               ) : !hasResults ? (
                 <div className="py-4 px-2 text-center">
                   <p className="text-xs sm:text-sm font-medium text-ink/60">
-                    По запросу «{query}» ничего не найдено.
+                    {remoteResults.query === query && remoteResults.failed
+                      ? "Не удалось загрузить результаты поиска."
+                      : `По запросу «${query}» ничего не найдено.`}
                   </p>
                   <p className="text-[11px] text-ink/40 mt-1">
                     Попробуйте ввести другое название или воспользуйтесь каталогом.
@@ -272,6 +279,7 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
                           <Link
                             key={s.slug}
                             href={`/store/${s.slug}`}
+                            prefetch={false}
                             onClick={() => {
                               setIsOpen(false);
                               ymReachGoal("search_store_click", { store: s.slug });

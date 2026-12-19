@@ -7,13 +7,11 @@ import StoreLogo from "@/components/StoreLogo";
 import Icon from "@/components/Icon";
 import { ymReachGoal } from "@/components/YandexMetrika";
 
-interface SearchStore {
-  name: string;
-  slug: string;
-  logo: string | null;
-  category: string;
-  couponCount: number;
-}
+import { useSearchStores } from "@/lib/useSearchStores";
+import { matchStoreSearch } from "@/lib/searchUtils";
+import type { StoreSuggestion } from "@/lib/searchIndex";
+
+type SearchStore = StoreSuggestion & { couponCount?: number };
 
 interface SearchCoupon {
   id: number;
@@ -47,24 +45,19 @@ const POPULAR_SEARCH_TAGS = [
 export default function GlobalSearchModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [stores, setStores] = useState<SearchStore[]>([]);
-  const [coupons, setCoupons] = useState<SearchCoupon[]>([]);
-  const [categories, setCategories] = useState<SearchCategory[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<{
+    query: string;
+    stores: SearchStore[];
+    coupons: SearchCoupon[];
+    categories: SearchCategory[];
+    failed?: boolean;
+  } | null>(null);
+  const localStores = useSearchStores(isOpen);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const previouslyFocusedElement = useRef<HTMLElement | null>(null);
-  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
-  const latestQueryRef = useRef<string>(query);
-
-  // Синхронизируем latestQueryRef при каждом обновлении поисковой строки
-  useEffect(() => {
-    latestQueryRef.current = query.trim();
-  }, [query]);
-
   const openSearch = useCallback(() => {
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       previouslyFocusedElement.current = document.activeElement;
@@ -74,19 +67,10 @@ export default function GlobalSearchModal() {
   }, []);
 
   const closeSearch = useCallback(() => {
-    // Немедленно прерываем текущий сетевой запрос, если он выполняется
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
-    }
-    if (debounceTimer.current) {
-      clearTimeout(debounceTimer.current);
-      debounceTimer.current = null;
-    }
     setIsOpen(false);
     setQuery("");
+    setResult(null);
     setSelectedIndex(0);
-    setLoading(false);
 
     // Возвращаем фокус на элемент, вызвавший поиск
     setTimeout(() => {
@@ -134,85 +118,51 @@ export default function GlobalSearchModal() {
     }
   }, [isOpen]);
 
-  // Выполнение поиска с защитой от race conditions через AbortController
+  const q = query.trim();
+
   useEffect(() => {
-    if (!isOpen) {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-        abortControllerRef.current = null;
+    if (!isOpen || !q) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(9000)]) });
+        if (!res.ok) throw new Error("Search unavailable");
+        const data = await res.json();
+        if (controller.signal.aborted) return;
+        const stores = (data.stores ?? []) as SearchStore[];
+        const coupons = (data.coupons ?? []) as SearchCoupon[];
+        const categories = (data.categories ?? []) as SearchCategory[];
+        setResult({ query: q, stores, coupons, categories });
+        ymReachGoal("search_used", {
+          source: "global_modal",
+          has_results: stores.length > 0 || coupons.length > 0 || categories.length > 0,
+          stores_count: stores.length,
+          coupons_count: coupons.length,
+        });
+      } catch {
+        if (!controller.signal.aborted) {
+          setResult({ query: q, stores: [], coupons: [], categories: [], failed: true });
+        }
       }
-      return;
-    }
-
-    // Отменяем предыдущий запрос при изменении query
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
-    }
-
-    if (!query.trim()) {
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-      queueMicrotask(() => setLoading(true));
-
-      fetch("/api/search", { signal: controller.signal })
-        .then((res) => res.json())
-        .then((data) => {
-          // Явная проверка актуальности: если пользователь уже начал ввод, не перезаписываем
-          if (latestQueryRef.current !== "") return;
-          setStores(data.stores || []);
-          setCoupons([]);
-          setLoading(false);
-        })
-        .catch((err) => {
-          if (err.name !== "AbortError" && latestQueryRef.current === "") {
-            setLoading(false);
-          }
-        });
-      return;
-    }
-
-    if (debounceTimer.current) clearTimeout(debounceTimer.current);
-
-    debounceTimer.current = setTimeout(() => {
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-      setLoading(true);
-
-      const q = query.trim();
-      fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: controller.signal })
-        .then((res) => res.json())
-        .then((data) => {
-          // Явная проверка актуальности запроса после fetch/JSON parsing
-          if (latestQueryRef.current !== q) return;
-          const foundStores = data.stores || [];
-          const foundCoupons = data.coupons || [];
-          const foundCategories = data.categories || [];
-          setStores(foundStores);
-          setCoupons(foundCoupons);
-          setCategories(foundCategories);
-          setLoading(false);
-          setSelectedIndex(0);
-          // Безопасная аналитика: передаем только факт наличия результатов, без сырого query
-          ymReachGoal("search_used", {
-            source: "global_modal",
-            has_results: foundStores.length > 0 || foundCoupons.length > 0 || foundCategories.length > 0,
-            stores_count: foundStores.length,
-            coupons_count: foundCoupons.length,
-          });
-        })
-        .catch((err) => {
-          if (err.name !== "AbortError" && latestQueryRef.current === q) {
-            setLoading(false);
-          }
-        });
     }, 180);
-
     return () => {
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [query, isOpen]);
+  }, [q, isOpen]);
+
+  const current = result?.query === q ? result : null;
+  const stores: SearchStore[] = current && !current.failed
+    ? current.stores
+    : (localStores ?? []).filter((store) => !q || matchStoreSearch(store, q)).slice(0, 6);
+  const coupons = current?.coupons ?? [];
+  const categories = current?.categories ?? [];
+  const loading = Boolean(q && !current);
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    if (value.trim() !== q) setResult(null);
+    setSelectedIndex(0);
+  };
 
   const allResults = [
     ...stores.map((s) => ({ type: "store" as const, data: s })),
@@ -246,7 +196,7 @@ export default function GlobalSearchModal() {
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (allResults.length > 0) {
-        handleSelectResult(selectedIndex);
+        handleSelectResult(Math.min(selectedIndex, allResults.length - 1));
       }
     }
   };
@@ -274,7 +224,7 @@ export default function GlobalSearchModal() {
             ref={inputRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => changeQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Магазин, банк, категория или условие (ВТБ, Халва, 120 дней, РКО)..."
             className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-ink/40 outline-none"
@@ -283,7 +233,7 @@ export default function GlobalSearchModal() {
             <button
               type="button"
               onClick={() => {
-                setQuery("");
+                changeQuery("");
                 inputRef.current?.focus();
               }}
               className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red p-1.5 text-ink/40 hover:text-ink transition-colors mr-1 cursor-pointer"
@@ -342,7 +292,7 @@ export default function GlobalSearchModal() {
                   <button
                     key={tag}
                     type="button"
-                    onClick={() => setQuery(tag)}
+                    onClick={() => changeQuery(tag)}
                     className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red rounded-full bg-paper border border-line px-3 py-1 text-xs font-bold text-ink/75 hover:border-red hover:text-red transition-all cursor-pointer"
                   >
                     {tag}
@@ -389,20 +339,20 @@ export default function GlobalSearchModal() {
               )}
             </div>
           )}
-          {loading && (
+          {loading && stores.length === 0 && (
             <div className="py-8 text-center text-xs font-bold text-ink/40">
               Поиск...
             </div>
           )}
 
-          {!loading && query && allResults.length === 0 && (
+          {!loading && q && allResults.length === 0 && (
             <div className="py-10 px-4 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-paper border border-line text-ink/40 mb-3">
                 <Icon name="search" size={24} />
               </div>
-              <p className="font-display text-sm font-bold text-ink">Ничего не найдено</p>
+              <p className="font-display text-sm font-bold text-ink">{current?.failed ? "Не удалось загрузить результаты" : "Ничего не найдено"}</p>
               <p className="text-xs text-ink/60 mt-1 max-w-sm mx-auto">
-                По запросу «{query}» нет активных предложений. Проверьте правильность написания или выберите популярный бренд.
+                {current?.failed ? "Попробуйте ещё раз или найдите магазин в каталоге." : `По запросу «${query}» нет активных предложений. Проверьте правильность написания или выберите популярный бренд.`}
               </p>
             </div>
           )}
@@ -420,6 +370,7 @@ export default function GlobalSearchModal() {
                     <Link
                       key={s.slug}
                       href={`/store/${s.slug}`}
+                      prefetch={false}
                       onClick={() => {
                         ymReachGoal("search_store_click", { store: s.slug });
                         closeSearch();
@@ -448,9 +399,11 @@ export default function GlobalSearchModal() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="rounded-full bg-paper border border-line px-2 py-0.5 text-[11px] font-bold text-ink/70">
-                          {s.couponCount} {s.couponCount === 1 ? "акция" : s.couponCount < 5 ? "акции" : "акций"}
-                        </span>
+                        {s.couponCount !== undefined && (
+                          <span className="rounded-full bg-paper border border-line px-2 py-0.5 text-[11px] font-bold text-ink/70">
+                            {s.couponCount} {s.couponCount === 1 ? "акция" : s.couponCount < 5 ? "акции" : "акций"}
+                          </span>
+                        )}
                         <span className="text-xs font-bold text-red hidden sm:inline">Перейти →</span>
                       </div>
                     </Link>

@@ -51,7 +51,7 @@ export const HERO_PREFERRED_SLUGS = [
 /**
  * Минимальный срез для первого экрана главной: только до 6 быстрых кнопок
  * популярных магазинов (~500 байт вместо сотен КБ полного каталога в HTML).
- * Живые подсказки при вводе загружаются по запросу через /api/search.
+ * Список магазинов загружается отдельно; купоны ищет /api/search.
  */
 export function buildHeroQuickIndex(
   stores: Array<Store & { coupons?: Coupon[] }>,
@@ -96,4 +96,10 @@ export function buildSearchIndex(
       bonus: c.promocode.bonusName,
     })),
   };
+}
+
+export type StoreSuggestion = Pick<SearchStore, "name" | "slug" | "logo" | "category">;
+
+export function projectSearchStores(stores: readonly StoreSuggestion[]): StoreSuggestion[] {
+  return stores.map(({ name, slug, logo, category }) => ({ name, slug, logo, category }));
 }
