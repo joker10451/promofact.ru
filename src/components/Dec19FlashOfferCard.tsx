@@ -7,6 +7,10 @@ type LiveOffer = Dec19FlashOffer & { cutoff: number; wallCutoff: number };
 const expired = (offer: LiveOffer) => performance.now() >= offer.cutoff || Date.now() >= offer.wallCutoff;
 type Gate = { offer: LiveOffer | null; retryIn: number | null };
 
+function isHidden(): boolean {
+  return document.visibilityState === "hidden";
+}
+
 async function checkOffer(slug: string, signal?: AbortSignal): Promise<Gate> {
   // A positive clock offset, server processing time or stale CDN HTML must not
   // make an offer live longer. Measuring from before the trip is conservative.
@@ -52,7 +56,7 @@ export default function Dec19FlashOfferCard({ slug }: { slug: string }) {
     }
     update.current = apply;
     async function refresh() {
-      if (document.visibilityState === "hidden") return;
+      if (isHidden()) return;
       if (current.current && expired(current.current)) apply(null);
       if (retry !== null) clearTimeout(retry);
       pending?.abort();
@@ -60,7 +64,7 @@ export default function Dec19FlashOfferCard({ slug }: { slug: string }) {
       pending = controller;
       try {
         const gate = await checkOffer(slug, controller.signal);
-        if (!mounted || controller.signal.aborted || document.visibilityState === "hidden") return;
+        if (!mounted || controller.signal.aborted || isHidden()) return;
         apply(gate.offer);
         if (gate.retryIn !== null) retry = setTimeout(refresh, gate.retryIn);
       } catch {
@@ -70,7 +74,7 @@ export default function Dec19FlashOfferCard({ slug }: { slug: string }) {
     function refocus() {
       apply(null); // Drop a BFCache/background image until a fresh grant arrives.
       pending?.abort();
-      if (document.visibilityState === "hidden") {
+      if (isHidden()) {
         action.current?.abort();
         setBusy(false);
       }
