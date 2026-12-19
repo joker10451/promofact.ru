@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797686250630,
+      "sourceType": "perfluence",
+      "code": "ENCER8XKX",
+      "store": "Poizon (ДЭВУ)",
+      "storeSlug": "poizon-devu",
+      "storeId": 4176,
+      "messageId": 185,
+      "postUrl": "https://t.me/smart_zakupka/185",
+      "expires": "31.03.2027",
+      "date": "2026-12-19T13:17:30.630Z"
+    },
+    {
       "id": 1797617943116,
       "sourceType": "perfluence",
       "code": "PRFLS-27NEA",

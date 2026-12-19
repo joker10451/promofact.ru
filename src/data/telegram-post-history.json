@@ -608,5 +608,18 @@
       "PRFLS-27NEA"
     ],
     "url": "https://promofact.ru/store/plati-po-vsemu-miru"
+  },
+  {
+    "messageId": 185,
+    "store": "poizon-devu",
+    "storeName": "Poizon (ДЭВУ)",
+    "storeId": 4176,
+    "date": "2026-12-19T13:17:30.631Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "ENCER8XKX"
+    ],
+    "url": "https://promofact.ru/store/poizon-devu"
   }
 ]
