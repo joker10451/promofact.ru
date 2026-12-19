@@ -22,6 +22,14 @@ const { isApprovedOct18WebsitePlacement } =
   await import("../src/lib/perfluenceOct18Scheduled.ts");
 const { isCouponActive } = await import("../src/lib/couponExpiry.ts");
 
+// Independent release expectation: these two placements are served only
+// through their short-lived, page-specific grant. Keep other codes in the parity check.
+function isDec19GrantOnly(c) {
+  const code = c.promocode.code.trim().toUpperCase();
+  return (c.store.id === 2548 && code === "19DFHNWOV2") ||
+    (c.store.id === 1135 && code === "PF-PIKNIKI5-TDQ5NT");
+}
+
 const feed = JSON.parse(fs.readFileSync("src/data/perfluence-feed.json", "utf8"));
 const now = Date.now();
 const parsed = parsePayload(JSON.stringify(feed));
@@ -31,9 +39,12 @@ const blocked = verified.filter((c) => !isApprovedPublicCouponPlacement(c));
 const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
-  .filter(isApprovedPublicCouponPlacement);
+  .filter(isApprovedPublicCouponPlacement)
+  .filter((c) => !isDec19GrantOnly(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
+assert(!publicSnapshot.some(isDec19GrantOnly),
+  "The two Dec 19 flash offers must stay out of the generic public snapshot");
 assert(publicSnapshot.every((c) =>
   isCouponActive(c.promocode.expires, now) &&
   isPublicPerfluenceWidgetCoupon(c) &&

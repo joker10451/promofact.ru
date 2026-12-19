@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { isDec19ShortSiteCoupon, isDec19ShortSiteStore, readDec19FlashOffer } from "../src/lib/perfluenceDec19SitePlacements.ts";
+import { readFileSync } from "node:fs";
+
+const data = [
+  { slug: "m-kosmetik", project: 2548, post: 17612237, short: "19DFHNWOV2", old: "MKDFPXX17", url: "https://mgntksm1.prfl.me/sites/hiobfs", marker: "2Ranym65ftp", inn: "2310031475", starts: "2026-12-19T00:00:00+03:00", ends: "2026-12-20T00:00:00+03:00", minimum: { value: 2500, currency: "RUB" }, copy: [/42%/, /2 500 ₽/, /2 000 ₽/, /Суммируется с акциями/, /доставк/i] },
+  { slug: "yandeks-puteshestviya", project: 1135, post: 17612240, short: "PF-PIKNIKI5-TDQ5NT", old: "PF-CHUDO27-ASVQH", url: "https://travelyandex.prfl.me/sites/sjwnkx", marker: "2RanymAXdjr", inn: "7704340327", starts: "2026-12-19T08:30:00+03:00", ends: "2026-12-21T00:00:00+03:00", minimum: null, copy: [/15%/, /100 000 ₽/, /08:30/, /20 декабря/, /26 апреля по 23 мая 2027/, /100% предоплат/, /Одно применение на аккаунт/, /Не суммируется с баллами/i] },
+];
+for (const p of data) {
+  const identifier = { id: p.project, slug: p.slug };
+  const old = { store: identifier, promocode: { code: p.old, expires: "2027-01-10" } };
+  const wrongChannel = { store: identifier, promocode: { code: ` ${p.short.toLowerCase()} `, expires: null }, affiliate: { link: "https://case.prfl.me/smart_zakupka/not-approved", ordMarker: "BADFAKE123" } };
+  const wrongDate = { ...wrongChannel, promocode: { code: p.short, expires: "2027-12-31" } };
+  const starts = Date.parse(p.starts);
+  const ends = Date.parse(p.ends);
+  assert.equal(isDec19ShortSiteStore(p.slug), true);
+  assert.equal(isDec19ShortSiteCoupon(old), false);
+  assert.equal(isDec19ShortSiteCoupon(wrongChannel), true);
+  assert.equal(isDec19ShortSiteCoupon(wrongDate), true);
+  assert.equal(isDec19ShortSiteCoupon({ ...wrongChannel, store: { ...identifier, id: p.project + 1 } }), false);
+  assert.deepEqual(readDec19FlashOffer(p.slug, starts - 1), { offer: null, retryAt: starts });
+  for (const when of [ends, ends + 1, NaN]) assert.deepEqual(readDec19FlashOffer(p.slug, when), { offer: null, retryAt: null });
+  for (const when of [starts, starts + 1, ends - 1]) {
+    const { offer, retryAt } = readDec19FlashOffer(p.slug, when);
+    assert.ok(offer);
+    assert.equal(offer.code, p.short);
+    assert.equal(offer.href, `${p.url}?erid=${p.marker}`);
+    assert.match(offer.disclosure, new RegExp(`^Реклама\\..*ИНН ${p.inn}\\. erid: ${p.marker}$`));
+    for (const regex of p.copy) assert.match(`${offer.title} ${offer.terms}`, regex);
+    assert.equal(offer.expiresAt, ends);
+    assert.equal(retryAt, Math.min(when + 30_000, ends));
+  }
+}
+assert.equal(isDec19ShortSiteStore("constructor"), false);
+assert.deepEqual(readDec19FlashOffer("kassir-ru", Date.now()), { offer: null, retryAt: null });
+const pipeline = readFileSync(new URL("../src/lib/perfluence.ts", import.meta.url), "utf8");
+const diagnostic = pipeline.slice(pipeline.indexOf("export async function getPerfluenceAuditCoupons"), pipeline.indexOf("const APPROVED_SITE_PLACEMENT_OVERRIDES"));
+assert.doesNotMatch(diagnostic, /isDec19ShortSiteCoupon/);
+const snapshot = pipeline.slice(pipeline.indexOf("export async function getPerfluenceCoupons"), pipeline.indexOf("function parseBundledExternalCoupons"));
+assert.match(snapshot, /filter\(\(coupon\) => !isDec19ShortSiteCoupon\(coupon\)\)/);
+const combined = pipeline.slice(pipeline.indexOf("for (const source of sources)"), pipeline.indexOf("const { coupons, stats } = dedupeCoupons(sources)"));
+assert.match(combined, /!isDec19ShortSiteCoupon\(coupon\)/);
+console.log("Dec19 website placements: exact Moscow millisecond gates, exclusions from public feeds, exact ERIDs and terms, and old-code preservation PASS");

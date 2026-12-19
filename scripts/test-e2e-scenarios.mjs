@@ -279,6 +279,25 @@ async function run() {
       const firstCard = page.locator("#coupon-99233301");
       await firstCard.waitFor({ state: "visible" });
 
+      // The SSR anchor can open a tab before React can reveal or copy the code.
+      // The terms portal proves this ticket is interactive without opening a partner link.
+      const conditions = firstCard.getByRole("button", { name: "Условия акции", exact: true });
+      const termsDialog = page.getByRole("dialog").filter({
+        has: page.getByText("Полные условия акции:", { exact: true }),
+      });
+      for (let attempt = 0; attempt < 5; attempt++) {
+        if (await termsDialog.isVisible()) break;
+        try {
+          await conditions.click({ timeout: 1500 });
+          await termsDialog.waitFor({ state: "visible", timeout: 1500 });
+          break;
+        } catch (error) {
+          if (error?.name !== "TimeoutError" || attempt === 4) throw error;
+        }
+      }
+      await termsDialog.getByRole("button", { name: "Закрыть", exact: true }).click();
+      await termsDialog.waitFor({ state: "hidden" });
+
       // До клика промокод замаскирован и отображается ссылка «Показать промокод и перейти в магазин»
       const revealControl = firstCard.locator('a[aria-label="Показать промокод и перейти в магазин"]').first();
       await revealControl.waitFor({ state: "visible" });
