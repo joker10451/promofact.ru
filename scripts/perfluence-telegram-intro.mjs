@@ -31,17 +31,19 @@ export function buildPerfluenceTelegramIntro(selected, { cleanText, escapeHtml, 
     || "Скидка по промокоду";
   const terms = cleanText(selected.terms);
   const scopeText = [bonus, terms].join("\n");
-  const allUsers = /(?:для\s+всех(?:\s+(?:пользовател[а-яё]*|клиент[а-яё]*)|(?=\s*(?:[,.;!]|(?:при|в|на)\s|$)))|(?:перв[а-яё]*|1-й)\s+(?:(?:заказ|бронирован)[а-яё]*\s+)?(?:и|или)\s+(?:на\s+)?повторн[а-яё]*\s+(?:заказ|бронирован))/iu.test(scopeText);
-  const firstOrder = /(?:только\s+(?:на\s+)?перв[а-яё]*\s+(?:заказ|бронирован)|(?:на|при|за)\s+перв[а-яё]*\s+(?:заказ|бронирован)|только\s+для\s+новых\s+(?:пользовател|клиент))/iu.test(scopeText) &&
-    !(/не\s+только\s+(?:на\s+)?перв/iu.test(scopeText)) &&
-    (!allUsers || /только\s+(?:(?:на\s+)?перв|для\s+новых)/iu.test(scopeText));
+  const allUsers = /для\s+всех(?:\s+(?:пользовател[а-яё]*|клиент[а-яё]*)|(?=\s*(?:[,.;!]|(?:при|в|на)\s|$)))/iu.test(scopeText);
+  const mixed = /(?:перв[а-яё]*|1-й)\s+(?:(?:заказ|бронирован)[а-яё]*\s+)?(?:и|или)\s+(?:на\s+)?повторн[а-яё]*\s+(?:заказ|бронирован)/iu.test(scopeText);
+  const onlyFirst = /только\s+(?:(?:на\s+)?перв[а-яё]*\s+(?:заказ|бронирован)|для\s+новых\s+(?:пользовател|клиент))/iu.test(scopeText) &&
+    !/не\s+только\s+(?:на\s+)?перв/iu.test(scopeText);
+  const firstOrder = onlyFirst || (!mixed && /(?:на|при|за)\s+перв[а-яё]*\s+(?:заказ|бронирован)/iu.test(scopeText) &&
+    !/не\s+только\s+(?:на\s+)?перв/iu.test(scopeText));
   const onePerAccount = /(?:одн[оа]\s+(?:применени[ея]|использовани[ея])\s+на\s+аккаунт|(?:только\s+)?один\s+раз\s+на\s+аккаунт|1\s+раз\s+на\s+аккаунт)/iu.test(scopeText);
   // A negative repeat flag alone is not proof of acquisition-only; this feed
   // also returns it for offers with conditions other than first order.
   const positiveFirst = selected.firstOrderOnly === true;
   const positiveUniversal = selected.isUniversal === true;
-  if (((allUsers || positiveUniversal) && (firstOrder || positiveFirst)) ||
-      (firstOrder && selected.repeatOrder === true)) {
+  if ((firstOrder || positiveFirst) &&
+      (allUsers || mixed || positiveUniversal || selected.repeatOrder === true)) {
     return { blocked: true, reason: "contradictory-promo-eligibility" };
   }
   const lines = [
@@ -52,10 +54,19 @@ export function buildPerfluenceTelegramIntro(selected, { cleanText, escapeHtml, 
   const facts = [];
   if (allUsers || positiveUniversal) facts.push("Для всех пользователей");
   else if (firstOrder || positiveFirst) facts.push("Только первый заказ");
+  else if (mixed) facts.push("Первый и повторные заказы");
   else if (selected.repeatOrder === true) facts.push("Повторный заказ возможен");
   if (onePerAccount) facts.push("Одно применение на аккаунт");
   if (selected.region && selected.region !== "RU") facts.push("Города: " + selected.region);
   if (selected.expires) facts.push("Действует до " + formatExpires(selected.expires));
   if (facts.length) lines.push("📌 <b>Условия:</b>", ...facts.map((f) => "• " + escapeHtml(f)));
   return { blocked: false, lines };
+}
+
+export function getPerfluenceTelegramExpiryBlock(selected, nowMs, parseExpiryMs) {
+  const expiryMs = parseExpiryMs(selected.expires);
+  if (!Number.isFinite(expiryMs)) {
+    return selected.flashDeal ? "missing-flash-expiry" : null;
+  }
+  return nowMs > expiryMs ? "expired-promo" : null;
 }
