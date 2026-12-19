@@ -151,6 +151,58 @@ async function run() {
       passedTests++;
     }
 
+    // Store lookup must not wait for the full coupon/category search.
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      let indexRequests = 0;
+      let releaseFullSearch;
+      const holdFullSearch = new Promise((resolve) => { releaseFullSearch = resolve; });
+      await page.route("**/api/search/stores", async (route) => {
+        indexRequests++;
+        await route.continue();
+      });
+      await page.route("**/api/search?*", async (route) => {
+        await holdFullSearch;
+        await route.abort().catch(() => {});
+      });
+      try {
+        await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded" });
+        const hero = page.getByPlaceholder("Магазин или промокод", { exact: true });
+        const response = page.waitForResponse((res) => new URL(res.url()).pathname === "/api/search/stores" && res.ok());
+        const fullSearchStarted = () => page.waitForRequest((req) => new URL(req.url()).pathname === "/api/search");
+        const heroSearchStarted = fullSearchStarted();
+        const start = Date.now();
+        await hero.fill("афкащк");
+        const indexResponse = await response;
+        const { stores } = await indexResponse.json();
+        assert.ok(stores.some((s) => s.slug === "farfor"));
+        assert.ok(stores.every((s) => Object.keys(s).sort().join(",") === "category,logo,name,slug"));
+        await page.locator('a[href="/store/farfor"]:visible').filter({ hasText: "Смотреть скидки" }).first()
+          .waitFor({ state: "visible", timeout: 5000 });
+        console.log(`  ✓ Первый поиск на главной, пока купоны ждут: ${Date.now() - start} мс`);
+
+        await heroSearchStarted;
+        await page.locator('button[aria-label="Поиск по магазинам и купонам"]').first().click();
+        const dialog = page.getByRole("dialog", { name: "Поиск по магазинам и купонам" });
+        const modalInput = dialog.locator('input[type="search"]');
+        const modalSearchStarted = fullSearchStarted();
+        const warmStart = Date.now();
+        await modalInput.fill("афкащк");
+        const result = dialog.locator('a[href="/store/farfor"]').first();
+        await result.waitFor({ state: "visible", timeout: 3000 });
+        console.log(`  ✓ Поиск из шапки с готовым списком: ${Date.now() - warmStart} мс`);
+        assert.equal(indexRequests, 1, "Главная и шапка используют один список");
+        await modalSearchStarted;
+        await result.click();
+        await page.waitForURL("**/store/farfor", { timeout: 10000, waitUntil: "domcontentloaded" });
+      } finally {
+        releaseFullSearch();
+        await context.close();
+      }
+    }
+
+
     // --- СЦЕНАРИЙ 2: Быстрый ввод нескольких запросов (AbortController & Race Conditions) ---
     console.log("\n[Тест 2] Сценарий: Защита от гонок запросов (AbortController) при быстром вводе");
     {
