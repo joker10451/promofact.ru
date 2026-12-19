@@ -100,3 +100,14 @@ assert.equal(transliterateRuToEn("вайлдберриз"), "vayldberriz");
 console.log("✓ Test 7 passed: Transliteration helper works as expected");
 
 console.log("\nALL SEARCH TESTS PASSED SUCCESSFULLY! 🎉");
+
+// Search derives stores and categories from one active catalogue snapshot.
+// Supplying an empty snapshot must not silently fall back to another catalogue read.
+const { getCategories, getCoupons, getStores } = await import("../src/lib/perfluence.ts");
+const active = await getCoupons();
+assert.ok(active.length > 0, "Take parity check from a populated catalogue");
+assert.deepEqual(await getStores(active), await getStores(), "One snapshot keeps store order and offer counts");
+assert.deepEqual(await getCategories(active), await getCategories(), "One snapshot keeps category order and counts");
+assert.deepEqual(await getStores([]), []);
+assert.ok((await getCategories([])).every((category) => category.count === 0));
+console.log("✓ Shared active snapshot keeps search catalogue projections unchanged");
