@@ -16,7 +16,7 @@ import { pathToFileURL } from "node:url";
 import { submitReport } from "./perfluence-report.mjs";
 import { generatePromoBanner } from "./banner-generator.mjs";
 import { getFlashDeals } from "./perfluence-flash-deals.mjs";
-import { applyChannelPromo, buildPerfluenceTelegramIntro, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
+import { applyChannelPromo, buildPerfluenceTelegramIntro, getPerfluenceTelegramExpiryBlock, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
 import { postToVk } from "./vk-crossposter.mjs";
 import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
@@ -953,6 +953,13 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   if (track === "perfluence" && selected) {
     console.log(`\n[Фаза 4] Выбран Perfluence-оффер: "${selected.storeName}" (балл: ${selected.score}, код: ${selected.code}, бонус: ${selected.bonus})${selected.flashDeal ? ` [${selected.flashDeal.badge}]` : ""}`);
 
+    // A project-level news deadline cannot replace a missing code-specific one.
+    // Stop before any Telegram/VK send; evergreen non-flash offers keep their existing behavior.
+    const expiryBlock = getPerfluenceTelegramExpiryBlock(selected, now, parseExpiryMs);
+    if (expiryBlock) {
+      console.warn(" -> Не подтверждён действующий срок промокода (" + expiryBlock + ")");
+      return;
+    }
     const intro = buildPerfluenceTelegramIntro(selected, { cleanText, escapeHtml, formatExpires });
     if (intro.blocked) {
       console.warn(" -> Условия промокода противоречат друг другу; нужна ручная проверка (" + intro.reason + ")");
