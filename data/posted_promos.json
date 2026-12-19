@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797702560704,
+      "sourceType": "perfluence",
+      "code": "PF-PIKNIKI5-TDQ5NT",
+      "store": "Яндекс Путешествия",
+      "storeSlug": "yandeks-puteshestviya",
+      "storeId": 1135,
+      "messageId": 186,
+      "postUrl": "https://t.me/smart_zakupka/186",
+      "expires": "20.12.2026",
+      "date": "2026-12-19T17:49:20.704Z"
+    },
+    {
       "id": 1797686250630,
       "sourceType": "perfluence",
       "code": "ENCER8XKX",

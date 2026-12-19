@@ -621,5 +621,18 @@
       "ENCER8XKX"
     ],
     "url": "https://promofact.ru/store/poizon-devu"
+  },
+  {
+    "messageId": 186,
+    "store": "yandeks-puteshestviya",
+    "storeName": "Яндекс Путешествия",
+    "storeId": 1135,
+    "date": "2026-12-19T17:49:20.705Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "PF-PIKNIKI5-TDQ5NT"
+    ],
+    "url": "https://promofact.ru/store/yandeks-puteshestviya"
   }
 ]
