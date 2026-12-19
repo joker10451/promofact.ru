@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { applyChannelPromo, buildPerfluenceTelegramIntro, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
+import { applyChannelPromo, buildPerfluenceTelegramIntro, getPerfluenceTelegramExpiryBlock, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
 const tools = { cleanText: (x) => String(x || "").trim(), escapeHtml: (x) => String(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;"), formatExpires: () => "20 декабря" };
 const yandex = { storeName: "Яндекс Путешествия", code: "PF-PIKNIKI5-TDQ5NT", isHit:true,
   bonus: "Скидка 15% (до 100 000 ₽) для всех при бронировании отелей",
@@ -20,7 +20,7 @@ assert.match(draw({ ...base, firstOrderOnly: true }), /Только первый
 assert.doesNotMatch(draw({ ...base, repeatOrder: readPerfluenceBoolean("0") }), /первый заказ|повторный заказ|Условия/iu);
 assert.doesNotMatch(draw(base), /первый заказ|повторный заказ|Условия/iu);
 assert.match(draw({ ...base, repeatOrder: readPerfluenceBoolean("1") }), /Повторный заказ возможен/);
-assert.match(draw({ ...base, terms: "Скидка на первый заказ и повторный заказ" }), /Для всех пользователей/);
+assert.match(draw({ ...base, terms: "Скидка на первый заказ и повторный заказ" }), /Первый и повторные заказы/);
 assert.equal(buildPerfluenceTelegramIntro({ ...yandex, firstOrderOnly: true }, tools).blocked, true);
 assert.equal(buildPerfluenceTelegramIntro({ ...yandex, terms: "Только первый заказ" }, tools).blocked, true);
 const changed = { ...base, terms:"Только первый заказ", region:"Москва", expires:"2026-12-19", repeatOrder:false, firstOrderOnly:true };
@@ -34,4 +34,13 @@ assert.equal(changed.expires, exact.expires);
 assert.equal(readPerfluenceBoolean("false"), false);
 assert.equal(readPerfluenceBoolean("true"), true);
 for (const value of ["", "no", null, undefined]) assert.equal(readPerfluenceBoolean(value), undefined);
+assert.equal(buildPerfluenceTelegramIntro({ ...base, firstOrderOnly: true, repeatOrder: true }, tools).blocked, true);
+const allAtFirst = { ...base, bonus: "Для всех пользователей при первом заказе" };
+assert.equal(buildPerfluenceTelegramIntro(allAtFirst, tools).blocked, true);
+const expiryParser = (x) => x === "2026-12-20" ? 100 : null;
+assert.equal(getPerfluenceTelegramExpiryBlock(yandex, 90, expiryParser), null);
+assert.equal(getPerfluenceTelegramExpiryBlock(yandex, 101, expiryParser), "expired-promo");
+assert.equal(getPerfluenceTelegramExpiryBlock({ ...yandex, expires: null }, 90, expiryParser), "missing-flash-expiry");
+assert.equal(getPerfluenceTelegramExpiryBlock({ ...yandex, expires: "не указано" }, 90, expiryParser), "missing-flash-expiry");
+assert.equal(getPerfluenceTelegramExpiryBlock(base, 90, expiryParser), null);
 console.log("Telegram promo intro regressions passed");
