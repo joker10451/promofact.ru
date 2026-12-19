@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import { submitReport } from "./perfluence-report.mjs";
 import { generatePromoBanner } from "./banner-generator.mjs";
 import { getFlashDeals } from "./perfluence-flash-deals.mjs";
+import { applyChannelPromo, buildPerfluenceTelegramIntro, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
 import { postToVk } from "./vk-crossposter.mjs";
 import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
@@ -667,7 +668,9 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
           // Виджет отдаёт срок в поле date («30.09.2026»), не expires.
           expires: p.date || p.expires || null,
           region: Array.isArray(p.region_promo) ? p.region_promo.join(", ") : p.region_promo || "",
-          repeatOrder: Boolean(p.repeat_order),
+          repeatOrder: readPerfluenceBoolean(p.repeat_order),
+          isUniversal: readPerfluenceBoolean(p.is_universal),
+          firstOrderOnly: readPerfluenceBoolean(p.is_first_order_only),
           codesInStore: promos.length,
           // Остальные коды этого же магазина: раньше в пост уходил один код,
           // хотя у проекта их бывает три-четыре, и подписчик не видел,
@@ -739,9 +742,10 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
               candidates.push({
                 storeId: deal.projectId,
                 storeName: deal.projectName,
+                storeSlug: storeSlugOf(deal.projectId, deal.projectName),
                 code: p.code,
-                bonus: p.bonus || deal.title,
-                terms: deal.desc || "",
+                bonus: p.bonus || "Скидка по промокоду",
+                terms: "",
                 expires: p.expires || null,
                 affUrl: channelData.affUrl,
                 ordMarker: channelData.ordMarker,
@@ -887,9 +891,11 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
         .sort((a, b) => b.discountNum - a.discountNum);
 
       if (validPromos.length > 0) {
-        candidate.code = validPromos[0].code;
-        candidate.bonus = validPromos[0].bonus;
-        if (validPromos[0].expires) candidate.expires = validPromos[0].expires;
+        const p = validPromos[0];
+        const exactWidgetPromo = candidates.find((c) => String(c.storeId) === String(candidate.storeId) &&
+          c.code.trim().toUpperCase() === p.code.trim().toUpperCase() && c !== candidate) ??
+          (candidate.code.trim().toUpperCase() === p.code.trim().toUpperCase() ? { ...candidate } : undefined);
+        applyChannelPromo(candidate, p, exactWidgetPromo);
         candidate.otherPromos = validPromos.slice(1).map((p) => ({
           code: p.code,
           bonus: p.bonus,
@@ -947,22 +953,12 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   if (track === "perfluence" && selected) {
     console.log(`\n[Фаза 4] Выбран Perfluence-оффер: "${selected.storeName}" (балл: ${selected.score}, код: ${selected.code}, бонус: ${selected.bonus})${selected.flashDeal ? ` [${selected.flashDeal.badge}]` : ""}`);
 
-    const bodyLines = [];
-    if (selected.flashDeal && !selected.flashDeal.isInternalOnly && selected.flashDeal.audienceDesc) {
-      bodyLines.push(`${escapeHtml(selected.flashDeal.badge)}`);
-      bodyLines.push(`📢 <b>${escapeHtml(selected.flashDeal.title)}</b> — <i>${escapeHtml(selected.flashDeal.audienceDesc)}</i>\n`);
+    const intro = buildPerfluenceTelegramIntro(selected, { cleanText, escapeHtml, formatExpires });
+    if (intro.blocked) {
+      console.warn(" -> Условия промокода противоречат друг другу; нужна ручная проверка (" + intro.reason + ")");
+      return;
     }
-    bodyLines.push(`${selected.isHit ? "🔥" : "🏷"} <b>${escapeHtml(selected.storeName)} — ${escapeHtml(selected.bonus)}</b>\n`);
-    bodyLines.push(`🎟 Промокод: <code>${escapeHtml(selected.code)}</code>`);
-    bodyLines.push(`<i>(нажмите на код — он скопируется в буфер)</i>\n`);
-
-    const facts = [];
-    facts.push(selected.repeatOrder ? "Первый и повторные заказы" : "Только первый заказ");
-    if (selected.region && selected.region !== "RU") facts.push(`Города: ${selected.region}`);
-    if (selected.expires) facts.push(`Действует до ${formatExpires(selected.expires)}`);
-
-    bodyLines.push("📌 <b>Условия:</b>");
-    facts.forEach((f) => bodyLines.push(`• ${escapeHtml(f)}`));
+    const bodyLines = intro.lines;
 
     const otherBullets = (selected.otherPromos || []).slice(0, 3).map((o) => {
       const until = o.expires ? ` (до ${formatExpires(o.expires)})` : "";
@@ -970,7 +966,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
       return `• <code>${escapeHtml(o.code)}</code> — ${what}${until}`;
     });
 
-    const details = cleanText(selected.terms) || cleanText(selected.about);
+    const details = cleanText(selected.terms);
     const detailsLine = details ? `\nℹ️ ${escapeHtml(truncateAtWord(details, 180))}` : null;
     const ctaLine = `\n💬 <i>Сработало у вас? Оставьте реакцию или напишите в комментариях 👇</i>`;
 
