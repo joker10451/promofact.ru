@@ -1273,8 +1273,8 @@ export interface CategoryInfo {
   count: number;
 }
 
-export async function getCategories(): Promise<CategoryInfo[]> {
-  const list = await getCoupons();
+export async function getCategories(activeCoupons?: readonly Coupon[]): Promise<CategoryInfo[]> {
+  const list = activeCoupons ?? await getCoupons();
   const map = new Map<string, CategoryInfo>();
   for (const cat of CATEGORIES) {
     map.set(cat.slug, { name: cat.label, slug: cat.slug, count: 0 });
@@ -1305,8 +1305,8 @@ export interface StoreInfo {
   coupons: Coupon[];
 }
 
-export async function getStores(): Promise<StoreInfo[]> {
-  const list = await getCoupons();
+export async function getStores(activeCoupons?: readonly Coupon[]): Promise<StoreInfo[]> {
+  const list = activeCoupons ?? await getCoupons();
   const map = new Map<string, StoreInfo>();
   for (const c of list) {
     const key = c.store.slug;

@@ -9,7 +9,9 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const rawQ = (searchParams.get("q") || "").trim();
 
-  const [stores, coupons, categories] = await Promise.all([getStores(), getCoupons(), getCategories()]);
+  // Build once from the same public-catalog snapshot, not once per result type.
+  const coupons = await getCoupons();
+  const stores = await getStores(coupons);
 
   if (!rawQ) {
     // Возвращаем популярные магазины по умолчанию
@@ -38,7 +40,7 @@ export async function GET(request: Request) {
       couponCount: s.coupons.length,
     }));
 
-  const matchingCategories = categories
+  const matchingCategories = (await getCategories(coupons))
     .filter((cat) => {
       const name = normalizeSearchTerm(cat.name);
       const slug = normalizeSearchTerm(cat.slug);
