@@ -1,6 +1,6 @@
 {
-  "lastSuccessSync": "2026-12-19T13:09:17.868Z",
-  "lastAttemptAt": "2026-12-19T13:09:17.868Z",
+  "lastSuccessSync": "2026-12-19T17:38:55.478Z",
+  "lastAttemptAt": "2026-12-19T17:38:55.478Z",
   "status": "success",
   "source": "perfluence-api",
   "projectCount": 362,
@@ -13,5 +13,5 @@
   "totalOffers": 131,
   "activeOffers": 131,
   "expiredOffers": 0,
-  "updatedAt": "2026-12-19T13:09:17.868Z"
+  "updatedAt": "2026-12-19T17:38:55.478Z"
 }

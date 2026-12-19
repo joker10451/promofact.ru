@@ -121,7 +121,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 81
+        "rsp": 85
       },
       "groups": [
         {
@@ -192,7 +192,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 31
+        "rsp": 30
       },
       "groups": [
         {
@@ -550,7 +550,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 24
+        "rsp": 27
       },
       "groups": [
         {
@@ -688,6 +688,82 @@
     },
     {
       "project": {
+        "id": 1623,
+        "logo": "https://s3sc.perfluence.net/logos/2/a/8/2a8df8cd-d3ae-4405-abfd-ea026e9d70c8.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/d/4/3d41b282-5a1c-4a6a-a306-1fbc2578af86.webp",
+        "name": "Start.ru",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/9/9/0/9905aa57-5cf2-4566-8356-faa185fee86b.png",
+        "category_id": 310,
+        "category_name": "Онлайн кинотеатры",
+        "activeBloggers": 9001,
+        "product_info": "<p>Онлайн-кинотеатр START — это оригинальные сериалы, более 200 телеканалов, кино и мультфильмы. Активируйте подписку и наслаждайтесь лучшими премьерами сезона: «Папины дочки. Новые», «Инспектор Гаврилов 3», «Вампиры средней полосы 3» и многими другими. </p>",
+        "subscribers_condition": "",
+        "site": "https://start.ru",
+        "info": "",
+        "advantages": [
+          "Эксклюзивные премьеры фильмов и сериалов каждую неделю. Многие из них представлены исключительно в онлайн-кинотеатре START;",
+          "Безопасный детский профиль без взрослого контента;",
+          "К одному аккаунту можно подключить до 5 устройств, у каждого профиля сохранится персональная история просмотра;",
+          "Весь контент внутри подписки бесплатный, включая премьеры и новинки;",
+          "Более 200 каналов ТВ онлайн: любимые телеканалы с кино, спортом, модой, путешествиями, мультфильмами."
+        ],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 36
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18984964,
+              "title": "30 дней доступа на START за 0₽ для новых пользователей",
+              "link": "https://start.prfl.me/sites/diaot6?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 1623,
+              "code": "pf38bxpf773r",
+              "is_barcode": false,
+              "image": "",
+              "comment": "30 дней доступа на START за 0 ₽ для новых пользователей",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 15586,
+              "is_universal": false,
+              "name": "30 дней доступа на START за 0 ₽ для новых пользователей",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17595770,
+              "ord_marker": "2RanymZBxtk",
+              "ord_custom_text": "Реклама. ООО \"СТАРТ.РУ\", ИНН 7728374780.",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17595770&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 4338,
         "logo": "https://s3sc.perfluence.net/logos/9/8/f/98fcbeb5-5843-44c2-9bc2-ad291308c2ff.png",
         "logo_widget": "",
@@ -707,7 +783,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 374
+        "rsp": 376
       },
       "groups": [
         {
@@ -1029,7 +1105,7 @@
         "subscriber_guide": "",
         "regions": [],
         "pf": 1,
-        "rsp": 193
+        "rsp": 213
       },
       "groups": [
         {
@@ -1104,7 +1180,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 50
+        "rsp": 56
       },
       "groups": [
         {
@@ -1155,82 +1231,6 @@
     },
     {
       "project": {
-        "id": 1623,
-        "logo": "https://s3sc.perfluence.net/logos/2/a/8/2a8df8cd-d3ae-4405-abfd-ea026e9d70c8.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/d/4/3d41b282-5a1c-4a6a-a306-1fbc2578af86.webp",
-        "name": "Start.ru",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/9/9/0/9905aa57-5cf2-4566-8356-faa185fee86b.png",
-        "category_id": 310,
-        "category_name": "Онлайн кинотеатры",
-        "activeBloggers": 9001,
-        "product_info": "<p>Онлайн-кинотеатр START — это оригинальные сериалы, более 200 телеканалов, кино и мультфильмы. Активируйте подписку и наслаждайтесь лучшими премьерами сезона: «Папины дочки. Новые», «Инспектор Гаврилов 3», «Вампиры средней полосы 3» и многими другими. </p>",
-        "subscribers_condition": "",
-        "site": "https://start.ru",
-        "info": "",
-        "advantages": [
-          "Эксклюзивные премьеры фильмов и сериалов каждую неделю. Многие из них представлены исключительно в онлайн-кинотеатре START;",
-          "Безопасный детский профиль без взрослого контента;",
-          "К одному аккаунту можно подключить до 5 устройств, у каждого профиля сохранится персональная история просмотра;",
-          "Весь контент внутри подписки бесплатный, включая премьеры и новинки;",
-          "Более 200 каналов ТВ онлайн: любимые телеканалы с кино, спортом, модой, путешествиями, мультфильмами."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 37
-      },
-      "groups": [
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18984964,
-              "title": "30 дней доступа на START за 0₽ для новых пользователей",
-              "link": "https://start.prfl.me/sites/diaot6?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 1623,
-              "code": "pf38bxpf773r",
-              "is_barcode": false,
-              "image": "",
-              "comment": "30 дней доступа на START за 0 ₽ для новых пользователей",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 15586,
-              "is_universal": false,
-              "name": "30 дней доступа на START за 0 ₽ для новых пользователей",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17595770,
-              "ord_marker": "2RanymZBxtk",
-              "ord_custom_text": "Реклама. ООО \"СТАРТ.РУ\", ИНН 7728374780.",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17595770&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 4176,
         "logo": "https://s3sc.perfluence.net/logos/5/9/6/5968d2f6-0a52-4df3-909c-6d9fdaa7efee.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/b/d/3bd10ee6-97e7-44cb-858a-c888cf1ad50b.webp",
@@ -1250,22 +1250,22 @@
           "Более 2 млн товаров и 1500 глобальных брендов.",
           "Быстрая и бесплатная доставка, также есть вариант ускоренной доставки за дополнительную плату.",
           "Доставка доступна в ближайший пункт выдачи 5Post и прямо до двери.",
-          "Оплата покупок картами любых российских банков."
+          "Оплата пок��пок картами любых российских банков."
         ],
         "subscriber_guide": "",
         "regions": [
           "Россия"
         ],
         "pf": 1,
-        "rsp": 383
+        "rsp": 385
       },
       "groups": [
         {
           "links_for_subscribers": [
             {
-              "id": 18909836,
+              "id": 19002952,
               "title": "Оформить заказ на сайте и в приложении Poizon (ДЭВУ)",
-              "link": "https://poizon.prfl.me/sites/qo65uu?source=js-widget&source_id=8842",
+              "link": "https://poizon.prfl.me/smart_zakupka/zshg53?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
@@ -1277,7 +1277,7 @@
               "is_barcode": false,
               "image": "",
               "comment": "Скидка 8% (не более 4 000 ₽) на каждый повторный заказ на сайте и в приложении по промокоду",
-              "date": "31.03.2027",
+              "date": "31.03.2027 23:59",
               "group": "17334",
               "is_hit": false,
               "is_hiting": false,
@@ -1292,12 +1292,13 @@
                 "RU"
               ],
               "repeat_order": true,
-              "post_id": 17527871,
-              "ord_marker": "2RanykjQC4t",
+              "post_id": 17612323,
+              "ord_marker": "2RanykJ8Pe4",
               "ord_custom_text": "Реклама Филиал ПРО НЬЮ ВОРД (Гонг Конг) Лимитед\r\n \r\nНЗА 10250004545 ИНН 9909735626 КПП 774791001",
               "discount": 8,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527871&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17612323&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "31.03.2027 23:59"
             },
             {
               "project_id": 4176,
@@ -1305,7 +1306,7 @@
               "is_barcode": false,
               "image": "",
               "comment": "Скидка 8% (не более 4 000 ₽) на каждый повторный заказ на сайте и в приложении по промокоду",
-              "date": "31.03.2027",
+              "date": "31.03.2027 23:59",
               "group": "",
               "is_hit": false,
               "is_hiting": false,
@@ -1320,17 +1321,19 @@
                 "RU"
               ],
               "repeat_order": true,
-              "post_id": 17527871,
-              "ord_marker": "2RanykjQC4t",
+              "post_id": 17612323,
+              "ord_marker": "2RanykJ8Pe4",
               "ord_custom_text": "Реклама Филиал ПРО НЬЮ ВОРД (Гонг Конг) Лимитед\r\n \r\nНЗА 10250004545 ИНН 9909735626 КПП 774791001",
               "discount": 8,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527871&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17612323&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "31.03.2027 23:59"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykJ8Pe4"
         }
       ]
     },
@@ -1436,7 +1439,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 40
+        "rsp": 42
       },
       "groups": [
         {
@@ -1510,7 +1513,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 410
+        "rsp": 411
       },
       "groups": [
         {
@@ -1608,7 +1611,7 @@
         "info": "<p>СберБанк — крупнейший банк в России и один из ведущих финансовых институтов в мире. Он предоставляет широкий спектр банковских услуг для частных лиц и корпоративных клиентов.</p>",
         "advantages": [
           "Выгодный кешбэк: до 10% бонусами Спасибо за каждую покупку;",
-          "родительский кон��роль: можно следить за балансом, историей операций и настраивать лимиты через СберБанк Онлайн;",
+          "родительский контроль: можно следить за балансом, историей операций и настраивать лимиты через СберБанк Онлайн;",
           "приложение СберKids, где можно прокачать финансовую грамотность по обучающим видео, а также получать вознаграждения за задания;",
           "счёт-копилка со ставкой 10% годовых, чтобы ребенок сам накопил на мечту."
         ],
@@ -1617,7 +1620,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 48
+        "rsp": 51
       },
       "groups": [
         {
@@ -1679,7 +1682,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 94
+        "rsp": 102
       },
       "groups": [
         {
@@ -1917,7 +1920,7 @@
           "landing": {
             "id": 10464,
             "project_id": 3161,
-            "name": "Забронировать отель на сайте или в приложении со скидкой 5%",
+            "name": "Забро��ировать отель на сайте или в приложении со скидкой 5%",
             "btn_text": "",
             "link": "https://www.avito.ru/all/realty_rent/hotels-ASgBAgICAkSksxTkoY8DyP4UAg",
             "logo": "",
@@ -2000,7 +2003,7 @@
           "Бесплатная доставка от любой суммы даже ночью  – посмотрите на сайте или в приложении, возможна ли круглосуточная доставка по вашему адресу;",
           "Собственный бренд продуктов ВкусВилл: только премиум-качество без красителей и консервантов, а также небольшой срок годности;",
           "Собственная простая система лояльности: бонусная карта «Давай дружить» с накопительной скидкой до 10%, возможность выбрать «Любимый продукт» и получить на него скидку 20%, а также накопление бонусов для оплаты последующих заказов;",
-          "Вы можете вернуть деньги, если вас не устроит вкус или качество любого продукта бренда ВкусВилл. Вернуть стоимость товаров бонусами можно в приложении или на сайте в первые 3 дня после покупки без обращения в поддержку;",
+          "Вы можете верн��ть деньги, если вас не устроит вкус или качество любого продукта бренда ВкусВилл. Вернуть стоимость товаров бонусами можно в приложении или на сайте в первые 3 дня после покупки без обращения в поддержку;",
           "Есть раздел Кухня ВкусВилл \"Сгоряча\" -  доставка готовых блюд от ВкусВилл от 30 минут! Блюда привозят горячими, а время доставки меньше, чем во многих сервисах доставки из ресторанов и кафе;",
           "Доставка за город: можно заказать товары в загородный дом, всё привезут бесплатно, время доставки обычно всего 2-4 часа."
         ],
@@ -2009,7 +2012,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 57
+        "rsp": 61
       },
       "groups": [
         {
@@ -2279,58 +2282,76 @@
     },
     {
       "project": {
-        "id": 2576,
-        "logo": "https://s3sc.perfluence.net/logos/b/4/c/b4c28c69-7007-4ae7-bbab-c023881d168c.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/5/8/5/585eaace-18e2-43be-9419-a89462a30908.webp",
-        "name": "СберПрайм",
+        "id": 3247,
+        "logo": "https://s3sc.perfluence.net/logos/b/9/5/b958e6e5-1999-446e-a46a-db3fc7d96715.png",
+        "logo_widget": "",
+        "name": "Магнит Плюс Премиум",
         "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/6/f/0/6f0662f8-1bfb-415a-91e0-2fc5a5e8b346.webp",
-        "category_id": 252,
-        "category_name": "Подписка на скидки",
-        "activeBloggers": 3020,
-        "product_info": "<p>СберПрайм — подписка, которая окупается с первого дня!</p><p>Что вы получаете с подпиской СберПрайм:<br />• До 7% бонусами СберСпасибо за каждый заказ в сервисе доставки Купер.<br />• Выгодные заказы в Самокате — повышенный кэшбэк бонусами и специальные скидки на продукты прямо у вас на экране.<br />• Миллионы треков и подкастов в Звуке без рекламы и в высоком качестве.<br />• Тысячи фильмов и сериалов в Okko для уютных вечеров с семьей.<br />• Бесплатное обслуживание лучших банковских карт Сбера.<br />Предложение актуально для новых пользователей и тех, у кого нет активной подписки более 150 дней. Новые партнеры и закрытые предложения появляются каждую неделю! Ищите все подробности и управляйте подпиской прямо в приложении банка в разделе «Для жизни».</p>",
-        "subscribers_condition": "<ol><li>СберПрайм — это подписка на сервисы экосистемы Сбера. С ее помощью можно получить доступ к лучшим предложениям от партнеров подписки.</li></ol><p>Ничего лишнего, только самое нужное для каждого дня.</p><ol><li>  кешбэк бонусами до 9% в Самокате;</li><li>  кешбэк бонусами до 7% в Купере;</li><li>  бесплатный доступ к онлайн-кинотеатру Okko и стриминговому сервису Звук;</li><li>  бесплатное обслуживание карт Сбера и отсутствие комиссии на платежи и переводы до 300 000 рублей в месяц;</li><li>  возможность подключить к одной подписке до 3х пользователей.</li></ol>",
-        "site": "https://www.sberbank.com/sberprime",
-        "info": "",
-        "advantages": [],
-        "subscriber_guide": "",
+        "img": null,
+        "category_id": 304,
+        "category_name": "Доставка продуктов",
+        "activeBloggers": 2806,
+        "product_info": "<p>Подписка Магнит Плюс Премиум — обновленная программа лояльности от Магнит, с повышенным кешбэком на любимые категории, до 50% кешбэка на чай, кофе и готовую еду и другими преимуществами.</p>",
+        "subscribers_condition": "",
+        "site": "https://my.magnit.ru/subscription",
+        "info": "<p>Сеть супермаркетов \"Магнит\" — одна из крупнейших розничных сетей в России.</p>",
+        "advantages": [
+          "Подписка действует во всех форматах магазинов Магнит: продуктовые магазины, Магнит Косметик, Магнит Аптека",
+          "Можно выбрать до 10 любимых категорий с повышенным  кешбэком",
+          "До 50% кешбэка за чай и кофе с собой, до 20% кешбэка за готовую еду и выпечку собственного производства, 10% — в Магнит Косметик, 5% — в Магните у дома, Экстра, Семейном и Аптеке",
+          "Бонусами можно оплачивать до 99% от суммы покупок как в офлайн-магазинах, так и при использовании онлайн-сервисов (доставка и маркетплейс), где 1 бонус = 1 рублю",
+          "Копится в 4 раза больше бонусов, чем по стандартной карте программы лояльности"
+        ],
+        "subscriber_guide": "<p>Сеть супермаркетов \"Магнит\" — одна из крупнейших розничных сетей в России.</p>",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 63
+        "rsp": 64
       },
       "groups": [
         {
-          "landing": {
-            "id": 10923,
-            "project_id": 2576,
-            "name": "До 1 года подписки СберПрайм за 1 ₽ + кешбэк до 10 000 бонусов",
-            "btn_text": "",
-            "link": "https://www.sberbank.ru/sberprime/digital",
-            "logo": "",
-            "post_id": 17536311,
-            "is_hiting": true,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "ХИТ",
-            "hit_bg_color": "rgba(0, 255, 0, 0.51)",
-            "hit_color": "rgb(0, 0, 0)",
-            "ord_marker": "2RanynKJ5mN",
-            "ord_custom_text": "Реклама. Рекламодатель — АО «ЦПЛ» (ОГРН: 1117746689840, г. Москва).",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17536311&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
           "links_for_subscribers": [
             {
-              "id": 18918970,
-              "title": "Ссылка для подписчиков",
-              "link": "https://sberbank1.prfl.me/sites/ofu0x1?source=js-widget&source_id=8842",
-              "landing_terms": ""
+              "id": 18971271,
+              "title": "Оформить подписку Магнит Плюс Премиум",
+              "link": "https://mgntplus.prfl.me/sites/mku1jq?source=js-widget&source_id=8842",
+              "landing_terms": null
             }
           ],
-          "promocodes": [],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3247,
+              "code": "PFA555O7U9",
+              "is_barcode": false,
+              "image": "",
+              "comment": "55 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей\t",
+              "date": "20.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17084,
+              "is_universal": false,
+              "name": "55 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей\t",
+              "promo_terms": "<p>При условии, что нет активной подписки</p>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17582961,
+              "ord_marker": "2Ranym4VJ5i",
+              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17582961&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
         }
       ]
@@ -2362,7 +2383,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 72
+        "rsp": 79
       },
       "groups": [
         {
@@ -2391,7 +2412,7 @@
               "hit_color": null,
               "bonus_id": 17482,
               "is_universal": false,
-              "name": "1 год Яндекс Плюса за 2 990 ₽ + 500 баллов Плюса в подарок новым пользователям или за 3 990 ₽ + 1 500 баллов Плюса в подарок пользователям без активн��й мультиподписки",
+              "name": "1 год Яндекс Плюса за 2 990 ₽ + 500 баллов Плюса в подарок новым пользователям или за 3 990 ₽ + 1 500 баллов Плюса в подарок пользователям без активной мультиподписки",
               "promo_terms": "",
               "region_promo": [
                 "RU"
@@ -2800,7 +2821,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 411
+        "rsp": 410
       },
       "groups": [
         {
@@ -2851,76 +2872,58 @@
     },
     {
       "project": {
-        "id": 3247,
-        "logo": "https://s3sc.perfluence.net/logos/b/9/5/b958e6e5-1999-446e-a46a-db3fc7d96715.png",
-        "logo_widget": "",
-        "name": "Магнит Плюс Премиум",
+        "id": 2576,
+        "logo": "https://s3sc.perfluence.net/logos/b/4/c/b4c28c69-7007-4ae7-bbab-c023881d168c.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/5/8/5/585eaace-18e2-43be-9419-a89462a30908.webp",
+        "name": "СберПрайм",
         "type": "cpa",
-        "img": null,
-        "category_id": 304,
-        "category_name": "Доставка продуктов",
-        "activeBloggers": 2806,
-        "product_info": "<p>Подписка Магнит Плюс Премиум — обновленная программа лояльности от Магнит, с повышенным кешбэком на любимые категории, до 50% кешбэка на чай, кофе и готовую еду и другими преимуществами.</p>",
-        "subscribers_condition": "",
-        "site": "https://my.magnit.ru/subscription",
-        "info": "<p>Сеть супермаркетов \"Магнит\" — одна из крупнейших розничных сетей в России.</p>",
-        "advantages": [
-          "Подписка действует во всех форматах магазинов Магнит: продуктовые магазины, Магнит Косметик, Магнит Аптека",
-          "Можно выбрать до 10 любимых категорий с повышенным  кешбэком",
-          "До 50% кешбэка за чай и кофе с собой, до 20% кешбэка за готовую еду и выпечку собственного производства, 10% — в Магнит Косметик, 5% — в Магните у дома, Экстра, Семейном и Аптеке",
-          "Бонусами можно оплачивать до 99% от суммы покупок как в офлайн-магазинах, так и при использовании онлайн-сервисов (доставка и маркетплейс), где 1 бонус = 1 рублю",
-          "Копится в 4 раза больше бонусов, чем по стандартной карте программы лояльности"
-        ],
-        "subscriber_guide": "<p>Сеть супермаркетов \"Магнит\" — одна из крупнейших розничных сетей в России.</p>",
+        "img": "https://s3sc.perfluence.net/img_widget/6/f/0/6f0662f8-1bfb-415a-91e0-2fc5a5e8b346.webp",
+        "category_id": 252,
+        "category_name": "Подписка на скидки",
+        "activeBloggers": 3020,
+        "product_info": "<p>СберПрайм — подписка, которая окупается с первого дня!</p><p>Что вы получаете с подпиской СберПрайм:<br />• До 7% бонусами СберСпасибо за каждый заказ в сервисе доставки Купер.<br />• Выгодные заказы в Самокате — повышенный кэшбэк бонусами и специальные скидки на продукты прямо у вас на экране.<br />• Миллионы треков и подкастов в Звуке без рекламы и в высоком качестве.<br />• Тысячи фильмов и сериалов в Okko для уютных вечеров с семьей.<br />• Бесплатное обслуживание лучших банковских карт Сбера.<br />Предложение актуально для новых пользователей и тех, у кого нет активной подписки более 150 дней. Новые партнеры и закрытые предложения появляются каждую неделю! Ищите все подробности и управляйте подпиской прямо в приложении банка в разделе «Для жизни».</p>",
+        "subscribers_condition": "<ol><li>СберПрайм — это подписка на сервисы экосистемы Сбера. С ее помощью можно получить доступ к лучшим предложениям от партнеров подписки.</li></ol><p>Ничего лишнего, только самое нужное для каждого дня.</p><ol><li>  кешбэк бонусами до 9% в Самокате;</li><li>  кешбэк бонусами до 7% в Купере;</li><li>  бесплатный доступ к онлайн-кинотеатру Okko и стриминговому сервису Звук;</li><li>  бесплатное обслуживание карт Сбера и отсутствие комиссии на платежи и переводы до 300 000 рублей в месяц;</li><li>  возможность подключить к одной подписке до 3х пользователей.</li></ol>",
+        "site": "https://www.sberbank.com/sberprime",
+        "info": "",
+        "advantages": [],
+        "subscriber_guide": "",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 64
+        "rsp": 69
       },
       "groups": [
         {
-          "links_for_subscribers": [
-            {
-              "id": 18971271,
-              "title": "Оформить подписку Магнит Плюс Премиум",
-              "link": "https://mgntplus.prfl.me/sites/mku1jq?source=js-widget&source_id=8842",
-              "landing_terms": null
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3247,
-              "code": "PFA555O7U9",
-              "is_barcode": false,
-              "image": "",
-              "comment": "55 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей\t",
-              "date": "20.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17084,
-              "is_universal": false,
-              "name": "55 дней подписки Магнит Плюс Премиум бесплатно для всех пользователей\t",
-              "promo_terms": "<p>При условии, что нет активной подписки</p>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17582961,
-              "ord_marker": "2Ranym4VJ5i",
-              "ord_custom_text": "Реклама. АО \"Тандер\", ИНН 2310031475.",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17582961&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
+          "landing": {
+            "id": 10923,
+            "project_id": 2576,
+            "name": "До 1 года подписки СберПрайм за 1 ₽ + кешбэк до 10 000 бонусов",
+            "btn_text": "",
+            "link": "https://www.sberbank.ru/sberprime/digital",
+            "logo": "",
+            "post_id": 17536311,
+            "is_hiting": true,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "ХИТ",
+            "hit_bg_color": "rgba(0, 255, 0, 0.51)",
+            "hit_color": "rgb(0, 0, 0)",
+            "ord_marker": "2RanynKJ5mN",
+            "ord_custom_text": "Реклама. Рекламодатель — АО «ЦПЛ» (ОГРН: 1117746689840, г. Москва).",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17536311&widget_id=8842&user_id=861964&source=js-widget"
+          },
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18918970,
+              "title": "Ссылка для подписчиков",
+              "link": "https://sberbank1.prfl.me/sites/ofu0x1?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
           "widget_subscriber_codes": []
         }
       ]
@@ -3022,7 +3025,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 80
+        "rsp": 95
       },
       "groups": [
         {
@@ -3096,7 +3099,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 151
+        "rsp": 152
       },
       "groups": [
         {
@@ -3160,7 +3163,7 @@
               "repeat_order": null,
               "post_id": 17606806,
               "ord_marker": "2RanymYwBrc",
-              "ord_custom_text": "Реклама. ООО \"ЯНДЕКС.ЕДА\", И��Н 9705114405.",
+              "ord_custom_text": "Реклама. ООО \"ЯНДЕ��С.ЕДА\", ИНН 9705114405.",
               "discount": null,
               "btn_text": null,
               "show": "https://pawss-api.perfluence.net/source-view?post_id=17606806&widget_id=8842&user_id=861964&source=js-widget",
@@ -3169,7 +3172,8 @@
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanynHaLaQ"
         }
       ]
     },
@@ -3198,7 +3202,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 114
+        "rsp": 116
       },
       "groups": [
         {
@@ -3466,7 +3470,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 119
+        "rsp": 124
       },
       "groups": [
         {
@@ -3538,7 +3542,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 149
+        "rsp": 146
       },
       "groups": [
         {
@@ -3731,7 +3735,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 156
+        "rsp": 160
       },
       "groups": [
         {
@@ -3807,7 +3811,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 353
+        "rsp": 346
       },
       "groups": [
         {
@@ -3884,7 +3888,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 364
+        "rsp": 367
       },
       "groups": [
         {
@@ -3952,7 +3956,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 399
+        "rsp": 398
       },
       "groups": [
         {
@@ -4106,7 +4110,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 417
+        "rsp": 416
       },
       "groups": [
         {
@@ -4150,431 +4154,6 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": []
-        }
-      ]
-    },
-    {
-      "project": {
-        "id": 3611,
-        "logo": "https://s3sc.perfluence.net/logos/e/b/5/eb5ac0ac-7fa7-40c8-a947-fcafc8ffb3d2.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/d/0/9/d092f096-b21a-4abf-aeb5-e5ba61d1ab0d.png",
-        "name": "Мегамаркет СРА",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/6/f/4/6f4565c3-bf73-4012-a456-855da05ff02f.webp",
-        "category_id": 293,
-        "category_name": "Маркетплейсы",
-        "activeBloggers": 3517,
-        "product_info": "<p>Мегамаркет — один из крупнейших в России маркетплейсов с миллионами товаров. Здесь можно купить все: от ручки до посудомойки. Можно заказать экспресс-доставку, есть доставка по клику. До 99% вы сможете оплатить бонусами Спасибо, а еще оформить покупку в рассрочку.</p>",
-        "subscribers_condition": "",
-        "site": "https://megamarket.ru/",
-        "info": "",
-        "advantages": [],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 375
-      },
-      "groups": [
-        {
-          "landing": {
-            "id": 13053,
-            "project_id": 3611,
-            "name": "Заказать набор посуды Tefal B922S434 (до 31.12)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/catalog/details/nabor-posudy-tefal-cook-eat-b922s434-4-predmeta-16-20-28-sm-700009510114_266295/",
-            "logo": "",
-            "post_id": 17609211,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanymNt5rL",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17609211&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18999583,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/smart_zakupka/ricemp?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13041,
-            "project_id": 3611,
-            "name": "Заказать зоотовары со скидками до 13% из магазина «PetShop» (до 31.12)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/promo-page/vygoda-do-30-na-zootovary-ot-petshopru/",
-            "logo": "",
-            "post_id": 17575181,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanynvtU2Q",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17575181&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18962731,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/sites/edbm9k?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13030,
-            "project_id": 3611,
-            "name": "Заказать напитки и снеки на Мегамаркете с кешбэком 50%",
-            "btn_text": "",
-            "link": "https://megamarket.ru/landing/cneki-i-napitki-ot-aromatnogo-mira/",
-            "logo": "",
-            "post_id": 17563373,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanymBqCV2",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17563373&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18949444,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/sites/utukoz?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13031,
-            "project_id": 3611,
-            "name": "CPP_Заказать напитки с кешбэком 15% в Мегамаркете (Уфа)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/landing/bolshe-vkusa-s-master-vin/",
-            "logo": "",
-            "post_id": 17563098,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2Ranym7LtGU",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17563098&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18949112,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/sites/rki2o5?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13052,
-            "project_id": 3611,
-            "name": "Заказать аэрогриль TEFAL EY832HE0 (до 31.12)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/catalog/details/aerogril-tefal-easy-fry-infrared-ey832he0-2020-vt-7-l-700009510311_266295/",
-            "logo": "",
-            "post_id": 17574310,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanykM6hEC",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17574310&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18961769,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/sites/k2g3g9?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13054,
-            "project_id": 3611,
-            "name": "Заказать пылесос беспроводной Tefal (до 31.12)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/catalog/details/pylesos-tefal-ty6737wh-belyy-700009510263_266295/",
-            "logo": "",
-            "post_id": 17603466,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2Ranymm4YBn",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17603466&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18993076,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/smart_zakupka/nro66n?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13029,
-            "project_id": 3611,
-            "name": "Заказать напитки и снеки на Мегамаркете с кешбэком 40%",
-            "btn_text": "",
-            "link": "https://megamarket.ru/landing/produkty-pitaniya-i-sneki-s-keshbehkom/",
-            "logo": "",
-            "post_id": 17565394,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanyoEfeHr",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17565394&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18951797,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/sites/1zsraa?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "landing": {
-            "id": 13118,
-            "project_id": 3611,
-            "name": "Заказать бытовую технику от бренда Kitfort с повышенным списанием бонусов (до 21.12)",
-            "btn_text": "",
-            "link": "https://megamarket.ru/promo-page/1-bonus-15-rub-na-bytovuyu-tehniku-ot-brenda-kitfort/",
-            "logo": "",
-            "post_id": 17608061,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanyktavuJ",
-            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17608061&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18998268,
-              "title": "Ссылка для подписчиков",
-              "link": "https://megamarket1.prfl.me/smart_zakupka/yn90di?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18899854,
-              "title": "Заказать товары со скидкой 15% по промокоду PRF1 (до 31.12)",
-              "link": "https://megamarket1.prfl.me/sites/bo5t7o?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3611,
-              "code": "PRF1",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Товары со скидкой 15%, но не более 10 000 ₽ по промокоду PRF1 на первый заказ",
-              "date": "31.12.2026",
-              "group": "17204",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17204,
-              "is_universal": true,
-              "name": "Товары со скидкой 15%, но не более 10 000 ₽ по промокоду PRF1 на первый заказ",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17518417,
-              "ord_marker": "2RanykTPTJL",
-              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17518417&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18991077,
-              "title": "Заказать товары со скидкой 30% по промокоду (до 20.12)",
-              "link": "https://megamarket1.prfl.me/smart_zakupka/ilhsxh?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3611,
-              "code": "pfl534127",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 30%, но не более 5 000 ₽ на один любой заказ",
-              "date": "20.12.2026",
-              "group": "17796",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17796,
-              "is_universal": true,
-              "name": "Скидка 30%, но не более 5 000 ₽ на один любой заказ",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17601526,
-              "ord_marker": "2RanykNuVnL",
-              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-              "discount": 30,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17601526&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18962931,
-              "title": "Заказать товары из из магазина «ЗооОптТорг.РФ» с выгодой до 20% (до 31.12)",
-              "link": "https://megamarket1.prfl.me/sites/iheob7?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3611,
-              "code": "LAPKI20",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Кешбэк до 22% на зоотовары из магазина «ЗооОптТорг.РФ» или промокод на скидку 20% LAPKI20 на один заказ",
-              "date": "31.12.2026",
-              "group": "17744",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17744,
-              "is_universal": true,
-              "name": "Кешбэк до 22% на зоотовары из магазина «ЗооОптТорг.РФ» или промокод на скидку 20% LAPKI20 на один заказ",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17575270,
-              "ord_marker": "2RanykRe2n8",
-              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
-              "discount": 20,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17575270&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanymNt5rL"
         }
       ]
     },
@@ -4850,6 +4429,431 @@
     },
     {
       "project": {
+        "id": 3611,
+        "logo": "https://s3sc.perfluence.net/logos/e/b/5/eb5ac0ac-7fa7-40c8-a947-fcafc8ffb3d2.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/d/0/9/d092f096-b21a-4abf-aeb5-e5ba61d1ab0d.png",
+        "name": "Мегамаркет СРА",
+        "type": "cpa",
+        "img": "https://s3sc.perfluence.net/img_widget/6/f/4/6f4565c3-bf73-4012-a456-855da05ff02f.webp",
+        "category_id": 293,
+        "category_name": "Маркетплейсы",
+        "activeBloggers": 3517,
+        "product_info": "<p>Мегамаркет — один из крупнейших в России маркетплейсов с миллионами товаров. Здесь можно купить все: от ручки до посудомойки. Можно заказать экспресс-доставку, есть доставка по клику. До 99% вы сможете оплатить бонусами Спасибо, а еще оформить покупку в рассрочку.</p>",
+        "subscribers_condition": "",
+        "site": "https://megamarket.ru/",
+        "info": "",
+        "advantages": [],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 379
+      },
+      "groups": [
+        {
+          "landing": {
+            "id": 13052,
+            "project_id": 3611,
+            "name": "Заказать аэрогриль TEFAL EY832HE0 (до 31.12)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/catalog/details/aerogril-tefal-easy-fry-infrared-ey832he0-2020-vt-7-l-700009510311_266295/",
+            "logo": "",
+            "post_id": 17612325,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanykM6NCk",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17612325&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 19002954,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/smart_zakupka/r128o5?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13053,
+            "project_id": 3611,
+            "name": "Заказать набор посуды Tefal B922S434 (до 31.12)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/catalog/details/nabor-posudy-tefal-cook-eat-b922s434-4-predmeta-16-20-28-sm-700009510114_266295/",
+            "logo": "",
+            "post_id": 17609211,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanymNt5rL",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17609211&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18999583,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/smart_zakupka/ricemp?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13041,
+            "project_id": 3611,
+            "name": "Заказать зоотовары со скидками до 13% из магазина «PetShop» (до 31.12)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/promo-page/vygoda-do-30-na-zootovary-ot-petshopru/",
+            "logo": "",
+            "post_id": 17575181,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanynvtU2Q",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17575181&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18962731,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/sites/edbm9k?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13030,
+            "project_id": 3611,
+            "name": "Заказать напитки и снеки на Мегамаркете с кешбэком 50%",
+            "btn_text": "",
+            "link": "https://megamarket.ru/landing/cneki-i-napitki-ot-aromatnogo-mira/",
+            "logo": "",
+            "post_id": 17563373,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanymBqCV2",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17563373&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18949444,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/sites/utukoz?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13031,
+            "project_id": 3611,
+            "name": "CPP_Заказать напитки с кешбэком 15% в Мегамаркете (Уфа)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/landing/bolshe-vkusa-s-master-vin/",
+            "logo": "",
+            "post_id": 17563098,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2Ranym7LtGU",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17563098&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18949112,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/sites/rki2o5?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13054,
+            "project_id": 3611,
+            "name": "Заказать пылесос беспроводной Tefal (до 31.12)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/catalog/details/pylesos-tefal-ty6737wh-belyy-700009510263_266295/",
+            "logo": "",
+            "post_id": 17603466,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2Ranymm4YBn",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17603466&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18993076,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/smart_zakupka/nro66n?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13029,
+            "project_id": 3611,
+            "name": "Заказать напитки и снеки на Мегамаркете с кешбэком 40%",
+            "btn_text": "",
+            "link": "https://megamarket.ru/landing/produkty-pitaniya-i-sneki-s-keshbehkom/",
+            "logo": "",
+            "post_id": 17565394,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanyoEfeHr",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17565394&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18951797,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/sites/1zsraa?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "landing": {
+            "id": 13118,
+            "project_id": 3611,
+            "name": "Заказать бытовую технику от бренда Kitfort с повышенным списанием бонусов (до 21.12)",
+            "btn_text": "",
+            "link": "https://megamarket.ru/promo-page/1-bonus-15-rub-na-bytovuyu-tehniku-ot-brenda-kitfort/",
+            "logo": "",
+            "post_id": 17608061,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanyktavuJ",
+            "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17608061&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "links_for_subscribers": [
+            {
+              "id": 18998268,
+              "title": "Ссылка для подписчиков",
+              "link": "https://megamarket1.prfl.me/smart_zakupka/yn90di?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18899854,
+              "title": "Заказать товары со скидкой 15% по промокоду PRF1 (до 31.12)",
+              "link": "https://megamarket1.prfl.me/sites/bo5t7o?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3611,
+              "code": "PRF1",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Товары со скидкой 15%, но не более 10 000 ₽ по промокоду PRF1 на первый заказ",
+              "date": "31.12.2026",
+              "group": "17204",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17204,
+              "is_universal": true,
+              "name": "Товары со скидкой 15%, но не более 10 000 ₽ по промокоду PRF1 на первый заказ",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17518417,
+              "ord_marker": "2RanykTPTJL",
+              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17518417&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18991077,
+              "title": "Заказать товары со скидкой 30% по промокоду (до 20.12)",
+              "link": "https://megamarket1.prfl.me/smart_zakupka/ilhsxh?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3611,
+              "code": "pfl534127",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 30%, но не более 5 000 ₽ на один любой заказ",
+              "date": "20.12.2026",
+              "group": "17796",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17796,
+              "is_universal": true,
+              "name": "Скидка 30%, но не более 5 000 ₽ на один любой заказ",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17601526,
+              "ord_marker": "2RanykNuVnL",
+              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+              "discount": 30,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17601526&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18962931,
+              "title": "Заказать товары из из магазина «ЗооОптТорг.РФ» с выгодой до 20% (до 31.12)",
+              "link": "https://megamarket1.prfl.me/sites/iheob7?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3611,
+              "code": "LAPKI20",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Кешбэк до 22% на зоотовары из магазина «ЗооОптТорг.РФ» или промокод на скидку 20% LAPKI20 на один заказ",
+              "date": "31.12.2026",
+              "group": "17744",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17744,
+              "is_universal": true,
+              "name": "Кешбэк до 22% на зоотовары из магазина «ЗооОптТорг.РФ» или промокод на скидку 20% LAPKI20 на один заказ",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17575270,
+              "ord_marker": "2RanykRe2n8",
+              "ord_custom_text": "Реклама. ООО «МАРКЕТПЛЕЙС», г. Москва, ОГРН: 1167746803180",
+              "discount": 20,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17575270&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykM6NCk"
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 4677,
         "logo": "https://s3sc.perfluence.net/logos/9/0/6/9067166e-bd65-4ddd-9d06-711755a27f32.png",
         "logo_widget": "",
@@ -4869,7 +4873,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 368
+        "rsp": 371
       },
       "groups": [
         {
@@ -4944,7 +4948,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 385
+        "rsp": 388
       },
       "groups": [
         {
@@ -5074,7 +5078,7 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 36
+        "rsp": 40
       },
       "groups": [
         {
@@ -5151,7 +5155,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 389
+        "rsp": 391
       },
       "groups": [
         {
@@ -5258,9 +5262,55 @@
           "Россия"
         ],
         "pf": 1,
-        "rsp": 405
+        "rsp": 404
       },
       "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 19002953,
+              "title": "Оформить пластиковую зарубежную карту",
+              "link": "https://platipomiru.prfl.me/smart_zakupka/hp4oyj?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 4362,
+              "code": "PFPLPCGN",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
+              "date": "31.12.2026 23:59",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17157,
+              "is_universal": false,
+              "name": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
+              "promo_terms": "",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17612324,
+              "ord_marker": "2RanykKcNvQ",
+              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
+              "discount": null,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17612324&widget_id=8842&user_id=861964&source=js-widget",
+              "expires": "31.12.2026 23:59"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanykKcNvQ"
+        },
         {
           "links_for_subscribers": [
             {
@@ -5305,52 +5355,7 @@
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
           "widget_subscriber_codes": [],
-          "ord_marker": "2Ranykp8y4G"
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18909827,
-              "title": "Оформить пластиковую зарубежную карту",
-              "link": "https://platipomiru.prfl.me/sites/g3crku?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 4362,
-              "code": "PFPLPCGN",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 17157,
-              "is_universal": false,
-              "name": "Скидка 3000 ₽ на оформление пластиковой Премиальной карты + кешбэк 5 $ после оформления карты\r\n",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17527862,
-              "ord_marker": "2RanykW4JXn",
-              "ord_custom_text": "Реклама ООО КАПИБАРА. ИНН 9703231520",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17527862&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2Ranykp8y4G"
+          "ord_marker": "2RanykKcNvQ"
         }
       ]
     },
@@ -5388,7 +5393,7 @@
           "Екатеринбург"
         ],
         "pf": 0,
-        "rsp": 393
+        "rsp": 397
       },
       "groups": [
         {
@@ -5536,6 +5541,120 @@
     },
     {
       "project": {
+        "id": 3716,
+        "logo": "https://s3sc.perfluence.net/logos/e/4/4/e44852b7-acbe-40ad-83cd-1f440ccfa1b4.jpg",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/b/f/3bf9bbab-bc32-45dd-ae9c-414774d1855b.png",
+        "name": "СберДевайсы",
+        "type": "cpa",
+        "img": null,
+        "category_id": 298,
+        "category_name": "Всё для дома",
+        "activeBloggers": 1186,
+        "product_info": "<p>СберДевайсы - больше, чем просто гаджеты. Это экосистема умных устройств и сервисов, которая делает жизнь проще, комфортнее и ярче: умные колонки и телевизоры, медиацентры, товары для умного дома.</p>",
+        "subscribers_condition": "",
+        "site": "https://sberdevices.ru/",
+        "info": "",
+        "advantages": [],
+        "subscriber_guide": "",
+        "regions": [
+          "Россия"
+        ],
+        "pf": 0,
+        "rsp": 403
+      },
+      "groups": [
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18903767,
+              "title": "Заказать СберДевайсы на сайте",
+              "link": "https://sberdevaysy1.prfl.me/sites/0s42r8?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3716,
+              "code": "Sberdv71",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 5% на все категории на каждый заказ",
+              "date": "31.12.2026",
+              "group": "",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 17222,
+              "is_universal": false,
+              "name": "Скидка 5% на все категории на каждый заказ",
+              "promo_terms": "<p>Распространяется на все, кроме умного кольца и ЭУИ</p>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": true,
+              "post_id": 17522206,
+              "ord_marker": "2Ranykat6XW",
+              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
+              "discount": 5,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522206&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18903768,
+              "title": "Заказать СберДевайсы на Wildberries",
+              "link": "https://sberdevaysy1.prfl.me/sites/tv7vmk?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "landing": [],
+          "promocodes": [
+            {
+              "project_id": 3716,
+              "code": "PFNWB1",
+              "is_barcode": false,
+              "image": "",
+              "comment": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
+              "date": "31.12.2026",
+              "group": "16320",
+              "is_hit": false,
+              "is_hiting": false,
+              "hit_custom_text": "",
+              "hit_bg_color": null,
+              "hit_color": null,
+              "bonus_id": 16320,
+              "is_universal": true,
+              "name": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
+              "promo_terms": "<ul><li>Скидка суммируется с акциями;</li><li>Действует на ТВ, боксы и умный дом;</li><li>Действует на любое количество заказов.</li></ul>",
+              "region_promo": [
+                "RU"
+              ],
+              "repeat_order": false,
+              "post_id": 17522207,
+              "ord_marker": "2Ranykdr56C",
+              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
+              "discount": 10,
+              "btn_text": null,
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522207&widget_id=8842&user_id=861964&source=js-widget"
+            }
+          ],
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
+          "widget_subscriber_codes": []
+        }
+      ]
+    },
+    {
+      "project": {
         "id": 1977,
         "logo": "https://s3sc.perfluence.net/logos/17035052263751.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/2/c/6/2c6d807b-8711-478b-a0d9-88122f6512ef.png",
@@ -5561,7 +5680,7 @@
           "Санкт-Петербург"
         ],
         "pf": 0,
-        "rsp": 401
+        "rsp": 405
       },
       "groups": [
         {
@@ -5724,45 +5843,84 @@
     },
     {
       "project": {
-        "id": 3716,
-        "logo": "https://s3sc.perfluence.net/logos/e/4/4/e44852b7-acbe-40ad-83cd-1f440ccfa1b4.jpg",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/3/b/f/3bf9bbab-bc32-45dd-ae9c-414774d1855b.png",
-        "name": "СберДевайсы",
+        "id": 2451,
+        "logo": "https://s3sc.perfluence.net/logos/16978833917781.png",
+        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/e/4/2/e42c2cfe-b939-4e11-b7d3-7770017f7bc7.png",
+        "name": "Сберздоровье (Запись к врачу)",
         "type": "cpa",
-        "img": null,
-        "category_id": 298,
-        "category_name": "Всё для дома",
-        "activeBloggers": 1186,
-        "product_info": "<p>СберДевайсы - больше, чем просто гаджеты. Это экосистема умных устройств и сервисов, которая делает жизнь проще, комфортнее и ярче: умные колонки и телевизоры, медиацентры, товары для умного дома.</p>",
+        "img": "https://s3sc.perfluence.net/img_widget/4/d/d/4ddace6a-a946-473f-b5a0-b4f7f3c92f0a.webp",
+        "category_id": 268,
+        "category_name": "Здоровый образ жизни",
+        "activeBloggers": 1502,
+        "product_info": "<p>СберЗдоровье — это сервис, через который легко найти подходящую клинику и записаться на прием к нужному врачу на удобное время в более чем 180 городах России. В базе от Сбера более 7 тыс. клиник и 100 тыс. врачей с отзывами и рейтингом.</p>",
         "subscribers_condition": "",
-        "site": "https://sberdevices.ru/",
+        "site": "https://sberhealth.ru/",
         "info": "",
-        "advantages": [],
+        "advantages": [
+          "Бесплатная запись на приём онлайн за 1 минуту.",
+          "Окончательная цена на сайте: без доплат и комиссий.",
+          "Дешевле, чем в клинике: при оплате через сервис можно сэкономить до 50%.",
+          "Широкая база опытных специалистов: более 90 тысяч врачей в Москве со средним стажем от 7 лет.",
+          "Больше 400 тысяч отзывов от пациентов, по которым можно выбрать специалиста."
+        ],
         "subscriber_guide": "",
         "regions": [
           "Россия"
         ],
         "pf": 0,
-        "rsp": 402
+        "rsp": 413
       },
       "groups": [
         {
+          "landing": {
+            "id": 13066,
+            "project_id": 2451,
+            "name": "Получить скидку 1 000 ₽ на анализы после записи на чистку зубов в Москве ",
+            "btn_text": "",
+            "link": "https://docdoc.ru/stomatologia/chistka",
+            "logo": "",
+            "post_id": 17597314,
+            "is_hiting": false,
+            "is_captcha_enabled": false,
+            "is_oauth_enabled": false,
+            "hit_custom_text": "",
+            "hit_bg_color": null,
+            "hit_color": null,
+            "ord_marker": "2RanynEcN1i",
+            "ord_custom_text": "Реклама. ООО «Докдок» ИНН 9710011437",
+            "show": "https://pawss-api.perfluence.net/source-view?post_id=17597314&widget_id=8842&user_id=861964&source=js-widget"
+          },
+          "has_widget_subscribers_promo": false,
+          "widget_subscribers_codes_count": 0,
           "links_for_subscribers": [
             {
-              "id": 18903767,
-              "title": "Заказать СберДевайсы на сайте",
-              "link": "https://sberdevaysy1.prfl.me/sites/0s42r8?source=js-widget&source_id=8842",
+              "id": 18986543,
+              "title": "Ссылка для подписчиков",
+              "link": "https://sberanalizy.prfl.me/smart_zakupka/fekoqd?source=js-widget&source_id=8842",
+              "landing_terms": ""
+            }
+          ],
+          "promocodes": [],
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanynEcN1i"
+        },
+        {
+          "links_for_subscribers": [
+            {
+              "id": 18986558,
+              "title": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
+              "link": "https://docdoc.prfl.me/sites/9nubve?source=js-widget&source_id=8842",
               "landing_terms": ""
             }
           ],
           "landing": [],
           "promocodes": [
             {
-              "project_id": 3716,
-              "code": "Sberdv71",
+              "project_id": 2451,
+              "code": "SH500perf-sale434",
               "is_barcode": false,
               "image": "",
-              "comment": "Скидка 5% на все категории на каждый заказ",
+              "comment": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
               "date": "31.12.2026",
               "group": "",
               "is_hit": false,
@@ -5770,69 +5928,26 @@
               "hit_custom_text": "",
               "hit_bg_color": null,
               "hit_color": null,
-              "bonus_id": 17222,
+              "bonus_id": 14533,
               "is_universal": false,
-              "name": "Скидка 5% на все категории на каждый заказ",
-              "promo_terms": "<p>Распространяется на все, кроме умного кольца и ЭУИ</p>",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": true,
-              "post_id": 17522206,
-              "ord_marker": "2Ranykat6XW",
-              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
-              "discount": 5,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522206&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18903768,
-              "title": "Заказать СберДевайсы на Wildberries",
-              "link": "https://sberdevaysy1.prfl.me/sites/tv7vmk?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 3716,
-              "code": "PFNWB1",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
-              "date": "31.12.2026",
-              "group": "16320",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 16320,
-              "is_universal": true,
-              "name": "Скидка 10% на каждый заказ Сбердевайсов на Wildberries",
-              "promo_terms": "<ul><li>Скидка суммируется с акциями;</li><li>Действует на ТВ, боксы и умный дом;</li><li>Действует на любое количество заказов.</li></ul>",
+              "name": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
+              "promo_terms": "",
               "region_promo": [
                 "RU"
               ],
               "repeat_order": false,
-              "post_id": 17522207,
-              "ord_marker": "2Ranykdr56C",
-              "ord_custom_text": "Реклама. Рекламодатель - ООО “САЛЮТДЕВАЙСЫ”. ИНН: 7730253720",
-              "discount": 10,
+              "post_id": 17597329,
+              "ord_marker": "2RanynhJ95v",
+              "ord_custom_text": "Реклама. ООО «Докдок» ИНН 9710011437",
+              "discount": null,
               "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17522207&widget_id=8842&user_id=861964&source=js-widget"
+              "show": "https://pawss-api.perfluence.net/source-view?post_id=17597329&widget_id=8842&user_id=861964&source=js-widget"
             }
           ],
           "has_widget_subscribers_promo": false,
           "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": []
+          "widget_subscriber_codes": [],
+          "ord_marker": "2RanynEcN1i"
         }
       ]
     },
@@ -5863,7 +5978,7 @@
           "Россия"
         ],
         "pf": 0,
-        "rsp": 413
+        "rsp": 415
       },
       "groups": [
         {
@@ -5992,116 +6107,6 @@
     },
     {
       "project": {
-        "id": 2451,
-        "logo": "https://s3sc.perfluence.net/logos/16978833917781.png",
-        "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/e/4/2/e42c2cfe-b939-4e11-b7d3-7770017f7bc7.png",
-        "name": "Сберздоровье (Запись к врачу)",
-        "type": "cpa",
-        "img": "https://s3sc.perfluence.net/img_widget/4/d/d/4ddace6a-a946-473f-b5a0-b4f7f3c92f0a.webp",
-        "category_id": 268,
-        "category_name": "Здоровый образ жизни",
-        "activeBloggers": 1502,
-        "product_info": "<p>СберЗдоровье — это сервис, через который легко найти подходящую клинику и записаться на прием к нужному врачу на удобное время в более чем 180 городах России. В базе от Сбера более 7 тыс. клиник и 100 тыс. врачей с отзывами и рейтингом.</p>",
-        "subscribers_condition": "",
-        "site": "https://sberhealth.ru/",
-        "info": "",
-        "advantages": [
-          "Бесплатная запись на приём онлайн за 1 минуту.",
-          "Окончательная цена на сайте: без доплат и комиссий.",
-          "Дешевле, чем в клинике: при оплате через сервис можно сэкономить до 50%.",
-          "Широкая база опытных специалистов: более 90 тысяч врачей в Москве со средним стажем от 7 лет.",
-          "Больше 400 тысяч отзывов от пациентов, по которым можно выбрать специалиста."
-        ],
-        "subscriber_guide": "",
-        "regions": [
-          "Россия"
-        ],
-        "pf": 0,
-        "rsp": 415
-      },
-      "groups": [
-        {
-          "landing": {
-            "id": 13066,
-            "project_id": 2451,
-            "name": "Получить скидку 1 000 ₽ на анализы после записи на чистку зубов в Москве ",
-            "btn_text": "",
-            "link": "https://docdoc.ru/stomatologia/chistka",
-            "logo": "",
-            "post_id": 17597314,
-            "is_hiting": false,
-            "is_captcha_enabled": false,
-            "is_oauth_enabled": false,
-            "hit_custom_text": "",
-            "hit_bg_color": null,
-            "hit_color": null,
-            "ord_marker": "2RanynEcN1i",
-            "ord_custom_text": "Реклама. ООО «Докдок» ИНН 9710011437",
-            "show": "https://pawss-api.perfluence.net/source-view?post_id=17597314&widget_id=8842&user_id=861964&source=js-widget"
-          },
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "links_for_subscribers": [
-            {
-              "id": 18986543,
-              "title": "Ссылка для подписчиков",
-              "link": "https://sberanalizy.prfl.me/smart_zakupka/fekoqd?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "promocodes": [],
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanynEcN1i"
-        },
-        {
-          "links_for_subscribers": [
-            {
-              "id": 18986558,
-              "title": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
-              "link": "https://docdoc.prfl.me/sites/9nubve?source=js-widget&source_id=8842",
-              "landing_terms": ""
-            }
-          ],
-          "landing": [],
-          "promocodes": [
-            {
-              "project_id": 2451,
-              "code": "SH500perf-sale434",
-              "is_barcode": false,
-              "image": "",
-              "comment": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
-              "date": "31.12.2026",
-              "group": "",
-              "is_hit": false,
-              "is_hiting": false,
-              "hit_custom_text": "",
-              "hit_bg_color": null,
-              "hit_color": null,
-              "bonus_id": 14533,
-              "is_universal": false,
-              "name": "Скидка 500 ₽ на первый прием к любому специалисту по ссылке и промокоду в Москве и Санкт-Петербурге",
-              "promo_terms": "",
-              "region_promo": [
-                "RU"
-              ],
-              "repeat_order": false,
-              "post_id": 17597329,
-              "ord_marker": "2RanynhJ95v",
-              "ord_custom_text": "Реклама. ООО «Докдок» ИНН 9710011437",
-              "discount": null,
-              "btn_text": null,
-              "show": "https://pawss-api.perfluence.net/source-view?post_id=17597329&widget_id=8842&user_id=861964&source=js-widget"
-            }
-          ],
-          "has_widget_subscribers_promo": false,
-          "widget_subscribers_codes_count": 0,
-          "widget_subscriber_codes": [],
-          "ord_marker": "2RanynEcN1i"
-        }
-      ]
-    },
-    {
-      "project": {
         "id": 1123,
         "logo": "https://s3sc.perfluence.net/logos/17035040417294.png",
         "logo_widget": "https://s3sc.perfluence.net/project_logo_widget/6/a/1/6a1d1be3-f947-4dcc-a2d6-ded03fe06166.png",
@@ -6131,7 +6136,7 @@
           "Москва"
         ],
         "pf": 0,
-        "rsp": 418
+        "rsp": 420
       },
       "groups": [
         {
