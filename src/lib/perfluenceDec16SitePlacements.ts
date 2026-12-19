@@ -38,9 +38,66 @@ const placements = {
   },
 } as const;
 
+const KASSIR_REPEAT_CODE = "NSP529";
+const KASSIR_REPEAT_PROJECT = 2533;
+const KASSIR_REPEAT_POST = 17567789;
+const KASSIR_REPEAT_BONUS = 9724;
+// Same ID as parsePayload for this post/bonus pair.
+const KASSIR_REPEAT_ID = KASSIR_REPEAT_POST * 100000 + KASSIR_REPEAT_BONUS;
+const KASSIR_REPEAT_PATH = /^https:\/\/kssr\.prfl\.me\/sites\/svofmw(?:[/?#]|$)/i;
+const KASSIR_REPEAT_SITE = siteAffiliate(
+  "https://kssr.prfl.me/sites/svofmw", "2Ranykj8R3S",
+  'Реклама. ООО "Кассир.Ру-Национальный Билетный Оператор", ИНН 7841075409.',
+);
+
+// Website post 17567789 is published, but the widget currently emits NSP529
+// only with the Telegram placement. Never copy those Telegram attributes.
+function withReviewedKassirRepeatSitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now: number): T {
+  if (store.slug !== "kassir-ru") return store;
+  const isExactCode = (c: Coupon) => c.store.id === KASSIR_REPEAT_PROJECT &&
+    c.promocode.code.trim().toUpperCase() === KASSIR_REPEAT_CODE;
+  const paused = isPausedPublisherStore(store.slug) || isPausedPublisherProject(KASSIR_REPEAT_PROJECT);
+  const isVerifiedSite = (c: Coupon) => {
+    const landing = c.affiliate.landingLink || c.affiliate.link;
+    return !paused && Boolean(c.promocode.expires) && isCouponActive(c.promocode.expires, now) &&
+      !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
+      perfluencePlacementChannel(c.affiliate.link) === "website" && perfluencePlacementChannel(landing) === "website" &&
+      isPublicPerfluenceWidgetCoupon(c) &&
+      isPublicPerfluenceWidgetCoupon({ affiliate: { ...c.affiliate, link: landing } });
+  };
+  const isReviewedPlacement = (c: Coupon) => c.id === KASSIR_REPEAT_ID || c.id === KASSIR_REPEAT_POST ||
+    c.promocode.id === KASSIR_REPEAT_ID || c.promocode.id === KASSIR_REPEAT_POST ||
+    c.affiliate.ordMarker === KASSIR_REPEAT_SITE.ordMarker || KASSIR_REPEAT_PATH.test(c.affiliate.link) ||
+    KASSIR_REPEAT_PATH.test(c.affiliate.landingLink ?? "");
+  // Prefer a genuinely new valid website placement, never a later widget expiry
+  // for the original post. The confirmed period below owns that post.
+
+  const { coupons: existing, ...baseStore } = store;
+  const liveIndex = existing.findIndex((c) => isExactCode(c) && !isReviewedPlacement(c) && isVerifiedSite(c));
+  const clean = existing.filter((c, i) => !isExactCode(c) || i === liveIndex);
+  const safeStore = clean.length === existing.length ? store : { ...store, coupons: clean };
+  if (liveIndex >= 0 || paused || now < from || !isCouponActive(expires, now)) return safeStore;
+
+  const coupon: Coupon = {
+    id: KASSIR_REPEAT_ID,
+    store: { ...baseStore, id: KASSIR_REPEAT_PROJECT },
+    promocode: {
+      id: KASSIR_REPEAT_ID, code: KASSIR_REPEAT_CODE, bonusName: "Скидка 50% на сервисный сбор на каждый заказ",
+      terms: "Скидка действует только на сервисный сбор, а не на стоимость билета, при первом и повторных заказах. Не распространяется на события: Егор Крид, МОТ, The Hatters, XOLIDAYBOY, Дима Билан, Филипп Киркоров, Медиа Баскет, события РФС, мюзикл «Любовь без памяти», Ленинград, Zivert, Sqwoz Bab и Олег Газманов. Возможны исключения в отдельных городах.",
+      expires, isHit: false, isUniversal: false, isFirstOrderOnly: false,
+      customerTypeLabel: "Первый и повторные заказы", minimumOrder: null,
+      region: "RU", isBarcode: false, barcodeImage: null, group: "perfluence",
+    },
+    affiliate: KASSIR_REPEAT_SITE,
+    extraLinks: [],
+  };
+  return isVerifiedSite(coupon) ? { ...safeStore, coupons: [coupon, ...clean] } : safeStore;
+}
+
 // These freshly issued placements run on the two standalone store pages.
 // Prefer the confirmed site record for this exact code until its published expiry.
 export function withDec16SitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  store = withReviewedKassirRepeatSitePlacement(store, now);
   const p = placements[store.slug as keyof typeof placements];
   if (!p || now < from || !isCouponActive(expires, now) || isPausedPublisherStore(store.slug) || isPausedPublisherProject(p.project)) return store;
   const { coupons: existingCoupons, ...baseStore } = store;
