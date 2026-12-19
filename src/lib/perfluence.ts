@@ -24,6 +24,7 @@ import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
+import { isDec19ShortSiteCoupon } from "@/lib/perfluenceDec19SitePlacements";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
 const RESULTS_URL = process.env.PERFLUENCE_RESULTS_URL ?? "";
@@ -835,6 +836,7 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
 /** Public fallback snapshot: only active, verified Perfluence widget offers. */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   return (await getPerfluenceAuditCoupons())
+    .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
@@ -1168,6 +1170,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // leaving nothing.
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
+      !isDec19ShortSiteCoupon(coupon) &&
       coupon.promocode.group !== "admitad" &&
       isPublicWebsiteVkusVillOffer(coupon) &&
       !isPausedWebsitePerfluenceOffer(coupon) &&

@@ -15,6 +15,7 @@ import YandexAdBlock from "@/components/YandexAdBlock";
 import { isAdAllowedOnPath } from "@/lib/adPlacements";
 import StoreLogo from "@/components/StoreLogo";
 import StoreCouponBrowser from "@/components/StoreCouponBrowser";
+import Dec19FlashOfferCard from "@/components/Dec19FlashOfferCard";
 import StoreSummaryTable from "@/components/StoreSummaryTable";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllStores, getUsesStats } from "@/lib/perfluence";
@@ -657,6 +658,7 @@ export default async function StorePage({
 
         {/* 1. ГЛАВНЫЙ БЛОК: АКТИВНЫЕ КУПОНЫ И ПРОМОКОДЫ (СРАЗУ НА 1-М ЭКРАНЕ) */}
         <div id="offers" className="mt-6 scroll-mt-24">
+          {(slug === "m-kosmetik" || slug === "yandeks-puteshestviya") && <Dec19FlashOfferCard key={slug} slug={slug} />}
           {store.coupons.length === 0 ? (
             <div className="rounded-xl border border-line bg-white p-6 sm:p-10 text-center">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-paper border border-line mb-3 text-ink/40">
