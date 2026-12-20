@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1797772827071,
+      "sourceType": "digest",
+      "code": "digest-repeat-orders",
+      "store": "Промокоды на повторный заказ: подборка для постоянных покупа",
+      "storeSlug": "digest-repeat-orders",
+      "messageId": 187,
+      "postUrl": "https://t.me/smart_zakupka/187",
+      "expires": null,
+      "date": "2026-12-20T13:20:27.071Z"
+    },
+    {
       "id": 1797702560704,
       "sourceType": "perfluence",
       "code": "PF-PIKNIKI5-TDQ5NT",
