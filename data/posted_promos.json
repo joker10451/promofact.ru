@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797789424709,
+      "sourceType": "perfluence",
+      "code": "NY27_CB3",
+      "store": "Elementaree",
+      "storeSlug": "elementaree",
+      "storeId": 1102,
+      "messageId": 188,
+      "postUrl": "https://t.me/smart_zakupka/188",
+      "expires": "30.12.2026",
+      "date": "2026-12-20T17:57:04.709Z"
+    },
+    {
       "id": 1797772827071,
       "sourceType": "digest",
       "code": "digest-repeat-orders",

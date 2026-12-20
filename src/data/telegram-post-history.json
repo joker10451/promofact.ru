@@ -644,5 +644,18 @@
     "sourceType": "digest",
     "codes": [],
     "url": "https://promofact.ru/collections/povtornyy-zakaz"
+  },
+  {
+    "messageId": 188,
+    "store": "elementaree",
+    "storeName": "Elementaree",
+    "storeId": 1102,
+    "date": "2026-12-20T17:57:04.710Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "NY27_CB3"
+    ],
+    "url": "https://promofact.ru/store/elementaree"
   }
 ]
