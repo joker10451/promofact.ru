@@ -129,6 +129,18 @@ async function run() {
         }
       });
 
+      // Hold the destination response to verify both prefetch and pending feedback.
+      let releaseStore;
+      const holdStore = new Promise((resolve) => { releaseStore = resolve; });
+      await page.route((url) => url.pathname === "/store/farfor", async (route) => {
+        await holdStore;
+        await route.continue().catch(() => {});
+      });
+      const storePrefetch = page.waitForRequest((request) => {
+        const url = new URL(request.url());
+        return url.pathname === "/store/farfor" && request.headers().rsc === "1";
+      }, { timeout: 10000 });
+
       await searchInput.fill("");
       await searchInput.pressSequentially(query, { delay: 30 });
 
@@ -142,10 +154,17 @@ async function run() {
       await farforItem.waitFor({ state: "visible", timeout: 10000 });
       console.log("  ✓ Поиск находит 'FARFOR' по опечатке клавиатуры 'афкащк'");
 
-      // Кликаем по найденному магазину или переходим по Enter
-      await farforItem.click();
+      try {
+        await storePrefetch;
+        await farforItem.click();
+        const pending = page.getByRole("status").filter({ hasText: "Открываем магазин…" });
+        await pending.waitFor({ state: "visible", timeout: 5000 });
+      } finally {
+        releaseStore();
+      }
       await page.waitForURL("**/store/farfor", { timeout: 10000, waitUntil: "domcontentloaded" });
-      console.log("  ✓ Переход к магазину работает корректно");
+      await page.getByRole("heading", { level: 1 }).filter({ hasText: /farfor/i }).waitFor({ state: "visible" });
+      console.log("  ✓ Страница магазина загружается заранее, ожидание видно после клика");
 
       await context.close();
       passedTests++;
