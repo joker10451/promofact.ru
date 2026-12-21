@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache as reactCache } from "react";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
@@ -1263,7 +1264,9 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   });
 }
 
-const getCachedMergedCoupons = getCombinedCoupons;
+// React shares the merge only during one server render. Keep active filtering at
+// each call and let subsequent requests see a new source snapshot as before.
+const getRenderMergedCoupons = typeof reactCache === "function" ? reactCache(getCombinedCoupons) : getCombinedCoupons;
 
 function withErid(ordText: string, ordMarker: string): string {
   const marker = ordMarker.trim();
@@ -1273,7 +1276,7 @@ function withErid(ordText: string, ordMarker: string): string {
 }
 
 export async function getCoupons(): Promise<Coupon[]> {
-  return (await getCachedMergedCoupons()).filter(isActive).sort(byScore);
+  return (await getRenderMergedCoupons()).filter(isActive).sort(byScore);
 }
 
 export interface CategoryInfo {
@@ -1351,7 +1354,7 @@ export async function getStores(activeCoupons?: readonly Coupon[]): Promise<Stor
 export const CORE_FALLBACK_STORES = STABLE_STORES;
 
 export async function getAllStores(): Promise<StoreInfo[]> {
-  const list = withoutPausedPublisherOffers(await getCachedMergedCoupons());
+  const list = withoutPausedPublisherOffers(await getRenderMergedCoupons());
   const map = new Map<string, StoreInfo>();
   for (const c of list) {
     const key = c.store.slug;
