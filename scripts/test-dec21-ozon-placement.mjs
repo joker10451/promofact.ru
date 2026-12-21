@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { getAllStores, getCoupons } from "../src/lib/perfluence.ts";
-import { getReviewedDec21OzonPlacements } from "../src/lib/perfluenceDec21OzonPlacements.ts";
+import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "../src/lib/perfluenceDec21OzonPlacements.ts";
 
 const cases = [
   ["chistaya-liniya", "20PUREL", "pureline", "vjbjhh", "2RanymYtAg4"],
@@ -9,11 +9,17 @@ const cases = [
 const clock = Date.now;
 Date.now = () => Date.parse("2026-12-21T16:00:00+03:00");
 try {
+  const [clean, repeat] = getReviewedDec21OzonPlacements();
+  const groupedRepeat = { ...repeat, store: clean.store };
+  assert.equal(sameDec21OzonPlacementCoupon(repeat, groupedRepeat), true);
+  assert.equal(sameDec21OzonPlacementCoupon(repeat, { ...groupedRepeat, affiliate: clean.affiliate }), false);
+  assert.equal(sameDec21OzonPlacementCoupon(repeat, clean), false);
   const stores = await getAllStores();
   const catalog = await getCoupons();
   for (const [slug, code, host, path, erid] of cases) {
     for (const all of [stores.find((store) => store.slug === slug)?.coupons ?? [], catalog]) {
-      const offers = all.filter((c) => c.store.slug === slug && c.promocode.code === code);
+      const offers = all.filter((c) => c.promocode.code === code);
+      assert.equal(offers[0]?.store.slug, slug);
       assert.equal(offers.length, 1, `Single active offer for ${slug}`);
       const [coupon] = offers;
       assert.match(coupon.promocode.bonusName, /20%.*Ozon/);

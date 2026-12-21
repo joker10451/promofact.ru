@@ -63,6 +63,10 @@ export function getReviewedDec21OzonPlacements(now = Date.now()): Coupon[] {
 }
 
 export function sameDec21OzonPlacementCoupon(first: Coupon, second: Coupon): boolean {
-  return first.store.slug === second.store.slug &&
-    first.promocode.code.trim().toUpperCase() === second.promocode.code.trim().toUpperCase();
+  if (first.promocode.code.trim().toUpperCase() !== second.promocode.code.trim().toUpperCase()) return false;
+  if (first.store.slug === second.store.slug) return true;
+  // Widget project 4526 groups both Ozon links under Clean Line. Only relocate
+  // the exact Repeat product coupon with its own brand's Perfluence website URL.
+  return first.store.slug === "repeat" && second.store.slug === "chistaya-liniya" &&
+    second.affiliate.link.startsWith("https://repeat.prfl.me/sites/");
 }
