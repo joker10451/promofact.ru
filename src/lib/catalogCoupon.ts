@@ -35,6 +35,18 @@ export type CatalogCoupon = Omit<Coupon, "promocode" | "store" | "affiliate" | "
   affiliate: Omit<Affiliate, "ordMarker">;
 };
 
+export function normalizeCatalogQuery(query: string): string {
+  return query.trim().slice(0, 100).toLowerCase();
+}
+
+// One predicate for browser filtering and the scoped public catalog endpoint.
+export function matchesCatalogQuery(c: CatalogCoupon | Coupon, normalizedQuery: string): boolean {
+  return !normalizedQuery ||
+    c.store.name.toLowerCase().includes(normalizedQuery) ||
+    c.promocode.code.toLowerCase().includes(normalizedQuery) ||
+    (c.promocode.bonusName ?? "").toLowerCase().includes(normalizedQuery);
+}
+
 export interface CatalogMeta {
   totalCoupons: number;
   totalStores: number;

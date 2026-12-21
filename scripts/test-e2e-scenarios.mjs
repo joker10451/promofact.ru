@@ -215,6 +215,27 @@ async function run() {
         await modalSearchStarted;
         await result.click();
         await page.waitForURL("**/store/farfor", { timeout: 10000, waitUntil: "domcontentloaded" });
+
+        let fullCatalogRequests = 0;
+        page.on("request", (request) => {
+          if (new URL(request.url()).pathname === "/api/catalog") fullCatalogRequests++;
+        });
+        const catalogResponse = page.waitForResponse((res) => {
+          const url = new URL(res.url());
+          return url.pathname === "/api/catalog/search" && url.searchParams.get("q") === "farfor" && res.ok();
+        });
+        await page.goto(`${BASE_URL}/catalog?q=farfor`, { waitUntil: "domcontentloaded" });
+        await catalogResponse;
+        const catalog = page.locator("section#catalog");
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Deep-linked catalog search must not request the full feed");
+        await page.goBack({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/store/farfor");
+        await page.goForward({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/catalog?q=farfor");
+        await catalog.getByText("«farfor»", { exact: true }).waitFor({ state: "visible", timeout: 5000 });
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Catalog back/forward must not request the full feed");
       } finally {
         releaseFullSearch();
         await context.close();
