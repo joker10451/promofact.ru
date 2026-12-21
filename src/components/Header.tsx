@@ -6,7 +6,8 @@ import CatalogMenus from "@/components/CatalogMenus";
 import Icon from "@/components/Icon";
 import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
 import HeaderSearchTrigger from "@/components/HeaderSearchTrigger";
-import { getCategories } from "@/lib/perfluence";
+import { getCategories, getCoupons, getStores } from "@/lib/perfluence";
+import { compactStoreSearchSeed } from "@/lib/searchIndex";
 import {
   CATEGORY_GROUPS,
   getCategoryDef,
@@ -27,8 +28,7 @@ const NAV = [
  * с нулём предложений — обманывать пользователя, поэтому пустые категории
  * и пустые разделы в меню не выводятся вовсе.
  */
-async function buildGroups(): Promise<MegaMenuGroup[]> {
-  const categories = await getCategories();
+function buildGroups(categories: Awaited<ReturnType<typeof getCategories>>): MegaMenuGroup[] {
   const counts = new Map<string, number>();
   for (const c of categories) {
     const slug = canonicalCategorySlug(c.slug);
@@ -58,7 +58,10 @@ async function buildGroups(): Promise<MegaMenuGroup[]> {
 }
 
 export default async function Header() {
-  const groups = await buildGroups();
+  const coupons = await getCoupons();
+  const [categories, stores] = await Promise.all([getCategories(coupons), getStores(coupons)]);
+  const groups = buildGroups(categories);
+  const searchSeed = compactStoreSearchSeed(stores);
   const seasonal = getCurrentSeasonalPromo();
   const nav = seasonal ? [{ href: seasonal.href, label: seasonal.navLabel, isHot: true }, ...NAV] : NAV;
 
@@ -109,7 +112,7 @@ export default async function Header() {
 
         {/* Правая часть: Search + Catalog CTA */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <HeaderSearchTrigger />
+          <HeaderSearchTrigger searchSeed={searchSeed} />
 
           <Link
             href="/catalog#catalog"

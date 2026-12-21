@@ -176,10 +176,13 @@ async function run() {
       const page = await context.newPage();
       let indexRequests = 0;
       let releaseFullSearch;
+      let releaseIndex;
       const holdFullSearch = new Promise((resolve) => { releaseFullSearch = resolve; });
+      const holdIndex = new Promise((resolve) => { releaseIndex = resolve; });
       await page.route("**/api/search/stores", async (route) => {
         indexRequests++;
-        await route.continue();
+        await holdIndex;
+        await route.continue().catch(() => {});
       });
       await page.route("**/api/search?*", async (route) => {
         await holdFullSearch;
@@ -193,13 +196,9 @@ async function run() {
         const heroSearchStarted = fullSearchStarted();
         const start = Date.now();
         await hero.fill("афкащк");
-        const indexResponse = await response;
-        const { stores } = await indexResponse.json();
-        assert.ok(stores.some((s) => s.slug === "farfor"));
-        assert.ok(stores.every((s) => Object.keys(s).sort().join(",") === "category,logo,name,slug"));
         await page.locator('a[href="/store/farfor"]:visible').filter({ hasText: "Смотреть скидки" }).first()
           .waitFor({ state: "visible", timeout: 5000 });
-        console.log(`  ✓ Первый поиск на главной, пока купоны ждут: ${Date.now() - start} мс`);
+        console.log(`  ✓ Первый поиск на главной, пока оба поисковых API удерживаются: ${Date.now() - start} мс`);
 
         await heroSearchStarted;
         await page.locator('button[aria-label="Поиск по магазинам и купонам"]').first().click();
@@ -210,12 +209,38 @@ async function run() {
         await modalInput.fill("афкащк");
         const result = dialog.locator('a[href="/store/farfor"]').first();
         await result.waitFor({ state: "visible", timeout: 3000 });
-        console.log(`  ✓ Поиск из шапки с готовым списком: ${Date.now() - warmStart} мс`);
+        console.log(`  ✓ Поиск из шапки до ответа обоих поисковых API: ${Date.now() - warmStart} мс`);
         assert.equal(indexRequests, 1, "Главная и шапка используют один список");
         await modalSearchStarted;
+        releaseIndex();
+        const { stores } = await (await response).json();
+        assert.ok(stores.some((s) => s.slug === "farfor"));
+        assert.ok(stores.every((s) => Object.keys(s).sort().join(",") === "category,logo,name,slug"));
         await result.click();
         await page.waitForURL("**/store/farfor", { timeout: 10000, waitUntil: "domcontentloaded" });
+
+        let fullCatalogRequests = 0;
+        page.on("request", (request) => {
+          if (new URL(request.url()).pathname === "/api/catalog") fullCatalogRequests++;
+        });
+        const catalogResponse = page.waitForResponse((res) => {
+          const url = new URL(res.url());
+          return url.pathname === "/api/catalog/search" && url.searchParams.get("q") === "farfor" && res.ok();
+        });
+        await page.goto(`${BASE_URL}/catalog?q=farfor`, { waitUntil: "domcontentloaded" });
+        await catalogResponse;
+        const catalog = page.locator("section#catalog");
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Deep-linked catalog search must not request the full feed");
+        await page.goBack({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/store/farfor");
+        await page.goForward({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/catalog?q=farfor");
+        await catalog.getByText("«farfor»", { exact: true }).waitFor({ state: "visible", timeout: 5000 });
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Catalog back/forward must not request the full feed");
       } finally {
+        releaseIndex();
         releaseFullSearch();
         await context.close();
       }
