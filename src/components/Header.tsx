@@ -7,7 +7,7 @@ import Icon from "@/components/Icon";
 import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
 import HeaderSearchTrigger from "@/components/HeaderSearchTrigger";
 import { getCategories, getCoupons, getStores } from "@/lib/perfluence";
-import { compactStoreSearchSeed } from "@/lib/searchIndex";
+import { compactStoreSearchSeed, serializeStoreSearchSeed, STORE_SEARCH_SEED_ID } from "@/lib/searchIndex";
 import {
   CATEGORY_GROUPS,
   getCategoryDef,
@@ -67,6 +67,11 @@ export default async function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-line shadow-xs">
+      <script
+        id={STORE_SEARCH_SEED_ID}
+        type="application/json"
+        dangerouslySetInnerHTML={{ __html: serializeStoreSearchSeed(searchSeed) }}
+      />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
         {/* Логотип */}
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 min-w-0 lg:shrink-0">
@@ -112,7 +117,7 @@ export default async function Header() {
 
         {/* Правая часть: Search + Catalog CTA */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <HeaderSearchTrigger searchSeed={searchSeed} />
+          <HeaderSearchTrigger />
 
           <Link
             href="/catalog#catalog"

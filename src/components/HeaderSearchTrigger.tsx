@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
 import Icon from "@/components/Icon";
-import type { StoreSearchSeed } from "@/lib/searchIndex";
-import { prepareStoreSearch, setStoreSearchSeed } from "@/lib/useSearchStores";
+import { prepareStoreSearch } from "@/lib/useSearchStores";
 
-export default function HeaderSearchTrigger({ searchSeed }: { searchSeed: StoreSearchSeed }) {
-  useEffect(() => setStoreSearchSeed(searchSeed), [searchSeed]);
+export default function HeaderSearchTrigger() {
   const handleClick = () => {
     window.dispatchEvent(new CustomEvent("promo:open-search"));
   };

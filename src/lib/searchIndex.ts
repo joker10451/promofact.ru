@@ -106,8 +106,13 @@ export function projectSearchStores(stores: readonly StoreSuggestion[]): StoreSu
 
 // Names/categories only: keep the initial catalogue index small and do not
 // serialize any coupons, amounts or outbound links into the shared header.
+export const STORE_SEARCH_SEED_ID = "promofact-store-search-seed";
 export type StoreSearchSeed = readonly [slug: string, name: string, category: string][];
 
 export function compactStoreSearchSeed(stores: readonly StoreSuggestion[]): StoreSearchSeed {
   return stores.map(({ slug, name, category }) => [slug, name, category]);
+}
+
+export function serializeStoreSearchSeed(seed: StoreSearchSeed): string {
+  return JSON.stringify(seed).replace(/</g, "\\u003c");
 }

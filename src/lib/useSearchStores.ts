@@ -1,18 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { StoreSearchSeed, StoreSuggestion } from "@/lib/searchIndex";
+import { STORE_SEARCH_SEED_ID, type StoreSuggestion } from "@/lib/searchIndex";
 
 const TTL_MS = 60_000;
 const SESSION_KEY = "promofact-store-search:v1";
 type CachedStores = { stores: StoreSuggestion[]; expiresAt: number };
 
 let cache: CachedStores | undefined;
-let seed: StoreSuggestion[] | undefined;
+let seed: { element: HTMLElement; stores: StoreSuggestion[] } | undefined;
 let inFlight: Promise<StoreSuggestion[]> | undefined;
 
-export function setStoreSearchSeed(stores: StoreSearchSeed): void {
-  seed = stores.map(([slug, name, category]) => ({ slug, name, category, logo: null }));
+function readSeed(): StoreSuggestion[] | undefined {
+  const element = document.getElementById(STORE_SEARCH_SEED_ID);
+  if (!element) return seed?.stores;
+  if (seed?.element === element) return seed.stores;
+  try {
+    const payload: unknown = JSON.parse(element.textContent ?? "");
+    if (!Array.isArray(payload)) return undefined;
+    const stores: StoreSuggestion[] = [];
+    for (const row of payload) {
+      if (!Array.isArray(row) || row.length !== 3 || !row.every((value) => typeof value === "string")) {
+        return undefined;
+      }
+      const [slug, name, category] = row as [string, string, string];
+      stores.push({ slug, name, category, logo: null });
+    }
+    seed = { element, stores };
+    return stores;
+  } catch {
+    return undefined;
+  }
 }
 
 function isStoreSuggestion(value: unknown): value is StoreSuggestion {
@@ -67,7 +85,7 @@ export function useSearchStores(active: boolean) {
   useEffect(() => {
     if (!active) return;
     let cancelled = false;
-    const initial = readCache()?.stores ?? seed;
+    const initial = readCache()?.stores ?? readSeed();
     if (initial) queueMicrotask(() => { if (!cancelled) setStores(initial); });
     requestStores().then(
       (next) => { if (!cancelled) setStores(next); },

@@ -113,10 +113,16 @@ assert.deepEqual(await getStores([]), []);
 assert.ok((await getCategories([])).every((category) => category.count === 0));
 console.log("✓ Shared active snapshot keeps search catalogue projections unchanged");
 
-const { compactStoreSearchSeed, projectSearchStores } = await import("../src/lib/searchIndex.ts");
+const { compactStoreSearchSeed, projectSearchStores, serializeStoreSearchSeed } = await import("../src/lib/searchIndex.ts");
 const seedSource = projectSearchStores(await getStores(active));
 const seed = compactStoreSearchSeed(seedSource);
 assert.deepEqual(seed, seedSource.map(({ slug, name, category }) => [slug, name, category]));
+assert.deepEqual(JSON.parse(serializeStoreSearchSeed(seed)), seed);
+const specialName = [["example", "Магазин < формат", "Разное"]];
+const serializedSpecial = serializeStoreSearchSeed(specialName);
+assert.equal(serializedSpecial.includes("<"), false, "Inline JSON must escape opening angle brackets");
+assert.deepEqual(JSON.parse(serializedSpecial), specialName);
+
 const browserSeed = seed.map(([slug, name, category]) => ({ slug, name, category, logo: null }));
 for (const query of ["ашан", "вкус", "нетология", "афкащк", "доставка", "цветы", "hjl", "zzznomatch"]) {
   const topSlugs = (stores) => stores.filter((store) => matchStoreSearch(store, query)).slice(0, 6).map((store) => store.slug);
