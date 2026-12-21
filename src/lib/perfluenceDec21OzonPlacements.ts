@@ -44,7 +44,8 @@ function offer(store: Store, id: number, code: string, href: string, erid: strin
 
 const reviewed = [
   offer(
-    STABLE_STORES["chistaya-liniya"], 1752776817620, "20PUREL",
+    { ...STABLE_STORES["chistaya-liniya"], activeBloggers: STABLE_STORES["chistaya-liniya"].activeBloggers ?? 0 },
+    1752776817620, "20PUREL",
     "https://pureline.prfl.me/sites/vjbjhh", "2RanymYtAg4", true,
   ),
   offer(repeat, 2026122102, "A071C6641F6B", "https://repeat.prfl.me/sites/kbfde1", "2RanykdVc5r", false),
