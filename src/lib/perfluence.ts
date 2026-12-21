@@ -6,6 +6,7 @@ import { normalizeStore } from "@/lib/storeNormalizer";
 import type { Affiliate, Coupon, Promocode, Store } from "@/lib/types";
 import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
+import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -1151,16 +1152,21 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // just because a stale widget mentions the same coupon code.
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
+  const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
+  const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
+    coupons.filter((coupon) => !reviewedOzonPlacements.some((reviewed) =>
+      sameDec21OzonPlacementCoupon(reviewed, coupon)
+    ));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
-    { source: "custom", coupons: freshCustomCoupons },
+    { source: "custom", coupons: [...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
-        ? b.coupons
+        ? withoutSupersededOzonPlacements(b.coupons)
             .filter(isPublicPerfluenceWidgetCoupon)
             .map(withoutPerfluenceAuditMetadata)
             .map(applyApprovedSitePlacementFallback)
-        : b.coupons,
+        : withoutSupersededOzonPlacements(b.coupons),
     })),
   ];
 
@@ -1213,7 +1219,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       }
       if (liveSiteHostKeys.size > 0) {
         customBucket.coupons = customBucket.coupons.filter((coupon) => {
-          if (!isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+          if (reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
           const key = perfluenceSiteHostKey(coupon);
           return !(key && liveSiteHostKeys.has(key));
         });
