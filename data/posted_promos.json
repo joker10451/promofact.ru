@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1797872163467,
+      "sourceType": "perfluence",
+      "code": "A071C6641F6B",
+      "store": "Арнест ЮниРусь на Ozon",
+      "storeSlug": "chistaya-liniya",
+      "storeId": 4526,
+      "messageId": 189,
+      "postUrl": "https://t.me/smart_zakupka/189",
+      "expires": "31.12.2026",
+      "date": "2026-12-21T16:56:03.467Z"
+    },
+    {
       "id": 1797789424709,
       "sourceType": "perfluence",
       "code": "NY27_CB3",
@@ -43,7 +55,9 @@
       "messageId": 186,
       "postUrl": "https://t.me/smart_zakupka/186",
       "expires": "20.12.2026",
-      "date": "2026-12-19T17:49:20.704Z"
+      "date": "2026-12-19T17:49:20.704Z",
+      "deleted": true,
+      "deletedAt": "2026-12-21T16:51:26.589Z"
     },
     {
       "id": 1797686250630,
