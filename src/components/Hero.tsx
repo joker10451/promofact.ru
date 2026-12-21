@@ -2,8 +2,9 @@
 
 import Icon from "@/components/Icon";
 import { plural } from "@/lib/format";
-import { useEffect, useRef, useState } from "react";
+import { useTransition, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import StoreNavigationStatus from "@/components/StoreNavigationStatus";
 import { useRouter } from "next/navigation";
 import { ymReachGoal } from "@/components/YandexMetrika";
 import type { Coupon } from "@/lib/types";
@@ -39,6 +40,7 @@ function pluralOrders(n: number): string {
 
 export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal = null }: HeroProps) {
   const router = useRouter();
+  const [storePending, startStoreNavigation] = useTransition();
   const stores = search?.stores ?? [];
   const coupons = search?.coupons ?? [];
   // Suggested shops must really exist in our live index; no stale static names.
@@ -189,6 +191,7 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
 
   return (
     <section className="relative bg-white pt-3.5 pb-3 sm:pt-12 sm:pb-12 border-b border-line">
+      {storePending && <StoreNavigationStatus />}
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 relative z-10">
         {/* Сезонная плашка: текущая распродажа или ничего */}
         {seasonal && (
@@ -279,7 +282,11 @@ export default function Hero({ search, couponCount = 0, proofTotal = 0, seasonal
                           <Link
                             key={s.slug}
                             href={`/store/${s.slug}`}
-                            prefetch={false}
+                            prefetch={idx === 0}
+                            onNavigate={(event) => {
+                              event.preventDefault();
+                              startStoreNavigation(() => router.push(`/store/${s.slug}`));
+                            }}
                             onClick={() => {
                               setIsOpen(false);
                               ymReachGoal("search_store_click", { store: s.slug });

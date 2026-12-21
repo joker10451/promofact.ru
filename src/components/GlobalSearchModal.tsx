@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useTransition, useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import StoreNavigationStatus from "@/components/StoreNavigationStatus";
 import StoreLogo from "@/components/StoreLogo";
 import Icon from "@/components/Icon";
 import { ymReachGoal } from "@/components/YandexMetrika";
@@ -56,6 +57,7 @@ export default function GlobalSearchModal() {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const router = useRouter();
+  const [storePending, startStoreNavigation] = useTransition();
   const inputRef = useRef<HTMLInputElement>(null);
   const previouslyFocusedElement = useRef<HTMLElement | null>(null);
   const openSearch = useCallback(() => {
@@ -176,7 +178,7 @@ export default function GlobalSearchModal() {
 
     if (item.type === "store") {
       ymReachGoal("search_store_click", { store: item.data.slug });
-      router.push(`/store/${item.data.slug}`);
+      startStoreNavigation(() => router.push(`/store/${item.data.slug}`));
     } else if (item.type === "category") {
       router.push(`/category/${item.data.slug}`);
     } else {
@@ -201,7 +203,7 @@ export default function GlobalSearchModal() {
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) return storePending ? <StoreNavigationStatus /> : null;
 
   return (
     <div
@@ -370,7 +372,11 @@ export default function GlobalSearchModal() {
                     <Link
                       key={s.slug}
                       href={`/store/${s.slug}`}
-                      prefetch={false}
+                      prefetch={Boolean(q) && idx === 0}
+                      onNavigate={(event) => {
+                        event.preventDefault();
+                        startStoreNavigation(() => router.push(`/store/${s.slug}`));
+                      }}
                       onClick={() => {
                         ymReachGoal("search_store_click", { store: s.slug });
                         closeSearch();
