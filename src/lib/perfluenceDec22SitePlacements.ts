@@ -5,11 +5,13 @@ import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publishe
 import { STABLE_STORES } from "@/lib/stableStores";
 import type { Coupon } from "@/lib/types";
 
-type Placement = { slug: string; code: string; title: string; terms: string; expires: string; url: string; erid: string; legal: string; audience: "all" | "first" | "repeat" | "pregnant"; min?: number };
+type Placement = { post?: number; slug: string; code: string; title: string; terms: string; expires: string; url: string; erid: string; legal: string; audience: "all" | "first" | "repeat" | "pregnant"; min?: number };
 const dec31 = "2026-12-31T23:59:59+03:00";
 const travel = { slug: "yandeks-puteshestviya", url: "https://travelyandex.prfl.me/sites/cku29l", erid: "2RanymejR8p", legal: 'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327', audience: "all" as const };
 const poizon = { slug: "poizon", url: "https://poizon.prfl.me/sites/m58lru", erid: "2RanykwDmFA", legal: "Реклама Филиал ПРО НЬЮ ВОРД (Гонг Конг) Лимитед НЗА 10250004545 ИНН 9909735626 КПП 774791001" };
 const sber = { slug: "sberzdorovie", legal: "Реклама. ООО Инновационная медицина, 115432, г.Москва, вн.тер.г. муниципальный округ Даниловский, пр-кт Андропова, д. 10, помещ. 115, ОГРН 1197746310618" };
+
+const kassir = { slug: "kassir-ru", audience: "all" as const, legal: 'Реклама. ООО «Кассир.Ру-Национальный Билетный Оператор», ИНН 7841075409' };
 
 const placements: Placement[] = [
   { ...travel, code: "PF-TEPLOI5-AKLTE", title: "Скидка 15% на бронирование (максимум 100 000 ₽)", terms: "Максимальная скидка 100 000 ₽. Для всех пользователей, одно бронирование и одно применение на аккаунт. 100% предоплата, не суммируется с баллами Яндекс Плюс. Бронирование с 21 декабря 08:30 по 22 декабря 23:59 МСК включительно, проживание с 1 мая по 30 июня 2027 года.", expires: "2026-12-22T23:59:59+03:00" },
@@ -23,12 +25,18 @@ const placements: Placement[] = [
   { ...sber, code: "PERPREGA309361", title: "Скидка 30% на анализы для беременных от 1 000 ₽", terms: "На первые и все повторные заказы анализов для беременных от 1 000 ₽.", expires: dec31, audience: "pregnant", url: "https://sberanalizy.prfl.me/sites/n15pye", erid: "2Ranym67gwE", min: 1000 },
   { slug: "netology", code: "", title: "До 55% на отдельные курсы + курс в записи в подарок", terms: "До 31 декабря 2026 года: при покупке обучения на перечисленных курсах предоставляется курс в записи в подарок: 1С-аналитик, специалист по ИИ, промпт-инженер, DevOps-инженер, специалист по информационной безопасности + ИИ, системный администратор, инженер по автоматизации, сетевой инженер, фулстек-разработчик на Python, аналитик данных, Data Scientist, бизнес-аналитик; цены уже учитывают скидку. До 55% на расширенные курсы 1С-программиста, инженера по тестированию, Python-разработчика, системного и бизнес-аналитика, системного аналитика. Условия акции: https://netology.ru/legal/305.", expires: dec31, audience: "all", url: "https://ntlg.prfl.me/sites/w340gi", erid: "2RanyoF1UK6", legal: 'Реклама. ООО "НЕТОЛОГИЯ", ИНН 7726464125' },
   { ...sber, code: "SHD56E28", title: "Скидка 20% на анализы от 1 000 ₽", terms: "На первый и все повторные заказы анализов от 1 000 ₽.", expires: dec31, audience: "all", url: "https://sberanalizy.prfl.me/sites/ola18p", erid: "2Ranym4dhet", min: 1000 },
+  { ...kassir, post: 17624817, code: "SHP108", title: "Скидка 20% на билеты на «Щелкунчик» в Москве",
+    terms: "Скидка 20% на билеты на ледовое шоу Евгения Плющенко с балетом «Щелкунчик» в Москве. Действует на каждый заказ, первый и повторные, до 4 января 2027 года, 17:59 МСК включительно.",
+    expires: "2027-01-04T17:59:59.999+03:00", url: "https://kassir.prfl.me/sites/oyud5y", erid: "2RanynVj3DN" },
+  { ...kassir, post: 17624430, code: "LPP101", title: "Скидка 20% на билеты на «Лебединое озеро» в Москве",
+    terms: "Скидка 20% на билеты на ледовое шоу Евгения Плющенко с балетом «Лебединое озеро» в Москве. Действует на каждый заказ, первый и повторные, до 8 января 2027 года, 17:59 МСК включительно.",
+    expires: "2027-01-08T17:59:59.999+03:00", url: "https://kassiroz.prfl.me/sites/ar2pjb", erid: "2RanynSi3KJ" },
 ];
 
 const labels = { all: "Для всех пользователей", first: "1-й заказ", repeat: "На повторный заказ", pregnant: "Первый и повторные заказы для беременных" };
 const reviewed: Coupon[] = placements.map((p, index) => {
   const store = STABLE_STORES[p.slug];
-  const id = 2026122201 + index;
+  const id = p.post ?? 2026122201 + index;
   const link = `${p.url}?erid=${p.erid}`;
   return {
     id, store: { ...store, activeBloggers: store.activeBloggers ?? 0 },

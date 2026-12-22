@@ -51,6 +51,7 @@ const expected = new Map([
   ["PF-CHUDO27-ASVQH", "2RanymejR8p"], ["SHARJAH26", "2RanymejR8p"],
   ["PF-PREMIUMPRO2O27-DIUH3", "2RanynDFjCG"], ["PERF79WJXX5E", "2RanykwDmFA"],
   ["ENCER8XKX", "2RanykwDmFA"], ["ENCEKY55M", "2RanykwDmFA"],
+  ["SHP108", "2RanynVj3DN"], ["LPP101", "2RanynSi3KJ"],
   ["PERPREGA309361", "2Ranym67gwE"], ["SHD56E28", "2Ranym4dhet"], ["", "2RanyoF1UK6"],
 ]);
 assert.equal(reviewed.length, expected.size);
@@ -87,4 +88,28 @@ for (const c of reviewed.filter(c => /максимум/.test(c.promocode.bonusNa
   const view = refineOffer(c.promocode.bonusName, c.promocode.terms, c.promocode.code, c.store.name, c.promocode.isFirstOrderOnly);
   assert.match(view.condition, /максимум\s+\d[\d\s]*₽/u, `Visible cap required for ${c.promocode.code}`);
   assert.match(view.fullTerms, /максимальная скидка/i);
+}
+
+// Each ice show has its own site placement. A shared percentage does not make
+// the two Moscow tickets (or the existing fee/SPb offers) interchangeable.
+const ice = reviewed.filter(c => c.store.slug === "kassir-ru");
+assert.deepEqual(dedupeCoupons([{ source: "custom", coupons: ice }]).coupons.map(c => c.promocode.code).sort(), ["LPP101", "SHP108"]);
+for (const [code, post, title, page, end] of [
+  ["SHP108", 17624817, "Щелкунчик", "https://kassir.prfl.me/sites/oyud5y", "2027-01-04T18:00:00+03:00"],
+  ["LPP101", 17624430, "Лебединое озеро", "https://kassiroz.prfl.me/sites/ar2pjb", "2027-01-08T18:00:00+03:00"],
+]) {
+  const c = ice.find(x => x.promocode.code === code);
+  assert.equal(c.id, post);
+  assert.equal(c.store.id, 2533);
+  assert.equal(c.affiliate.link, page + "?erid=" + expected.get(code));
+  assert.match(c.affiliate.ordText, /ИНН 7841075409/);
+  assert.equal(c.promocode.minimumOrder, null);
+  const view = refineOffer(c.promocode.bonusName, c.promocode.terms, code, c.store.name, c.promocode.isFirstOrderOnly);
+  assert.ok(view.condition.includes(title), view.condition);
+  assert.match(view.fullTerms, /20% на билеты.*в Москве.*на каждый заказ.*17:59 МСК/);
+  assert.ok(getReviewedDec22SitePlacements(Date.parse(end) - 1).some(x => x.id === post));
+  assert.ok(!getReviewedDec22SitePlacements(Date.parse(end)).some(x => x.id === post));
+  for (const other of ["NSP529", "NPP1580", "NGP101"]) {
+    assert.equal(sameDec22SiteCoupon(c, {...c, promocode: {...c.promocode, code: other}}), false);
+  }
 }
