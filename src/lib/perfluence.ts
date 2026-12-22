@@ -7,6 +7,7 @@ import type { Affiliate, Coupon, Promocode, Store } from "@/lib/types";
 import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
+import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -373,7 +374,10 @@ export function parsePayload(payloadJson: string): Coupon[] {
           str(p.name || p.comment).trim(),
         ) &&
         !explicitFirstOrder;
-      if (isConfirmedPoizonRepeatOffer) {
+      const isConfirmedNetologyAll = projectId === 4247 && /^65NETOHUFFLE$/i.test(str(p.code).trim()) && /для всех пользователей/iu.test(combinedText);
+      if (isConfirmedNetologyAll) {
+        customerTypeLabel = "Для всех пользователей";
+      } else if (isConfirmedPoizonRepeatOffer) {
         customerTypeLabel = "На повторный заказ";
       } else if (isConfirmedPremierOffer) {
         customerTypeLabel = "Без активной подписки более 30 дней";
@@ -1153,12 +1157,13 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
+  const reviewedDec22Placements = getReviewedDec22SitePlacements();
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
     coupons.filter((coupon) => !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
-    ));
+    ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
-    { source: "custom", coupons: [...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
+    { source: "custom", coupons: [...reviewedDec22Placements, ...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
@@ -1219,7 +1224,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       }
       if (liveSiteHostKeys.size > 0) {
         customBucket.coupons = customBucket.coupons.filter((coupon) => {
-          if (reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+          if (reviewedDec22Placements.includes(coupon) || reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
           const key = perfluenceSiteHostKey(coupon);
           return !(key && liveSiteHostKeys.has(key));
         });
@@ -1245,7 +1250,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // when ERID + prfl.me are valid; medicine still gated by meetsMandatoryDisclaimers).
   const viaWidgetRule = (c: Coupon) => widgetCoupons.has(c) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
   return withoutPausedPublisherOffers(coupons)
-    .filter((c) => viaWidgetRule(c)
+    .filter((c) => (reviewedDec22Placements.includes(c) || viaWidgetRule(c))
       ? isPublishableWidgetOffer(c)
       : isApprovedOct16PublisherOffer(c) && isApprovedOct18WebsitePlacement(c) &&
         isApprovedPublicCouponPlacement(c))
