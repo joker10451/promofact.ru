@@ -29,6 +29,12 @@ export interface StableStoreMeta {
 }
 
 export const STABLE_STORES: Record<string, StableStoreMeta> = {
+  "kassir-ru": {
+    id: 2533, slug: "kassir-ru", name: "KASSIR.RU", logo: "/media/p/17035051478100.png",
+    category: "Развлечения и события", categorySlug: "razvlecheniya",
+    about: "Билетный оператор: концерты, спектакли, шоу и другие мероприятия.",
+    conditions: null, site: "https://www.kassir.ru/",
+  },
   "rosgosstrakh": {
     id: 4463,
     slug: "rosgosstrakh",
