@@ -197,8 +197,10 @@ export function isExhaustedCode(c: Pick<Coupon, "promocode"> & Partial<Pick<Coup
   const code = c.promocode.code.trim().toUpperCase();
   if (
     code === "PERPREGA309361" &&
-    c.affiliate?.ordMarker === "2RanynAWCDA" &&
-    c.affiliate?.link === "https://sberanalizy.prfl.me/sites/4fkgs6?erid=2RanynAWCDA"
+    ((c.affiliate?.ordMarker === "2RanynAWCDA" &&
+      c.affiliate?.link === "https://sberanalizy.prfl.me/sites/4fkgs6?erid=2RanynAWCDA") ||
+    (c.affiliate?.ordMarker === "2Ranym67gwE" &&
+      c.affiliate?.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE"))
   ) {
     return false;
   }
