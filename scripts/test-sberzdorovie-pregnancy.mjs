@@ -94,8 +94,12 @@ for (const required of ["SHD56E28", "SH403216B6", "PERPREGA309361"]) {
 }
 const pregnancyShown = sberStore.coupons.find((c) => c.promocode.code === "PERPREGA309361");
 if (pregnancyShown) {
-  assert.equal(pregnancyShown.affiliate.ordMarker, "2RanynAWCDA", "Only renewed 28 Nov PERPREGA309361 link is allowed");
-  assert.equal(pregnancyShown.affiliate.link, "https://sberanalizy.prfl.me/sites/4fkgs6?erid=2RanynAWCDA");
+  const approvedPregnancyLinks = {
+    "2RanynAWCDA": "https://sberanalizy.prfl.me/sites/4fkgs6?erid=2RanynAWCDA",
+    "2Ranym67gwE": "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE",
+  };
+  assert.ok(approvedPregnancyLinks[pregnancyShown.affiliate.ordMarker], "Only exact reviewed renewed placements allowed");
+  assert.equal(pregnancyShown.affiliate.link, approvedPregnancyLinks[pregnancyShown.affiliate.ordMarker]);
 }
 const knownSberCodes = new Set(["PERE7A4E5", "PERPREGT259702", "PERPREGA309361", "SHD56E28", "SH40NOV0I6VB", "SH403216B6"]);
 for (const coupon of sberStore.coupons) {
@@ -140,7 +144,11 @@ console.log("✓ Три согласованных промокода с раз�
 const codes = new Map(sberStore.coupons.map(c => [c.promocode.code, c]));
 const expectedAudience = { PERPREGT259702: "repeat-order", PERPREGA309361: "repeat-order", SHD56E28: "unknown", PERE7A4E5: "unknown" };
 for (const [code, audience] of Object.entries(expectedAudience)) {
-  if (codes.has(code)) assert.equal(getCouponAudience(codes.get(code).promocode), audience);
+  if (codes.has(code)) {
+    const present = codes.get(code);
+    const expected = code === "SHD56E28" && present.affiliate.ordMarker === "2Ranym4dhet" ? "universal" : audience;
+    assert.equal(getCouponAudience(present.promocode), expected);
+  }
 }
 assert.equal(sberStore.coupons.filter(c => getCouponAudience(c.promocode) === "first-order").length, 0);
 const article = buildStoreArticle({
