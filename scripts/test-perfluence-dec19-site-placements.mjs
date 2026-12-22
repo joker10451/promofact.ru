@@ -80,3 +80,11 @@ import { dedupeCoupons } from "../src/lib/dedupe.ts";
 const poizonReviewed = reviewed.filter(c => c.store.slug === "poizon");
 const poizonResult = dedupeCoupons([{ source: "custom", coupons: poizonReviewed }]).coupons;
 assert.deepEqual(poizonResult.map(c => c.promocode.code).sort(), ["ENCEKY55M", "ENCER8XKX", "PERF79WJXX5E"]);
+
+import { refineOffer } from "../src/lib/offerRefiner.ts";
+assert.equal(getReviewedDec22SitePlacements(Date.parse("2026-12-21T08:29:59+03:00")).some(c => c.promocode.code === flash.promocode.code), false);
+for (const c of reviewed.filter(c => /максимум/.test(c.promocode.bonusName))) {
+  const view = refineOffer(c.promocode.bonusName, c.promocode.terms, c.promocode.code, c.store.name, c.promocode.isFirstOrderOnly);
+  assert.match(view.condition, /максимум\s+\d[\d\s]*₽/u, `Visible cap required for ${c.promocode.code}`);
+  assert.match(view.fullTerms, /максимальная скидка/i);
+}
