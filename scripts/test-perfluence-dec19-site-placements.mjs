@@ -75,3 +75,8 @@ assert.equal(reviewed.find(c => c.promocode.code === "PERPREGA309361").store.slu
 assert.match(reviewed.find(c => c.promocode.code === "PERPREGA309361").affiliate.ordText, /ПРОТИВОПОКАЗАНИЯ/);
 assert.equal(reviewed.find(c => !c.promocode.code).store.slug, "netology");
 console.log("Dec22 site placements: reviewed code/link/ERID pairs, audience and expiry PASS");
+
+import { dedupeCoupons } from "../src/lib/dedupe.ts";
+const poizonReviewed = reviewed.filter(c => c.store.slug === "poizon");
+const poizonResult = dedupeCoupons([{ source: "custom", coupons: poizonReviewed }]).coupons;
+assert.deepEqual(poizonResult.map(c => c.promocode.code).sort(), ["ENCEKY55M", "ENCER8XKX", "PERF79WJXX5E"]);
