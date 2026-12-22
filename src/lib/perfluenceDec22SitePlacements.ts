@@ -21,7 +21,7 @@ const placements: Placement[] = [
   { ...poizon, code: "ENCER8XKX", title: "Скидка 8% на каждый повторный заказ (максимум 4 000 ₽)", terms: "На каждый повторный заказ на сайте и в приложении по промокоду. Максимальная скидка 4 000 ₽.", expires: "2027-03-31T23:59:59+03:00", audience: "repeat" },
   { ...poizon, code: "ENCEKY55M", title: "Скидка 8% на каждый повторный заказ (максимум 4 000 ₽)", terms: "На каждый повторный заказ на сайте и в приложении по промокоду. Максимальная скидка 4 000 ₽.", expires: "2027-03-31T23:59:59+03:00", audience: "repeat" },
   { ...sber, code: "PERPREGA309361", title: "Скидка 30% на анализы для беременных от 1 000 ₽", terms: "На первые и все повторные заказы анализов для беременных от 1 000 ₽.", expires: dec31, audience: "pregnant", url: "https://sberanalizy.prfl.me/sites/n15pye", erid: "2Ranym67gwE", min: 1000 },
-  { slug: "netology", code: "", title: "До 55% на отдельные курсы + курс в записи в подарок", terms: "До 31 декабря 2026 года: при покупке обучения по указанным в акции направлениям предоставляется курс в записи в подарок; цены уже учитывают скидку. До 55% на расширенные курсы 1С-программиста, инженера по тестированию, Python-разработчика, системного и бизнес-аналитика, системного аналитика. Условия акции: https://netology.ru/legal/305.", expires: dec31, audience: "all", url: "https://ntlg.prfl.me/sites/w340gi", erid: "2RanyoF1UK6", legal: 'Реклама. ООО "НЕТОЛОГИЯ", ИНН 7726464125' },
+  { slug: "netology", code: "", title: "До 55% на отдельные курсы + курс в записи в подарок", terms: "До 31 декабря 2026 года: при покупке обучения на перечисленных курсах предоставляется курс в записи в подарок: 1С-аналитик, специалист по ИИ, промпт-инженер, DevOps-инженер, специалист по информационной безопасности + ИИ, системный администратор, инженер по автоматизации, сетевой инженер, фулстек-разработчик на Python, аналитик данных, Data Scientist, бизнес-аналитик; цены уже учитывают скидку. До 55% на расширенные курсы 1С-программиста, инженера по тестированию, Python-разработчика, системного и бизнес-аналитика, системного аналитика. Условия акции: https://netology.ru/legal/305.", expires: dec31, audience: "all", url: "https://ntlg.prfl.me/sites/w340gi", erid: "2RanyoF1UK6", legal: 'Реклама. ООО "НЕТОЛОГИЯ", ИНН 7726464125' },
   { ...sber, code: "SHD56E28", title: "Скидка 20% на анализы от 1 000 ₽", terms: "На первый и все повторные заказы анализов от 1 000 ₽.", expires: dec31, audience: "all", url: "https://sberanalizy.prfl.me/sites/ola18p", erid: "2Ranym4dhet", min: 1000 },
 ];
 
@@ -44,6 +44,7 @@ const reviewed: Coupon[] = placements.map((p, index) => {
 
 export function getReviewedDec22SitePlacements(now = Date.now()): Coupon[] {
   return reviewed.filter(c => isCouponActive(c.promocode.expires, now) &&
+    (c.promocode.code !== "PF-TEPLOI5-AKLTE" || now >= Date.parse("2026-12-21T08:30:00+03:00")) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
     perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));
