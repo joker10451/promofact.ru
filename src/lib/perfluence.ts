@@ -1248,9 +1248,9 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const widgetCoupons = new Set(sources.find((s) => s.source === "perfluence")?.coupons ?? []);
   // Auto-publish all verified widget placements (regulated finance/insurance included
   // when ERID + prfl.me are valid; medicine still gated by meetsMandatoryDisclaimers).
-  const viaWidgetRule = (c: Coupon) => widgetCoupons.has(c) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
+  const viaWidgetRule = (c: Coupon) => (reviewedDec22Placements.includes(c) || widgetCoupons.has(c)) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
   return withoutPausedPublisherOffers(coupons)
-    .filter((c) => (reviewedDec22Placements.includes(c) || viaWidgetRule(c))
+    .filter((c) => viaWidgetRule(c)
       ? isPublishableWidgetOffer(c)
       : isApprovedOct16PublisherOffer(c) && isApprovedOct18WebsitePlacement(c) &&
         isApprovedPublicCouponPlacement(c))
