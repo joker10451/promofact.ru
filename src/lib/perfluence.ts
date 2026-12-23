@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
+import { withPoizonSelectionTerms } from "@/lib/poizonSelectionOffer";
 import type { Affiliate, Coupon, Promocode, Store } from "@/lib/types";
 import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
@@ -853,6 +854,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   return (await getPerfluenceAuditCoupons())
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
+    .map(withPoizonSelectionTerms)
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
@@ -1179,6 +1181,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       coupons: b.source === "perfluence"
         ? withoutSupersededOzonPlacements(b.coupons)
             .filter(isPublicPerfluenceWidgetCoupon)
+            .map(withPoizonSelectionTerms)
             .map(withoutPerfluenceAuditMetadata)
             .map(applyApprovedSitePlacementFallback)
         : withoutSupersededOzonPlacements(b.coupons),

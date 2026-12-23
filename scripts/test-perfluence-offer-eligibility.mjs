@@ -1,7 +1,41 @@
+import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import assert from "node:assert/strict";
+import { withPoizonSelectionTerms } from "../src/lib/poizonSelectionOffer.ts";
 import { parsePayload } from "../src/lib/perfluence.ts";
 import { refineOffer } from "../src/lib/offerRefiner.ts";
 import { getCouponAudience } from "../src/lib/storeCouponAudience.ts";
+
+const selectionHref = "https://poizon.prfl.me/sites/d5p6i7?erid=2Ranymxi1vk";
+const selectionExpiry = Date.parse("2027-01-31T23:59:00+03:00");
+for (const [code, pct, first] of [["STDECGEOW37", 17, true], ["STDEC2LGQ6D", 12, false]]) {
+  const raw = { id: 8, store: { id: 4176, slug: "poizon" },
+    promocode: { id: 8, code, terms: null, expires: "2027-01-31" },
+    affiliate: { link: selectionHref, landingLink: selectionHref, ordMarker: "2Ranymxi1vk" } };
+  const reviewed = withPoizonSelectionTerms(raw), p = reviewed.promocode;
+  assert.equal(reviewed.id, raw.id);
+  assert.strictEqual(reviewed.affiliate, raw.affiliate);
+  assert.equal(getCouponAudience(p), first ? "first-order" : "repeat-order");
+  assert.equal(p.minimumOrder, null);
+  const view = refineOffer(p.bonusName, p.terms, code, "Poizon", first);
+  assert.equal(view.discount, `−${pct}%`);
+  assert.match(view.condition, /из подборки.*2\s*000\s*₽/u);
+  for (const term of [/на сайте и в приложении/i, /самому дорогому товару в корзине/, /без минимальной суммы/i, /суммируется со скидками/i, /31 января 2027, 23:59 МСК/]) assert.match(view.fullTerms, term);
+  assert.equal(isCouponActive(p.expires, selectionExpiry - 1), true);
+  assert.equal(isCouponActive(p.expires, selectionExpiry), true);
+  assert.equal(isCouponActive(p.expires, selectionExpiry + 1), false);
+  const bundled = {...raw, promocode: {...raw.promocode, expires: "2027-01-31T23:59:00+03:00"}};
+  assert.deepEqual(withPoizonSelectionTerms(bundled).promocode, p);
+  assert.equal(raw.promocode.terms, null); // raw diagnostics must remain untouched
+  for (const other of [
+    {...raw, store: {...raw.store, slug: "another"}},
+    {...raw, affiliate: {...raw.affiliate, link: "https://poizon.prfl.me/sites/m58lru"}},
+    {...raw, affiliate: {...raw.affiliate, landingLink: "https://poizon.prfl.me/smart_zakupka/other"}},
+    {...raw, affiliate: {...raw.affiliate, ordMarker: "changed"}},
+    {...raw, promocode: {...raw.promocode, expires: "2027-01-20"}},
+    ...["PERFD8O7X", "PERF79WJXX5E", "ENCER8XKX", "ENCEKY55M"].map(code => ({...raw, promocode: {...raw.promocode, code}})),
+  ]) assert.strictEqual(withPoizonSelectionTerms(other), other);
+}
+console.log("Poizon selection: published rows only, exact placement, basket rules, expiry and unchanged unrelated codes PASS");
 
 function parsePromo(comment, repeat_order = true) {
   return parsePayload(JSON.stringify({ data: [{ project: { id: 987654, name: "Test Store" },
