@@ -4,8 +4,9 @@ import { reviewedDec23WebsiteCoupon as review } from "../src/lib/perfluenceDec23
 const t = Date.parse("2026-12-23T12:00:00+03:00");
 const make = (sun = false, code = "") => {
   const ordMarker = sun ? "2Ranyo7WVqE" : "2RanynQ1BRW";
+  const link = "https://" + (sun ? "sunlight.prfl.me/sites/0r45r7" : "avito.prfl.me/sites/sh1ilg") + "?erid=" + ordMarker;
   return { id: sun ? 1762675115523 : 17626795, store: { id: sun ? 1100 : 3161 },
-    affiliate: { ordMarker, link: "https://" + (sun ? "sunlight.prfl.me/sites/0r45r7" : "avito.prfl.me/sites/sh1ilg") + "?erid=" + ordMarker },
+    affiliate: { ordMarker, link, landingLink: link },
     promocode: { code, isFirstOrderOnly: true, expires: null } };
 };
 const a = make(), [flash] = review(a, t);
@@ -35,5 +36,12 @@ for (const [codes, min, discount, first, end] of [
 }
 for (const c of [ { ...a, id:17624989 }, { ...a, affiliate:{...a.affiliate, ordMarker:"another"} },
   { ...a, affiliate:{...a.affiliate, link:a.affiliate.link.replace("/sites/", "/smart_zakupka/")} },
+  { ...a, affiliate:{...a.affiliate, landingLink:"https://avito.prfl.me/sites/other?erid=2RanynQ1BRW"} },
   make(true, "OTHER"), {...make(true,"pfdc53396"), id:17624989} ]) assert.equal(review(c,t)[0],c);
+for (const c of [a, make(true, "pfdc53396")]) {
+  const shortened = { ...c, promocode: { ...c.promocode, expires: "2026-12-23T12:15:00+03:00" } };
+  assert.equal(review(shortened, t)[0].promocode.expires, shortened.promocode.expires);
+  assert.deepEqual(review(shortened, t + 16 * 60 * 1000), []);
+  assert.deepEqual(review({ ...c, promocode:{ ...c.promocode, expires:"invalid" } },t), []);
+}
 console.log("PASS: Avito + 10 Sunlight codes, six benefit groups, expiry, no-duplicate and wrong-placement controls.");
