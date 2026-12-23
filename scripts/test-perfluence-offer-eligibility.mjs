@@ -217,3 +217,62 @@ for (const unsafe of [oldWithLongerFeedExpiry, mismatchedLanding, parsedAsOldByP
   assert.equal(chosen.promocode.expires, "2026-12-31T23:59:59+03:00");
 }
 console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID, feed rotation, dedupe and Moscow expiry PASS");
+
+{
+  // December 23 website republication: exercise the widget parser → ticket/summary
+  // refiner, including deliberately misleading upstream region and repeat flags.
+  const groups = [
+    [2417, "Food Band", "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", [
+      ["DVJ352", "Скидка до 35% на все меню, при первом и всех повторных заказах от 745 ₽", true],
+      ["DVL351", "Филадельфия в подарок при первом и всех повторных заказах от 1590 ₽", true],
+      ["DVD351", "Пицца Барбекю в подарок при первом и всех повторных заказах от 1290 ₽", true],
+      ["DVF351", "Сет 4 пиццы за 999 ₽ при первом заказе", false],
+    ]],
+    [1123, "ГЛОБУС", "https://globusonline.prfl.me/sites/hdi99c", "2RanymGWcRr", [
+      ["p29f8zk", 'Скидка 20% на первый или один повторный заказ от 6990 ₽ на товары из раздела "Хиты продаж" в приложении (суммируется с акциями)', true],
+    ]],
+    [1123, "ГЛОБУС", "https://globus1.prfl.me/sites/ppqw75", "2RanymDYdsA", [
+      ["p30f8kc", "Скидка 12% от 4900 ₽ на первые 2 заказа, кроме исключений", false],
+      ["p31fr6l", "​Скидка 10% на первый или один повторный заказ от 5500 ₽, кроме исключений", true],
+      ["p32fc6s", "Скидка 10% на один любой заказ от 3 870 ₽ в Ярославле", true],
+    ]],
+  ];
+  const byCode = new Map();
+  for (const [id, name, link, erid, offers] of groups) {
+    for (const [code, title, repeat_order] of offers) {
+      const fixture = { data: [{ project: { id, name }, groups: [{
+        links_for_subscribers: [{ link }], promocodes: [{ id: 21, code, name: title, repeat_order,
+          region_promo: id === 1123 ? ["Москва", "Тверь"] : ["Москва"], ord_marker: erid,
+          promo_terms: ["p30f8kc", "p32fc6s"].includes(code) ? "Максимальная сумма скидки 1000 ₽." : "",
+          date: id === 1123 ? "24.12.2026" : "31.12.2026",
+        }],
+      }] }] };
+      const [c] = parsePayload(JSON.stringify(fixture));
+      assert.equal(c.affiliate.ordMarker, erid);
+      assert.equal(c.affiliate.link, link + "?erid=" + erid);
+      const p = c.promocode;
+      const offer = refineOffer(p.bonusName, p.terms, p.code, c.store.name, p.isFirstOrderOnly);
+      byCode.set(code, { p, offer });
+      assert.equal(p.expires, id === 1123 ? "2026-12-24" : "2026-12-31");
+    }
+  }
+  assert.equal(byCode.get("DVJ352").offer.discount, "до 35%");
+  assert.match(byCode.get("DVJ352").offer.condition, /все меню.*745/);
+  assert.match(byCode.get("DVL351").offer.discount, /Филадельфия в подарок/);
+  assert.match(byCode.get("DVD351").offer.discount, /Пицца Барбекю в подарок/);
+  assert.equal(byCode.get("DVF351").p.isFirstOrderOnly, true);
+  assert.match(byCode.get("p29f8zk").offer.condition, /6990.*Хиты продаж.*в приложении.*суммируется/);
+  assert.match(byCode.get("p31fr6l").offer.condition, /один повторный.*5500/);
+  const two = byCode.get("p30f8kc");
+  assert.equal(two.p.isFirstOrderOnly, false);
+  assert.match(two.p.customerTypeLabel, /Первые 2 заказа/);
+  assert.equal(getCouponAudience(two.p), "repeat-order");
+  assert.match(two.offer.condition, /4900.*первые 2 заказа/);
+  assert.match(two.offer.fullTerms, /первые 2 заказа.*Максимальная сумма/);
+  const yar = byCode.get("p32fc6s");
+  assert.equal(yar.p.region, "Ярославль");
+  assert.match(yar.offer.condition, /3 870.*Ярославле/);
+  assert.match(yar.offer.fullTerms, /Ярославле.*1000/);
+  assert.equal(byCode.get("p31fr6l").p.region, "Москва, Тверь");
+  console.log("Food Band / Глобус: актуальные ссылки/ERID, даты, предел скидки, регионы и условия PASS");
+}

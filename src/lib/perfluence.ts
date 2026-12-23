@@ -375,7 +375,17 @@ export function parsePayload(payloadJson: string): Coupon[] {
         ) &&
         !explicitFirstOrder;
       const isConfirmedNetologyAll = projectId === 4247 && /^65NETOHUFFLE$/i.test(str(p.code).trim()) && /для всех пользователей/iu.test(combinedText);
-      if (isConfirmedNetologyAll) {
+      // For these website offers the explicit terms override coarse widget flags.
+      const globusCode = projectId === 1123 ? str(p.code).trim().toLowerCase() : "";
+      const globusFirstTwo = globusCode === "p30f8kc" && /первые\s+(?:2|два)\s+заказ/iu.test(combinedText);
+      const globusYaroslavl = globusCode === "p32fc6s" && /в\s+Ярославле/iu.test(combinedText);
+      if (globusFirstTwo) {
+        customerTypeLabel = "Первые 2 заказа (первый и первый повторный)";
+      } else if ((globusCode === "p29f8zk" || globusCode === "p31fr6l") && /первый\s+или\s+один\s+повторный/iu.test(combinedText)) {
+        customerTypeLabel = "Первый или один повторный заказ";
+      } else if (globusYaroslavl && /один\s+любой\s+заказ/iu.test(combinedText)) {
+        customerTypeLabel = "Один заказ, для всех пользователей";
+      } else if (isConfirmedNetologyAll) {
         customerTypeLabel = "Для всех пользователей";
       } else if (isConfirmedPoizonRepeatOffer) {
         customerTypeLabel = "На повторный заказ";
@@ -415,7 +425,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         isUniversal: !isConfirmedPoizonRepeatOffer && !isConfirmedPremierOffer && customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
         isFirstOrderOnly: customerTypeLabel === "1-й заказ",
         customerTypeLabel,
-        region: regionStr(p.region_promo ?? p.region),
+        region: globusYaroslavl ? "Ярославль" : regionStr(p.region_promo ?? p.region),
         isBarcode: bool(p.is_barcode),
         barcodeImage: str(p.image || p.barcode_image) || null,
         group: str(p.group) || null,
