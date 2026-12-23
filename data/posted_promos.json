@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1798037717845,
+      "sourceType": "perfluence",
+      "code": "DVJ352",
+      "store": "Food Band",
+      "storeSlug": "food-band",
+      "storeId": 2417,
+      "messageId": 191,
+      "postUrl": "https://t.me/smart_zakupka/191",
+      "expires": "31.12.2026",
+      "date": "2026-12-23T14:55:17.845Z"
+    },
+    {
       "id": 1797951751114,
       "sourceType": "perfluence",
       "code": "Z8E973CBE854",
@@ -20,7 +32,9 @@
       "messageId": 190,
       "postUrl": "https://t.me/smart_zakupka/190",
       "expires": "22.12.2026",
-      "date": "2026-12-22T15:02:31.114Z"
+      "date": "2026-12-22T15:02:31.114Z",
+      "deleted": true,
+      "deletedAt": "2026-12-23T14:52:23.981Z"
     },
     {
       "id": 1797872163467,

@@ -683,5 +683,18 @@
       "Z8E973CBE854"
     ],
     "url": "https://promofact.ru/store/cozy-home"
+  },
+  {
+    "messageId": 191,
+    "store": "food-band",
+    "storeName": "Food Band",
+    "storeId": 2417,
+    "date": "2026-12-23T14:55:17.845Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "DVJ352"
+    ],
+    "url": "https://promofact.ru/store/food-band"
   }
 ]
