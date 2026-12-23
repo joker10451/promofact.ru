@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+import { createHash } from "node:crypto";
 import {
   prepare,
   selectApproved,
@@ -33,7 +34,7 @@ const c = {
   affiliate: {
     link: "https://demo.prfl.me/sites/sample?erid=SITEonly1",
     ordMarker: "SITEonly1",
-    ordText: "Реклама. Тест. erid: SITEonly1",
+    ordText: "Реклама. ООО «Тест партнёр». erid: SITEonly1",
   },
 };
 const g = {
@@ -57,7 +58,9 @@ const g = {
   dzenErid: "DZENonly1",
   dzenLink:
     "https://demo.prfl.me/" + DZEN_CHANNEL_ID + "/sample?erid=DZENonly1",
-  advertiser: "Реклама. Тест, ИНН 1234567890",
+  advertiser: "Реклама. ООО «Тест партнёр», ИНН 1234567890",
+  legalName: "ООО Тест партнёр",
+  coverSha256: "1".repeat(64),
   approvedSha256: "",
 };
 const items = (grants, cs = [c], t = now) => selectApproved(grants, cs, t);
@@ -91,6 +94,9 @@ for (const props of [
   { dzenLink: g.dzenLink + "&erid=SITEonly1" },
   { refs: [...g.refs, ...g.refs] },
   { coverWidth: 120 },
+  { coverSha256: "" },
+  { coverSha256: "0".repeat(64) },
+  { legalName: "ООО Другой партнёр" },
   { note: "erid: SITEonly1" },
   { intro: "Обновили формулировку после согласования" },
 ])
@@ -113,7 +119,32 @@ for (const overrides of [
   assert.equal(items([g], [{ ...c, ...overrides }]).length, 0);
 assert.equal(items([g, g]).length, 0);
 assert.equal(items([g], [c, c]).length, 0);
-const reissue = { ...g, id: "reissued" };
+// Even with each distinct code and valid digest, one placement cannot represent two articles.
+const secondC = {
+  ...c,
+  id: 1264,
+  promocode: { ...c.promocode, code: "ANOTHER" },
+};
+const secondG = {
+  ...g,
+  id: "different-article",
+  refs: [{ id: secondC.id, code: secondC.promocode.code }],
+};
+secondG.approvedSha256 = digest(prepare(secondG, [secondC], now));
+assert.equal(items([g, secondG], [c, secondC]).length, 0);
+const legal = (ordText) =>
+  prepare(g, [{ ...c, affiliate: { ...c.affiliate, ordText } }], now);
+assert.ok(legal("Реклама. ООО Тест партнёр, ИНН: 1234567890. erid: SITEonly1"));
+assert.equal(
+  legal("Реклама. ООО Тест партнёр, ИНН 0000000000. erid: SITEonly1"),
+  null,
+);
+assert.equal(legal("Реклама. ООО Совсем другой. erid: SITEonly1"), null);
+assert.equal(
+  legal("Реклама. ООО Тест партнёр, ИНН ???. erid: SITEonly1"),
+  null,
+);
+const reissue = { ...g, dzenPlacementId: 3457, id: "reissued" };
 reissue.approvedSha256 = digest(prepare(reissue, [c], now));
 assert.equal(items([g, reissue]).length, 1);
 const resp = await GET();
@@ -122,14 +153,36 @@ assert.equal(resp.headers.get("cache-control"), "no-store");
 const publicXml = await resp.text();
 if (!GRANTS.some((g) => g.status === "approved"))
   assert.doesNotMatch(publicXml, /<item>|DEMO81|erid:/);
-for (const grant of GRANTS.filter((g) => g.status === "approved")) {
-  const img = await readFile(resolve("public", "." + grant.coverPath));
+async function checkCover(grant, img) {
   const meta = await sharp(img).metadata();
   assert.ok(meta.width >= 700 && ["png", "jpeg"].includes(meta.format));
   assert.equal(meta.width, grant.coverWidth);
   assert.equal(meta.height, grant.coverHeight);
   assert.equal(img.byteLength, grant.coverBytes);
+  assert.equal(
+    createHash("sha256").update(img).digest("hex"),
+    grant.coverSha256,
+  );
 }
+for (const grant of GRANTS.filter((g) => g.status === "approved")) {
+  const img = await readFile(resolve("public", "." + grant.coverPath));
+  await checkCover(grant, img);
+}
+const sampleImage = await sharp({
+  create: { width: 720, height: 50, channels: 3, background: "#ffeedd" },
+})
+  .png()
+  .toBuffer();
+const photoGrant = {
+  coverWidth: 720,
+  coverHeight: 50,
+  coverBytes: sampleImage.byteLength,
+  coverSha256: createHash("sha256").update(sampleImage).digest("hex"),
+};
+await checkCover(photoGrant, sampleImage);
+await assert.rejects(
+  checkCover({ ...photoGrant, coverSha256: "f".repeat(64) }, sampleImage),
+);
 if (process.argv.includes("--print-fixture")) process.stdout.write(document);
 else
   console.log(

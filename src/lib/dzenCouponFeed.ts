@@ -32,6 +32,8 @@ export type DzenGrant = {
   dzenLink: string;
   dzenErid: string;
   advertiser: string;
+  legalName: string; // legal name established from both placements
+  coverSha256: string; // pins the actual approved artwork bytes
   approvedSha256: string;
 };
 export const GRANTS: readonly DzenGrant[] = []; // Nothing is sent on a site's approval alone.
@@ -56,6 +58,19 @@ const textOnly = (s: string) =>
   });
 // Do not use locale-dependent prose in a pinned creative: ICU revisions can
 // change whitespace and punctuation between staging and the production host.
+const normalizeWords = (s: string) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+const nameInLabel = (label: string, name: string) =>
+  (" " + normalizeWords(label) + " ").includes(
+    " " + normalizeWords(name) + " ",
+  );
+const innsIn = (s: string) =>
+  [...s.matchAll(/ИНН\s*[:№]?\s*(\d{10}(?:\d{2})?)(?!\d)/giu)].map((m) => m[1]);
+
 const dateRu = (n: number) => {
   const iso = new Date(n + 3 * 3600_000).toISOString();
   return (
@@ -118,10 +133,14 @@ export function prepare(g: DzenGrant, coupons: readonly Coupon[], now: number) {
     g.refs.length > 30 ||
     new Set(g.refs.map((r) => r.code.toUpperCase())).size !== g.refs.length ||
     new Set(g.refs.map((r) => r.id)).size !== g.refs.length ||
-    ![g.title, g.intro, g.note, g.advertiser].every(textOnly) ||
+    ![g.title, g.intro, g.note, g.advertiser, g.legalName].every(textOnly) ||
+    normalizeWords(g.legalName).length < 5 ||
+    normalizeWords(g.legalName).split(" ").length < 2 ||
+    !nameInLabel(g.advertiser, g.legalName) ||
+    !/^[a-f0-9]{64}$/.test(g.coverSha256) ||
     g.title.length > 200 ||
     !/^Реклама[.:\s]/iu.test(g.advertiser) ||
-    !/ИНН\s*\d{10}(?:\d{2})?\b/u.test(g.advertiser) ||
+    innsIn(g.advertiser).length !== 1 ||
     !/^\/images\/[a-zA-Z0-9_-]+\.(?:png|jpe?g)$/.test(g.coverPath) ||
     !Number.isSafeInteger(g.coverBytes) ||
     g.coverBytes <= 0 ||
@@ -160,6 +179,10 @@ export function prepare(g: DzenGrant, coupons: readonly Coupon[], now: number) {
       !exactLink(a.link, a.ordMarker, "sites") ||
       a.ordMarker === g.dzenErid ||
       !a.ordText.includes(a.ordMarker) ||
+      !nameInLabel(a.ordText, g.legalName) ||
+      (/ИНН/iu.test(a.ordText) &&
+        (innsIn(a.ordText).length !== 1 ||
+          innsIn(a.ordText)[0] !== innsIn(g.advertiser)[0])) ||
       [g.title, g.intro, g.note, g.advertiser].some((s) =>
         s.includes(a.ordMarker),
       ) ||
@@ -211,6 +234,8 @@ export function prepare(g: DzenGrant, coupons: readonly Coupon[], now: number) {
     note: g.note,
     coverPath: g.coverPath,
     coverBytes: g.coverBytes,
+    coverSha256: g.coverSha256,
+    legalName: g.legalName,
     coverWidth: g.coverWidth,
     coverHeight: g.coverHeight,
     publishAt: g.publishAt,
@@ -239,7 +264,9 @@ export function selectApproved(
     if (
       g.status !== "approved" ||
       !/^[a-f0-9]{64}$/.test(g.approvedSha256) ||
-      grants.filter((h) => h.id === g.id).length !== 1
+      grants.filter(
+        (h) => h.id === g.id || h.dzenPlacementId === g.dzenPlacementId,
+      ).length !== 1
     )
       continue;
     const item = prepare(g, coupons, now);
