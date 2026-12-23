@@ -276,4 +276,3 @@ console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID,
   assert.equal(byCode.get("p31fr6l").p.region, "Москва, Тверь");
   console.log("Food Band / Глобус: актуальные ссылки/ERID, даты, предел скидки, регионы и условия PASS");
 }
-
