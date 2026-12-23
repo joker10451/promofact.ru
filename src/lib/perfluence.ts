@@ -8,6 +8,7 @@ import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
+import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -853,6 +854,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   return (await getPerfluenceAuditCoupons())
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
+    .flatMap(coupon => reviewedDec23WebsiteCoupon(coupon))
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
@@ -1179,6 +1181,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       coupons: b.source === "perfluence"
         ? withoutSupersededOzonPlacements(b.coupons)
             .filter(isPublicPerfluenceWidgetCoupon)
+            .flatMap(coupon => reviewedDec23WebsiteCoupon(coupon))
             .map(withoutPerfluenceAuditMetadata)
             .map(applyApprovedSitePlacementFallback)
         : withoutSupersededOzonPlacements(b.coupons),
