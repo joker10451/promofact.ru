@@ -7,6 +7,7 @@ import { useState } from "react";
 import type { Coupon } from "@/lib/types";
 import { refineOffer } from "@/lib/offerRefiner";
 import { isRealPromoCode } from "@/lib/dedupe";
+import { isPoizonSelection } from "@/lib/poizonSelectionOffer";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getAttributedCouponHref, prepareAttributedCouponClick } from "@/lib/admitadOutboundLink";
 import { ymReachGoal } from "@/components/YandexMetrika";
@@ -86,11 +87,15 @@ function TableCopyButton({
   );
 }
 
-function formatExpiryDate(rawExpires: string | null | undefined): string {
+function formatExpiryDate(coupon: Coupon): string {
+  const rawExpires = coupon.promocode.expires;
   if (rawExpires) {
     try {
       const d = new Date(rawExpires);
       if (!isNaN(d.getTime())) {
+        if (isPoizonSelection(coupon)) {
+          return `до ${d.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} МСК`;
+        }
         return `до ${d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}`;
       }
     } catch {
@@ -237,7 +242,7 @@ export default function StoreSummaryTable({
 
                   {/* 5. Срок действия */}
                   <td className="px-4 sm:px-5 py-3.5 text-xs font-medium text-ink/60 whitespace-nowrap">
-                    {formatExpiryDate(coupon.promocode.expires)}
+                    {formatExpiryDate(coupon)}
                   </td>
 
                   {/* 6. Кнопка перехода */}
