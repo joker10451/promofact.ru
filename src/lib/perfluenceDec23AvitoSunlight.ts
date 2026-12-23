@@ -26,10 +26,10 @@ const sunlightTerms = "Суммируется с акциями и бонусн�
 
 export function reviewedDec23WebsiteCoupon(c: Coupon, now = Date.now()): Coupon[] {
   const { link, landingLink, ordMarker } = c.affiliate;
-  if (landingLink !== link) return [c];
   const promo = c.promocode;
   if (c.store.id === 3161 && c.id === 17626795 && !promo.code &&
-      ordMarker === "2RanynQ1BRW" && link === "https://avito.prfl.me/sites/sh1ilg?erid=2RanynQ1BRW") {
+      ordMarker === "2RanynQ1BRW" && link === "https://avito.prfl.me/sites/sh1ilg?erid=2RanynQ1BRW" &&
+      (landingLink === link || landingLink === "https://avito.ru/c/Bb254PeKnbbrn8nddqs")) {
     const expires = reviewedExpiry("29", promo.expires);
     if (!(now >= start && now <= Date.parse(expires))) return [];
     return [{ ...c, promocode: { ...promo, expires, minimumOrder: { value: 40000, currency: "RUB" },
@@ -37,7 +37,7 @@ export function reviewedDec23WebsiteCoupon(c: Coupon, now = Date.now()): Coupon[
       terms: "Для поездок с 23 по 29 декабря 2026 года включительно при стоимости бронирования от 40 000 ₽ на сайте или в приложении Авито. Скидка применяется автоматически и суммируется с другими скидками. Если сумма не изменилась, проверьте чат поддержки Авито. Полные правила: https://www.avito.ru/legal/promo/affmarketing_discount_rules/."
     } }];
   }
-  if (c.store.id !== 1100 || !String(c.id).startsWith("17626751") ||
+  if (landingLink !== link || c.store.id !== 1100 || !String(c.id).startsWith("17626751") ||
       ordMarker !== "2Ranyo7WVqE" || link !== "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE") return [c];
   const row = sunlightOffers.find(([codes]) => codes.includes(promo.code.trim().toLowerCase()));
   if (!row) return [c];

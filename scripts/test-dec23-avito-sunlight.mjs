@@ -17,6 +17,23 @@ assert.equal(flash.affiliate, a.affiliate);
 assert.equal(review(a, Date.parse("2026-12-29T23:59:59.999+03:00")).length, 1);
 assert.deepEqual(review(a, Date.parse("2026-12-30T00:00:00+03:00")), []);
 assert.deepEqual(review(a, Date.parse("2026-12-22T23:59:59+03:00")), []);
+// Production website card: the affiliate click URL and advertiser destination are distinct.
+const avitoDestination = "https://avito.ru/c/Bb254PeKnbbrn8nddqs";
+const live = { ...a, affiliate: { ...a.affiliate, landingLink: avitoDestination } };
+const [liveFlash] = review(live, t);
+assert.deepEqual(liveFlash.promocode, flash.promocode);
+assert.equal(liveFlash.affiliate, live.affiliate); // do not rewrite links or attribution
+assert.deepEqual(review(live, Date.parse("2026-12-30T00:00:00+03:00")), []);
+for (const row of [
+  { ...live, id: 17624989 },
+  { ...live, store: { id: 9999 } },
+  { ...live, promocode: { ...live.promocode, code: "OTHER" } },
+  { ...live, affiliate: { ...live.affiliate, ordMarker: "another" } },
+  { ...live, affiliate: { ...live.affiliate, link: live.affiliate.link.replace("/sites/", "/smart_zakupka/") } },
+  { ...live, affiliate: { ...live.affiliate, landingLink: avitoDestination + "?src=tg" } },
+  { ...live, affiliate: { ...live.affiliate, landingLink: "https://avito.ru/c/different" } },
+  { ...make(true, "pfdc53396"), affiliate: { ...make(true).affiliate, landingLink: avitoDestination } },
+]) assert.equal(review(row, t)[0], row);
 for (const [codes, min, discount, first, end] of [
   [["pfnm26688"], 5000, 2000, true, 23], [["pfny28746"], 5000, 1000, false, 23],
   [["pfdn87833","pfdn53615"], 5000, 1500, true, 24], [["pfnd82854","pfnd92428"], 30000, 5000, true, 24],
