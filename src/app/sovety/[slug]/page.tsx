@@ -92,11 +92,15 @@ export default async function ArticlePage({
   const isKassirDecemberGuide = slug === "promokody-kassir-ru-dekabr-2026";
   const isPerekrestokPauseGuide = slug === "promokody-perekrestok-dostavka";
   const isPyaterochkaDeliveryGuide = slug === "kak-vygodno-zakazyvat-v-pyaterochke";
+  const isPlatiDecemberGuide = slug === "promokody-plati-po-miru-dekabr-2026";
+  const platiGuideOfferIds = new Set([17527860001, 17527862001]);
   const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide
     ? []
     : isKassirDecemberGuide
       ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")
-      : allCoupons;
+      : isPlatiDecemberGuide
+        ? allCoupons.filter((coupon) => coupon.store.slug === "plati-po-miru" && platiGuideOfferIds.has(coupon.id))
+        : allCoupons;
 
   // Магазин может уйти из фида партнёра. Ссылка на его /store/ без страницы — битая
   // и останавливает SEO-аудит в автосинхронизации каталога, поэтому её не выводим.
@@ -188,7 +192,7 @@ export default async function ArticlePage({
     return picked;
   })();
 
-  const hideGenericInlinePromo = isKassirDecemberGuide || slug === "promokody-kassir-ru-novogodnie-elki-2027";
+  const hideGenericInlinePromo = isPlatiDecemberGuide || isKassirDecemberGuide || slug === "promokody-kassir-ru-novogodnie-elki-2027";
   const inlinePromo = pickInlineArticlePromo(article.body, hideGenericInlinePromo ? [] : relevantCoupons);
   const rawAdIndex = findNonHeadingParagraphIndex(
     article.body,

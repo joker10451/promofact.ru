@@ -15,8 +15,8 @@ const expected = new Map([
   ["yandeks-puteshestviya", [17634800, "https://travelyandex.prfl.me/sites/7dd9s9", "2RanynpxCBE", "7704340327", ["PF-ALL2O27-CP3PS", "PF-ESHELETO-IENGEX", "PF-CHUDO27-ASVQH", "SHARJAH26"]]],
 ]);
 const list = reviewed(t);
-assert.equal(list.length, 12);
-assert.equal(new Set(list.map(c => c.id)).size, 12);
+assert.equal(list.length, 14);
+assert.equal(new Set(list.map(c => c.id)).size, 14);
 for (const [slug, [post, url, erid, inn, codes]] of expected) {
   const group = list.filter(c => c.store.slug === slug);
   assert.deepEqual(group.map(c => c.promocode.code).sort(), codes.slice().sort());
@@ -84,4 +84,47 @@ assert.match(pipeline, /getReviewedDec22SitePlacements\(\)\.filter\(c => !supers
 assert.match(pipeline, /\[\.\.\.reviewedDec24Placements, \.\.\.reviewedDec22Placements/);
 assert.match(pipeline, /reviewedDec24Placements\.includes\(coupon\) \|\| reviewedDec22Placements/);
 assert.match(pipeline, /reviewedDec24Placements\.includes\(c\) \|\| reviewedDec22Placements/);
-console.log("PASS Dec24: exact 12 website placements, caps, Moscow start/expiry, stale/dedupe and site-only ERID identity.");
+const platiExpected = [
+  ["PRFLS-27NEA", 17527860001, "wm8rh9", "2RanykT6Ky6", "2026-12-31T00:59:59+03:00", /800 ₽.*5 \$.*1 000 ₽/],
+  ["PFPLPCGN", 17527862001, "g3crku", "2RanykW4JXn", "2026-12-31T23:59:59.999+03:00", /3 000 ₽.*5 \$/],
+];
+for (const [code, id, path, erid, expiry, terms] of platiExpected) {
+  const c = byCode.get(code);
+  assert.equal(c.id, id);
+  assert.equal(c.store.slug, "plati-po-miru");
+  assert.equal(c.affiliate.link, "https://platipomiru.prfl.me/sites/" + path + "?erid=" + erid);
+  assert.equal(c.affiliate.landingLink, c.affiliate.link);
+  assert.equal(c.affiliate.ordMarker, erid);
+  assert.match(c.affiliate.ordText, new RegExp("ИНН 9703231520.*erid: " + erid + "$"));
+  assert.equal(c.promocode.expires, expiry);
+  assert.match(c.promocode.terms, terms);
+  assert.ok(siteOnly(c));
+  assert.ok(isPublicPerfluenceWidgetCoupon(c));
+  const cachedTelegram = {...c, affiliate: {...c.affiliate, link: "https://platipomiru.prfl.me/smart_zakupka/old?erid=OLD789123"}};
+  assert.ok(supersedes(cachedTelegram, t));
+  assert.ok(supersedes(cachedTelegram, expiryTimestamp(expiry) + 1), "Old Telegram placement must not reappear after coupon expiration");
+  assert.ok(!reviewed(expiryTimestamp(expiry) + 1).some(x => x.id === id));
+  for (const unrelated of ["PRFA5HT", "PERPRRVF"]) {
+    assert.equal(supersedes({...cachedTelegram, promocode: {...c.promocode, code: unrelated}}, t), false);
+  }
+}
+
+// Test actual merge entry point against the versioned widget containing the stale Telegram groups.
+const savedNow = Date.now;
+try {
+  Date.now = () => t;
+  const { getCoupons } = await import("../src/lib/perfluence.ts");
+  const actual = (await getCoupons()).filter(c => c.store.slug === "plati-po-miru");
+  for (const [code, id, path, erid] of platiExpected) {
+    const found = actual.filter(c => c.promocode.code === code);
+    assert.equal(found.length, 1, code);
+    assert.equal(found[0].id, id, code);
+    assert.equal(found[0].affiliate.link, "https://platipomiru.prfl.me/sites/" + path + "?erid=" + erid);
+  }
+  Date.now = () => Date.parse("2026-12-31T01:00:00+03:00");
+  const expired = (await getCoupons()).filter(c => c.store.slug === "plati-po-miru");
+  assert.ok(!expired.some(c => c.promocode.code === "PRFLS-27NEA"), "Expired code must not reappear from bundled widget");
+  assert.ok(expired.some(c => c.promocode.code === "PFPLPCGN"));
+} finally { Date.now = savedNow; }
+
+console.log("PASS Dec24: exact 14 verified website placements, caps, Moscow start/expiry, stale/dedupe, site-only ERID identity, and public merged Plati catalog.");
