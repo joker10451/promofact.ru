@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gzipSync } from "node:zlib";
 import {
   matchStoreSearch,
   normalizeSearchTerm,
@@ -111,3 +112,20 @@ assert.deepEqual(await getCategories(active), await getCategories(), "One snapsh
 assert.deepEqual(await getStores([]), []);
 assert.ok((await getCategories([])).every((category) => category.count === 0));
 console.log("✓ Shared active snapshot keeps search catalogue projections unchanged");
+
+const { GET: searchCatalog } = await import("../src/app/api/catalog/search/route.ts");
+const { toCatalogCoupon } = await import("../src/lib/catalogCoupon.ts");
+const fullWireBytes = gzipSync(JSON.stringify({ coupons: active.map(toCatalogCoupon) })).length;
+for (const input of [" Ашан ", "НЕТоЛОгИЯ", "вкусвилл", "farfor", "zzzz-search-no-results-unique"]) {
+  const query = input.trim().toLowerCase();
+  const expected = active.filter(({ store, promocode }) =>
+    [store.name, promocode.code, promocode.bonusName ?? ""].some((field) => field.toLowerCase().includes(query)),
+  ).map(toCatalogCoupon);
+  const response = await searchCatalog(new Request("https://example.test/api/catalog/search?q=" + encodeURIComponent(input)));
+  assert.equal(response.status, 200);
+  const scoped = await response.json();
+  assert.deepEqual(scoped, JSON.parse(JSON.stringify({ coupons: expected })), `Scoped catalog wire parity for ${input}`);
+  console.log(`✓ Catalog query ${input.trim()}: ${expected.length} results; ${gzipSync(JSON.stringify(scoped)).length} B gzip vs ${fullWireBytes} B full catalog`);
+}
+const emptySearch = await searchCatalog(new Request("https://example.test/api/catalog/search?q=%20"));
+assert.deepEqual(await emptySearch.json(), { coupons: [] }, "Empty search must not send the full catalog");
