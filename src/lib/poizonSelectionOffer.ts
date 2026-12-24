@@ -1,4 +1,5 @@
 import type { Coupon } from "@/lib/types";
+import { perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 
 // Website post 17625713. Enrich these two existing widget rows only; a rotation,
 // withdrawal or changed source date must not resurrect/extend an old offer.
@@ -28,4 +29,16 @@ export function withPoizonSelectionTerms(c: Coupon): Coupon {
     minimumOrder: null, isUniversal: false, isFirstOrderOnly: first,
     customerTypeLabel: first ? "1-й заказ" : "На повторный заказ",
   } };
+}
+
+// Reviewed website publication owns these two codes. Never resurrect its old
+// URL or the Telegram duplicate after the confirmed deadline, even if a stale
+// bundled widget has a later date. A genuinely different website placement
+// still follows the normal public validation rules.
+export function supersededByReviewedPoizonSelection(c: Coupon, now = Date.now()): boolean {
+  if (!Number.isFinite(now) || now < Date.parse("2026-12-22T21:55:05+03:00") ||
+      c.store.id !== 4176 || c.store.slug !== "poizon" ||
+      !["STDECGEOW37", "STDEC2LGQ6D"].includes(c.promocode.code.trim().toUpperCase())) return false;
+  return perfluencePlacementChannel(c.affiliate.link) === "telegram" ||
+    /^https:\/\/poizon\.prfl\.me\/sites\/d5p6i7(?:[/?#]|$)/i.test(c.affiliate.link);
 }
