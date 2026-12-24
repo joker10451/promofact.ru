@@ -853,7 +853,9 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
     isPerfluencePartnerLink(coupon.affiliate.link));
 }
 
-/** Public fallback snapshot: only active, verified Perfluence widget offers. */
+/** Public fallback snapshot: active verified widget offers plus exact,
+ * independently audited website placements that replace their stale widget
+ * counterparts. Raw source diagnostics remain getPerfluenceAuditCoupons(). */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   const reviewed = getReviewedDec24Attribution().filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
   const existing = (await getPerfluenceAuditCoupons())
