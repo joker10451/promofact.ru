@@ -45,36 +45,47 @@ export default function CouponGrid({
 
   useEffect(() => {
     if (!needsScopedCatalog) return;
+    // Catalog receives submitted query terms, not autocomplete keystrokes.
+    // Use AbortController and a timer rather than AbortSignal.any/timeout,
+    // which are missing in older Safari. Distinguish timeout (fallback) from
+    // disposal (a changed query, or navigation, must not write stale state).
     const controller = new AbortController();
-    fetch(`/api/catalog/search?q=${encodeURIComponent(queryKey)}`, {
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
-    })
+    let disposed = false;
+    const timer = setTimeout(() => controller.abort(), 12000);
+    fetch(`/api/catalog/search?q=${encodeURIComponent(queryKey)}`, { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json() as { coupons?: CatalogCoupon[] };
-        if (!Array.isArray(data.coupons)) throw new Error("Invalid catalog results");
-        if (!controller.signal.aborted) setScopedSearch({ key: queryKey, coupons: data.coupons });
+        if (!Array.isArray(data.coupons) || controller.signal.aborted) throw new Error("Invalid catalog results");
+        if (!disposed) setScopedSearch({ key: queryKey, coupons: data.coupons });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setScopedSearch({ key: queryKey, coupons: null });
-      });
-    return () => controller.abort();
+        if (!disposed) setScopedSearch({ key: queryKey, coupons: null });
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [needsScopedCatalog, queryKey]);
 
   const ensureFullCatalog = useCallback(async () => {
     if (!hasMoreOnServer || fullCoupons !== null || fetchPromiseRef.current) return;
     fetchPromiseRef.current = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
       try {
-        const res = await fetch("/api/catalog");
+        const res = await fetch("/api/catalog", { signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = (await res.json()) as { coupons?: CatalogCoupon[] };
-        if (Array.isArray(data.coupons)) {
-          setFullCoupons(data.coupons);
-          setCatalogLoadFailed(false);
-        }
+        if (!Array.isArray(data.coupons) || controller.signal.aborted) throw new Error("Invalid catalog results");
+        setFullCoupons(data.coupons);
+        setCatalogLoadFailed(false);
       } catch {
         setCatalogLoadFailed(true);
       } finally {
+        clearTimeout(timer);
         fetchPromiseRef.current = null;
       }
     })();
@@ -118,9 +129,14 @@ export default function CouponGrid({
   // Keep /catalog statically prerendered and indexable; URL search is restored
   // after hydration without making the whole route dynamically rendered.
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) queueMicrotask(() => setQuery(q.trim().slice(0, 100)));
-  }, []);
+    const restoreQuery = () => {
+      const q = new URLSearchParams(window.location.search).get("q");
+      queueMicrotask(() => setQuery(q === null ? initialQuery : q.trim().slice(0, 100)));
+    };
+    restoreQuery();
+    window.addEventListener("popstate", restoreQuery);
+    return () => window.removeEventListener("popstate", restoreQuery);
+  }, [initialQuery]);
   const [expandedStores, setExpandedStores] = useState<Record<number, boolean>>({});
   const [visibleLimit, setVisibleLimit] = useState(12);
   const [showAllRequested, setShowAllRequested] = useState(false);
@@ -282,6 +298,7 @@ export default function CouponGrid({
     selectedRegion !== "all" || query.trim().length > 0;
   const isCatalogSyncing = needsScopedCatalog || needsFullCatalog;
   const isShowingSearchPreview = needsScopedCatalog && groupedStoreList.length > 0;
+  const scopedAndFullFailed = scopedSearchFailed && catalogLoadFailed && fullCoupons === null;
   const displayTotalCoupons =
     fullCoupons === null && catalogMeta ? catalogMeta.totalCoupons : currentCoupons.length;
   const displayTotalStores =
@@ -531,7 +548,22 @@ export default function CouponGrid({
           {isShowingSearchPreview && (
             <p role="status" className="mb-3 text-xs text-ink/65">Ищем среди всех предложений каталога...</p>
           )}
-          {isCatalogSyncing && !isShowingSearchPreview ? (
+          {scopedAndFullFailed ? (
+            <div role="alert" className="rounded-2xl border border-line bg-white px-6 py-14 text-center">
+              <p className="font-bold text-ink/70">Не удалось загрузить результаты поиска</p>
+              <p className="mt-1 text-sm text-ink/50">Проверьте соединение и повторите поиск.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setScopedSearch(null);
+                  setCatalogLoadFailed(false);
+                }}
+                className="mt-5 rounded-full bg-yellow text-ink px-5 py-2.5 text-sm font-bold transition-all"
+              >
+                Повторить поиск
+              </button>
+            </div>
+          ) : isCatalogSyncing && !isShowingSearchPreview ? (
             <div className="rounded-2xl border border-line bg-white px-6 py-14 text-center">
               <p className="font-bold text-ink/70">Ищем среди всех предложений каталога...</p>
             </div>
