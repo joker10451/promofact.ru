@@ -4,7 +4,10 @@ import Icon from "@/components/Icon";
 
 import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import CouponTicket from "@/components/CouponTicket";
-import type { CatalogCoupon, CatalogMeta } from "@/lib/catalogCoupon";
+import {
+  matchesCatalogQuery, normalizeCatalogQuery,
+  type CatalogCoupon, type CatalogMeta,
+} from "@/lib/catalogCoupon";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { useCouponClock } from "@/lib/useCouponClock";
@@ -31,7 +34,32 @@ export default function CouponGrid({
   const [catalogLoadFailed, setCatalogLoadFailed] = useState(false);
   const fetchPromiseRef = useRef<Promise<void> | null>(null);
   const hasMoreOnServer = Boolean(catalogMeta && catalogMeta.totalCoupons > allCoupons.length);
-  const sourceCoupons = fullCoupons ?? allCoupons;
+  const [query, setQuery] = useState(initialQuery);
+  const [scopedSearch, setScopedSearch] = useState<{ key: string; coupons: CatalogCoupon[] | null } | null>(null);
+  const queryKey = normalizeCatalogQuery(query);
+  const canSearchScope = Boolean(queryKey && hasMoreOnServer && fullCoupons === null);
+  const currentSearch = scopedSearch?.key === queryKey ? scopedSearch : null;
+  const needsScopedCatalog = canSearchScope && !currentSearch;
+  const scopedSearchFailed = canSearchScope && currentSearch?.coupons === null;
+  const sourceCoupons = fullCoupons ?? currentSearch?.coupons ?? allCoupons;
+
+  useEffect(() => {
+    if (!needsScopedCatalog) return;
+    const controller = new AbortController();
+    fetch(`/api/catalog/search?q=${encodeURIComponent(queryKey)}`, {
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json() as { coupons?: CatalogCoupon[] };
+        if (!Array.isArray(data.coupons)) throw new Error("Invalid catalog results");
+        if (!controller.signal.aborted) setScopedSearch({ key: queryKey, coupons: data.coupons });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setScopedSearch({ key: queryKey, coupons: null });
+      });
+    return () => controller.abort();
+  }, [needsScopedCatalog, queryKey]);
 
   const ensureFullCatalog = useCallback(async () => {
     if (!hasMoreOnServer || fullCoupons !== null || fetchPromiseRef.current) return;
@@ -86,7 +114,6 @@ export default function CouponGrid({
   >("all");
   const [sortBy, setSortBy] = useState<SortOrder>("hits");
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
-  const [query, setQuery] = useState(initialQuery);
 
   // Keep /catalog statically prerendered and indexable; URL search is restored
   // after hydration without making the whole route dynamically rendered.
@@ -102,11 +129,12 @@ export default function CouponGrid({
     hasMoreOnServer &&
     fullCoupons === null &&
     !catalogLoadFailed &&
-    (filter !== "all" ||
+    (!queryKey || scopedSearchFailed) &&
+    (scopedSearchFailed ||
+      filter !== "all" ||
       quickFilter !== "all" ||
       selectedRegion !== "all" ||
       sortBy !== "hits" ||
-      query.trim().length > 0 ||
       visibleLimit > 12 ||
       showAllRequested);
 
@@ -197,7 +225,6 @@ export default function CouponGrid({
 
   // Фильтрация
   const filteredCoupons = useMemo(() => {
-    const q = query.trim().toLowerCase();
     let res = coupons.filter((c) => {
       if (filter !== "all" && c.store.categorySlug !== filter) return false;
 
@@ -224,12 +251,7 @@ export default function CouponGrid({
         if (!isAllRu && !matchesCity) return false;
       }
 
-      if (!q) return true;
-      return (
-        c.store.name.toLowerCase().includes(q) ||
-        c.promocode.code.toLowerCase().includes(q) ||
-        (c.promocode.bonusName ?? "").toLowerCase().includes(q)
-      );
+      return matchesCatalogQuery(c, queryKey);
     });
 
     if (sortBy === "discount") {
@@ -243,7 +265,7 @@ export default function CouponGrid({
     }
 
     return res;
-  }, [coupons, filter, query, quickFilter, selectedRegion, sortBy]);
+  }, [coupons, filter, queryKey, quickFilter, selectedRegion, sortBy]);
 
   // Keep the server's recommended order, or the visitor's explicit sort order.
   // First occurrence also selects the primary offer; numeric network IDs may differ.
@@ -258,16 +280,18 @@ export default function CouponGrid({
 
   const isFiltered = filter !== "all" || quickFilter !== "all" ||
     selectedRegion !== "all" || query.trim().length > 0;
-  const isCatalogSyncing = Boolean(needsFullCatalog);
+  const isCatalogSyncing = needsScopedCatalog || needsFullCatalog;
+  const isShowingSearchPreview = needsScopedCatalog && groupedStoreList.length > 0;
   const displayTotalCoupons =
     fullCoupons === null && catalogMeta ? catalogMeta.totalCoupons : currentCoupons.length;
   const displayTotalStores =
     fullCoupons === null && catalogMeta ? catalogMeta.totalStores : totalStoreCount;
-  const effectiveVisibleLimit = showAllRequested && fullCoupons !== null
+  const hasCompleteResultSet = fullCoupons !== null || Array.isArray(currentSearch?.coupons);
+  const effectiveVisibleLimit = showAllRequested && hasCompleteResultSet
     ? groupedStoreList.length
     : visibleLimit;
   const totalAvailableStoreGroups =
-    fullCoupons === null && catalogMeta ? catalogMeta.totalStores : groupedStoreList.length;
+    !queryKey && fullCoupons === null && catalogMeta ? catalogMeta.totalStores : groupedStoreList.length;
 
   const quickChipCls = (active: boolean) =>
     `rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -277,7 +301,7 @@ export default function CouponGrid({
     }`;
 
   return (
-    <section id="catalog" className="scroll-mt-20" onMouseEnter={() => void ensureFullCatalog()}>
+    <section id="catalog" className="scroll-mt-20">
       {/* Заголовок секции */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -293,7 +317,7 @@ export default function CouponGrid({
           </p>
           <p className="mt-1 text-xs text-ink/55" aria-live="polite">
             {isCatalogSyncing ? (
-              "Загружаем весь каталог предложений..."
+              needsScopedCatalog ? "Ищем подходящие предложения…" : "Загружаем весь каталог предложений..."
             ) : (
               <>
                 {isFiltered ? "По выбранным фильтрам: " : "В каталоге ниже: "}
@@ -504,7 +528,10 @@ export default function CouponGrid({
           )}
 
           {/* Бесшовный Masonry-каталог купонов без пустот и перекосов */}
-          {isCatalogSyncing ? (
+          {isShowingSearchPreview && (
+            <p role="status" className="mb-3 text-xs text-ink/65">Ищем среди всех предложений каталога...</p>
+          )}
+          {isCatalogSyncing && !isShowingSearchPreview ? (
             <div className="rounded-2xl border border-line bg-white px-6 py-14 text-center">
               <p className="font-bold text-ink/70">Ищем среди всех предложений каталога...</p>
             </div>
@@ -591,12 +618,12 @@ export default function CouponGrid({
               </div>
 
               {/* Кнопки пагинации / Показать ещё */}
-              {totalAvailableStoreGroups > effectiveVisibleLimit && (
+              {!isShowingSearchPreview && totalAvailableStoreGroups > effectiveVisibleLimit && (
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => {
-                      void ensureFullCatalog();
+                      if (!hasCompleteResultSet) void ensureFullCatalog();
                       setVisibleLimit((prev) => prev + 12);
                     }}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-ink px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer"
@@ -610,7 +637,7 @@ export default function CouponGrid({
                   <button
                     type="button"
                     onClick={() => {
-                      void ensureFullCatalog();
+                      if (!hasCompleteResultSet) void ensureFullCatalog();
                       setShowAllRequested(true);
                       setVisibleLimit(totalAvailableStoreGroups);
                     }}

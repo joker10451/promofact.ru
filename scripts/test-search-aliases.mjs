@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gzipSync } from "node:zlib";
 import {
   matchStoreSearch,
   normalizeSearchTerm,
@@ -111,3 +112,39 @@ assert.deepEqual(await getCategories(active), await getCategories(), "One snapsh
 assert.deepEqual(await getStores([]), []);
 assert.ok((await getCategories([])).every((category) => category.count === 0));
 console.log("✓ Shared active snapshot keeps search catalogue projections unchanged");
+
+const { compactStoreSearchSeed, projectSearchStores, serializeStoreSearchSeed } = await import("../src/lib/searchIndex.ts");
+const seedSource = projectSearchStores(await getStores(active));
+const seed = compactStoreSearchSeed(seedSource);
+assert.deepEqual(seed, seedSource.map(({ slug, name, category }) => [slug, name, category]));
+assert.deepEqual(JSON.parse(serializeStoreSearchSeed(seed)), seed);
+const specialName = [["example", "Магазин < формат", "Разное"]];
+const serializedSpecial = serializeStoreSearchSeed(specialName);
+assert.equal(serializedSpecial.includes("<"), false, "Inline JSON must escape opening angle brackets");
+assert.deepEqual(JSON.parse(serializedSpecial), specialName);
+
+const browserSeed = seed.map(([slug, name, category]) => ({ slug, name, category, logo: null }));
+for (const query of ["ашан", "вкус", "нетология", "афкащк", "доставка", "цветы", "hjl", "zzznomatch"]) {
+  const topSlugs = (stores) => stores.filter((store) => matchStoreSearch(store, query)).slice(0, 6).map((store) => store.slug);
+  assert.deepEqual(topSlugs(browserSeed), topSlugs(seedSource), `Cold brand result order for ${query}`);
+}
+const seedWireBytes = gzipSync(JSON.stringify(seed)).length;
+assert.ok(seedWireBytes < 15 * 1024, `Header seed is too large: ${seedWireBytes} bytes gzipped`);
+console.log(`✓ Compact seed preserves all approved store names and order (${seed.length}; ${seedWireBytes} B gzip)`);
+
+const { GET: searchCatalog } = await import("../src/app/api/catalog/search/route.ts");
+const { toCatalogCoupon } = await import("../src/lib/catalogCoupon.ts");
+const fullWireBytes = gzipSync(JSON.stringify({ coupons: active.map(toCatalogCoupon) })).length;
+for (const input of [" Ашан ", "НЕТоЛОгИЯ", "вкусвилл", "farfor", "zzzz-search-no-results-unique"]) {
+  const query = input.trim().toLowerCase();
+  const expected = active.filter(({ store, promocode }) =>
+    [store.name, promocode.code, promocode.bonusName ?? ""].some((field) => field.toLowerCase().includes(query)),
+  ).map(toCatalogCoupon);
+  const response = await searchCatalog(new Request("https://example.test/api/catalog/search?q=" + encodeURIComponent(input)));
+  assert.equal(response.status, 200);
+  const scoped = await response.json();
+  assert.deepEqual(scoped, JSON.parse(JSON.stringify({ coupons: expected })), `Scoped catalog wire parity for ${input}`);
+  console.log(`✓ Catalog query ${input.trim()}: ${expected.length} results; ${gzipSync(JSON.stringify(scoped)).length} B gzip vs ${fullWireBytes} B full catalog`);
+}
+const emptySearch = await searchCatalog(new Request("https://example.test/api/catalog/search?q=%20"));
+assert.deepEqual(await emptySearch.json(), { coupons: [] }, "Empty search must not send the full catalog");
