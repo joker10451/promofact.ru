@@ -49,7 +49,28 @@ try {
   }
   Date.now = () => Date.parse("2027-01-01T00:00:00+03:00");
   const afterExpiry = await getCoupons();
-  assert.equal(afterExpiry.some((coupon) => coupon.store.slug === "yandex-plus" && (coupon.promocode.code === offer.promocode.code || coupon.promocode.code === "8JPJQGM5JU")), false,
-    "Both 2DPEP4GFQF and renewed 8JPJQGM5JU must hide once their 31 December expiry passes");
+  // Perfluence published website post 17536346 (promofact.ru) on 4 Dec 2026.
+  // Verified in the cabinet on 24 Dec 2026: same 2DPEP4GFQF code, distinct
+  // placement/ERID, expires 31 Jan 2027 at 23:59 Moscow, not 31 Dec.
+  // https://dash.perfluence.net/posts/update/17536346
+  const renewedLink = "https://yaplus45.prfl.me/sites/iureo3?erid=2RanykQ7M7S";
+  const renewedMarker = "2RanykQ7M7S";
+  const sameCodeAfter = afterExpiry.filter(coupon => coupon.store.slug === "yandex-plus" && coupon.promocode.code === offer.promocode.code);
+  assert.equal(sameCodeAfter.length, 1, "The expired November placement must not duplicate the separately approved January publication");
+  assert.equal(sameCodeAfter[0].affiliate.link, renewedLink);
+  assert.equal(sameCodeAfter[0].affiliate.ordMarker, renewedMarker);
+  assert.notEqual(sameCodeAfter[0].affiliate.ordMarker, erid);
+  assert.equal(afterExpiry.some(coupon => coupon.store.slug === "yandex-plus" && coupon.promocode.code === "8JPJQGM5JU"), false,
+    "The annual 8JPJQGM5JU offer still expires on 31 December");
+  Date.now = () => Date.parse("2027-01-31T23:59:59.999+03:00");
+  const lastMoment = await getCoupons();
+  assert.ok(lastMoment.some(coupon => coupon.store.slug === "yandex-plus" &&
+    coupon.promocode.code === offer.promocode.code && coupon.affiliate.link === renewedLink &&
+    coupon.affiliate.ordMarker === renewedMarker), "The verified January publication must remain active through its own Moscow deadline");
+  Date.now = () => Date.parse("2027-02-01T00:00:00+03:00");
+  const afterRenewal = await getCoupons();
+  assert.equal(afterRenewal.some(coupon => coupon.store.slug === "yandex-plus" &&
+    coupon.promocode.code === offer.promocode.code && (coupon.affiliate.ordMarker === erid || coupon.affiliate.ordMarker === renewedMarker)), false,
+    "Both expired placements must be absent after the verified January deadline");
 } finally { Date.now = realNow; }
 console.log("Yandex Plus renewed website placement: exact pricing/eligibility, attribution, dedupe and expiry exclusion PASS");

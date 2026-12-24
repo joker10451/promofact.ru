@@ -39,6 +39,16 @@ export function refineOffer(
   // явно назвать код в тексте, и тогда это настоящий код, а не заглушка сети.
   const isNoCode = !isRealPromoCode(code, `${title} ${terms}`);
 
+  const dec24Reviewed = (storeName === "Ситидрайв" && /^(SAVE1480|1500DRIVE202|POEHALI92|BACK163)$/i.test(code)) ||
+    (storeName === "Яндекс Лавка" && /^(55LUG6|300SOK463|40AIST5|56PFNY117)$/i.test(code)) ||
+    (storeName === "Яндекс Путешествия" && /^(PF-ALL2O27-CP3PS|PF-ESHELETO-IENGEX|PF-CHUDO27-ASVQH|SHARJAH26)$/i.test(code));
+  if (dec24Reviewed) {
+    const benefit = title.match(/^Скидка\s+(до\s+)?(\d[\d \u00a0\u202f]*?)\s*(%|₽)\s+(.+)$/iu);
+    if (benefit) return { type: benefit[3] === "%" ? "percent" : "rub",
+      discount: (benefit[1] ? "до " : "−") + benefit[2] + (benefit[3] === "₽" ? " ₽" : "%"),
+      condition: benefit[4], fullTerms: terms && terms !== title ? title + ". " + terms : title, isNoCode };
+  }
+
   // Keep the source restrictions in the ticket itself, not only inside the modal.
   // Read values from the current title, so a later campaign cannot inherit old terms.
   const globusReviewed = /^глобус$/iu.test(storeName.trim()) && /^(?:p29f8zk|p30f8kc|p31fr6l|p32fc6s)$/iu.test(code);
