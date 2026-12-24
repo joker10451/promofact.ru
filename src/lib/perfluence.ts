@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache as reactCache } from "react";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
@@ -1286,7 +1287,9 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   });
 }
 
-const getCachedMergedCoupons = getCombinedCoupons;
+// React shares the merge only during one server render. Keep active filtering at
+// each call and let subsequent requests see a new source snapshot as before.
+const getCachedMergedCoupons = typeof reactCache === "function" ? reactCache(getCombinedCoupons) : getCombinedCoupons;
 
 function withErid(ordText: string, ordMarker: string): string {
   const marker = ordMarker.trim();
