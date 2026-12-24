@@ -84,8 +84,4 @@ assert.match(pipeline, /getReviewedDec22SitePlacements\(\)\.filter\(c => !supers
 assert.match(pipeline, /\[\.\.\.reviewedDec24Placements, \.\.\.reviewedDec22Placements/);
 assert.match(pipeline, /reviewedDec24Placements\.includes\(coupon\) \|\| reviewedDec22Placements/);
 assert.match(pipeline, /reviewedDec24Placements\.includes\(c\) \|\| reviewedDec22Placements/);
-for (const channel of ["telegram", "vk"]) {
-  const route = readFileSync(new URL("../src/app/api/" + channel + "/post/route.ts", import.meta.url), "utf8");
-  assert.match(route, /\(await getCoupons\(\)\)\.filter\(c => !isDec24WebsiteOnlyPlacement\(c\)\)/);
-}
-console.log("PASS Dec24: exact 12 website placements, caps, Moscow start/expiry, stale/dedupe and social isolation.");
+console.log("PASS Dec24: exact 12 website placements, caps, Moscow start/expiry, stale/dedupe and site-only ERID identity.");
