@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isSberDevicesTelegramRestricted } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -185,7 +186,8 @@ function formatPost(coupon) {
   return { text: lines.join("\n"), buttons };
 }
 
-async function sendTelegramMessage(photoUrl, text, buttons) {
+async function sendTelegramMessage(photoUrl, text, buttons, store) {
+  if (isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
   const replyMarkup = {
     inline_keyboard: buttons.map((row) =>
       row.map((btn) => ({ text: btn.text, url: btn.url }))
@@ -220,6 +222,7 @@ async function sendTelegramMessage(photoUrl, text, buttons) {
 
   const data = await res.json();
   if (!data.ok && endpoint.includes("sendPhoto")) {
+    if (isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
     // Fallback на текстовое сообщение
     const fallbackRes = await fetch(
       `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
@@ -278,6 +281,7 @@ function parsePerfluenceData(rawJson) {
             region: p.region_promo || p.region || null,
           },
           store: {
+            id: project.id || project.project_id,
             name,
             slug,
             logo,
@@ -377,6 +381,7 @@ async function main() {
   );
 
   let eligible = coupons.filter((c) => {
+    if (isSberDevicesTelegramRestricted(c.store)) return false;
     if (!c.promocode.code) return false;
     if (isHitOnly && !c.promocode.isHit) return false;
     if (storeFilter && !c.store.slug.includes(storeFilter)) return false;
@@ -397,6 +402,7 @@ async function main() {
   }
 
   for (const coupon of toPost) {
+    if (isSberDevicesTelegramRestricted(coupon.store)) continue;
     const { text, buttons } = formatPost(coupon);
     console.log("\n═══════════════════════════════════════════════════════");
     console.log(`Пост для: [${coupon.store.name}] (ID: ${coupon.id})`);
@@ -414,7 +420,7 @@ async function main() {
       }
 
       console.log(`⏳ Отправка в ${CHANNEL_ID}...`);
-      const result = await sendTelegramMessage(coupon.store.logo, text, buttons);
+      const result = await sendTelegramMessage(coupon.store.logo, text, buttons, coupon.store);
 
       if (result.ok) {
         const messageId = result.result?.message_id;

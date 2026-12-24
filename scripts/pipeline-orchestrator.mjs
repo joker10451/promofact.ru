@@ -21,6 +21,7 @@ import { postToVk } from "./vk-crossposter.mjs";
 import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
 import { getProxyUrl, requestJson } from "./http-client.mjs";
+import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const _tsModuleCache = new Map();
 function importTsModule(relPath) {
@@ -179,11 +180,14 @@ async function deleteTelegramMessage(messageId) {
 async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {}) {
   const replyMarkup = buttons.length > 0 ? { inline_keyboard: buttons } : undefined;
   const disableWebPagePreview = extra.disableWebPagePreview ?? false;
+  const blocked = () => mentionsRestrictedTelegramSberDevices([text, JSON.stringify(buttons)].join(" "));
+  const denied = { ok: false, description: "Telegram placement prohibited for this store" };
 
   // Если есть локальный файл или ссылка на баннер — шлем как фото с подписью (строго <= 980 симв., иначе переходим к sendMessage)
   if (imageUrl && text.length <= 1024) {
     const photoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
     for (let attempt = 1; attempt <= 2; attempt++) {
+      if (blocked()) return denied;
       try {
         let photoData;
         if (fs.existsSync(imageUrl) && !getProxyUrl()) {
@@ -220,6 +224,7 @@ async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {})
   }
 
   // Текстовая отправка (полный HTML до 4096 символов)
+  if (blocked()) return denied;
   const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
   const res = await requestJson(url, {
     method: "POST",
@@ -638,6 +643,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     const storeId = project.id || project.project_id;
     const slug = storeSlugOf(storeId, storeName);
     if (isPausedPublisherProject(Number(storeId)) || isPausedPublisherStore(slug)) continue;
+    if (isSberDevicesTelegramRestricted({ id: storeId, slug, name: storeName })) continue;
     if (/кредит|займ|мфо|ипотек|р\.?к\.?о\.?|винлаб|winlab|делимобиль|delimobil|алко|казино|букмекер/i.test(storeName)) continue;
     const groups = Array.isArray(item.groups) ? item.groups : [item];
 
@@ -732,7 +738,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
 
       // 2. Добавляем активированные флеш-офферы в пул кандидатов, если их еще не было
       for (const deal of flashDeals) {
-        if (!deal.projectId) continue;
+        if (!deal.projectId || isSberDevicesTelegramRestricted({ id: deal.projectId, name: deal.projectName })) continue;
         const exists = candidates.some(c => String(c.storeId) === String(deal.projectId) || c.storeName.toLowerCase() === deal.projectName.toLowerCase());
         if (!exists) {
           const channelData = await fetchChannelSpecificOffer(deal.projectId, "smart_zakupka");
@@ -789,7 +795,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   if (autopilotReport?.scheduledPosts?.length) {
     const { TELEGRAM_ACCOUNT_ID } = await getPerfluenceAutopilot();
     for (const p of autopilotReport.scheduledPosts) {
-      if (p.accountId === TELEGRAM_ACCOUNT_ID && Number.isFinite(p.projectId)) {
+      if (p.accountId === TELEGRAM_ACCOUNT_ID && Number.isFinite(p.projectId) && !isSberDevicesTelegramRestricted({ id: p.projectId, name: p.projectName })) {
         scheduledTgProjectIds.add(Number(p.projectId));
       }
     }
@@ -873,6 +879,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   let selected = null;
   if (wantPerfluence && uniqueStoreCandidates.length > 0 && fs.existsSync(SESSION_FILE)) {
     for (const candidate of uniqueStoreCandidates.slice(0, 25)) {
+      if (isSberDevicesTelegramRestricted({ id: candidate.storeId, slug: candidate.storeSlug, name: candidate.storeName })) continue;
       const channelData = await fetchChannelSpecificOffer(candidate.storeId, "smart_zakupka");
       if (!channelData || !channelData.affUrl || !channelData.ordMarker) {
         console.log(
@@ -1120,6 +1127,13 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     return;
   }
 
+  // Final wall-clock gate: neither --force nor a queued/flash/article candidate may bypass it.
+  if (isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }) ||
+      mentionsRestrictedTelegramSberDevices([activePost.text, activePost.url, activePost.affUrl, JSON.stringify(activePost.buttons)].join(" "))) {
+    console.warn(" -> Публикация СберДевайсов в Telegram запрещена с 25.12.2026 МСК.");
+    return;
+  }
+
   if (options.dryRun) {
     console.log(`\n[DRY RUN] Трек: ${activePost.kind} (${activePost.postMode}), длина текста: ${activePost.text.length}`);
     console.log("[DRY RUN] Баннер: " + (activePost.bannerPath || "нет (структурированный HTML-пост)"));
@@ -1234,7 +1248,8 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   const sbUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || fileEnv.NEXT_PUBLIC_SUPABASE_URL || "").trim();
   const sbKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || fileEnv.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   const publicBotToken = (process.env.TELEGRAM_PUBLIC_BOT_TOKEN || fileEnv.TELEGRAM_PUBLIC_BOT_TOKEN || BOT_TOKEN || "").trim();
-  if (sbUrl.startsWith("http") && sbKey && !sbKey.includes("SENSITIVE") && publicBotToken && activePost.storeSlug) {
+  if (sbUrl.startsWith("http") && sbKey && !sbKey.includes("SENSITIVE") && publicBotToken && activePost.storeSlug &&
+      !isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName })) {
     try {
       const subsUrl = `${sbUrl}/rest/v1/tg_store_subscriptions?select=id,telegram_user_id,last_notified_at&store_slug=eq.${encodeURIComponent(activePost.storeSlug)}&limit=50`;
       const subsRes = await fetch(subsUrl, { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } });

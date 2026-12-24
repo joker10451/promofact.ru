@@ -2,6 +2,7 @@ import { getPerfluenceCookieString, fetchLiveNotifications } from "@/lib/perflue
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import { addRuntimeOverdueErids } from "@/lib/overduePlacements";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
+import { isSberDevicesTelegramRestricted } from "@/lib/telegramPublicationPolicy.mjs";
 import { translit } from "@/lib/translit";
 
 export const WEBSITE_ACCOUNT_ID = "3074542";
@@ -127,6 +128,7 @@ export function isProjectAllowed(projectId: number, projectName: string, account
   if (accountId === WEBSITE_ACCOUNT_ID && WEBSITE_BLOCKED_PROJECT_IDS.has(projectId)) return false;
   if (projectName && FORBIDDEN_KEYWORD_RE.test(projectName)) return false;
   const slug = resolveStoreSlug(projectId, projectName);
+  if (accountId === TELEGRAM_ACCOUNT_ID && isSberDevicesTelegramRestricted({ id: projectId, slug, name: projectName })) return false;
   if (slug && isPausedPublisherStore(slug)) return false;
   if (accountId === WEBSITE_ACCOUNT_ID && (slug === "winlab" || slug === "flor2u")) return false;
   return true;
@@ -565,7 +567,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
   }
   report.scheduledPosts = schedRes.posts;
   const scheduledKeys = new Set(schedRes.posts.map((p) => `${p.projectId}:${p.accountId || p.accountName}`));
-  let scheduledTgCount = schedRes.posts.filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID).length;
+  let scheduledTgCount = schedRes.posts.filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID && !isSberDevicesTelegramRestricted({ id: p.projectId, name: p.projectName })).length;
 
   const liveWidgetProjectIds = new Set<number>();
   if (widgetUrl) {
@@ -778,7 +780,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
 
       const targetHref = newHref || repeatHref;
       const targetKind: "new_landing" | "repeat" = newHref ? "new_landing" : "repeat";
-      if (!targetHref) continue;
+      if (!targetHref || !isProjectAllowed(projectId, projectName, accountId)) continue;
 
       scheduledKeys.add(`${projectId}:${accountId}`);
       if (dryRun) {

@@ -5,6 +5,7 @@ import { isBearerAuthorized } from "@/lib/apiAuth";
 import { selectBestCouponToPost, recordPosting } from "@/lib/postingEngine";
 import { getFlor2uTelegramOffers, getGoldAppleTelegramOffers } from "@/lib/perfluenceOct18Telegram";
 import { deliverOnce } from "@/lib/postingDelivery";
+import { isSberDevicesTelegramRestricted } from "@/lib/telegramPublicationPolicy.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -30,13 +31,21 @@ async function handlePost(req: NextRequest) {
     const dryRun = searchParams.get("dryRun") === "true";
     const deletePrev = searchParams.get("deletePrev") || searchParams.get("deleteMessageId");
 
-    if (deletePrev && !dryRun) {
-      await deleteTelegramMessage(Number(deletePrev));
+    if (storeSlug && isSberDevicesTelegramRestricted({ slug: storeSlug })) {
+      return NextResponse.json({ error: "Telegram placement prohibited for this store" }, { status: 403 });
     }
 
     // This channel placement is approved; promofact.ru is still under review.
     let coupons = storeSlug === "flor2u" ? getFlor2uTelegramOffers() : await getCoupons();
     if (storeSlug === "zolotoe-yabloko") coupons = getGoldAppleTelegramOffers();
+    if (requestedCode && coupons.some(c => c.promocode.code.trim().toUpperCase() === requestedCode.trim().toUpperCase() && isSberDevicesTelegramRestricted(c.store))) {
+      return NextResponse.json({ error: "Telegram placement prohibited for this code" }, { status: 403 });
+    }
+    coupons = coupons.filter(c => !isSberDevicesTelegramRestricted(c.store));
+
+    if (deletePrev && !dryRun) {
+      await deleteTelegramMessage(Number(deletePrev));
+    }
     if (!coupons || coupons.length === 0) {
       return NextResponse.json({ message: "No active coupons found" }, { status: 404 });
     }
@@ -214,6 +223,9 @@ async function handlePost(req: NextRequest) {
     }
 
     const { coupon, reason, stats } = selection;
+    if (isSberDevicesTelegramRestricted(coupon.store)) {
+      return NextResponse.json({ error: "Telegram placement prohibited for this store" }, { status: 403 });
+    }
 
     if (dryRun) {
       return NextResponse.json({
