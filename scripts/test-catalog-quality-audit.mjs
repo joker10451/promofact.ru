@@ -108,6 +108,12 @@ try {
     assert.equal(getCouponAudience(c.promocode), "unknown", "never universal or general repeat-order");
     assert.deepEqual(applyReviewedCatalogMetadata(c), c);
   }
+  const repeatCollection = COLLECTIONS.find(c => c.slug === "povtornyy-zakaz");
+  for (const id of [812570, 93183731837, 85994359943, 38903]) {
+    const source = raw.find(c => c.id === id);
+    assert.equal(repeatCollection.filter(applyReviewedCatalogMetadata(source)), false,
+      "new-customer or contradictory audience is not general repeat-order eligibility");
+  }
   // Apparently identical title is not proof of duplicate: maintain separate
   // ERIDs/landing placements, even when the discount text matches.
   for (const ids of [[82333123331, 82333223332], [38903, 7998179981]]) {

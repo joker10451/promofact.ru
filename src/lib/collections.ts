@@ -396,7 +396,9 @@ export const COLLECTIONS: Collection[] = [
       { text: "Кэшбэк банков 2026: дополнительная выгода к коду", href: "/sovety/cashbek-bankov-2026" },
     ],
     filter: (c) => {
-      if (c.promocode.group === "pampadu" || c.promocode.isFirstOrderOnly === true) return false;
+      if (c.promocode.group === "pampadu" || c.promocode.isFirstOrderOnly === true ||
+          (c.store.id === 8000035 && c.promocode.code.trim().toUpperCase() === "WOOFWOOF" &&
+            c.promocode.customerTypeLabel === "Уточнить аудиторию")) return false;
       const text = [c.promocode.customerTypeLabel, c.promocode.bonusName, c.promocode.terms]
         .filter(Boolean)
         .join(" ");
