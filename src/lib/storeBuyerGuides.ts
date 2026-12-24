@@ -3,6 +3,9 @@
  * These are questions worth checking, NOT merchant promises or verified deal terms.
  * Never add invented codes, prices, eligibility or conversion claims here.
  */
+import type { Coupon } from "@/lib/types";
+import { getPoizonSelectionExamples } from "@/lib/poizonSelectionOffer";
+
 export type StoreBuyerGuide = {
   intro: string;
   heading: string;
@@ -87,8 +90,8 @@ export const STORE_BUYER_GUIDES: Readonly<Record<string, StoreBuyerGuide>> = {
     heading: "Как выбрать промокод Poizon",
     checks: [
       { title: "Первый или повторный", explanation: "Для новых и для действующих клиентов предусмотрены разные коды. Выберите тот, что соответствует вашему случаю." },
-      { title: "Потолок скидки", explanation: "Сравнивайте размер выгоды в рублях, а не только процент. Например, при подходящем товаре за 10 000 ₽ скидка 17% с лимитом 2 000 ₽ даст 1 700 ₽, а 12% с лимитом 4 000 ₽ — 1 200 ₽. При цене 20 000 ₽ результаты уже 2 000 ₽ и 2 400 ₽. Это примеры расчёта, а не обещание действующей акции." },
-      { title: "Товары из подборки", explanation: "Некоторые предложения применяются только к самому дорогому подходящему товару из подборки, а не ко всей корзине. Они помечены в карточках. Для повторного заказа тоже сравните лимит: 12% с потолком 2 000 ₽ и 8% с потолком 4 000 ₽ дают при цене 30 000 ₽ соответственно 2 000 ₽ и 2 400 ₽. Перед оплатой проверьте применимость и итоговую стоимость." },
+      { title: "Потолок скидки", explanation: "Сравнивайте размер выгоды в рублях, а не только процент. Для дорогих товаров важнее потолок, для недорогих — процент." },
+      { title: "Товары из подборки", explanation: "Проверьте, действует ли акция только на самый дорогой товар из подборки или на весь заказ. Сравнивайте только предложения, условия которых подходят выбранному товару, и проверяйте итог до оплаты." },
       { title: "Доставка и подлинность", explanation: "Проверьте стоимость и сроки доставки и условия возврата: на международной площадке они бывают другими, чем в российских магазинах." },
     ],
   },
@@ -438,6 +441,10 @@ export const STORE_BUYER_GUIDES: Readonly<Record<string, StoreBuyerGuide>> = {
   },
 };
 
-export function getStoreBuyerGuide(slug: string): StoreBuyerGuide | null {
-  return STORE_BUYER_GUIDES[slug] ?? null;
+export function getStoreBuyerGuide(slug: string, activeCoupons: readonly Coupon[] = [], now = Date.now()): StoreBuyerGuide | null {
+  const guide = STORE_BUYER_GUIDES[slug];
+  if (!guide) return null;
+  if (slug !== "poizon") return guide;
+  const examples = getPoizonSelectionExamples(activeCoupons, now);
+  return examples.length ? { ...guide, checks: [...guide.checks, ...examples] } : guide;
 }
