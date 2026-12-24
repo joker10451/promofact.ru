@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { createHash } from "node:crypto";
 import { SOKOLOV_OFFLINE as s, isReviewedSokolovOfflineBarcode as matches } from "../src/lib/sokolovOfflineOffer.ts";
 import { applyReviewedCatalogMetadata } from "../src/lib/reviewedCatalogCorrections.ts";
@@ -25,7 +27,11 @@ assert.equal(out.affiliate,raw.affiliate);
 assert.equal(out.id,raw.id);
 assert.equal(matches(toCatalogCoupon(out)),true);
 assert.equal(raw.promocode.barcodeImage,s.imageSource);
-assert.equal(refineOffer(out.promocode.bonusName,out.promocode.terms,s.code,out.store.name,false).condition,s.condition);
+const refined = refineOffer(out.promocode.bonusName,out.promocode.terms,s.code,out.store.name,false);
+assert.equal(refined.condition,s.condition);
+assert.equal(refined.discount,"Бесплатная подвеска");
+assert.doesNotMatch([refined.discount,refined.condition,refined.fullTerms].join(" "),/30%|первый заказ|корзин/iu);
+assert.equal(refined.fullTerms,s.terms);
 for (const other of [
   {...raw,id:8}, {...raw,store:{...raw.store,id:2}},
   {...raw,promocode:{...raw.promocode,code:"other"}},
@@ -36,9 +42,38 @@ for (const other of [
   {...raw,affiliate:{...raw.affiliate,ordText:"wrong"}},
   {...raw,affiliate:{...raw.affiliate,ordMarker:"wrong"}},
 ]) assert.strictEqual(applyReviewedCatalogMetadata(other),other);
+// Exact merchant and barcode source do not modify any other barcode.
+const otherBarcode = {...raw,id:123,store:{...raw.store,id:444,slug:"podruzhka",name:"Подружка"},promocode:{...raw.promocode,id:123,code:"2921060875255",barcodeImage:"https://barcode.tec-it.com/barcode.ashx?data=2921060875255&code=EAN13"}};
+assert.strictEqual(applyReviewedCatalogMetadata(otherBarcode),otherBarcode);
 assert.equal(isCouponActive(out.promocode.expires,Date.parse("2027-01-01T00:00:00+03:00")),false);
 const image=readFileSync("public"+s.imagePath);
 assert.equal(image.subarray(0,6).toString(),"GIF89a");
 assert.equal(image.readUInt16LE(6),246); assert.equal(image.readUInt16LE(8),100);
 assert.equal(createHash("sha256").update(image).digest("hex"),"2b145f631e539cc5b890404d81287ff8d5e1bfef9a9f669633402977eb87d36f");
-console.log("SOKOLOV exact placement, public metadata, false first-order flag, expiry, original asset, and negative controls PASS");
+// Verify the real public source pipeline (no synthetic offer insertion or affiliate clicks).
+const dir=mkdtempSync(path.join(tmpdir(),"pf-sokolov-"));
+const savedNow=Date.now, savedEnv=process.env.NODE_ENV, savedPath=process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH;
+try {
+  const payload=JSON.stringify(rawWidget);
+  const filename=path.join(dir,"widget.json");
+  writeFileSync(filename,JSON.stringify({version:1,payload,digest:createHash("sha256").update(payload).digest("hex"),validatedCount:1,updatedAt:"2026-12-24T18:00:00+03:00"}));
+  process.env.NODE_ENV="production"; process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH=filename;
+  Date.now=()=>Date.parse("2026-12-24T18:00:00+03:00");
+  const {GET:catalogApi}=await import("../src/app/api/catalog/route.ts");
+  for (const list of [await getPerfluenceCoupons(),await getCoupons(),(await (await catalogApi()).json()).coupons]) {
+    const active=list.filter(c=>c.id===s.id);
+    assert.equal(active.length,1);
+    assert.equal(active[0].promocode.barcodeImage,s.imagePath);
+    assert.equal(active[0].promocode.isFirstOrderOnly,false);
+    assert.equal(active[0].affiliate.link,s.link);
+    assert.equal(active[0].affiliate.ordText,s.legal);
+  }
+  Date.now=()=>Date.parse("2027-01-01T00:00:00+03:00");
+  assert.ok(!(await getCoupons()).some(c=>c.id===s.id));
+} finally {
+  Date.now=savedNow;
+  if(savedEnv===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=savedEnv;
+  if(savedPath===undefined)delete process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH;else process.env.PERFLUENCE_LIVE_SNAPSHOT_PATH=savedPath;
+  rmSync(dir,{recursive:true,force:true});
+}
+console.log("SOKOLOV exact placement, public catalog/API, false first-order flag, expiry, original asset, and negative controls PASS");

@@ -5,6 +5,7 @@ import CouponTicket from "@/components/CouponTicket";
 import JsonLd from "@/components/JsonLd";
 import { getStores, getUsesStats } from "@/lib/perfluence";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { isReviewedSokolovOfflineBarcode } from "@/lib/sokolovOfflineOffer";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -41,7 +42,7 @@ export async function generateMetadata({
   const label = isBarcode ? "Штрихкод" : "Промокод";
   const offer = p.bonusName || (isBarcode ? `скидка по штрихкоду ${code}` : `скидка по промокоду ${code}`);
   const title = `${label} ${code} - ${store.name}: ${offer}`;
-  const description = `${label} ${code} для ${store.name}: ${offer}.${p.terms ? " " + p.terms : ""} ${isBarcode ? "Покажи на кассе или применяй онлайн." : "Копируй и применяй при оплате."}`;
+  const description = isReviewedSokolovOfflineBarcode(coupon) ? "Бесплатная подвеска SOKOLOV при предъявлении штрихкода на кассе розничного магазина. Один подарок на человека." : `${label} ${code} для ${store.name}: ${offer}.${p.terms ? " " + p.terms : ""} ${isBarcode ? "Покажи на кассе или применяй онлайн." : "Копируй и применяй при оплате."}`;
   const pageUrl = `${SITE_URL}/store/${slug}/${code}`;
   const parentStoreUrl = `${SITE_URL}/store/${slug}`;
   return {
@@ -186,7 +187,13 @@ export default async function CouponPage({
             Действует до {new Date(p.expires).toLocaleDateString("ru-RU")}.
           </p>
         )}
-        {isBarcode ? (
+        {isReviewedSokolovOfflineBarcode(coupon) ? (
+          <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-ink/70">
+            <li>Сохраните изображение штрихкода или сделайте скриншот карточки.</li>
+            <li>Покажите штрихкод кассиру в розничном магазине SOKOLOV.</li>
+            <li>Получите подвеску по условиям акции; один подарок на человека.</li>
+          </ol>
+        ) : isBarcode ? (
           <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-ink/70">
             <li>Покажите штрихкод кассиру в магазине {store.name} прямо с экрана смартфона.</li>
             <li>Или скопируйте номер {code} кнопкой выше для применения онлайн.</li>
