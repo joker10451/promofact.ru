@@ -10,6 +10,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
+import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement, isDec24WebsiteOnlyPlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -533,6 +534,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
   if (!isApprovedOct28PublisherPlacement(c)) return false;
+  if (isDec24WebsiteOnlyPlacement(c)) return c.affiliate.landingLink === c.affiliate.link && isPublicPerfluenceWidgetCoupon(c);
   // The publisher dashboard confirms only the Perfluence placement here.
   // Five earlier Admitad rows appeared with the empty headline "по промокоду",
   // no specified expiry and a misleading price-as-discount "−1 ₽". Quarantine
@@ -852,7 +854,8 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
 
 /** Public fallback snapshot: only active, verified Perfluence widget offers. */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
-  return (await getPerfluenceAuditCoupons())
+  const widget = (await getPerfluenceAuditCoupons())
+    .filter((coupon) => !supersededByDec24SitePlacement(coupon))
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
     .map(withPoizonSelectionTerms)
@@ -862,6 +865,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter(isApprovedPublicCouponPlacement)
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
+  return [...getReviewedDec24SitePlacements().filter(isPublishableWidgetOffer), ...widget];
 }
 
 function parseBundledExternalCoupons(): Coupon[] {
@@ -1171,13 +1175,14 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
-  const reviewedDec22Placements = getReviewedDec22SitePlacements();
+  const reviewedDec24Placements = getReviewedDec24SitePlacements();
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
-    { source: "custom", coupons: [...reviewedDec22Placements, ...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
+    { source: "custom", coupons: [...reviewedDec24Placements, ...reviewedDec22Placements, ...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
@@ -1240,7 +1245,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       }
       if (liveSiteHostKeys.size > 0) {
         customBucket.coupons = customBucket.coupons.filter((coupon) => {
-          if (reviewedDec22Placements.includes(coupon) || reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+          if (reviewedDec24Placements.includes(coupon) || reviewedDec22Placements.includes(coupon) || reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
           const key = perfluenceSiteHostKey(coupon);
           return !(key && liveSiteHostKeys.has(key));
         });
@@ -1264,7 +1269,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const widgetCoupons = new Set(sources.find((s) => s.source === "perfluence")?.coupons ?? []);
   // Auto-publish all verified widget placements (regulated finance/insurance included
   // when ERID + prfl.me are valid; medicine still gated by meetsMandatoryDisclaimers).
-  const viaWidgetRule = (c: Coupon) => (reviewedDec22Placements.includes(c) || widgetCoupons.has(c)) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
+  const viaWidgetRule = (c: Coupon) => (reviewedDec24Placements.includes(c) || reviewedDec22Placements.includes(c) || widgetCoupons.has(c)) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
   return withoutPausedPublisherOffers(coupons)
     .filter((c) => viaWidgetRule(c)
       ? isPublishableWidgetOffer(c)
