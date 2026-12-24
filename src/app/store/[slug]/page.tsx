@@ -1,3 +1,4 @@
+import { isReviewedSokolovOfflineBarcode, SOKOLOV_OFFLINE } from "@/lib/sokolovOfflineOffer";
 import { canonicalCategorySlug } from "@/lib/categoryTaxonomy";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -148,7 +149,7 @@ export async function generateMetadata({
       : `Скидки и акции ${store.name} на ${monthYear}`);
   const titleWithBrand = `${title} | ${SITE_NAME}`;
   const description =
-    dodoTitle ? DODO_OFFER_HELP : useCustomMetadata && storeExtra?.customDescription
+    n === 1 && isReviewedSokolovOfflineBarcode(store.coupons[0]) ? "Бесплатная подвеска SOKOLOV по штрихкоду на кассе магазина. Один подарок на человека. Сохраните штрихкод и проверьте срок действия." : dodoTitle ? DODO_OFFER_HELP : useCustomMetadata && storeExtra?.customDescription
       ? storeExtra.customDescription(monthRu, monthYear)
       : buildStoreDescription({
           name: store.name,
@@ -227,6 +228,7 @@ export default async function StorePage({
   const pageUrl = `${SITE_URL}/store/${slug}`;
   const { codes: realCodeCount, codeFree: codeFreeCount, barcodes: barcodeCount } = getStoreHeadlineOfferCounts(store.coupons);
   const offerCountLabel = formatStoreOfferCounts(realCodeCount, codeFreeCount, barcodeCount);
+  const sokolovOnly = store.coupons.length === 1 && isReviewedSokolovOfflineBarcode(store.coupons[0]);
   const dodoTitle = getDodoPromoTitle(slug, store.coupons);
   const dodoCities = dodoTitle
     ? [...new Set(store.coupons
@@ -250,7 +252,7 @@ export default async function StorePage({
 
   // Уникальный SEO-текст: собирается из реальных фактов магазина, а не шаблона.
   const buyerGuide = store.coupons.length > 0 ? getStoreBuyerGuide(slug, store.coupons) : null;
-  const storeArticle = buildStoreArticle(
+  const storeArticle = sokolovOnly ? [SOKOLOV_OFFLINE.terms, "Сохраните изображение штрихкода или сделайте скриншот и покажите его кассиру. Проверьте срок действия в карточке."] : buildStoreArticle(
     {
       name: store.name,
       category: store.category,
@@ -383,7 +385,11 @@ export default async function StorePage({
     },
   ];
 
-  const faqItems = slug === "sberzdorovie" ? sberFaqItems : slug === "yandex-plus" ? [
+  const faqItems = sokolovOnly ? [
+    { q: "Как получить бесплатную подвеску SOKOLOV?", a: "Сохраните штрихкод или сделайте скриншот карточки и предъявите его на кассе розничного магазина SOKOLOV." },
+    { q: "Сколько подарков можно получить?", a: "Один подарок на человека по этой акции; не более одного подарка в день при одновременном участии в других акциях организатора." },
+    { q: "Где действует штрихкод?", a: "В розничном магазине, а не в корзине интернет-магазина. Срок указан в карточке." },
+  ] : slug === "sberzdorovie" ? sberFaqItems : slug === "yandex-plus" ? [
     ...customFaqItems,
     {
       q: "Как активировать промокод Яндекс Плюс?",
@@ -728,7 +734,7 @@ export default async function StorePage({
         ))}
 
         {/* Telegram-канал и бот уведомлений о промокодами магазина */}
-        {(() => {
+        {!sokolovOnly && (() => {
           const repeatReadyCount = store.coupons.filter((c) => {
             const aud = getCouponAudience(c.promocode);
             return aud === "repeat-order" || aud === "universal";
@@ -785,7 +791,7 @@ export default async function StorePage({
             <span>
               {avitoByLink ? "Выгода" : maxDisc ? "Макс. скидка" : "Бонус"}:{" "}
               <b className="font-display font-extrabold tabular-nums text-red">
-                {avitoByLink ? "1 000 ₽ / 5%" : maxDisc ? maxDisc : "подарок к заказу"}
+                {avitoByLink ? "1 000 ₽ / 5%" : maxDisc ? maxDisc : sokolovOnly ? "бесплатная подвеска" : "подарок к заказу"}
               </b>
             </span>
           )}
@@ -853,7 +859,7 @@ export default async function StorePage({
           </section>
         )}
 
-        <HowToApply variant={slug === "sberzdorovie" ? "sber-medical" : slug === "magnit-dostavka" ? "magnit-app" : slug === "yandex-plus" ? "subscription" : avitoByLink ? "avito-links" : "code"} />
+        <HowToApply variant={sokolovOnly ? "sokolov-offline" : slug === "sberzdorovie" ? "sber-medical" : slug === "magnit-dostavka" ? "magnit-app" : slug === "yandex-plus" ? "subscription" : avitoByLink ? "avito-links" : "code"} />
 
         <article className="mt-12 max-w-3xl">
           <h2 className="font-display text-xl font-extrabold">
@@ -865,7 +871,7 @@ export default async function StorePage({
             </p>
           ))}
           <p className="mt-3 leading-relaxed text-ink/70">
-            {store.coupons.length > 0 ? (
+            {sokolovOnly ? "Покажите сохранённое изображение на кассе розничного магазина." : store.coupons.length > 0 ? (
               <>
                 Для перехода к {store.name}{" "}
                 <a
@@ -897,7 +903,7 @@ export default async function StorePage({
           </section>
         )}
 
-        {store.conditions && store.conditions.trim() !== "Условия и сроки действия актуальных предложений указаны в карточках промокодов." && (
+        {!sokolovOnly && store.conditions && store.conditions.trim() !== "Условия и сроки действия актуальных предложений указаны в карточках промокодов." && (
           <article className="mt-8 max-w-3xl">
             <div className="font-display text-lg font-extrabold">Условия</div>
             <p className="mt-3 leading-relaxed text-ink/70">

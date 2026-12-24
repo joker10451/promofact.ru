@@ -17,6 +17,8 @@ import type { CatalogCoupon } from "@/lib/catalogCoupon";
 import { decorateAdmitadUrl, generateClickId } from "@/lib/admitadAutopilot";
 import { getConsent } from "@/lib/cookieConsent";
 import BarcodeEan13 from "@/components/BarcodeEan13";
+import SokolovOfflineBarcode from "@/components/SokolovOfflineBarcode";
+import { isReviewedSokolovOfflineBarcode, SOKOLOV_OFFLINE } from "@/lib/sokolovOfflineOffer";
 import { isNationwideRegion } from "@/lib/geoIndexing";
 
 const SBER_MED_WARNING = "ИМЕЮТСЯ ПРОТИВОПОКАЗАНИЯ, НЕОБХОДИМА КОНСУЛЬТАЦИЯ СПЕЦИАЛИСТА";
@@ -135,6 +137,7 @@ export default function CouponTicket({
       })
     : targetUrl;
 
+  const isSokolovOffline = isReviewedSokolovOfflineBarcode(coupon);
   const offer = refineOffer(
     promocode.bonusName || "",
     promocode.terms || "",
@@ -612,7 +615,16 @@ export default function CouponTicket({
             )}
 
             {/* Поле со штрихкодом или промокодом */}
-            {promocode.isBarcode ? (
+            {isSokolovOffline ? (
+              <div className="rounded-lg border border-line bg-white px-2 py-3 text-center">
+                <div className="flex justify-center"><SokolovOfflineBarcode /></div>
+                <p className="mt-2 text-xs font-semibold text-ink/75">Сохраните штрихкод или сделайте скриншот. Покажите его на кассе.</p>
+                <button type="button" onClick={() => copyCode(promocode.code)}
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-1 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-ink underline underline-offset-2">
+                  {copied ? "Номер скопирован" : "Скопировать номер штрихкода"}
+                </button>
+              </div>
+            ) : promocode.isBarcode ? (
               <div
                 onClick={() => copyCode(promocode.code)}
                 className="group/barcode flex flex-col items-center justify-center cursor-pointer rounded-lg border border-dashed border-ink/30 bg-white p-3 transition-colors hover:border-ink/60"
@@ -682,7 +694,15 @@ export default function CouponTicket({
             )}
 
             {/* Основная кнопка действия */}
-            {copied || revealed ? (
+            {isSokolovOffline ? (
+              <a href={SOKOLOV_OFFLINE.imagePath} download="SOKOLOV-2ACHR8ML.gif"
+                onClick={(event) => {
+                  if (!isCouponActive(promocode.expires)) { event.preventDefault(); setExpiredAttempt(true); }
+                }}
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red flex min-h-[44px] w-full items-center justify-center rounded-lg bg-red px-3 text-center text-sm font-bold text-white hover:bg-red-dark">
+                Сохранить штрихкод
+              </a>
+            ) : copied || revealed ? (
               <>
                 <a
                   href={botSafeHref}
@@ -997,7 +1017,7 @@ export default function CouponTicket({
                     Штрихкод для кассы в магазине «{store.name}»
                   </div>
                   <div className="flex justify-center py-2 bg-white rounded-xl">
-                    <BarcodeEan13 code={promocode.code} className="max-w-[280px]" />
+                    {isSokolovOffline ? <SokolovOfflineBarcode /> : <BarcodeEan13 code={promocode.code} className="max-w-[280px]" />}
                   </div>
                   <p className="mt-2 text-[11px] text-ink/60 font-medium">
                     Покажите этот экран кассиру в магазине. Рекомендуется увеличить яркость экрана.
@@ -1016,10 +1036,11 @@ export default function CouponTicket({
                 <div className="rounded-xl bg-mint/10 border border-mint/30 p-3 text-[11px] text-ink/80 space-y-1">
                   <div className="font-bold text-mint-dark flex items-center gap-1.5">
                     <Icon name="check" size={12} />
-                    <span>Как проверить скидку</span>
+                    <span>{isSokolovOffline ? "Как получить подарок" : "Как проверить скидку"}</span>
                   </div>
                   <p className="text-ink/65 text-[10px] leading-relaxed">
-                    Проверьте итоговую сумму заказа в корзине {store.name} до оплаты.
+                    {isSokolovOffline ? "Покажите штрихкод кассиру. Один подарок на человека; при участии в других акциях организатора — не более одного подарка в день."
+                      : `Проверьте итоговую сумму заказа в корзине ${store.name} до оплаты.`}
                   </p>
                   {proofCount > 0 && (
                     <p className="text-ink/65 text-[10px] leading-relaxed font-semibold">
@@ -1063,7 +1084,13 @@ export default function CouponTicket({
               </div>
 
               <div className="mt-6 flex gap-2">
-                <a
+                {isSokolovOffline ? (
+                  <a href={SOKOLOV_OFFLINE.imagePath} download="SOKOLOV-2ACHR8ML.gif"
+                    onClick={(event) => { if (!isCouponActive(promocode.expires)) { event.preventDefault(); setExpiredAttempt(true); } }}
+                    className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red w-full rounded-lg bg-red px-4 py-3.5 text-center text-sm font-bold text-white hover:bg-red-dark">
+                    Сохранить штрихкод
+                  </a>
+                ) : <a
                   href={outgoingUrl}
                   target="_blank"
                   rel="noopener sponsored nofollow"
@@ -1078,7 +1105,7 @@ export default function CouponTicket({
                       ? `Скопировать номер штрихкода (${promocode.code}) и перейти →`
                       : `Скопировать ${promocode.code} и перейти →`
                     : `Перейти в магазин →`}
-                </a>
+                </a>}
               </div>
             </div>
           </div>,
@@ -1126,7 +1153,9 @@ export default function CouponTicket({
             </div>
             <div className="mt-2.5 border-t border-white/10 pt-2 text-xs text-white/80">
               <Icon name="bulb" size={12} />{" "}
-              {promocode.isBarcode
+              {isSokolovOffline
+                ? "Сохраните изображение штрихкода или покажите экран кассиру SOKOLOV."
+                : promocode.isBarcode
                 ? `Покажите штрихкод на кассе или вставьте номер в поле промокода в ${store.name}.`
                 : `Вставьте промокод в поле купона при оплате в ${store.name}.`}
             </div>

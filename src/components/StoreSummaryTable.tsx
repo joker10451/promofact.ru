@@ -11,6 +11,7 @@ import { isPoizonSelection } from "@/lib/poizonSelectionOffer";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { getAttributedCouponHref, prepareAttributedCouponClick } from "@/lib/admitadOutboundLink";
 import { ymReachGoal } from "@/components/YandexMetrika";
+import { isReviewedSokolovOfflineBarcode } from "@/lib/sokolovOfflineOffer";
 
 interface StoreSummaryTableProps {
   coupons: Coupon[];
@@ -217,7 +218,9 @@ export default function StoreSummaryTable({
 
                   {/* 2. Промокод с переходом */}
                   <td className="px-4 sm:px-5 py-3.5">
-                    <TableCopyButton
+                    {isReviewedSokolovOfflineBarcode(coupon) ? (
+                      <a href={`#coupon-${coupon.id}`} className="font-bold text-ink underline underline-offset-2">Показать штрихкод</a>
+                    ) : <TableCopyButton
                       code={code}
                       affLink={affLink}
                       expires={coupon.promocode.expires}
@@ -234,7 +237,7 @@ export default function StoreSummaryTable({
                           source_component: "store_summary",
                         }, couponAffiliateNetwork(coupon));
                       }}
-                    />
+                    />}
                   </td>
 
                   {/* 3. Условия */}

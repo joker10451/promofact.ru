@@ -64,14 +64,19 @@ const SUBSCRIPTION_STEPS = [
   },
 ];
 
-export default function HowToApply({ variant = "code" }: { variant?: "code" | "avito-links" | "subscription" | "magnit-app" | "sber-medical" }) {
+const SOKOLOV_STEPS = [
+  { n: "1", title: "Сохраните штрихкод", text: "Скачайте изображение или сделайте скриншот карточки." },
+  { n: "2", title: "Посетите магазин SOKOLOV", text: "Покажите штрихкод кассиру в розничном магазине." },
+  { n: "3", title: "Получите подарок", text: "Одна подвеска на человека по условиям акции; не более одного подарка в день при участии в других акциях организатора." },
+];
+export default function HowToApply({ variant = "code" }: { variant?: "code" | "avito-links" | "subscription" | "magnit-app" | "sber-medical" | "sokolov-offline" }) {
   const isAvito = variant === "avito-links";
   const isSubscription = variant === "subscription";
-  const steps = variant === "sber-medical" ? SBER_MEDICAL_STEPS : variant === "magnit-app" ? MAGNIT_STEPS : isAvito ? AVITO_STEPS : isSubscription ? SUBSCRIPTION_STEPS : STEPS;
+  const steps = variant === "sokolov-offline" ? SOKOLOV_STEPS : variant === "sber-medical" ? SBER_MEDICAL_STEPS : variant === "magnit-app" ? MAGNIT_STEPS : isAvito ? AVITO_STEPS : isSubscription ? SUBSCRIPTION_STEPS : STEPS;
   return (
     <section className="mt-10 max-w-5xl" aria-labelledby="how-apply">
       <h2 id="how-apply" className="font-display text-lg font-extrabold">
-        {variant === "sber-medical" ? "Как использовать промокод СберЗдоровья" : variant === "magnit-app" ? "Как применить промокод в приложении «Магнит»" : isAvito ? "Как получить скидку в Авито Путешествиях" : isSubscription ? "Как подключить Яндекс Плюс по промокоду" : "Как применить код"}
+        {variant === "sokolov-offline" ? "Как получить подвеску SOKOLOV" : variant === "sber-medical" ? "Как использовать промокод СберЗдоровья" : variant === "magnit-app" ? "Как применить промокод в приложении «Магнит»" : isAvito ? "Как получить скидку в Авито Путешествиях" : isSubscription ? "Как подключить Яндекс Плюс по промокоду" : "Как применить код"}
       </h2>
       <ol className="mt-3 grid gap-x-8 gap-y-3 border-t border-line pt-4 sm:grid-cols-3">
         {steps.map((step) => (
