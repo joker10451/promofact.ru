@@ -137,6 +137,14 @@ export default async function ArticlePage({
     ? getKassirFeeGuideOffers(stores.find(s => s.slug === "kassir-ru"))
     : [];
 
+  // Use one tracked card renderer for both the early fee selection and the
+  // related-offer grid so the new placement cannot bypass article analytics.
+  const renderArticleCoupon = (c: (typeof allCoupons)[number]) => (
+    <CouponTicket key={c.id} coupon={c} placement="article_coupon"
+      proofCount={uses.usesByCode.get(c.promocode.code) ?? 0}
+      storeProofCount={uses.usesByStore.get(c.store.id) ?? 0} />
+  );
+
   const relevantCoupons = (() => {
     const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
@@ -313,11 +321,7 @@ export default async function ArticlePage({
                   Прочитайте условия и исключения перед оформлением.
                 </p>
                 <div className="grid grid-cols-1 gap-4">
-                  {feeGuideOffers.map(c => (
-                    <CouponTicket key={c.id} coupon={c} placement="article_coupon"
-                      proofCount={uses.usesByCode.get(c.promocode.code) ?? 0}
-                      storeProofCount={uses.usesByStore.get(c.store.id) ?? 0} />
-                  ))}
+                  {feeGuideOffers.map(renderArticleCoupon)}
                 </div>
               </section>
             )}
@@ -463,15 +467,7 @@ export default async function ArticlePage({
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-4">
-                  {relevantCoupons.map((c) => (
-                    <CouponTicket
-                      key={c.id}
-                      coupon={c}
-                      placement="article_coupon"
-                      proofCount={uses.usesByCode.get(c.promocode.code) ?? 0}
-                      storeProofCount={uses.usesByStore.get(c.store.id) ?? 0}
-                    />
-                  ))}
+                  {relevantCoupons.map(renderArticleCoupon)}
                 </div>
               </div>
             )}
