@@ -56,6 +56,12 @@ export function refineReviewedCatalogOffer(title: string, terms: string, code: s
       return make("percent", "до 30%", "Товар дня из выделенного ассортимента");
   }
   if (store === "PRO32") {
+    if (isNoCode && /^-10% дополнительно на все антивирусные программы$/iu.test(t)) {
+      if (/только на Казахской версии сайта https:\/\/pro32\.com\/kz\//iu.test(terms))
+        return make("percent", "−10%", "Домашние антивирусы; только казахстанская версия сайта");
+      if (/только на Белорусской версии сайта https:\/\/pro32\.by\//iu.test(terms))
+        return make("percent", "−10%", "Домашние антивирусы; только белорусская версия сайта");
+    }
     if (/^TSOFSPACK_15$/iu.test(code) && /комплект.+со скидкой до 15%/iu.test(t) && /PRO32 Total Security/iu.test(terms) && /OfficeSuite Personal/iu.test(terms))
       return make("percent", "до 15%", "Комплект Total Security и OfficeSuite Personal");
     if (/^NEWYEAR26$/iu.test(code) && /дополнительная скидка 20%/iu.test(t) && /получите дополнительную скидку 20%/iu.test(terms) && /PRO32 Total Security/iu.test(terms))
@@ -77,8 +83,16 @@ export function isQuarantinedCatalogCoupon(c: Coupon): boolean {
 }
 
 /** Reconcile only explicit source restrictions; no change to links or coupon IDs. */
-export function applyReviewedCatalogAudience(c: Coupon): Coupon {
+export function applyReviewedCatalogMetadata(c: Coupon): Coupon {
   const p = c.promocode, code = p.code.trim().toUpperCase(), terms = p.terms || "", title = p.bonusName || "";
+  // Two independent regional placements have identical headings but different
+  // ERIDs and explicit country-only restrictions; their raw region is RU.
+  if (c.store.id === 9038329 && c.store.slug === "pro32-com" && !code && /^-10% дополнительно на все антивирусные программы$/iu.test(title)) {
+    if (c.affiliate.ordMarker === "2bL9aMPo2e49hMef4piUjdWWpr" && /только на Казахской версии сайта https:\/\/pro32\.com\/kz\//iu.test(terms))
+      return { ...c, promocode: { ...p, region: "Казахстан" } };
+    if (c.affiliate.ordMarker === "2bL9aMPo2e49hMef4piUjdWWps" && /только на Белорусской версии сайта https:\/\/pro32\.by\//iu.test(terms))
+      return { ...c, promocode: { ...p, region: "Беларусь" } };
+  }
   let label: string | null = null;
   if (c.store.id === 8000772 && code === "GZNEW" && /5% на первый заказ, 7% на второй заказ, 10% на третий заказ при покупке от 1000 рублей/iu.test(terms) && /только для новых пользователей/iu.test(terms))
     label = "Первые 3 заказа новых клиентов";

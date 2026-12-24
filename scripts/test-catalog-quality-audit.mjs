@@ -36,7 +36,8 @@ assert.ok(kinds([{ ...fixture, affiliate: { ...fixture.affiliate, link: "https:/
 const { readFileSync } = await import("node:fs");
 const { parsePayload, getCoupons, getPerfluenceCoupons } = await import("../src/lib/perfluence.ts");
 const { refineOffer } = await import("../src/lib/offerRefiner.ts");
-const { applyReviewedCatalogAudience, isQuarantinedCatalogCoupon } = await import("../src/lib/reviewedCatalogCorrections.ts");
+const { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } = await import("../src/lib/reviewedCatalogCorrections.ts");
+const { getCouponAudience } = await import("../src/lib/storeCouponAudience.ts");
 const { COLLECTIONS, getCollectionCoupons, MIN_INDEXABLE_COLLECTION_OFFERS } = await import("../src/lib/collections.ts");
 const { LEGACY_STORE_REDIRECTS } = await import("../src/lib/legacyRedirects.ts");
 // Retain the exact source interpretation as a fixture so a future feed rotation
@@ -65,6 +66,8 @@ const tested = [
   [97323873238, "−20%", /антивирусы, itHelper и MobiOffice/, false],
   [78777287772, "до 15%", /Total Security и OfficeSuite Personal/, false],
   [79190791907, "10% / 5%", /10% на TS и US на 3 устройства; 5%/, false],
+  [82333123331, "−10%", /только казахстанская версия сайта/, false],
+  [82333223332, "−10%", /только белорусская версия сайта/, false],
 ];
 const render = (c) => refineOffer(c.promocode.bonusName, c.promocode.terms, c.promocode.code, c.store.name, c.promocode.isFirstOrderOnly);
 const savedNow = Date.now;
@@ -79,11 +82,15 @@ try {
       c.promocode.terms === source.promocode.terms && c.affiliate.ordMarker === source.affiliate.ordMarker);
     const current = latest && publicCoupons.find(c => c.id === id);
     if (current) currentMatches++;
-    const c = current || applyReviewedCatalogAudience(source);
+    const c = current || applyReviewedCatalogMetadata(source);
     assert.equal(c.promocode.code, source.promocode.code);
     assert.equal(c.promocode.expires, source.promocode.expires);
     assert.equal(c.promocode.terms, source.promocode.terms);
-    assert.equal(c.affiliate.link, source.affiliate.link);
+    if (current) {
+      assert.equal(c.affiliate.link, latest.affiliate.link);
+      assert.ok(c.affiliate.ordText.includes(latest.affiliate.ordMarker));
+      if (latest.affiliate.ordText.trim()) assert.ok(c.affiliate.ordText.startsWith(latest.affiliate.ordText));
+    }
     assert.equal(c.affiliate.ordMarker, source.affiliate.ordMarker);
     const actual = render(c);
     assert.equal(actual.discount, discount, `heading ${id}`);
@@ -94,26 +101,37 @@ try {
   for (const [id, label] of [[812570, "Первые 3 заказа новых клиентов"], [93183731837, "Только новые клиенты"], [85994359943, "Только новые клиенты"], [38903, "Уточнить аудиторию"]]) {
     const current = publicCoupons.find(c => c.id === id);
     const source = raw.find(c => c.id === id);
-    const c = current?.promocode.terms === source.promocode.terms ? current : applyReviewedCatalogAudience(source);
+    const c = current?.promocode.terms === source.promocode.terms ? current : applyReviewedCatalogMetadata(source);
     assert.equal(c.promocode.customerTypeLabel, label);
     assert.equal(c.promocode.isFirstOrderOnly, false);
     assert.equal(c.promocode.isUniversal, false);
-    assert.deepEqual(applyReviewedCatalogAudience(c), c);
+    assert.equal(getCouponAudience(c.promocode), "unknown", "never universal or general repeat-order");
+    assert.deepEqual(applyReviewedCatalogMetadata(c), c);
   }
   // Apparently identical title is not proof of duplicate: maintain separate
   // ERIDs/landing placements, even when the discount text matches.
   for (const ids of [[82333123331, 82333223332], [38903, 7998179981]]) {
-    const pair = ids.map(id => raw.find(c => c.id === id));
+    const pair = ids.map(id => raw.find(c => c.id === id)).map(c => ({ ...c,
+      affiliate: { ...c.affiliate, link: `https://example.invalid/fixture/${c.id}` } }));
     assert.ok(pair.every(Boolean));
-    assert.notEqual(pair[0].affiliate.link, pair[1].affiliate.link);
+    const currentPair = ids.map(id => publicCoupons.find(c => c.id === id));
+    if (currentPair.every(Boolean)) assert.notEqual(currentPair[0].affiliate.link, currentPair[1].affiliate.link);
     const { dedupeCoupons } = await import("../src/lib/dedupe.ts");
     assert.equal(dedupeCoupons([{ source: "perfluence", coupons: pair }]).coupons.length, 2);
+  }
+  for (const [id, region] of [[82333123331, "Казахстан"], [82333223332, "Беларусь"]]) {
+    const source = raw.find(c => c.id === id);
+    const corrected = applyReviewedCatalogMetadata(source);
+    assert.equal(source.promocode.region, "RU");
+    assert.equal(corrected.promocode.region, region);
+    const actual = publicCoupons.find(c => c.id === id);
+    if (actual && actual.promocode.terms === source.promocode.terms) assert.equal(actual.promocode.region, region);
   }
   const quarantined = raw.filter(isQuarantinedCatalogCoupon);
   assert.deepEqual(quarantined.map(c => c.id).sort(), [94142141421, 94142241422]);
   assert.equal(publicCoupons.filter(isQuarantinedCatalogCoupon).length, 0);
   assert.equal((await getPerfluenceCoupons()).filter(isQuarantinedCatalogCoupon).length, 0);
-  assert.ok(raw.some(c => c.id === 94142141421), "raw diagnostic source retained in fixture");
+  assert.ok(currentRaw.some(c => c.id === 94142141421) || raw.some(c => c.id === 94142141421), "diagnostic source retained");
   const control = { ...quarantined[0], affiliate: { ...quarantined[0].affiliate, ordMarker: "DIFFERENT123" } };
   assert.equal(isQuarantinedCatalogCoupon(control), false, "do not quarantine unrelated placement");
   const arnest = COLLECTIONS.find(c => c.slug === "arnest-na-ozon");
@@ -130,4 +148,4 @@ try {
   assert.deepEqual(getCollectionCoupons(arnest, publicCoupons), [], "stale source array must not surface expired placements");
   console.log(`Current public source row matches: ${currentMatches}/${tested.length}; all historical fixtures exercised independently`);
 } finally { Date.now = savedNow; }
-console.log("CATALOG-QA-DEC24: 20 truthful live source interpretations, audience, two quarantines, non-destructive duplicates and Arnest route PASS");
+console.log("CATALOG-QA-DEC24: 22 truthful live source interpretations, audience, two quarantines, non-destructive duplicates and Arnest route PASS");

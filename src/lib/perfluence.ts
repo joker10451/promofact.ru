@@ -1,4 +1,4 @@
-import { applyReviewedCatalogAudience, isQuarantinedCatalogCoupon } from "@/lib/reviewedCatalogCorrections";
+import { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } from "@/lib/reviewedCatalogCorrections";
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { translit } from "@/lib/translit";
@@ -862,7 +862,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
-    .map(applyReviewedCatalogAudience)
+    .map(applyReviewedCatalogMetadata)
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
 }
@@ -1277,7 +1277,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
         isApprovedPublicCouponPlacement(c))
     // Whatever the path, a medical ad without its mandatory warning is not shown.
     .filter(meetsMandatoryDisclaimers)
-    .map(applyReviewedCatalogAudience)
+    .map(applyReviewedCatalogMetadata)
     .map((c) => {
     const logo = proxiedLogo(c.store.logo);
     const ordText = withErid(c.affiliate.ordText, c.affiliate.ordMarker);
