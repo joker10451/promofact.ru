@@ -39,6 +39,31 @@ export function refineOffer(
   // явно назвать код в тексте, и тогда это настоящий код, а не заглушка сети.
   const isNoCode = !isRealPromoCode(code, `${title} ${terms}`);
 
+  const dec24Reviewed = (storeName === "Ситидрайв" && /^(SAVE1480|1500DRIVE202|POEHALI92|BACK163)$/i.test(code)) ||
+    (storeName === "Яндекс Лавка" && /^(55LUG6|300SOK463|40AIST5|56PFNY117)$/i.test(code)) ||
+    (storeName === "Яндекс Путешествия" && /^(PF-ALL2O27-CP3PS|PF-ESHELETO-IENGEX|PF-CHUDO27-ASVQH|SHARJAH26)$/i.test(code));
+  if (dec24Reviewed) {
+    const benefit = title.match(/^Скидка\s+(до\s+)?(\d[\d \u00a0\u202f]*?)\s*(%|₽)\s+(.+)$/iu);
+    if (benefit) return { type: benefit[3] === "%" ? "percent" : "rub",
+      discount: (benefit[1] ? "до " : "−") + benefit[2] + (benefit[3] === "₽" ? " ₽" : "%"),
+      condition: benefit[4], fullTerms: terms && terms !== title ? title + ". " + terms : title, isNoCode };
+  }
+
+  // Keep the source restrictions in the ticket itself, not only inside the modal.
+  // Read values from the current title, so a later campaign cannot inherit old terms.
+  const globusReviewed = /^глобус$/iu.test(storeName.trim()) && /^(?:p29f8zk|p30f8kc|p31fr6l|p32fc6s)$/iu.test(code);
+  const foodBandReviewed = /^food\s*band$/iu.test(storeName.trim());
+  if (globusReviewed || (foodBandReviewed && /^dvj352$/iu.test(code))) {
+    const pct = title.match(/^[\s\u200B]*скидка\s+(до\s+)?(\d{1,2})\s*%\s*[,;:]?\s*(.+)$/iu);
+    if (pct) return { type: "percent", discount: pct[1] ? `до ${pct[2]}%` : `−${pct[2]}%`,
+      condition: pct[3], fullTerms: terms && terms !== title ? `${title}. ${terms}` : title, isNoCode };
+  }
+  if (foodBandReviewed && /^(?:dvl351|dvd351)$/iu.test(code)) {
+    const gift = title.match(/^(.+?\s+в\s+подарок)\s+(.+)$/iu);
+    if (gift) return { type: "gift", discount: gift[1], condition: gift[2],
+      fullTerms: terms && terms !== title ? `${title}. ${terms}` : title, isNoCode };
+  }
+
   // Multi-tier discounts must retain the actual thresholds in every card
   // and comparison table. No brand/code allowlist and no inferred amounts.
   const ladder = parseDiscountLadder(title) || parseDiscountLadder(terms);

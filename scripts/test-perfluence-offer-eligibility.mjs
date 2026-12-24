@@ -1,7 +1,41 @@
+import { isCouponActive } from "../src/lib/couponExpiry.ts";
 import assert from "node:assert/strict";
+import { withPoizonSelectionTerms } from "../src/lib/poizonSelectionOffer.ts";
 import { parsePayload } from "../src/lib/perfluence.ts";
 import { refineOffer } from "../src/lib/offerRefiner.ts";
 import { getCouponAudience } from "../src/lib/storeCouponAudience.ts";
+
+const selectionHref = "https://poizon.prfl.me/sites/d5p6i7?erid=2Ranymxi1vk";
+const selectionExpiry = Date.parse("2027-01-31T23:59:00+03:00");
+for (const [code, pct, first] of [["STDECGEOW37", 17, true], ["STDEC2LGQ6D", 12, false]]) {
+  const raw = { id: 8, store: { id: 4176, slug: "poizon" },
+    promocode: { id: 8, code, terms: null, expires: "2027-01-31" },
+    affiliate: { link: selectionHref, landingLink: selectionHref, ordMarker: "2Ranymxi1vk" } };
+  const reviewed = withPoizonSelectionTerms(raw), p = reviewed.promocode;
+  assert.equal(reviewed.id, raw.id);
+  assert.strictEqual(reviewed.affiliate, raw.affiliate);
+  assert.equal(getCouponAudience(p), first ? "first-order" : "repeat-order");
+  assert.equal(p.minimumOrder, null);
+  const view = refineOffer(p.bonusName, p.terms, code, "Poizon", first);
+  assert.equal(view.discount, `−${pct}%`);
+  assert.match(view.condition, /из подборки.*2\s*000\s*₽/u);
+  for (const term of [/на сайте и в приложении/i, /самому дорогому товару в корзине/, /без минимальной суммы/i, /суммируется со скидками/i, /31 января 2027, 23:59 МСК/]) assert.match(view.fullTerms, term);
+  assert.equal(isCouponActive(p.expires, selectionExpiry - 1), true);
+  assert.equal(isCouponActive(p.expires, selectionExpiry), true);
+  assert.equal(isCouponActive(p.expires, selectionExpiry + 1), false);
+  const bundled = {...raw, promocode: {...raw.promocode, expires: "2027-01-31T23:59:00+03:00"}};
+  assert.deepEqual(withPoizonSelectionTerms(bundled).promocode, p);
+  assert.equal(raw.promocode.terms, null); // raw diagnostics must remain untouched
+  for (const other of [
+    {...raw, store: {...raw.store, slug: "another"}},
+    {...raw, affiliate: {...raw.affiliate, link: "https://poizon.prfl.me/sites/m58lru"}},
+    {...raw, affiliate: {...raw.affiliate, landingLink: "https://poizon.prfl.me/smart_zakupka/other"}},
+    {...raw, affiliate: {...raw.affiliate, ordMarker: "changed"}},
+    {...raw, promocode: {...raw.promocode, expires: "2027-01-20"}},
+    ...["PERFD8O7X", "PERF79WJXX5E", "ENCER8XKX", "ENCEKY55M"].map(code => ({...raw, promocode: {...raw.promocode, code}})),
+  ]) assert.strictEqual(withPoizonSelectionTerms(other), other);
+}
+console.log("Poizon selection: published rows only, exact placement, basket rules, expiry and unchanged unrelated codes PASS");
 
 function parsePromo(comment, repeat_order = true) {
   return parsePayload(JSON.stringify({ data: [{ project: { id: 987654, name: "Test Store" },
@@ -217,3 +251,62 @@ for (const unsafe of [oldWithLongerFeedExpiry, mismatchedLanding, parsedAsOldByP
   assert.equal(chosen.promocode.expires, "2026-12-31T23:59:59+03:00");
 }
 console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID, feed rotation, dedupe and Moscow expiry PASS");
+
+{
+  // December 23 website republication: exercise the widget parser → ticket/summary
+  // refiner, including deliberately misleading upstream region and repeat flags.
+  const groups = [
+    [2417, "Food Band", "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", [
+      ["DVJ352", "Скидка до 35% на все меню, при первом и всех повторных заказах от 745 ₽", true],
+      ["DVL351", "Филадельфия в подарок при первом и всех повторных заказах от 1590 ₽", true],
+      ["DVD351", "Пицца Барбекю в подарок при первом и всех повторных заказах от 1290 ₽", true],
+      ["DVF351", "Сет 4 пиццы за 999 ₽ при первом заказе", false],
+    ]],
+    [1123, "ГЛОБУС", "https://globusonline.prfl.me/sites/hdi99c", "2RanymGWcRr", [
+      ["p29f8zk", 'Скидка 20% на первый или один повторный заказ от 6990 ₽ на товары из раздела "Хиты продаж" в приложении (суммируется с акциями)', true],
+    ]],
+    [1123, "ГЛОБУС", "https://globus1.prfl.me/sites/ppqw75", "2RanymDYdsA", [
+      ["p30f8kc", "Скидка 12% от 4900 ₽ на первые 2 заказа, кроме исключений", false],
+      ["p31fr6l", "​Скидка 10% на первый или один повторный заказ от 5500 ₽, кроме исключений", true],
+      ["p32fc6s", "Скидка 10% на один любой заказ от 3 870 ₽ в Ярославле", true],
+    ]],
+  ];
+  const byCode = new Map();
+  for (const [id, name, link, erid, offers] of groups) {
+    for (const [code, title, repeat_order] of offers) {
+      const fixture = { data: [{ project: { id, name }, groups: [{
+        links_for_subscribers: [{ link }], promocodes: [{ id: 21, code, name: title, repeat_order,
+          region_promo: id === 1123 ? ["Москва", "Тверь"] : ["Москва"], ord_marker: erid,
+          promo_terms: ["p30f8kc", "p32fc6s"].includes(code) ? "Максимальная сумма скидки 1000 ₽." : "",
+          date: id === 1123 ? "24.12.2026" : "31.12.2026",
+        }],
+      }] }] };
+      const [c] = parsePayload(JSON.stringify(fixture));
+      assert.equal(c.affiliate.ordMarker, erid);
+      assert.equal(c.affiliate.link, link + "?erid=" + erid);
+      const p = c.promocode;
+      const offer = refineOffer(p.bonusName, p.terms, p.code, c.store.name, p.isFirstOrderOnly);
+      byCode.set(code, { p, offer });
+      assert.equal(p.expires, id === 1123 ? "2026-12-24" : "2026-12-31");
+    }
+  }
+  assert.equal(byCode.get("DVJ352").offer.discount, "до 35%");
+  assert.match(byCode.get("DVJ352").offer.condition, /все меню.*745/);
+  assert.match(byCode.get("DVL351").offer.discount, /Филадельфия в подарок/);
+  assert.match(byCode.get("DVD351").offer.discount, /Пицца Барбекю в подарок/);
+  assert.equal(byCode.get("DVF351").p.isFirstOrderOnly, true);
+  assert.match(byCode.get("p29f8zk").offer.condition, /6990.*Хиты продаж.*в приложении.*суммируется/);
+  assert.match(byCode.get("p31fr6l").offer.condition, /один повторный.*5500/);
+  const two = byCode.get("p30f8kc");
+  assert.equal(two.p.isFirstOrderOnly, false);
+  assert.match(two.p.customerTypeLabel, /Первые 2 заказа/);
+  assert.equal(getCouponAudience(two.p), "repeat-order");
+  assert.match(two.offer.condition, /4900.*первые 2 заказа/);
+  assert.match(two.offer.fullTerms, /первые 2 заказа.*Максимальная сумма/);
+  const yar = byCode.get("p32fc6s");
+  assert.equal(yar.p.region, "Ярославль");
+  assert.match(yar.offer.condition, /3 870.*Ярославле/);
+  assert.match(yar.offer.fullTerms, /Ярославле.*1000/);
+  assert.equal(byCode.get("p31fr6l").p.region, "Москва, Тверь");
+  console.log("Food Band / Глобус: актуальные ссылки/ERID, даты, предел скидки, регионы и условия PASS");
+}

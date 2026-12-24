@@ -657,5 +657,57 @@
       "NY27_CB3"
     ],
     "url": "https://promofact.ru/store/elementaree"
+  },
+  {
+    "messageId": 189,
+    "store": "chistaya-liniya",
+    "storeName": "Арнест ЮниРусь на Ozon",
+    "storeId": 4526,
+    "date": "2026-12-21T16:56:03.467Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "A071C6641F6B"
+    ],
+    "url": "https://promofact.ru/store/chistaya-liniya"
+  },
+  {
+    "messageId": 190,
+    "store": "cozy-home",
+    "storeName": "Cozy home на Ozon|WB",
+    "storeId": 3641,
+    "date": "2026-12-22T15:02:31.115Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "Z8E973CBE854"
+    ],
+    "url": "https://promofact.ru/store/cozy-home"
+  },
+  {
+    "messageId": 191,
+    "store": "food-band",
+    "storeName": "Food Band",
+    "storeId": 2417,
+    "date": "2026-12-23T14:55:17.845Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "DVJ352"
+    ],
+    "url": "https://promofact.ru/store/food-band"
+  },
+  {
+    "messageId": 192,
+    "store": "vkusvill-dostavka",
+    "storeName": "ВкусВилл Доставка",
+    "storeId": 1341,
+    "date": "2026-12-24T14:51:29.785Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "VSTCLCZ"
+    ],
+    "url": "https://promofact.ru/store/vkusvill-dostavka"
   }
 ]

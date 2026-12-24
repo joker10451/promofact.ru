@@ -270,6 +270,12 @@ function channelPlacementRank(c: Coupon): number {
 function sameConditionChannelKey(c: Coupon): string | null {
   if (!isRealPromoCode(c.promocode?.code)) return null;
   if (!isSitePlacementLink(c) && !isTelegramChannelLink(c)) return null;
+  // Two independently issued Poizon website codes have identical repeat-order terms.
+  // Keep both approved site codes; the normal final channel filter still excludes Telegram.
+  if (c.store.slug === "poizon" &&
+      ["ENCER8XKX", "ENCEKY55M"].includes(normalizeCode(c.promocode.code)) &&
+      c.affiliate.link === "https://poizon.prfl.me/sites/m58lru?erid=2RanykwDmFA" &&
+      c.affiliate.ordMarker === "2RanykwDmFA") return null;
   const bonus = (c.promocode?.bonusName || "").trim().toLowerCase().replace(/\s+/g, " ");
   if (!bonus) return null;
   const firstOnly = c.promocode?.isFirstOrderOnly ? "1" : "0";

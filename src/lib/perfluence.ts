@@ -3,10 +3,14 @@ import { unstable_cache } from "next/cache";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
+import { withPoizonSelectionTerms } from "@/lib/poizonSelectionOffer";
 import type { Affiliate, Coupon, Promocode, Store } from "@/lib/types";
 import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
+import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
+import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
+import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -373,7 +377,20 @@ export function parsePayload(payloadJson: string): Coupon[] {
           str(p.name || p.comment).trim(),
         ) &&
         !explicitFirstOrder;
-      if (isConfirmedPoizonRepeatOffer) {
+      const isConfirmedNetologyAll = projectId === 4247 && /^65NETOHUFFLE$/i.test(str(p.code).trim()) && /для всех пользователей/iu.test(combinedText);
+      // For these website offers the explicit terms override coarse widget flags.
+      const globusCode = projectId === 1123 ? str(p.code).trim().toLowerCase() : "";
+      const globusFirstTwo = globusCode === "p30f8kc" && /первые\s+(?:2|два)\s+заказ/iu.test(combinedText);
+      const globusYaroslavl = globusCode === "p32fc6s" && /в\s+Ярославле/iu.test(combinedText);
+      if (globusFirstTwo) {
+        customerTypeLabel = "Первые 2 заказа (первый и первый повторный)";
+      } else if ((globusCode === "p29f8zk" || globusCode === "p31fr6l") && /первый\s+или\s+один\s+повторный/iu.test(combinedText)) {
+        customerTypeLabel = "Первый или один повторный заказ";
+      } else if (globusYaroslavl && /один\s+любой\s+заказ/iu.test(combinedText)) {
+        customerTypeLabel = "Один заказ, для всех пользователей";
+      } else if (isConfirmedNetologyAll) {
+        customerTypeLabel = "Для всех пользователей";
+      } else if (isConfirmedPoizonRepeatOffer) {
         customerTypeLabel = "На повторный заказ";
       } else if (isConfirmedPremierOffer) {
         customerTypeLabel = "Без активной подписки более 30 дней";
@@ -411,7 +428,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         isUniversal: !isConfirmedPoizonRepeatOffer && !isConfirmedPremierOffer && customerTypeLabel !== "1-й заказ" && bool(p.is_universal),
         isFirstOrderOnly: customerTypeLabel === "1-й заказ",
         customerTypeLabel,
-        region: regionStr(p.region_promo ?? p.region),
+        region: globusYaroslavl ? "Ярославль" : regionStr(p.region_promo ?? p.region),
         isBarcode: bool(p.is_barcode),
         barcodeImage: str(p.image || p.barcode_image) || null,
         group: str(p.group) || null,
@@ -839,6 +856,8 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   return (await getPerfluenceAuditCoupons())
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
+    .map(withPoizonSelectionTerms)
+    .flatMap(coupon => reviewedDec23WebsiteCoupon(coupon))
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
@@ -1153,17 +1172,21 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
+  const reviewedDec24Placements = getReviewedDec24SitePlacements();
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
-    ));
+    ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
-    { source: "custom", coupons: [...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
+    { source: "custom", coupons: [...reviewedDec24Placements, ...reviewedDec22Placements, ...reviewedOzonPlacements, ...withoutSupersededOzonPlacements(freshCustomCoupons)] },
     ...baseBuckets.map((b) => ({
       source: b.source,
       coupons: b.source === "perfluence"
         ? withoutSupersededOzonPlacements(b.coupons)
             .filter(isPublicPerfluenceWidgetCoupon)
+            .map(withPoizonSelectionTerms)
+            .flatMap(coupon => reviewedDec23WebsiteCoupon(coupon))
             .map(withoutPerfluenceAuditMetadata)
             .map(applyApprovedSitePlacementFallback)
         : withoutSupersededOzonPlacements(b.coupons),
@@ -1219,7 +1242,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
       }
       if (liveSiteHostKeys.size > 0) {
         customBucket.coupons = customBucket.coupons.filter((coupon) => {
-          if (reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+          if (reviewedDec24Placements.includes(coupon) || reviewedDec22Placements.includes(coupon) || reviewedOzonPlacements.includes(coupon) || !isPerfluencePartnerLink(coupon.affiliate.link)) return true;
           const key = perfluenceSiteHostKey(coupon);
           return !(key && liveSiteHostKeys.has(key));
         });
@@ -1243,7 +1266,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const widgetCoupons = new Set(sources.find((s) => s.source === "perfluence")?.coupons ?? []);
   // Auto-publish all verified widget placements (regulated finance/insurance included
   // when ERID + prfl.me are valid; medicine still gated by meetsMandatoryDisclaimers).
-  const viaWidgetRule = (c: Coupon) => widgetCoupons.has(c) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
+  const viaWidgetRule = (c: Coupon) => (reviewedDec24Placements.includes(c) || reviewedDec22Placements.includes(c) || widgetCoupons.has(c)) && (isRegulatedAdvertiser(c.store.slug) ? meetsMandatoryDisclaimers(c) : true);
   return withoutPausedPublisherOffers(coupons)
     .filter((c) => viaWidgetRule(c)
       ? isPublishableWidgetOffer(c)

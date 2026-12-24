@@ -41,3 +41,75 @@ assert.match(snapshot, /filter\(\(coupon\) => !isDec19ShortSiteCoupon\(coupon\)\
 const combined = pipeline.slice(pipeline.indexOf("for (const source of sources)"), pipeline.indexOf("const { coupons, stats } = dedupeCoupons(sources)"));
 assert.match(combined, /!isDec19ShortSiteCoupon\(coupon\)/);
 console.log("Dec19 website placements: exact Moscow millisecond gates, exclusions from public feeds, exact ERIDs and terms, and old-code preservation PASS");
+
+import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "../src/lib/perfluenceDec22SitePlacements.ts";
+const noon = Date.parse("2026-12-22T13:00:00+03:00");
+const next = Date.parse("2026-12-23T00:00:00+03:00");
+const reviewed = getReviewedDec22SitePlacements(noon);
+const expected = new Map([
+  ["PF-TEPLOI5-AKLTE", "2RanymejR8p"], ["PF-ALL2O27-CP3PS", "2RanymejR8p"],
+  ["PF-CHUDO27-ASVQH", "2RanymejR8p"], ["SHARJAH26", "2RanymejR8p"],
+  ["PF-PREMIUMPRO2O27-DIUH3", "2RanynDFjCG"], ["PERF79WJXX5E", "2RanykwDmFA"],
+  ["ENCER8XKX", "2RanykwDmFA"], ["ENCEKY55M", "2RanykwDmFA"],
+  ["SHP108", "2RanynVj3DN"], ["LPP101", "2RanynSi3KJ"],
+  ["PERPREGA309361", "2Ranym67gwE"], ["SHD56E28", "2Ranym4dhet"], ["", "2RanyoF1UK6"],
+]);
+assert.equal(reviewed.length, expected.size);
+for (const c of reviewed) {
+  assert.equal(c.affiliate.ordMarker, expected.get(c.promocode.code));
+  assert.equal(c.affiliate.link, c.affiliate.landingLink);
+  assert.match(c.affiliate.link, /\/sites\//);
+  assert.equal(new URL(c.affiliate.link).searchParams.get("erid"), c.affiliate.ordMarker);
+  assert.ok(c.affiliate.ordText.includes("erid: " + c.affiliate.ordMarker));
+  assert.ok(c.store.slug);
+  assert.equal(sameDec22SiteCoupon(c, {...c, affiliate: {...c.affiliate, link: "https://x.prfl.me/smart_zakupka/old"}}), true);
+  assert.equal(sameDec22SiteCoupon(c, {...c, store: {...c.store, slug: "unrelated"}}), false);
+}
+const flash = reviewed.find(c => c.promocode.code === "PF-TEPLOI5-AKLTE");
+assert.match(flash.promocode.terms, /100% предоплата/);
+assert.equal(getReviewedDec22SitePlacements(next).some(c => c.promocode.code === flash.promocode.code), false);
+assert.equal(getReviewedDec22SitePlacements(next).some(c => c.promocode.code === "PF-CHUDO27-ASVQH"), true);
+assert.equal(getReviewedDec22SitePlacements(Date.parse("2027-01-01T00:00:00+03:00")).some(c => c.promocode.code === "SHD56E28"), false);
+assert.equal(reviewed.find(c => c.promocode.code === "PERF79WJXX5E").promocode.isFirstOrderOnly, true);
+assert.equal(reviewed.find(c => c.promocode.code === "ENCER8XKX").promocode.customerTypeLabel, "На повторный заказ");
+assert.equal(reviewed.find(c => c.promocode.code === "PERPREGA309361").store.slug, "sberzdorovie");
+assert.match(reviewed.find(c => c.promocode.code === "PERPREGA309361").affiliate.ordText, /ПРОТИВОПОКАЗАНИЯ/);
+assert.equal(reviewed.find(c => !c.promocode.code).store.slug, "netology");
+console.log("Dec22 site placements: reviewed code/link/ERID pairs, audience and expiry PASS");
+
+import { dedupeCoupons } from "../src/lib/dedupe.ts";
+const poizonReviewed = reviewed.filter(c => c.store.slug === "poizon");
+const poizonResult = dedupeCoupons([{ source: "custom", coupons: poizonReviewed }]).coupons;
+assert.deepEqual(poizonResult.map(c => c.promocode.code).sort(), ["ENCEKY55M", "ENCER8XKX", "PERF79WJXX5E"]);
+
+import { refineOffer } from "../src/lib/offerRefiner.ts";
+assert.equal(getReviewedDec22SitePlacements(Date.parse("2026-12-21T08:29:59+03:00")).some(c => c.promocode.code === flash.promocode.code), false);
+for (const c of reviewed.filter(c => /максимум/.test(c.promocode.bonusName))) {
+  const view = refineOffer(c.promocode.bonusName, c.promocode.terms, c.promocode.code, c.store.name, c.promocode.isFirstOrderOnly);
+  assert.match(view.condition, /максимум\s+\d[\d\s]*₽/u, `Visible cap required for ${c.promocode.code}`);
+  assert.match(view.fullTerms, /максимальная скидка/i);
+}
+
+// Each ice show has its own site placement. A shared percentage does not make
+// the two Moscow tickets (or the existing fee/SPb offers) interchangeable.
+const ice = reviewed.filter(c => c.store.slug === "kassir-ru");
+assert.deepEqual(dedupeCoupons([{ source: "custom", coupons: ice }]).coupons.map(c => c.promocode.code).sort(), ["LPP101", "SHP108"]);
+for (const [code, post, title, page, end] of [
+  ["SHP108", 17624817, "Щелкунчик", "https://kassir.prfl.me/sites/oyud5y", "2027-01-04T18:00:00+03:00"],
+  ["LPP101", 17624430, "Лебединое озеро", "https://kassiroz.prfl.me/sites/ar2pjb", "2027-01-08T18:00:00+03:00"],
+]) {
+  const c = ice.find(x => x.promocode.code === code);
+  assert.equal(c.id, post);
+  assert.equal(c.store.id, 2533);
+  assert.equal(c.affiliate.link, page + "?erid=" + expected.get(code));
+  assert.match(c.affiliate.ordText, /ИНН 7841075409/);
+  assert.equal(c.promocode.minimumOrder, null);
+  const view = refineOffer(c.promocode.bonusName, c.promocode.terms, code, c.store.name, c.promocode.isFirstOrderOnly);
+  assert.ok(view.condition.includes(title), view.condition);
+  assert.match(view.fullTerms, /20% на билеты.*в Москве.*на каждый заказ.*17:59 МСК/);
+  assert.ok(getReviewedDec22SitePlacements(Date.parse(end) - 1).some(x => x.id === post));
+  assert.ok(!getReviewedDec22SitePlacements(Date.parse(end)).some(x => x.id === post));
+  for (const other of ["NSP529", "NPP1580", "NGP101"]) {
+    assert.equal(sameDec22SiteCoupon(c, {...c, promocode: {...c.promocode, code: other}}), false);
+  }
+}

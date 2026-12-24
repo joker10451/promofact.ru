@@ -3,11 +3,12 @@
 import { couponAffiliateNetwork } from "@/lib/affiliateNetwork";
 
 import Icon from "@/components/Icon";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Coupon } from "@/lib/types";
 import { refineOffer } from "@/lib/offerRefiner";
 import { isRealPromoCode } from "@/lib/dedupe";
-import { isCouponActive } from "@/lib/couponExpiry";
+import { isPoizonSelection } from "@/lib/poizonSelectionOffer";
+import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { getAttributedCouponHref, prepareAttributedCouponClick } from "@/lib/admitadOutboundLink";
 import { ymReachGoal } from "@/components/YandexMetrika";
 
@@ -23,11 +24,13 @@ function TableCopyButton({
   code,
   affLink,
   onClickAffiliate,
+  expires,
   noCodeLabel = "Не требуется",
 }: {
   code: string;
   affLink: string;
   onClickAffiliate: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  expires: string | null;
   noCodeLabel?: string;
 }) {
   const [revealed, setRevealed] = useState(false);
@@ -43,6 +46,7 @@ function TableCopyButton({
   const maskedCode = code.length > 5 ? `${code.slice(0, 2)}••••${code.slice(-2)}` : "••••••••";
 
   const handleCopyAndOpen = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isCouponActive(expires)) { event.preventDefault(); return; }
     setRevealed(true);
     onClickAffiliate(event);
     try {
@@ -86,12 +90,16 @@ function TableCopyButton({
   );
 }
 
-function formatExpiryDate(rawExpires: string | null | undefined): string {
+function formatExpiryDate(coupon: Coupon): string {
+  const rawExpires = coupon.promocode.expires;
   if (rawExpires) {
     try {
       const d = new Date(rawExpires);
       if (!isNaN(d.getTime())) {
-        return `до ${d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}`;
+        if (rawExpires.includes("T") || isPoizonSelection(coupon)) {
+          return `до ${d.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} МСК`;
+        }
+        return `до ${d.toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Europe/Moscow" })}`;
       }
     } catch {
       // fallback below
@@ -108,7 +116,25 @@ export default function StoreSummaryTable({
   title,
   subtitle,
 }: StoreSummaryTableProps) {
-  const activeCoupons = (coupons || []).filter((c) => isCouponActive(c.promocode.expires));
+  // ISR can deliver an older HTML/RSC snapshot. Re-check the active rows on
+  // hydration and precisely at each end time, even while the tab stays open.
+  const [clientNow, setClientNow] = useState<number | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function refresh() {
+      const now = Date.now();
+      setClientNow(now);
+      let nearest = Infinity;
+      for (const c of coupons || []) {
+        const deadline = expiryTimestamp(c.promocode.expires);
+        if (deadline >= now && deadline < nearest) nearest = deadline;
+      }
+      if (Number.isFinite(nearest)) timer = setTimeout(refresh, Math.min(86_400_000, Math.max(50, nearest - now + 1)));
+    }
+    timer = setTimeout(refresh, 0);
+    return () => clearTimeout(timer);
+  }, [coupons]);
+  const activeCoupons = clientNow === null ? coupons : coupons.filter(c => isCouponActive(c.promocode.expires, clientNow));
   if (activeCoupons.length === 0) return null;
 
   const now = new Date();
@@ -194,6 +220,7 @@ export default function StoreSummaryTable({
                     <TableCopyButton
                       code={code}
                       affLink={affLink}
+                      expires={coupon.promocode.expires}
                       noCodeLabel={storeSlug === "avito-puteshestviya" ? "По ссылке" : "Не требуется"}
                       onClickAffiliate={(event) => {
                         prepareAttributedCouponClick(event.currentTarget, coupon, "store_summary_code", "store");
@@ -237,7 +264,7 @@ export default function StoreSummaryTable({
 
                   {/* 5. Срок действия */}
                   <td className="px-4 sm:px-5 py-3.5 text-xs font-medium text-ink/60 whitespace-nowrap">
-                    {formatExpiryDate(coupon.promocode.expires)}
+                    {formatExpiryDate(coupon)}
                   </td>
 
                   {/* 6. Кнопка перехода */}
@@ -245,6 +272,7 @@ export default function StoreSummaryTable({
                     <a
                       href={affLink}
                        onClick={(event) => {
+                        if (!isCouponActive(coupon.promocode.expires)) { event.preventDefault(); return; }
                         prepareAttributedCouponClick(event.currentTarget, coupon, "store_summary", "store");
                         ymReachGoal("affiliate_click", {
                           store: storeSlug,

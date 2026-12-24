@@ -31,7 +31,9 @@ assert.ok(
 );
 
 const legacyExhausted = all.filter(
-  ([, c]) => c.promocode.code.toUpperCase() === "PERPREGA309361" && c.affiliate.ordMarker !== "2RanynAWCDA",
+  ([, c]) => c.promocode.code.toUpperCase() === "PERPREGA309361" &&
+    !(c.affiliate.ordMarker === "2RanynAWCDA" && c.affiliate.link === "https://sberanalizy.prfl.me/sites/4fkgs6?erid=2RanynAWCDA") &&
+    !(c.affiliate.ordMarker === "2Ranym67gwE" && c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE"),
 );
 assert.deepEqual(legacyExhausted.length, 0, "legacy exhausted PERPREGA309361 placement must not be shown");
 
