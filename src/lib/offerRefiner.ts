@@ -1,6 +1,7 @@
 import { extractMinimumOrder } from "@/lib/admitadNormalizer";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { parseDiscountLadder, hasMixedOrderAudience } from "@/lib/discountLadder";
+import { refineReviewedCatalogOffer } from "@/lib/reviewedCatalogCorrections";
 
 /**
  * Модуль семантической очистки и обогащения условий акций (Offer Refiner).
@@ -38,6 +39,8 @@ export function refineOffer(
   // Условия и заголовок оффера — контекст для проверки: рекламодатель может
   // явно назвать код в тексте, и тогда это настоящий код, а не заглушка сети.
   const isNoCode = !isRealPromoCode(code, `${title} ${terms}`);
+  const reviewedCatalogOffer = refineReviewedCatalogOffer(title, terms, code, storeName, isNoCode);
+  if (reviewedCatalogOffer) return reviewedCatalogOffer;
 
   const dec24Reviewed = (storeName === "Ситидрайв" && /^(SAVE1480|1500DRIVE202|POEHALI92|BACK163)$/i.test(code)) ||
     (storeName === "Яндекс Лавка" && /^(55LUG6|300SOK463|40AIST5|56PFNY117)$/i.test(code)) ||

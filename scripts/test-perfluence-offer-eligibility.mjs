@@ -252,6 +252,27 @@ for (const unsafe of [oldWithLongerFeedExpiry, mismatchedLanding, parsedAsOldByP
 }
 console.log("KASSIR https/website fallback, repeat eligibility, consistent ERID, feed rotation, dedupe and Moscow expiry PASS");
 
+// The article previously used only getCoupons() and missed store-only reviewed placements.
+const { getKassirFeeGuideOffers, isKassirFeeGuideCode } = await import("../src/lib/kassirArticleOffers.ts");
+const guide = getKassirFeeGuideOffers(onlyWrongChannel, launchDec16);
+assert.deepEqual(guide.map(c => c.promocode.code), ["NPP1580", "NSP529"], "first then repeat");
+assert.deepEqual(guide.map(c => c.affiliate.ordMarker), ["2Ranynrhd5W", "2Ranykj8R3S"]);
+assert.deepEqual(guide.map(c => getCouponAudience(c.promocode)), ["first-order", "repeat-order"]);
+for (const c of guide) {
+  assert.ok(isKassirFeeGuideCode(c));
+  assert.match(c.promocode.terms, /не на стоимость билета/);
+  assert.equal(c.affiliate.link, c.affiliate.landingLink);
+  assert.ok(c.affiliate.ordText.includes(c.affiliate.ordMarker));
+}
+assert.ok(!isKassirFeeGuideCode(unrelated));
+assert.ok(!isKassirFeeGuideCode({...repeat, store: {...repeat.store, id: 1}}));
+assert.deepEqual(getKassirFeeGuideOffers(undefined, launchDec16), []);
+assert.deepEqual(getKassirFeeGuideOffers(onlyWrongChannel, Date.parse("2026-12-15T23:59:59+03:00")), []);
+assert.deepEqual(getKassirFeeGuideOffers(onlyWrongChannel, afterDec31), []);
+assert.deepEqual(getKassirFeeGuideOffers({...kassir, coupons: [freshSite, unrelated]}, launchDec16).map(c => c.promocode.code), ["NPP1580"], "guide does not advertise an unreviewed rotated ERID");
+console.log("KASSIR exact early guide: ordering, source, terms, no unrelated offer, future/expired cutoff PASS");
+
+
 {
   // December 23 website republication: exercise the widget parser → ticket/summary
   // refiner, including deliberately misleading upstream region and repeat flags.

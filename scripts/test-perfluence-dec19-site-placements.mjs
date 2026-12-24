@@ -113,3 +113,57 @@ for (const [code, post, title, page, end] of [
     assert.equal(sameDec22SiteCoupon(c, {...c, promocode: {...c.promocode, code: other}}), false);
   }
 }
+
+
+// The current widget has exactly these two codes under a Telegram post; their
+// independently verified website publication #17625713 is still published.
+import { supersededByReviewedPoizonSelection, isPoizonSelection } from "../src/lib/poizonSelectionOffer.ts";
+import { getCouponAudience } from "../src/lib/storeCouponAudience.ts";
+import { getCoupons } from "../src/lib/perfluence.ts";
+const websiteStart = Date.parse("2026-12-22T21:55:05+03:00");
+const websiteEnd = Date.parse("2027-01-31T23:59:00+03:00");
+const codes = ["STDECGEOW37", "STDEC2LGQ6D"];
+const allReviewedPoizon = getReviewedDec22SitePlacements(websiteStart).filter(c => c.store.slug === "poizon");
+assert.deepEqual(allReviewedPoizon.map(c => c.promocode.code).sort(), [...codes, "PERF79WJXX5E", "ENCER8XKX", "ENCEKY55M"].sort());
+assert.deepEqual(dedupeCoupons([{source: "custom", coupons: allReviewedPoizon}]).coupons.map(c => c.promocode.code).sort(), allReviewedPoizon.map(c => c.promocode.code).sort());
+for (const [code, id, first, pct] of [[codes[0],1762571317853,true,17],[codes[1],1762571317854,false,12]]) {
+  const c = allReviewedPoizon.find(c => c.promocode.code === code);
+  assert.equal(c.id, id);
+  assert.equal(c.store.id, 4176);
+  assert.ok(isPoizonSelection(c));
+  assert.equal(c.affiliate.link, "https://poizon.prfl.me/sites/d5p6i7?erid=2Ranymxi1vk");
+  assert.equal(c.affiliate.landingLink, c.affiliate.link);
+  assert.equal(c.affiliate.ordMarker, "2Ranymxi1vk");
+  assert.match(c.affiliate.ordText, /ИНН 9909735626.*erid: 2Ranymxi1vk$/);
+  assert.equal(c.promocode.minimumOrder, null);
+  assert.equal(getCouponAudience(c.promocode), first ? "first-order" : "repeat-order");
+  const view = refineOffer(c.promocode.bonusName, c.promocode.terms, code, "Poizon", first);
+  assert.equal(view.discount, `−${pct}%`);
+  assert.match(view.condition, /из подборки.*2\s*000\s*₽/u);
+  for (const term of [/на сайте и в приложении/i, /самому дорогому товару в корзине/, /без минимальной суммы/i, /суммируется со скидками/i, /31 января 2027, 23:59 МСК/]) assert.match(view.fullTerms, term);
+  assert.ok(!getReviewedDec22SitePlacements(websiteStart - 1).some(x => x.id === id));
+  assert.ok(getReviewedDec22SitePlacements(websiteEnd).some(x => x.id === id));
+  assert.ok(!getReviewedDec22SitePlacements(websiteEnd + 1).some(x => x.id === id));
+  const staleTelegram = {...c, affiliate: {...c.affiliate, link: "https://poizon.prfl.me/smart_zakupka/72ol7k?erid=2RanykgdKmN"}};
+  assert.ok(!supersededByReviewedPoizonSelection(staleTelegram, websiteStart - 1));
+  assert.ok(supersededByReviewedPoizonSelection(staleTelegram, websiteStart));
+  assert.ok(supersededByReviewedPoizonSelection(staleTelegram, websiteEnd + 1));
+  assert.ok(supersededByReviewedPoizonSelection(c, websiteEnd + 1));
+  assert.ok(!supersededByReviewedPoizonSelection({...staleTelegram, store: {...c.store, id: 8}}, websiteEnd + 1));
+  assert.ok(!supersededByReviewedPoizonSelection({...staleTelegram, promocode: {...c.promocode, code: "PERF79WJXX5E"}}, websiteEnd + 1));
+  assert.ok(!supersededByReviewedPoizonSelection({...c, affiliate: {...c.affiliate, link: "https://poizon.prfl.me/sites/new-reviewed-site"}}, websiteEnd + 1));
+}
+const oldNow = Date.now;
+try {
+  Date.now = () => Date.parse("2026-12-24T20:00:00+03:00");
+  const actual = (await getCoupons()).filter(c => c.store.slug === "poizon");
+  for (const code of codes) {
+    const found = actual.filter(c => c.promocode.code === code);
+    assert.equal(found.length, 1, code);
+    assert.ok(isPoizonSelection(found[0]));
+  }
+  assert.deepEqual(actual.filter(c => ["PERF79WJXX5E", "ENCER8XKX", "ENCEKY55M"].includes(c.promocode.code)).map(c => c.promocode.code).sort(), ["ENCEKY55M", "ENCER8XKX", "PERF79WJXX5E"]);
+  Date.now = () => websiteEnd + 1;
+  assert.ok(!(await getCoupons()).some(c => c.store.slug === "poizon" && codes.includes(c.promocode.code)));
+} finally { Date.now = oldNow; }
+console.log("Poizon #17625713 reviewed website: 5 independent codes, correct link and terms, actual catalog, no Telegram resurrection after expiry PASS");

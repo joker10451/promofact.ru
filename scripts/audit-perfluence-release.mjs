@@ -14,13 +14,41 @@ const { parsePayload, getPerfluenceCoupons, isPerfluenceConfigured,
   isApprovedPublicCouponPlacement } = await import("../src/lib/perfluence.ts");
 const { isPublicPerfluenceWidgetCoupon } =
   await import("../src/lib/perfluenceAffiliateSafety.ts");
-const { withoutPausedPublisherOffers } =
+const { withoutPausedPublisherOffers, isPausedWebsitePerfluenceOffer } =
   await import("../src/lib/publisherPauses.ts");
 const { isApprovedOct16PublisherOffer } =
   await import("../src/lib/perfluenceOct16Offers.ts");
 const { isApprovedOct18WebsitePlacement } =
   await import("../src/lib/perfluenceOct18Scheduled.ts");
 const { isCouponActive } = await import("../src/lib/couponExpiry.ts");
+const { carriesOverduePlacement, isExhaustedCode } = await import("../src/lib/overduePlacements.ts");
+
+// Independently enumerate the only authenticated website-post additions to
+// this public fallback snapshot (publisher account 3074542, review 24 Dec).
+// Do NOT derive the expected rows from getReviewedDec24Attribution(): an
+// unexpected synthetic identity must fail the full parity check below.
+// Date-only tracking deadline uses the preceding day's last instant, not
+// the end of the unspecified deadline day. SUNLIGHT expiry is exact.
+const reviewedGroups = [
+  [2417, "food-band", 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", "7743486432",
+    [["DVJ352", "2027-01-21"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-21"], ["DVF351", "2027-01-21"],
+      ["DVG350", "2027-01-21"], ["DVA351", "2027-01-21"], ["DVB351", "2027-01-21"], ["DVS350", "2027-01-21"]]],
+  [1100, "sunlight-ru", 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE", "7731316845",
+    [["pfnd82854", "2026-12-25"], ["pfdc53396", "2026-12-25"], ["pfd18869", "2026-12-25"], ["pfdn87833", "2026-12-25"]]],
+  [1341, "vkusvill-dostavka", 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", "1217700253671",
+    [["VSTCLCZ", "2027-01-16"], ["VSYGG5G", "2027-01-16"], ["VSDJR76", "2027-01-16"]]],
+  [1341, "vkusvill-dostavka", 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", "1217700253671",
+    [["30V8RX3X", "2027-01-02"]]],
+];
+const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, marker, organization, codes]) => codes.map(([code, date], idx) => {
+  const link = url + "?erid=" + marker;
+  return { id: post * 1000 + idx + 1, store: { id: project, slug },
+    promocode: { code, expires: date + "T23:59:59.999+03:00" },
+    affiliate: { link, landingLink: link, ordMarker: marker, ordText: "Реклама. " + organization + " erid: " + marker },
+    organization };
+}));
+assert.equal(reviewedExpected.length, 16);
+const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
 // through their short-lived, page-specific grant. Keep other codes in the parity check.
@@ -56,8 +84,26 @@ if (!isPerfluenceConfigured()) {
   // Without a live widget URL, the server uses this bundled feed. Check
   // the actual output, not only the gate's implementation.
   const identity = (c) => [c.store.slug, c.promocode.code, c.id, c.affiliate.link].join("|");
-  assert.deepEqual(publicSnapshot.map(identity).sort(), selected.map(identity).sort(),
-    "Public snapshot must match the combined security gates for the bundled feed");
+  const expectedActiveReviewed = withoutPausedPublisherOffers(reviewedExpected)
+    .filter(c => now >= reviewedStart && isCouponActive(c.promocode.expires, now))
+    .filter(c => !carriesOverduePlacement(c) && !isExhaustedCode(c) && !isPausedWebsitePerfluenceOffer(c));
+
+  // Full equality, not a subset/exclusion of editorial rows. In addition
+  // to the existing widget gates, every added identity must match the
+  // audited link, marker, advertiser/organisation and exact deadline.
+  assert.deepEqual(publicSnapshot.map(identity).sort(), [...selected, ...expectedActiveReviewed].map(identity).sort(),
+    "Public fallback must equal approved bundled widget rows plus exact reviewed website posts");
+  for (const expected of expectedActiveReviewed) {
+    const matches = publicSnapshot.filter(c => identity(c) === identity(expected));
+    assert.equal(matches.length, 1, expected.promocode.code);
+    const c = matches[0];
+    assert.equal(c.store.id, expected.store.id);
+    assert.equal(c.promocode.expires, expected.promocode.expires);
+    assert.equal(c.affiliate.ordMarker, expected.affiliate.ordMarker);
+    assert.equal(c.affiliate.landingLink, expected.affiliate.link);
+    assert.ok(c.affiliate.ordText.includes(expected.organization));
+    assert.equal(c.affiliate.sourceLink, undefined);
+  }
 }
 
 const stats = {

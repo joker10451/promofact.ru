@@ -215,12 +215,108 @@ async function run() {
         await modalSearchStarted;
         await result.click();
         await page.waitForURL("**/store/farfor", { timeout: 10000, waitUntil: "domcontentloaded" });
+
+        let fullCatalogRequests = 0;
+        page.on("request", (request) => {
+          if (new URL(request.url()).pathname === "/api/catalog") fullCatalogRequests++;
+        });
+        const catalogResponse = page.waitForResponse((res) => {
+          const url = new URL(res.url());
+          return url.pathname === "/api/catalog/search" && url.searchParams.get("q") === "farfor" && res.ok();
+        });
+        await page.goto(`${BASE_URL}/catalog?q=farfor`, { waitUntil: "domcontentloaded" });
+        await catalogResponse;
+        const catalog = page.locator("section#catalog");
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Deep-linked catalog search must not request the full feed");
+        await page.goBack({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/store/farfor");
+        await page.goForward({ waitUntil: "domcontentloaded" });
+        await page.waitForURL("**/catalog?q=farfor");
+        await catalog.getByText("«farfor»", { exact: true }).waitFor({ state: "visible", timeout: 5000 });
+        await catalog.locator('[id^="coupon-"]').first().waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(fullCatalogRequests, 0, "Catalog back/forward must not request the full feed");
       } finally {
         releaseFullSearch();
         await context.close();
       }
     }
 
+
+    // Catalog scoped request compatibility and fallback, isolated network failure.
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await context.addInitScript(() => {
+        Object.defineProperty(AbortSignal, "any", { configurable: true, value: undefined });
+        Object.defineProperty(AbortSignal, "timeout", { configurable: true, value: undefined });
+      });
+      const page = await context.newPage();
+      let scopedFails = true;
+      let fullFails = false;
+      let fullRequests = 0;
+      let scopedRequests = 0;
+      await page.route((url) => new URL(url).pathname === "/api/catalog/search", async (route) => {
+        scopedRequests++;
+        if (scopedFails) await route.fulfill({ status: 503, body: "synthetic failure" });
+        else await route.continue();
+      });
+      await page.route((url) => new URL(url).pathname === "/api/catalog", async (route) => {
+        fullRequests++;
+        if (fullFails) await route.fulfill({ status: 503, body: "synthetic failure" });
+        else await route.continue();
+      });
+      try {
+        const fallbackResponse = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/catalog" && response.ok());
+        await page.goto(`${BASE_URL}/catalog?q=farfor`, { waitUntil: "domcontentloaded" });
+        await fallbackResponse;
+        const catalog = page.locator("section#catalog");
+        await catalog.getByText("«farfor»", { exact: true }).waitFor({ state: "visible", timeout: 10000 });
+        await catalog.locator("#coupon-99233301").waitFor({ state: "visible", timeout: 10000 });
+        await catalog.getByText("Ищем среди всех предложений каталога...", { exact: true }).waitFor({ state: "hidden", timeout: 10000 });
+        assert.equal(scopedRequests, 1, "Older browser must attempt scoped request without AbortSignal.any/timeout");
+        assert.equal(fullRequests, 1, "Failed scoped request falls back to full catalog once");
+
+        fullFails = true;
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await catalog.getByRole("alert").filter({ hasText: "Не удалось загрузить результаты поиска" }).waitFor({ state: "visible", timeout: 10000 });
+        assert.equal(await catalog.getByText("Ничего не нашлось", { exact: true }).count(), 0, "Transport failure is not an empty catalog search");
+        scopedFails = false;
+        const retryResponse = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/catalog/search" && response.ok());
+        await catalog.getByRole("button", { name: "Повторить поиск" }).click();
+        await retryResponse;
+        await catalog.locator("#coupon-99233301").waitFor({ state: "visible", timeout: 10000 });
+        await catalog.getByText("Ищем среди всех предложений каталога...", { exact: true }).waitFor({ state: "hidden", timeout: 10000 });
+        assert.equal(fullRequests, 2, "Retry succeeds with scoped request and avoids a second full fallback");
+        console.log("  ✓ Scoped failure/fallback/explicit retry and older AbortSignal API semantics");
+
+        // The legacy event represents a submitted query, not each keystroke.
+        // Hold one old request while the next selection is restored.
+        let releaseOld;
+        const held = new Promise((resolve) => { releaseOld = resolve; });
+        const oldQuery = "zzzz-search-race-old-unique";
+        await page.route((url) => new URL(url).pathname === "/api/catalog/search" && new URL(url).searchParams.get("q") === oldQuery, async (route) => {
+          await held;
+          await route.fulfill({ status: 200, json: { coupons: [] } }).catch(() => {});
+        });
+        try {
+          const oldRequested = page.waitForRequest((request) => new URL(request.url()).searchParams.get("q") === oldQuery, { timeout: 10000 });
+          await page.evaluate((q) => window.dispatchEvent(new CustomEvent("promo:search", { detail: q })), oldQuery);
+          await oldRequested;
+          await page.evaluate(() => window.dispatchEvent(new CustomEvent("promo:search", { detail: "farfor" })));
+          await catalog.getByText("«farfor»", { exact: true }).waitFor({ state: "visible", timeout: 10000 });
+          await catalog.locator("#coupon-99233301").waitFor({ state: "visible", timeout: 10000 });
+          releaseOld();
+          await page.waitForTimeout(300);
+          assert.equal(await catalog.getByText("«farfor»", { exact: true }).count(), 1);
+          assert.equal(await catalog.getByText("Ничего не нашлось", { exact: true }).count(), 0);
+          assert.equal(await catalog.locator("#coupon-99233301").count(), 1);
+          assert.equal(fullRequests, 2, "Aborted old request must not trigger full catalog fallback");
+          console.log("  ✓ Late previous query cannot erase current catalog results");
+        } finally { releaseOld(); }
+      } finally {
+        await context.close();
+      }
+    }
 
     // --- СЦЕНАРИЙ 2: Быстрый ввод нескольких запросов (AbortController & Race Conditions) ---
     console.log("\n[Тест 2] Сценарий: Защита от гонок запросов (AbortController) при быстром вводе");
@@ -1047,9 +1143,11 @@ async function run() {
               const offerBounds = await page.locator('section[aria-labelledby="home-offers-heading"]').boundingBox();
               const shopBounds = await page.locator('section[aria-label="Популярные магазины"]').boundingBox();
               const expiringBounds = await page.locator('#expiring').boundingBox();
-              assert.ok(shopBounds && expiringBounds && offerBounds &&
-                shopBounds.y < expiringBounds.y && expiringBounds.y < offerBounds.y,
-                "Restore October 13 layout: popular shops, expiring deals, then coupon preview");
+              const priorityBounds = await page.locator('section[aria-labelledby="priority-stores-heading"]').boundingBox();
+              const financeBounds = await page.locator('section[aria-labelledby="home-finance-heading"]').boundingBox();
+              assert.ok(shopBounds && expiringBounds && offerBounds && priorityBounds && financeBounds &&
+                offerBounds.y < shopBounds.y && shopBounds.y < expiringBounds.y && priorityBounds.y < financeBounds.y && expiringBounds.y < financeBounds.y,
+                "Promotion-first home: offer preview, merchant shortcuts and expiring deals before finance");
 
             }
           }

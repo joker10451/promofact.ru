@@ -60,9 +60,10 @@ const sitemap = fs.readFileSync("src/app/sitemap.ts", "utf8");
 
 assert.ok(home.includes("<CategoryPreview />") &&
           home.indexOf("<PopularStores />") < home.indexOf("<CategoryPreview />") &&
-          home.indexOf("<CategoryPreview />") < home.indexOf("<HomeOffersPreview") &&
+          home.indexOf("<HomeOffersPreview") < home.indexOf("<PopularStores />") &&
+          home.indexOf("<CategoryPreview />") < home.indexOf("<HomeFinanceShowcase />") &&
           !home.includes("<VisualCategoryTiles />"),
-  "Home must preview categories before coupon cards, not render a second full catalogue");
+  "Home must show a compact offer preview before merchants and keep categories above the finance showcase");
 assert.ok(categoryPreview.includes(".slice(0, 6)") &&
           categoryPreview.includes("getCategories()") &&
           categoryPreview.includes("canonicalCategorySlug") &&
@@ -165,8 +166,9 @@ const rotated = fs.readFileSync("src/lib/perfluenceRotatedOffers.ts","utf8");
 const browser = fs.readFileSync("src/components/StoreCouponBrowser.tsx","utf8");
 assert.ok(home.indexOf("<PopularStores />") < home.indexOf("<CategoryPreview />") &&
   home.indexOf("<CategoryPreview />") < home.indexOf("<ExpiringDeals") &&
-  home.indexOf("<ExpiringDeals") < home.indexOf("<HomeOffersPreview"),
-  "Restore October 13 home structure before the October 14 visual pass");
+  home.indexOf("<HomeOffersPreview") < home.indexOf("<PopularStores />") &&
+  home.indexOf("<ExpiringDeals") < home.indexOf("<HomeFinanceShowcase />"),
+  "Promotion-first homepage must keep the genuine merchant, category and expiring-deal structure, with finance later");
 assert.ok(urgentDeals.includes("lg:grid-cols-4") &&
   urgentDeals.includes("line-clamp-2") &&
   !urgentDeals.includes('rawTitle.length > 82 ? "Промокод магазина"'),

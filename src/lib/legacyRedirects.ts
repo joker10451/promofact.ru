@@ -16,6 +16,7 @@ export const LEGACY_STORE_REDIRECTS: Record<string, string> = {
   platipomiru: "/store/plati-po-miru",
   sberbank: "/store/debetovaya-sberkarta",
   "arnest-yunirus-na-ozon": "/store/chistaya-liniya",
+  arnest: "/collections/arnest-na-ozon",
   ostin: "/category/marketpleysy",
   hoff: "/category/marketpleysy",
   "m-video": "/category/elektronika-i-tehnika",
