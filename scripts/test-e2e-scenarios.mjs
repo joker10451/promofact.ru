@@ -1047,9 +1047,11 @@ async function run() {
               const offerBounds = await page.locator('section[aria-labelledby="home-offers-heading"]').boundingBox();
               const shopBounds = await page.locator('section[aria-label="Популярные магазины"]').boundingBox();
               const expiringBounds = await page.locator('#expiring').boundingBox();
-              assert.ok(shopBounds && expiringBounds && offerBounds &&
-                shopBounds.y < expiringBounds.y && expiringBounds.y < offerBounds.y,
-                "Restore October 13 layout: popular shops, expiring deals, then coupon preview");
+              const priorityBounds = await page.locator('section[aria-labelledby="priority-stores-heading"]').boundingBox();
+              const financeBounds = await page.locator('section[aria-labelledby="home-finance-heading"]').boundingBox();
+              assert.ok(shopBounds && expiringBounds && offerBounds && priorityBounds && financeBounds &&
+                offerBounds.y < shopBounds.y && shopBounds.y < expiringBounds.y && priorityBounds.y < financeBounds.y && expiringBounds.y < financeBounds.y,
+                "Promotion-first home: offer preview, merchant shortcuts and expiring deals before finance");
 
             }
           }
