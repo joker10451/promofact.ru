@@ -113,3 +113,39 @@ assert.ok(
 );
 
 console.log("SEO truthful Offer/Article structured-data tests PASS");
+
+// The current guide must agree with the exact active website placement and
+// must not fall back to a generic unrelated offer when that placement expires.
+const { getArticle } = await import("../src/lib/articles.ts");
+const { reviewedArticleCouponScope } = await import("../src/lib/reviewedArticleCouponScope.ts");
+const startGuide = getArticle("promokody-start-ru-gayd-2026");
+assert.match(JSON.stringify(startGuide), /pf38bxpf773r/u);
+assert.match(startGuide.title, /30 дней за 0 ₽/u);
+assert.doesNotMatch(JSON.stringify(startGuide), /pf24b5xgj555/u);
+assert.equal(startGuide.ctaButton.href, "/store/start-ru#offers");
+assert.doesNotMatch(JSON.stringify(getArticle("promokody-kinopoisk-ivi-premier-2026")), /pf24b5xgj555/u);
+const premierGuide = getArticle("promokody-premier-podpiska");
+assert.match(JSON.stringify(premierGuide), /55fnncd8/u);
+assert.match(JSON.stringify(premierGuide), /более 30 дней/u);
+assert.doesNotMatch(JSON.stringify(premierGuide), /dcjutya4|180 дней|2RanykSwE92|sites\/chp8bj/u);
+assert.equal(premierGuide.ctaButton.href, "/store/premier#offers");
+const dodoGuide = getArticle("promokody-dodo-pizza");
+assert.match(JSON.stringify(dodoGuide), /подтверждённых действующих промокодов/u);
+assert.doesNotMatch(JSON.stringify(dodoGuide), /ZJ90DNLU8D|J8NIMGRGK9|UVTBG1DV24|72CVVN52RD/u);
+assert.ok(dodoGuide.related.some((r) => r.href === "https://dodopizza.ru/"));
+assert.ok(dodoGuide.related.some((r) => r.href === "https://dodopizza.ru/voronezh"));
+const correctStart = {...startCoupon, id: 1759577015586, promocode: {...startCoupon.promocode, code: "pf38bxpf773r"}, affiliate: {link: "https://start.prfl.me/sites/diaot6?erid=2RanymZBxtk", landingLink: "https://start.prfl.me/sites/diaot6?erid=2RanymZBxtk", ordMarker: "2RanymZBxtk", ordText: "Реклама. ООО СТАРТ.РУ, ИНН 7728374780. erid: 2RanymZBxtk"}};
+const correctPremier = {...startCoupon, id: 1752222115508, store: {...startCoupon.store, slug: "premier"}, promocode: {...startCoupon.promocode, code: "55fnncd8"}, affiliate: {link: "https://premier.prfl.me/sites/ih509h?erid=2RanykmGgTn", landingLink: "https://premier.prfl.me/sites/ih509h?erid=2RanykmGgTn", ordMarker: "2RanykmGgTn", ordText: "Реклама. ООО ПРЕМЬЕР. erid: 2RanykmGgTn"}};
+const wrongStart = {...correctStart, affiliate: {...correctStart.affiliate, link: "https://start.prfl.me/smart_zakupka/wrong?erid=2RanymZBxtk"}};
+const wrongPremier = {...correctPremier, affiliate: {...correctPremier.affiliate, ordMarker: "WRONG"}};
+const wrongLanding = {...correctPremier, affiliate: {...correctPremier.affiliate, landingLink: "https://premier.prfl.me/smart_zakupka/wrong?erid=2RanykmGgTn"}};
+const allReviewed = [globusCoupon, wrongStart, correctStart, wrongPremier, wrongLanding, correctPremier];
+assert.deepEqual(reviewedArticleCouponScope(startGuide.slug, allReviewed), [correctStart]);
+assert.deepEqual(reviewedArticleCouponScope(premierGuide.slug, allReviewed), [correctPremier]);
+assert.deepEqual(reviewedArticleCouponScope(startGuide.slug, [wrongStart, globusCoupon]), []);
+assert.deepEqual(reviewedArticleCouponScope(premierGuide.slug, [wrongPremier, wrongLanding, globusCoupon]), []);
+assert.deepEqual(reviewedArticleCouponScope(dodoGuide.slug, allReviewed), []);
+assert.equal(reviewedArticleCouponScope("unrelated-guide", allReviewed), allReviewed, "No global change to guide selection");
+assert.match(article, /const reviewedPool = reviewedArticleCouponScope\(slug, articleCouponPool\)/u);
+assert.match(article, /const hits = reviewedPool\.filter/u, "Generic fallback must use same scoped pool");
+console.log("Reviewed START/PREMIER/Dodo guide copy and exact placement scope PASS");

@@ -19,6 +19,7 @@ import { getAllStores, getCoupons, getUsesStats } from "@/lib/perfluence";
 import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/articlePromoPlacement";
 import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
+import { reviewedArticleCouponScope } from "@/lib/reviewedArticleCouponScope";
 import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
 
 export const revalidate = false;
@@ -136,7 +137,8 @@ export default async function ArticlePage({
     const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
-    const scored = articleCouponPool
+    const reviewedPool = reviewedArticleCouponScope(slug, articleCouponPool);
+    const scored = reviewedPool
       .map((c) => {
         let score = 0;
         const slugRank = relatedStoreRank.get(c.store.slug);
@@ -181,7 +183,7 @@ export default async function ArticlePage({
     }
 
     // Для нефинансовых обзорных статей при малом числе совпадений аккуратно добираем совместимые хиты
-    const hits = articleCouponPool.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
+    const hits = reviewedPool.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
     for (const c of hits) {
       if (picked.length >= 3) break;
       if ((perStoreCount.get(c.store.slug) ?? 0) >= 1) continue;
