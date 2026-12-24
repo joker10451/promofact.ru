@@ -5,6 +5,7 @@ import { nbspMoney } from "@/lib/format";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { useCouponClock } from "@/lib/useCouponClock";
 import StoreLogo from "@/components/StoreLogo";
+import { getLocalBrandLogo } from "@/lib/brandLogos";
 import type { Coupon } from "@/lib/types";
 import { plural } from "@/lib/format";
 import { ymReachGoal } from "@/components/YandexMetrika";
@@ -53,11 +54,17 @@ export default function HomeOffersPreview({
             <article key={`${coupon.store.slug}-${coupon.id}`} className="group -ml-px -mt-px flex min-w-0 flex-col border border-line bg-white p-3 sm:p-5">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white p-1">
-                  <StoreLogo slug={coupon.store.slug} name={coupon.store.name} logo={coupon.store.logo} site={coupon.store.site} size={34} />
+                  {getLocalBrandLogo(coupon.store.slug) ? (
+                    <StoreLogo slug={coupon.store.slug} name={coupon.store.name} logo={coupon.store.logo} site={coupon.store.site} size={34} />
+                  ) : (
+                    <span aria-hidden="true" className="font-display text-base font-black text-ink">
+                      {coupon.store.name.replace(/[^\p{L}\p{N}]/gu, "").charAt(0).toUpperCase() || "•"}
+                    </span>
+                  )}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-extrabold text-ink">{coupon.store.name}</p>
-                  <p className="truncate text-xs text-ink/50">{coupon.store.category}</p>
+                  <p className="break-words text-sm font-extrabold leading-tight text-ink">{coupon.store.name}</p>
+                  <p className="hidden truncate text-xs text-ink/50 sm:block">{coupon.store.category}</p>
                 </div>
               </div>
               <h3 className="mt-2 break-words text-sm font-extrabold leading-snug text-ink sm:mt-4 sm:text-base">
