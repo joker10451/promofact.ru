@@ -7,6 +7,7 @@ import { convertKeyboardLayout, matchStoreSearch, normalizeSearchTerm } from "@/
 import { CHANNELS, siteLink, telegramBotLink } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { Coupon } from "@/lib/types";
+import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices } from "@/lib/telegramPublicationPolicy.mjs";
 
 export interface BotInlineButton {
   text: string;
@@ -141,6 +142,7 @@ function formatBotDate(iso: string | null | undefined): string {
  * только внутри Mini App / страницы promofact.ru/store/[slug].
  */
 export function canUseDirectTelegramAffiliateLink(coupon: Coupon): boolean {
+  if (isSberDevicesTelegramRestricted(coupon.store)) return false;
   if (coupon.promocode.group === "pampadu") return true;
   const link = coupon.affiliate?.link || "";
   return link.includes("/smart_zakupka/");
@@ -239,6 +241,7 @@ export function buildStoreReplyPayload(
   store: StoreInfo,
   opts: { preferRepeat?: boolean; sourceTag?: string } = {},
 ): BotReplyPayload {
+  if (isSberDevicesTelegramRestricted(store)) return restrictedStoreReply();
   const ordered = sortCouponsForBot(store.coupons, opts.preferRepeat);
   const top = ordered.slice(0, 3);
   const repeatCount = store.coupons.filter((c) => {
@@ -298,6 +301,20 @@ export function buildStoreReplyPayload(
   return { text: lines.join("\n"), buttons };
 }
 
+function restrictedStoreReply(): BotReplyPayload {
+  return { text: "Предложения этого магазина в Telegram сейчас недоступны.", buttons: [[{ text: "⬅️ В меню", callback_data: "menu" }]] };
+}
+
+function subscriptionRow(slug: string, storeMap: Map<string, string>): BotInlineButton[] {
+  // Retain the ability to cancel an existing subscription without showing a
+  // restricted project’s name/link/promotion or affecting other subscriptions.
+  if (isSberDevicesTelegramRestricted({ slug })) return [{ text: "❌ Отключить недоступный магазин", callback_data: `unsub:${slug}` }];
+  return [
+    { text: `🏷 ${storeMap.get(slug) || slug}`, callback_data: `lookup:${slug}` },
+    { text: "❌ Отключить", callback_data: `unsub:${slug}` },
+  ];
+}
+
 export function buildMembershipGatePayload(target: string): BotReplyPayload {
   const label = target.startsWith("sub:")
     ? "персональные алерты на новые и повторные промокоды этого магазина"
@@ -325,6 +342,7 @@ export function buildMembershipGatePayload(target: string): BotReplyPayload {
 export function buildRepeatDigestPayload(coupons: Coupon[]): BotReplyPayload {
   const byStore = new Map<string, Coupon>();
   for (const c of coupons) {
+    if (isSberDevicesTelegramRestricted(c.store)) continue;
     const aud = getCouponAudience(c.promocode);
     if (aud !== "repeat-order" && aud !== "universal") continue;
     if (!byStore.has(c.store.slug)) {
@@ -533,6 +551,7 @@ async function resolveGatedAction(
   deps: Required<BotDependencies>,
   fromVerify = false,
 ): Promise<{ reply: BotReplyPayload; callbackNotice?: string }> {
+  if (target.startsWith("sub:") && isSberDevicesTelegramRestricted({ slug: target.slice("sub:".length) })) return { reply: restrictedStoreReply() };
   const { isMember, checked } = await deps.checkMembershipFn(user.id);
   await deps.trackUserFn(user, null, isMember);
 
@@ -549,6 +568,7 @@ async function resolveGatedAction(
     const slug = target.slice("sub:".length);
     const stores = await deps.getStoresFn();
     const store = stores.find((s) => s.slug === slug);
+    if (isSberDevicesTelegramRestricted(store || { slug })) return { reply: restrictedStoreReply() };
     await deps.subscribeStoreFn(user.id, slug);
     const storeName = store?.name || slug;
     const storeLink = siteLink(`/store/${slug}`, "tg_bot", "webapp", `sub_${slug}`);
@@ -629,8 +649,8 @@ export async function processTelegramBotUpdate(
   editMessageId?: number;
 } | null> {
   const deps: Required<BotDependencies> = {
-    getStoresFn: injectedDeps.getStoresFn || getStores,
-    getCouponsFn: injectedDeps.getCouponsFn || getCoupons,
+    getStoresFn: async () => (await (injectedDeps.getStoresFn || getStores)()).filter(s => !isSberDevicesTelegramRestricted(s)),
+    getCouponsFn: async () => (await (injectedDeps.getCouponsFn || getCoupons)()).filter(c => !isSberDevicesTelegramRestricted(c.store)),
     checkMembershipFn: injectedDeps.checkMembershipFn || ((uid) => checkTelegramChannelMembership(uid)),
     trackUserFn: injectedDeps.trackUserFn || trackBotUserDb,
     subscribeStoreFn: injectedDeps.subscribeStoreFn || subscribeStoreDb,
@@ -684,10 +704,7 @@ export async function processTelegramBotUpdate(
         ? `🔔 <b>Твои подписки на алерты (${remaining.length}):</b>`
         : `🔕 Активных подписок на магазины пока нет.\n\nНапиши название любого магазина, чтобы включить уведомления о новых кодах!`;
       const buttons: BotInlineButton[][] = [
-        ...remaining.map((sSlug) => [
-          { text: `🏷 ${storeMap.get(sSlug) || sSlug}`, callback_data: `lookup:${sSlug}` },
-          { text: "❌ Отключить", callback_data: `unsub:${sSlug}` },
-        ]),
+        ...remaining.map((sSlug) => subscriptionRow(sSlug, storeMap)),
         [{ text: "⬅️ В меню", callback_data: "menu" }],
       ];
       return { chatId, reply: { text, buttons }, callbackQueryId: cq.id, callbackNotice: "Подписка отключена" };
@@ -700,10 +717,7 @@ export async function processTelegramBotUpdate(
         ? `🔔 <b>Твои подписки на уведомления о промокодах (${subs.length}):</b>`
         : `🔕 У тебя пока нет подписок на конкретные магазины.\n\nНапиши название магазина (например, <code>Яндекс Лавка</code>) и нажми «🔔 Следить за повторными кодами».`;
       const buttons: BotInlineButton[][] = [
-        ...subs.map((slug) => [
-          { text: `🏷 ${storeMap.get(slug) || slug}`, callback_data: `lookup:${slug}` },
-          { text: "❌ Отключить", callback_data: `unsub:${slug}` },
-        ]),
+        ...subs.map((slug) => subscriptionRow(slug, storeMap)),
         [{ text: "⬅️ В меню", callback_data: "menu" }],
       ];
       return { chatId, reply: { text, buttons }, callbackQueryId: cq.id };
@@ -796,10 +810,7 @@ export async function processTelegramBotUpdate(
           ? `🔔 <b>Твои подписки на уведомления (${subs.length}):</b>`
           : `🔕 Подписок на магазины пока нет.\n\nНапиши название магазина, чтобы получать алерты о новых промокодах.`,
         buttons: [
-          ...subs.map((slug) => [
-            { text: `🏷 ${storeMap.get(slug) || slug}`, callback_data: `lookup:${slug}` },
-            { text: "❌ Отключить", callback_data: `unsub:${slug}` },
-          ]),
+          ...subs.map((slug) => subscriptionRow(slug, storeMap)),
           [{ text: "⬅️ В меню", callback_data: "menu" }],
         ],
       },
@@ -822,26 +833,35 @@ export async function dispatchBotWebhookResult(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         callback_query_id: result.callbackQueryId,
-        text: result.callbackNotice,
+        text: mentionsRestrictedTelegramSberDevices(result.callbackNotice) ? undefined : result.callbackNotice,
       }),
     }).catch(() => {});
   }
 
   if (!result.reply) return;
+  const originalReply = result.reply;
 
-  const payload = {
-    chat_id: result.chatId,
-    text: result.reply.text,
-    parse_mode: "HTML",
-    disable_web_page_preview: true,
-    reply_markup: { inline_keyboard: result.reply.buttons },
+  // Recheck at dispatch to cover a reply composed just before midnight MSK.
+  const promoButtons = originalReply.buttons.flat().map(b => ({
+    ...b, callback_data: b.callback_data?.startsWith("unsub:") ? undefined : b.callback_data,
+  }));
+  const makePayload = () => {
+    const reply = mentionsRestrictedTelegramSberDevices([originalReply.text, JSON.stringify(promoButtons)].join(" "))
+      ? restrictedStoreReply() : originalReply;
+    return {
+      chat_id: result.chatId,
+      text: reply.text,
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+      reply_markup: { inline_keyboard: reply.buttons },
+    };
   };
 
   if (result.editMessageId) {
     const editRes = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, message_id: result.editMessageId }),
+      body: JSON.stringify({ ...makePayload(), message_id: result.editMessageId }),
     });
     const editData = (await editRes.json()) as { ok?: boolean };
     if (editData.ok) return;
@@ -850,7 +870,7 @@ export async function dispatchBotWebhookResult(
   await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(makePayload()),
   });
 }
 
