@@ -1,3 +1,4 @@
+import { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } from "@/lib/reviewedCatalogCorrections";
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { translit } from "@/lib/translit";
@@ -529,7 +530,7 @@ function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
-  if (isQuarantinedSberHealthPlacement(c)) return false;
+  if (isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
@@ -763,7 +764,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
-  if (isQuarantinedSberHealthPlacement(c)) return false;
+  if (isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
@@ -861,6 +862,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
+    .map(applyReviewedCatalogMetadata)
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
 }
@@ -1199,6 +1201,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // leaving nothing.
   for (const source of sources) {
     source.coupons = source.coupons.filter((coupon) =>
+      !isQuarantinedCatalogCoupon(coupon) &&
       !isDec19ShortSiteCoupon(coupon) &&
       coupon.promocode.group !== "admitad" &&
       isPublicWebsiteVkusVillOffer(coupon) &&
@@ -1274,6 +1277,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
         isApprovedPublicCouponPlacement(c))
     // Whatever the path, a medical ad without its mandatory warning is not shown.
     .filter(meetsMandatoryDisclaimers)
+    .map(applyReviewedCatalogMetadata)
     .map((c) => {
     const logo = proxiedLogo(c.store.logo);
     const ordText = withErid(c.affiliate.ordText, c.affiliate.ordMarker);

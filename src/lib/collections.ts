@@ -1,6 +1,7 @@
 import type { Coupon } from "@/lib/types";
 import { isRealPromoCode } from "@/lib/dedupe";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
+import { getReviewedDec21OzonPlacements } from "@/lib/perfluenceDec21OzonPlacements";
 import { withoutForbiddenTanukiCoPromotion, withoutForbiddenFloristBeautyCoPromotion, withoutForbiddenGroceryCoPromotion, withoutForbiddenSberAnalizyCreditCardCoPromotion } from "@/lib/publisherPlacementRules";
 
 export const MIN_INDEXABLE_COLLECTION_OFFERS = 3;
@@ -56,6 +57,21 @@ export interface Collection {
 }
 
 export const COLLECTIONS: Collection[] = [
+  {
+    slug: "arnest-na-ozon",
+    name: "Арнест ЮниРусь на Ozon — Чистая Линия и Repeat",
+    emoji: "🛍️",
+    description: "Действующие промокоды на продукцию двух брендов Арнест ЮниРусь на Ozon, если подтверждённое размещение доступно. У каждого бренда собственная акция и рекламная ссылка.",
+    buyerTips: [
+      "Проверьте, на какой бренд распространяется предложение: Чистая Линия и Repeat — разные подборки товаров.",
+      "Проверьте условия и итоговую стоимость в Ozon; код одного бренда не гарантирует скидку у другого.",
+    ],
+    filter: (c) => (c.store.slug === "chistaya-liniya" || c.store.slug === "repeat") &&
+      getReviewedDec21OzonPlacements().some((reviewed) => reviewed.store.slug === c.store.slug &&
+        reviewed.id === c.id && reviewed.promocode.code === c.promocode.code &&
+        reviewed.affiliate.link === c.affiliate.link && reviewed.affiliate.ordMarker === c.affiliate.ordMarker &&
+        reviewed.affiliate.ordText === c.affiliate.ordText),
+  },
   {
     slug: "first-order",
     name: "Скидки на первый заказ",
@@ -380,7 +396,9 @@ export const COLLECTIONS: Collection[] = [
       { text: "Кэшбэк банков 2026: дополнительная выгода к коду", href: "/sovety/cashbek-bankov-2026" },
     ],
     filter: (c) => {
-      if (c.promocode.group === "pampadu" || c.promocode.isFirstOrderOnly === true) return false;
+      if (c.promocode.group === "pampadu" || c.promocode.isFirstOrderOnly === true ||
+          (c.store.id === 8000035 && c.promocode.code.trim().toUpperCase() === "WOOFWOOF" &&
+            c.promocode.customerTypeLabel === "Уточнить аудиторию")) return false;
       const text = [c.promocode.customerTypeLabel, c.promocode.bonusName, c.promocode.terms]
         .filter(Boolean)
         .join(" ");
