@@ -23,13 +23,16 @@ const placement = (store: Coupon["store"], post: number, url: string, marker: st
   store, post, affiliate: { link: url + "?erid=" + marker, landingLink: url + "?erid=" + marker,
     ordMarker: marker, ordText: legal + " erid: " + marker }, tracking: end(tracking),
 });
+// The three tracking deadlines were DATE-only in the dashboard. Fail closed
+// at 00:00 MSK on that date (last allowed instant is the preceding day).
+// SUNLIGHT coupon expiry, in contrast, was confirmed through 25 Dec 23:59.
 const foodSite = placement(food, 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6",
-  "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-22");
+  "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-21");
 const sunSite = placement(sun, 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE",
   'Реклама. ООО "Солнечный Свет", ИНН 7731316845.', "2026-12-25");
 const vkusLegal = "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru.";
-const vkusSite = placement(vkus, 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", vkusLegal, "2027-01-17");
-const vkusOldSite = placement(vkus, 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", vkusLegal, "2027-01-03");
+const vkusSite = placement(vkus, 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", vkusLegal, "2027-01-16");
+const vkusOldSite = placement(vkus, 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", vkusLegal, "2027-01-02");
 
 const allFood = "При первом и всех повторных заказах на сайте и в приложении.";
 const firstFood = "При первом заказе на сайте и в приложении.";
@@ -74,6 +77,20 @@ add(vkusOldSite, 1, "30V8RX3X", "Скидка 300 ₽ на первую поку
 // are deliberately outside this change. Their existing behavior is untouched.
 const key = (c: Coupon) => c.store.id + ":" + c.promocode.code.trim().toUpperCase();
 const byCode = new Map(rows.map(c => [key(c), c]));
+// Verified historical placements for this exact VkusVill project. October
+// code list covers all four, Nov06/Nov24 are existing website allowlist
+// placements, Dec04 and Dec18 are the reviewed rotation above.
+const oldVkusSiteLinks = [
+  "https://vksvl.prfl.me/sites/ni6chn?erid=2RanyncweGj",
+  "https://vksvl.prfl.me/sites/etfzjw?erid=2RanynbTrL4",
+  "https://vksvl.prfl.me/sites/wly5gq?erid=2Ranyo8ey8Q",
+  vkusSite.affiliate.link, vkusOldSite.affiliate.link,
+];
+const samePlacement = (actual: URL, known: string) => {
+  const prior = new URL(known);
+  return actual.origin === prior.origin && actual.pathname === prior.pathname &&
+    actual.searchParams.get("erid") === prior.searchParams.get("erid");
+};
 
 /** Site catalog only. Keep raw source intact, and do not let an old cached
  * Telegram record reappear once the exact reviewed website placement expires. */
@@ -81,7 +98,15 @@ export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boole
   if (!Number.isFinite(now) || now < reviewStart || !isPerfluencePartnerLink(c.affiliate.link)) return false;
   const k = key(c);
   const reviewed = byCode.get(k);
-  return Boolean(reviewed && c.store.slug === reviewed.store.slug);
+  if (!reviewed || c.store.slug !== reviewed.store.slug) return false;
+  const channel = perfluencePlacementChannel(c.affiliate.link);
+  if (channel === "telegram") return true;
+  if (channel !== "website") return false;
+  const url = new URL(c.affiliate.link);
+  const known = reviewed.store.id === 1341 ? oldVkusSiteLinks : [reviewed.affiliate.link];
+  // Do not permanently tombstone a separately issued future website placement.
+  // Normal publisher/ERID approval rules continue to govern unmatched sources.
+  return known.some(link => samePlacement(url, link));
 }
 
 export function getReviewedDec24Attribution(now = Date.now()): Coupon[] {

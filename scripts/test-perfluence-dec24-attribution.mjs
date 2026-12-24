@@ -36,6 +36,26 @@ for (const [slug, post, link, erid, org, codes] of expected) {
     assert.equal(exactReview({...c, affiliate: {...c.affiliate, ordMarker: "OTHER123456"}}, t), false);
     assert.equal(exactReview(c, deadline + 1), false);
     assert.ok(supersedes(stale, deadline + 1));
+    assert.ok(supersedes(c, deadline + 1));
+    const newSiteLink = new URL(c.affiliate.link);
+    newSiteLink.pathname = "/sites/next-reviewed-publication";
+    newSiteLink.searchParams.set("erid","NEW1234567");
+    const freshSite = {...c, id: c.id + 1000000000, affiliate:{link: newSiteLink.href,
+      landingLink: newSiteLink.href, ordMarker:"NEW1234567", ordText:c.affiliate.ordText.replace(erid,"NEW1234567")}};
+    assert.ok(isPublicPerfluenceWidgetCoupon(freshSite));
+    assert.equal(supersedes(freshSite,t),false);
+    assert.equal(supersedes(freshSite,deadline + 1),false);
+    assert.equal(exactReview(freshSite,t),false);
+    if (slug === "vkusvill-dostavka") for (const legacy of [
+      "https://vksvl.prfl.me/sites/ni6chn?erid=2RanyncweGj",
+      "https://vksvl.prfl.me/sites/etfzjw?erid=2RanynbTrL4",
+      "https://vksvl.prfl.me/sites/wly5gq?erid=2Ranyo8ey8Q",
+      "https://vksvl.prfl.me/sites/v1ru4d?erid=2Ranyo4Q812",
+      "https://vksvl.prfl.me/sites/2q5xu9?erid=2RanyoADg4k",
+    ]) {
+      const old = {...c, affiliate:{...c.affiliate,link:legacy}};
+      assert.ok(supersedes(old,t)); assert.ok(supersedes(old,deadline + 1));
+    }
     assert.equal(supersedes({...stale, store:{...c.store,id: -1}}, t), false);
     assert.equal(supersedes({...stale, promocode:{...c.promocode,code: "UNRELATED"}}, t), false);
     assert.equal(supersedes({...stale, affiliate:{...c.affiliate,link:"https://other.invalid"}}, t), false);
@@ -52,10 +72,10 @@ for (const [code, min] of [["VSTCLCZ",3000],["VSYGG5G",1250],["VSDJR76",1000],["
   assert.equal(byCode[code].promocode.isFirstOrderOnly, true);
   assert.equal(byCode[code].promocode.minimumOrder.value,min);
 }
-assert.equal(byCode.DVJ352.promocode.expires, "2027-01-22T23:59:59.999+03:00");
+assert.equal(byCode.DVJ352.promocode.expires, "2027-01-21T23:59:59.999+03:00");
 assert.equal(byCode.DVV6.promocode.expires, "2027-01-10T23:59:59.999+03:00");
-assert.equal(byCode["30V8RX3X"].promocode.expires, "2027-01-03T23:59:59.999+03:00");
-assert.equal(byCode.VSTCLCZ.promocode.expires, "2027-01-17T23:59:59.999+03:00");
+assert.equal(byCode["30V8RX3X"].promocode.expires, "2027-01-02T23:59:59.999+03:00");
+assert.equal(byCode.VSTCLCZ.promocode.expires, "2027-01-16T23:59:59.999+03:00");
 assert.equal(byCode.pfdc53396.promocode.expires, "2026-12-25T23:59:59.999+03:00");
 for (const [base, code] of [[byCode.DVJ352, "DVL351"],[byCode.VSTCLCZ,"50VBJY4H"],[byCode.VSTCLCZ,"35VEM5EY"]]) {
   const held = {...base,promocode:{...base.promocode,code}};
@@ -94,7 +114,7 @@ try {
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
     assert.ok(!all.some(c => c.store.id === 1100 && list.some(x => x.store.id === 1100 && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
   }
-  Date.now = () => Date.parse("2027-01-23T00:00:00+03:00");
+  Date.now = () => Date.parse("2027-01-22T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
     assert.ok(!all.some(c => list.some(x => x.store.id === c.store.id && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
   }
