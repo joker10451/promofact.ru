@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1798123889784,
+      "sourceType": "perfluence",
+      "code": "VSTCLCZ",
+      "store": "ВкусВилл Доставка",
+      "storeSlug": "vkusvill-dostavka",
+      "storeId": 1341,
+      "messageId": 192,
+      "postUrl": "https://t.me/smart_zakupka/192",
+      "expires": "31.01.2027",
+      "date": "2026-12-24T14:51:29.784Z"
+    },
+    {
       "id": 1798037717845,
       "sourceType": "perfluence",
       "code": "DVJ352",

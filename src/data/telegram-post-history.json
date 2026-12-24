@@ -696,5 +696,18 @@
       "DVJ352"
     ],
     "url": "https://promofact.ru/store/food-band"
+  },
+  {
+    "messageId": 192,
+    "store": "vkusvill-dostavka",
+    "storeName": "ВкусВилл Доставка",
+    "storeId": 1341,
+    "date": "2026-12-24T14:51:29.785Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "VSTCLCZ"
+    ],
+    "url": "https://promofact.ru/store/vkusvill-dostavka"
   }
 ]
