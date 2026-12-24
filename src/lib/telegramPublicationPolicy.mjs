@@ -24,5 +24,5 @@ export function isSberDevicesTelegramRestricted(store, nowMs = Date.now()) {
  * @param {number} [nowMs]
  */
 export function mentionsRestrictedTelegramSberDevices(value, nowMs = Date.now()) {
-  return restrictionStarted(nowMs) && /(?:сбердевайс(?:ы|ов|ам|ами|ах|а|у|ом|е)?(?![а-яё])|sberdevaysy(?:1)?(?![a-z0-9])|sberdevices(?![a-z0-9])|chernaya-pyatnica-2026-promokody-gde-skidki)/iu.test(String(value ?? ""));
+  return restrictionStarted(nowMs) && /(?:сбердевайс(?:ы|ов|ам|ами|ах|а|у|ом|е)?(?![а-яё])|sberdevaysy(?:1)?(?![a-z0-9])|sberdevices(?![a-z0-9]))/iu.test(String(value ?? ""));
 }

@@ -29,6 +29,8 @@ import {
   visibleTelegramLength,
 } from "./hybrid-post-sources.mjs";
 import { buildBannerHtml } from "./banner-generator.mjs";
+import { sendTelegramPost } from "./pipeline-orchestrator.mjs";
+import { getProxyUrl } from "./http-client.mjs";
 
 // 1. Deeplink & URL helpers
 assert.equal(
@@ -490,6 +492,9 @@ try {
   const oldReply = buildStoreReplyPayload(sberStore);
   assert.match(JSON.stringify(oldReply), /SBER-TEST-ONLY/);
   assert.match(JSON.stringify(oldReply), /sberdevaysy/);
+  const oldArticle = buildArticleCandidates([], cutoff - 1).find((a) => a.storeSlug === "chernaya-pyatnica-2026-promokody-gde-skidki");
+  assert.ok(oldArticle?.restrictedSberContent, "Actual article contains SberDevices promotion; before cutoff no hard-coded suppression");
+  assert.match(oldArticle.text, /СберДевайс/i);
 
   Date.now = () => cutoff;
   assert.equal(isProjectAllowed(3716, "СберДевайсы", TELEGRAM_ACCOUNT_ID), false);
@@ -521,19 +526,79 @@ try {
   };
   assert.equal((await sendCouponToTelegram(sberCoupon, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
   assert.equal((await sendCustomPostToTelegram({ text: "SberDevices promo" }, { storeId: 3716 }, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
-  assert.equal(mockRequests.length, 0);
+  assert.equal((await sendCustomPostToTelegram({ text: "SberDevices promo" }, undefined, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
+  assert.equal((await sendCustomPostToTelegram({ text: "Обновление", buttons: [[{ text: "Открыть", url: "https://promofact.ru/store/sberdevaysy" }]] }, undefined, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
+  assert.equal(mockRequests.length, 0, "notifyAdmin:false cannot bypass the public content gate");
+  const savedAdmin = process.env.TELEGRAM_ADMIN_CHAT_ID;
+  try {
+    process.env.TELEGRAM_ADMIN_CHAT_ID = "123456";
+    assert.equal((await sendCustomPostToTelegram({ text: "Служебное уведомление: СберДевайсы" }, undefined, { botToken: "fixture", channelId: "123456", notifyAdmin: false })).ok, true);
+    assert.equal(mockRequests.length, 1, "Only explicit private admin service notice is exempt");
+  } finally {
+    if (savedAdmin === undefined) delete process.env.TELEGRAM_ADMIN_CHAT_ID;
+    else process.env.TELEGRAM_ADMIN_CHAT_ID = savedAdmin;
+    mockRequests.length = 0;
+  }
   process.env.TELEGRAM_POSTING_SECRET = "fixture_secret";
   for (const dryRun of ["true", "false"]) {
     const res = await telegramPost(new Request(`https://promofact.ru/api/telegram/post?store=sberdevaysy&dryRun=${dryRun}&deletePrev=123`, { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
     assert.equal(res.status, 403);
   }
   assert.equal(mockRequests.length, 0, "Restricted request must not execute Telegram deletion or send");
+  const codeRes = await telegramPost(new Request("https://promofact.ru/api/telegram/post?code=PFNWB1&dryRun=false&deletePrev=123", { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
+  assert.equal(codeRes.status, 403, "Actual bundled SberDevices code is blocked even without store slug");
+  assert.equal(mockRequests.length, 0);
   await dispatchBotWebhookResult("fixture", { chatId: 1001, reply: oldReply });
   assert.equal(mockRequests.length, 1);
   assert.doesNotMatch(String(mockRequests[0].body), /SBER-TEST-ONLY|sberdevaysy|СберДевайсы/);
   mockRequests.length = 0;
   assert.equal((await sendCouponToTelegram(siteLavkaCoupon, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, true);
   assert.equal(mockRequests.length, 1, "Unrelated Telegram store unchanged");
+
+  // Simulate 23:59:59.999 MSK -> 00:00 between a rejected photo send and retry.
+  const photoCoupon = { ...sberCoupon, store: { ...sberCoupon.store, logo: "https://fixture.invalid/photo.png" } };
+  async function failAfterCutoff(url, init) {
+    mockRequests.push({ url: String(url), body: init?.body });
+    Date.now = () => cutoff;
+    return new Response(JSON.stringify({ ok: false, description: "fixture rejection" }));
+  }
+  Date.now = () => cutoff - 1;
+  mockRequests.length = 0;
+  globalThis.fetch = failAfterCutoff;
+  assert.equal((await sendCouponToTelegram(photoCoupon, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
+  assert.equal(mockRequests.length, 1);
+  assert.match(mockRequests[0].url, /sendPhoto$/);
+  Date.now = () => cutoff - 1;
+  mockRequests.length = 0;
+  assert.equal((await sendCustomPostToTelegram({ text: "SberDevices promo", photoUrl: "https://fixture.invalid/photo.png" }, undefined, { botToken: "fixture", channelId: "@fixture", notifyAdmin: false })).ok, false);
+  assert.equal(mockRequests.length, 1);
+  assert.match(mockRequests[0].url, /sendPhoto$/);
+
+  // Actual autonomous channel sender, with every request intercepted (remove
+  // all proxy settings so requestJson uses the mocked native fetch).
+  const proxyKeys = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"];
+  const proxyEnv = new Map(proxyKeys.map(key => [key, process.env[key]]));
+  try {
+    for (const key of proxyKeys) delete process.env[key];
+    assert.equal(getProxyUrl(), "");
+    Date.now = () => cutoff - 1;
+    mockRequests.length = 0;
+    const pipelineResult = await sendTelegramPost("SberDevices promo", [], "https://fixture.invalid/photo.png", { store: sberCoupon.store });
+    assert.equal(pipelineResult.ok, false);
+    assert.equal(mockRequests.length, 1, "Channel pipeline may not retry or fall back after midnight");
+    assert.match(mockRequests[0].url, /sendPhoto$/);
+    mockRequests.length = 0;
+    assert.equal((await sendTelegramPost("Generic text", [], null, { restrictedSberContent: true })).ok, false);
+    assert.equal(mockRequests.length, 0, "An old article candidate with restricted body cannot be announced after cutoff");
+  } finally {
+    for (const [key,value] of proxyEnv) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
+  Date.now = () => cutoff - 1;
+  mockRequests.length = 0;
+  await dispatchBotWebhookResult("fixture", { chatId: 1001, reply: oldReply, editMessageId: 3 });
+  assert.equal(mockRequests.length, 2);
+  assert.match(String(mockRequests[0].body), /SBER-TEST-ONLY/);
+  assert.doesNotMatch(String(mockRequests[1].body), /SBER-TEST-ONLY|sberdevaysy|СберДевайсы/, "Bot fallback must re-evaluate cutoff after edit response");
 } finally {
   Date.now = realNow;
   globalThis.fetch = realFetch;

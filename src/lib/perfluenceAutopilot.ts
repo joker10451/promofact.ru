@@ -735,6 +735,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
         availSet.has(projectId) &&
         requestCount < maxRequests
       ) {
+        if (!isProjectAllowed(projectId, projectName, accountId)) continue;
         requestCount++;
         if (!dryRun) {
           const r = await pfFetch(parsed.requestHref, cookieHeader, { headers: { "X-Requested-With": "XMLHttpRequest" } });

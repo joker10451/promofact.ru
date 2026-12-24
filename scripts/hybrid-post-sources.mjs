@@ -11,7 +11,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { mentionsRestrictedTelegramSberDevices } from "../src/lib/telegramPublicationPolicy.mjs";
+import { mentionsRestrictedTelegramSberDevices, SBERDEVICES_TELEGRAM_RESTRICTED_FROM } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const SITE_URL = "https://promofact.ru";
 const TG_HISTORY_PATH = path.join(process.cwd(), "src", "data", "telegram-post-history.json");
@@ -618,7 +618,7 @@ function loadAvailableArticles(nowMs = Date.now()) {
         for (const a of gen) {
           if (!a?.slug || seen.has(a.slug)) continue;
           seen.add(a.slug);
-          articles.push({ ...a, isGenerated: true });
+          articles.push({ ...a, isGenerated: true, restrictedSberContent: mentionsRestrictedTelegramSberDevices(JSON.stringify(a), SBERDEVICES_TELEGRAM_RESTRICTED_FROM) });
         }
       }
     } catch {}
@@ -657,6 +657,7 @@ function loadAvailableArticles(nowMs = Date.now()) {
             publishAt,
             ctaButton: ctaText && ctaHref ? { text: ctaText, href: ctaHref } : undefined,
             isGenerated: false,
+            restrictedSberContent: mentionsRestrictedTelegramSberDevices(chunk, SBERDEVICES_TELEGRAM_RESTRICTED_FROM),
             orderIdx: i,
           });
         }
@@ -669,7 +670,7 @@ function loadAvailableArticles(nowMs = Date.now()) {
   return articles
     .filter((a) => {
       if (PAUSED_ARTICLE_SLUGS.has(a.slug)) return false;
-      if (mentionsRestrictedTelegramSberDevices([a.slug, a.title, a.description, a.ctaButton?.href].join(" "), nowMs)) return false;
+      if (a.restrictedSberContent && mentionsRestrictedTelegramSberDevices("sberdevices", nowMs)) return false;
       if (PAUSED_STORE_PREFIXES.some((p) => a.slug.includes(p))) return false;
       if (a.publishAt) {
         const pubMs = Date.parse(`${a.publishAt}:00+03:00`);
@@ -754,6 +755,7 @@ export function buildArticleCandidates(history, nowMs = Date.now(), { includeFin
 
     candidates.push({
       kind: "article",
+      restrictedSberContent: a.restrictedSberContent,
       isFinance,
       postMode: "photo",
       bannerPath: `${SITE_URL}/sovety/${a.slug}/opengraph-image`,

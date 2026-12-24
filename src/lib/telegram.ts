@@ -254,6 +254,7 @@ export async function sendCouponToTelegram(
       body.disable_notification = true;
     }
 
+    if (isSberDevicesTelegramRestricted(coupon.store)) return { ok: false, error: "Telegram placement prohibited for this store" };
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -475,8 +476,12 @@ export async function sendCustomPostToTelegram(
   if (!token) return { ok: false, error: "TELEGRAM_BOT_TOKEN не задан" };
   if (!chatId) return { ok: false, error: "TELEGRAM_CHANNEL_ID не задан" };
 
+  // Only service messages to the verified positive private admin ID, with no
+  // promotional project metadata, are exempt from the content scan.
+  const adminId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
+  const privateAdminNotice = !meta && opts?.notifyAdmin === false && /^\d+$/.test(chatId) && chatId === adminId && Number(chatId) > 0;
   const blocked = () => isSberDevicesTelegramRestricted({ id: meta?.storeId, name: meta?.storeName }) ||
-      (opts?.notifyAdmin !== false && mentionsRestrictedTelegramSberDevices([post.text, JSON.stringify(post.buttons)].join(" ")));
+      (!privateAdminNotice && mentionsRestrictedTelegramSberDevices([post.text, JSON.stringify(post.buttons)].join(" ")));
   if (blocked()) {
     return { ok: false, error: "Telegram placement prohibited for this store" };
   }
@@ -511,6 +516,7 @@ export async function sendCustomPostToTelegram(
       };
     }
 
+    if (blocked()) return { ok: false, error: "Telegram placement prohibited for this store" };
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

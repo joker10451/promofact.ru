@@ -177,10 +177,11 @@ async function deleteTelegramMessage(messageId) {
   return await res.json();
 }
 
-async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {}) {
+export async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {}) {
   const replyMarkup = buttons.length > 0 ? { inline_keyboard: buttons } : undefined;
   const disableWebPagePreview = extra.disableWebPagePreview ?? false;
-  const blocked = () => mentionsRestrictedTelegramSberDevices([text, JSON.stringify(buttons)].join(" "));
+  const blocked = () => isSberDevicesTelegramRestricted(extra.store || {}) ||
+    mentionsRestrictedTelegramSberDevices([extra.restrictedSberContent ? "sberdevices" : "", text, JSON.stringify(buttons)].join(" "));
   const denied = { ok: false, description: "Telegram placement prohibited for this store" };
 
   // Если есть локальный файл или ссылка на баннер — шлем как фото с подписью (строго <= 980 симв., иначе переходим к sendMessage)
@@ -199,9 +200,11 @@ async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {})
           formData.append("parse_mode", "HTML");
           if (replyMarkup) formData.append("reply_markup", JSON.stringify(replyMarkup));
 
+          if (blocked()) return denied;
           const photoRes = await fetch(photoUrl, { method: "POST", body: formData });
           photoData = await photoRes.json();
         } else if (!fs.existsSync(imageUrl)) {
+          if (blocked()) return denied;
           const res = await requestJson(photoUrl, {
             method: "POST",
             body: {
@@ -1129,7 +1132,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
 
   // Final wall-clock gate: neither --force nor a queued/flash/article candidate may bypass it.
   if (isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }) ||
-      mentionsRestrictedTelegramSberDevices([activePost.text, activePost.url, activePost.affUrl, JSON.stringify(activePost.buttons)].join(" "))) {
+      mentionsRestrictedTelegramSberDevices([activePost.restrictedSberContent ? "sberdevices" : "", activePost.text, activePost.url, activePost.affUrl, JSON.stringify(activePost.buttons)].join(" "))) {
     console.warn(" -> Публикация СберДевайсов в Telegram запрещена с 25.12.2026 МСК.");
     return;
   }
@@ -1148,7 +1151,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     activePost.text,
     activePost.buttons,
     activePost.bannerPath || null,
-    { disableWebPagePreview: !activePost.enableLinkPreview },
+    { disableWebPagePreview: !activePost.enableLinkPreview, store: { id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }, restrictedSberContent: activePost.restrictedSberContent },
   );
 
   if (!postRes.ok) {
@@ -1261,6 +1264,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
           const lastMs = sub.last_notified_at ? Date.parse(sub.last_notified_at) : 0;
           if (Number.isFinite(lastMs) && lastMs > cutoffMs) continue;
           const storeWebUrl = withUtm(`https://promofact.ru/store/${activePost.storeSlug}`, "tg_alert", "bot", activePost.storeSlug);
+          if (isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName })) break;
           await fetch(`https://api.telegram.org/bot${publicBotToken}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },

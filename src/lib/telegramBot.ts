@@ -833,32 +833,35 @@ export async function dispatchBotWebhookResult(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         callback_query_id: result.callbackQueryId,
-        text: result.callbackNotice,
+        text: mentionsRestrictedTelegramSberDevices(result.callbackNotice) ? undefined : result.callbackNotice,
       }),
     }).catch(() => {});
   }
 
   if (!result.reply) return;
+  const originalReply = result.reply;
 
   // Recheck at dispatch to cover a reply composed just before midnight MSK.
-  const promoButtons = result.reply.buttons.flat().map(b => ({
+  const promoButtons = originalReply.buttons.flat().map(b => ({
     ...b, callback_data: b.callback_data?.startsWith("unsub:") ? undefined : b.callback_data,
   }));
-  const reply = mentionsRestrictedTelegramSberDevices([result.reply.text, JSON.stringify(promoButtons)].join(" "))
-    ? restrictedStoreReply() : result.reply;
-  const payload = {
-    chat_id: result.chatId,
-    text: reply.text,
-    parse_mode: "HTML",
-    disable_web_page_preview: true,
-    reply_markup: { inline_keyboard: reply.buttons },
+  const makePayload = () => {
+    const reply = mentionsRestrictedTelegramSberDevices([originalReply.text, JSON.stringify(promoButtons)].join(" "))
+      ? restrictedStoreReply() : originalReply;
+    return {
+      chat_id: result.chatId,
+      text: reply.text,
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+      reply_markup: { inline_keyboard: reply.buttons },
+    };
   };
 
   if (result.editMessageId) {
     const editRes = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, message_id: result.editMessageId }),
+      body: JSON.stringify({ ...makePayload(), message_id: result.editMessageId }),
     });
     const editData = (await editRes.json()) as { ok?: boolean };
     if (editData.ok) return;
@@ -867,7 +870,7 @@ export async function dispatchBotWebhookResult(
   await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(makePayload()),
   });
 }
 

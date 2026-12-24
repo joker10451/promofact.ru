@@ -35,6 +35,8 @@ async function handlePost(req: NextRequest) {
       return NextResponse.json({ error: "Telegram placement prohibited for this store" }, { status: 403 });
     }
 
+    if (deletePrev && !dryRun && !requestedCode) await deleteTelegramMessage(Number(deletePrev));
+
     // This channel placement is approved; promofact.ru is still under review.
     let coupons = storeSlug === "flor2u" ? getFlor2uTelegramOffers() : await getCoupons();
     if (storeSlug === "zolotoe-yabloko") coupons = getGoldAppleTelegramOffers();
@@ -43,7 +45,7 @@ async function handlePost(req: NextRequest) {
     }
     coupons = coupons.filter(c => !isSberDevicesTelegramRestricted(c.store));
 
-    if (deletePrev && !dryRun) {
+    if (deletePrev && !dryRun && requestedCode) {
       await deleteTelegramMessage(Number(deletePrev));
     }
     if (!coupons || coupons.length === 0) {
