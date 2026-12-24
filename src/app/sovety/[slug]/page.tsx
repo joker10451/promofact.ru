@@ -19,6 +19,8 @@ import { getAllStores, getCoupons, getUsesStats } from "@/lib/perfluence";
 import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/articlePromoPlacement";
 import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
+import { getKassirFeeGuideOffers, isKassirFeeGuideCode } from "@/lib/kassirArticleOffers";
+import { reviewedArticleCouponScope } from "@/lib/reviewedArticleCouponScope";
 import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
 
 export const revalidate = false;
@@ -132,11 +134,25 @@ export default async function ArticlePage({
     return withoutForbiddenCoPromotions(next).length === next.length;
   };
 
+  const feeGuideOffers = isKassirDecemberGuide
+    ? getKassirFeeGuideOffers(stores.find(s => s.slug === "kassir-ru"))
+    : [];
+
+  // Use one tracked card renderer for both the early fee selection and the
+  // related-offer grid so the new placement cannot bypass article analytics.
+  const renderArticleCoupon = (c: (typeof allCoupons)[number]) => (
+    <CouponTicket key={c.id} coupon={c} placement="article_coupon"
+      proofCount={uses.usesByCode.get(c.promocode.code) ?? 0}
+      storeProofCount={uses.usesByStore.get(c.store.id) ?? 0} />
+  );
+
   const relevantCoupons = (() => {
     const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
-    const scored = articleCouponPool
+    const reviewedPool = reviewedArticleCouponScope(slug, articleCouponPool);
+    const scored = reviewedPool
+      .filter(c => !isKassirDecemberGuide || !isKassirFeeGuideCode(c))
       .map((c) => {
         let score = 0;
         const slugRank = relatedStoreRank.get(c.store.slug);
@@ -181,7 +197,8 @@ export default async function ArticlePage({
     }
 
     // Для нефинансовых обзорных статей при малом числе совпадений аккуратно добираем совместимые хиты
-    const hits = articleCouponPool.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
+    if (isKassirDecemberGuide) return picked;
+    const hits = reviewedPool.filter((c) => c.promocode.isHit && !picked.some((m) => m.id === c.id));
     for (const c of hits) {
       if (picked.length >= 3) break;
       if ((perStoreCount.get(c.store.slug) ?? 0) >= 1) continue;
@@ -294,6 +311,22 @@ export default async function ArticlePage({
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-ink/70 font-medium pb-6 border-b border-line">
               {article.description}
             </p>
+
+            {feeGuideOffers.length > 0 && (
+              <section aria-label="Промокоды на сервисный сбор KASSIR.RU" id="kassir-service-fee" className="mt-6 mb-8 border-b border-line pb-6">
+                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-ink">
+                  Выберите промокод на сервисный сбор
+                </h2>
+                <p className="mt-2 mb-4 text-sm leading-relaxed text-ink/75">
+                  Если раньше не покупали билеты с этой почты, выбирайте предложение для первого заказа.
+                  Для повторных покупок предусмотрен отдельный код. Скидка относится только к сбору, не к цене билета.
+                  Прочитайте условия и исключения перед оформлением.
+                </p>
+                <div className="grid grid-cols-1 gap-4">
+                  {feeGuideOffers.map(renderArticleCoupon)}
+                </div>
+              </section>
+            )}
 
             {article.image ? (
               <div className="mt-6 overflow-hidden rounded-xl border border-line bg-paper/30">
@@ -436,15 +469,7 @@ export default async function ArticlePage({
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-4">
-                  {relevantCoupons.map((c) => (
-                    <CouponTicket
-                      key={c.id}
-                      coupon={c}
-                      placement="article_coupon"
-                      proofCount={uses.usesByCode.get(c.promocode.code) ?? 0}
-                      storeProofCount={uses.usesByStore.get(c.store.id) ?? 0}
-                    />
-                  ))}
+                  {relevantCoupons.map(renderArticleCoupon)}
                 </div>
               </div>
             )}

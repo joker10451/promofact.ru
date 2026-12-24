@@ -5,7 +5,7 @@ import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publishe
 import { STABLE_STORES } from "@/lib/stableStores";
 import type { Coupon } from "@/lib/types";
 
-type Placement = { post?: number; slug: string; code: string; title: string; terms: string; expires: string; url: string; erid: string; legal: string; audience: "all" | "first" | "repeat" | "pregnant"; min?: number };
+type Placement = { post?: number; id?: number; starts?: string; slug: string; code: string; title: string; terms: string; expires: string; url: string; erid: string; legal: string; audience: "all" | "first" | "repeat" | "pregnant"; min?: number };
 const dec31 = "2026-12-31T23:59:59+03:00";
 const travel = { slug: "yandeks-puteshestviya", url: "https://travelyandex.prfl.me/sites/cku29l", erid: "2RanymejR8p", legal: 'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327', audience: "all" as const };
 const poizon = { slug: "poizon", url: "https://poizon.prfl.me/sites/m58lru", erid: "2RanykwDmFA", legal: "Реклама Филиал ПРО НЬЮ ВОРД (Гонг Конг) Лимитед НЗА 10250004545 ИНН 9909735626 КПП 774791001" };
@@ -31,12 +31,23 @@ const placements: Placement[] = [
   { ...kassir, post: 17624430, code: "LPP101", title: "Скидка 20% на билеты на «Лебединое озеро» в Москве",
     terms: "Скидка 20% на билеты на ледовое шоу Евгения Плющенко с балетом «Лебединое озеро» в Москве. Действует на каждый заказ, первый и повторные, до 8 января 2027 года, 17:59 МСК включительно.",
     expires: "2027-01-08T17:59:59.999+03:00", url: "https://kassiroz.prfl.me/sites/ar2pjb", erid: "2RanynSi3KJ" },
+  // #17625713 verified published on promofact.ru on 24 Dec. The widget now
+  // emits the same two codes only for Telegram #17630756. Retain the original
+  // website identity (post*100000 + bonus) and exact reviewed terms/deadline.
+  { ...poizon, post: 17625713, id: 1762571317853, starts: "2026-12-22T21:55:05+03:00", url: "https://poizon.prfl.me/sites/d5p6i7", erid: "2Ranymxi1vk",
+    code: "STDECGEOW37", title: "Скидка 17% на первый заказ товаров из подборки (максимум 2 000 ₽)",
+    terms: "На первый заказ товаров из подборки на сайте и в приложении. Максимальная скидка 2 000 ₽. Промокод применяется к самому дорогому товару в корзине. Без минимальной суммы заказа. Суммируется со скидками. До 31 января 2027, 23:59 МСК.",
+    expires: "2027-01-31T23:59:00+03:00", audience: "first" },
+  { ...poizon, post: 17625713, id: 1762571317854, starts: "2026-12-22T21:55:05+03:00", url: "https://poizon.prfl.me/sites/d5p6i7", erid: "2Ranymxi1vk",
+    code: "STDEC2LGQ6D", title: "Скидка 12% на каждый повторный заказ товаров из подборки (максимум 2 000 ₽)",
+    terms: "На каждый повторный заказ товаров из подборки на сайте и в приложении. Максимальная скидка 2 000 ₽. Промокод применяется к самому дорогому товару в корзине. Без минимальной суммы заказа. Суммируется со скидками. До 31 января 2027, 23:59 МСК.",
+    expires: "2027-01-31T23:59:00+03:00", audience: "repeat" },
 ];
 
 const labels = { all: "Для всех пользователей", first: "1-й заказ", repeat: "На повторный заказ", pregnant: "Первый и повторные заказы для беременных" };
 const reviewed: Coupon[] = placements.map((p, index) => {
   const store = STABLE_STORES[p.slug];
-  const id = p.post ?? 2026122201 + index;
+  const id = p.id ?? p.post ?? 2026122201 + index;
   const link = `${p.url}?erid=${p.erid}`;
   return {
     id, store: { ...store, activeBloggers: store.activeBloggers ?? 0 },
@@ -51,7 +62,8 @@ const reviewed: Coupon[] = placements.map((p, index) => {
 });
 
 export function getReviewedDec22SitePlacements(now = Date.now()): Coupon[] {
-  return reviewed.filter(c => isCouponActive(c.promocode.expires, now) &&
+  return reviewed.filter((c, i) => isCouponActive(c.promocode.expires, now) &&
+    (!placements[i].starts || now >= Date.parse(placements[i].starts!)) &&
     (c.promocode.code !== "PF-TEPLOI5-AKLTE" || now >= Date.parse("2026-12-21T08:30:00+03:00")) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) &&

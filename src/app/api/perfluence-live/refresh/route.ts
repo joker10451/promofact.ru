@@ -6,6 +6,11 @@ import { isPausedPublisherStore } from "@/lib/publisherPauses";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getCustomCoupons } from "@/lib/customCoupons";
+import { getReviewedDec21OzonPlacements } from "@/lib/perfluenceDec21OzonPlacements";
+import { getReviewedDec22SitePlacements } from "@/lib/perfluenceDec22SitePlacements";
+import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
+import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
+import { getReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
 import { MAX_LIVE_WIDGET_BYTES, normalizeWidgetPayload, readLiveWidgetSnapshot,
   saveLiveWidgetSnapshot, widgetDigest } from "@/lib/perfluenceLiveSnapshot";
 
@@ -36,12 +41,23 @@ async function refresh(): Promise<RefreshResult> {
   const previous = readLiveWidgetSnapshot();
   const snapshot = saveLiveWidgetSnapshot(payload, verified.length);
   const changed = previous?.digest !== snapshot.digest;
+  // Exact reviewed site placements and their adjusted deadlines can be
+  // independent of the raw widget. Include only currently effective rows,
+  // preserving the same Dec24 precedence as the public catalog merger.
+  const reviewedActive = [
+    ...getReviewedDec21OzonPlacements(now),
+    ...getReviewedDec22SitePlacements(now).filter(c => !supersededByDec24SitePlacement(c, now) && !supersededByDec24Attribution(c, now)),
+    ...getReviewedDec24SitePlacements(now),
+    ...getReviewedDec24Attribution(now),
+    ...active.flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
+  ];
   // Even an unchanged payload can have newly expired offers. Do not trigger
   // a full cache invalidation every minute when nothing actually changed.
   const signature = widgetDigest(JSON.stringify([
     snapshot.digest,
     active.map(c => [c.id, c.promocode.expires, c.affiliate.ordMarker]).sort(),
     getCustomCoupons(now).map(c => [c.id, c.promocode.expires]).sort(),
+    reviewedActive.map(c => [c.id, c.promocode.expires, c.affiliate.ordMarker]).sort(),
   ]));
   const revalidated = signature !== lastInvalidatedSignature;
   if (revalidated) {

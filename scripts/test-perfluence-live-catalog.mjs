@@ -112,6 +112,108 @@ try {
     "Live widget code for letual must publish immediately");
   assert.ok(!letualCatalog.some(c => c.store.slug === "letual" && c.promocode.code === "ZF121A16WYM"),
     "Stale manual Perfluence code ZF121A16WYM on letu.prfl.me must be superseded by live widget");
+
+  // A reviewed website placement can expire independently of the widget.
+  // Use one unchanged synthetic widget extending into January to isolate the
+  // December 31 00:59 MSK boundary of PRFLS-27NEA from raw widget changes.
+  const { getCustomCoupons } = await import("../src/lib/customCoupons.ts");
+  const { getReviewedDec24SitePlacements } = await import("../src/lib/perfluenceDec24SitePlacements.ts");
+  const platiUntil = Date.parse(getReviewedDec24SitePlacements(Date.parse("2026-12-24T18:00:00+03:00"))
+    .find(c => c.promocode.code === "PRFLS-27NEA").promocode.expires);
+  assert.equal(platiUntil, Date.parse("2026-12-31T00:59:59+03:00"));
+  body = fixture("SYNTHETIC_LIVE_UNCHANGED", "2027-01-10T23:59:59+03:00");
+  Date.now = () => platiUntil;
+  const before = await (await POST(request())).json();
+  assert.equal(before.ok, true);
+  assert.equal(before.revalidated, true);
+  const beforeDigest = readLiveWidgetSnapshot().digest;
+  const customBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "PRFLS-27NEA"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => platiUntil + 1;
+  const customAfter = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
+  assert.equal(customAfter, customBefore, "Neither raw payload nor custom offer set changed at this boundary");
+  const after = await (await POST(request())).json();
+  assert.equal(after.changed, false);
+  assert.equal(readLiveWidgetSnapshot().digest, beforeDigest);
+  assert.equal(after.revalidated, true, "Reviewed site offer expiry must invalidate once without the widget changing");
+  const afterCatalog = await getCoupons();
+  assert.ok(!afterCatalog.some(c => c.promocode.code === "PRFLS-27NEA"));
+  assert.ok(afterCatalog.some(c => c.promocode.code === "PFPLPCGN"));
+  assert.equal((await (await POST(request())).json()).revalidated, false, "No global churn on repeated refresh after cutoff");
+
+
+  // Dec24 attribution is another catalog source independent of the raw
+  // widget: the reviewed Sunlight placement expires while Food Band remains.
+  const { getReviewedDec24Attribution } = await import("../src/lib/perfluenceDec24Attribution.ts");
+  const sunUntil = Date.parse(getReviewedDec24Attribution(Date.parse("2026-12-24T18:00:00+03:00"))
+    .find(c => c.promocode.code === "pfnd82854").promocode.expires);
+  assert.equal(sunUntil, Date.parse("2026-12-25T23:59:59.999+03:00"));
+  Date.now = () => sunUntil;
+  assert.equal((await (await POST(request())).json()).revalidated, true);
+  const sunDigest = readLiveWidgetSnapshot().digest;
+  const sunCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
+  const sunBefore = await getCoupons();
+  assert.ok(sunBefore.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2Ranym4eiB6"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => sunUntil + 1;
+  assert.equal(JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort()), sunCustomBefore,
+    "The custom offer set and widget are unchanged at the attribution cutoff");
+  const sunAfter = await (await POST(request())).json();
+  assert.equal(sunAfter.changed, false);
+  assert.equal(readLiveWidgetSnapshot().digest, sunDigest);
+  assert.equal(sunAfter.revalidated, true, "Reviewed attribution expiry invalidates once independently of raw widget");
+  const sunAfterCatalog = await getCoupons();
+  assert.ok(!sunAfterCatalog.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2Ranym4eiB6"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+
+  // Dec22 site placement expires mid-day (not a raw widget row); the
+  // sibling show and the widget remain valid. Verify an independent boundary.
+  const { getReviewedDec22SitePlacements } = await import("../src/lib/perfluenceDec22SitePlacements.ts");
+  const showUntil = Date.parse(getReviewedDec22SitePlacements(Date.parse("2026-12-24T18:00:00+03:00"))
+    .find(c => c.promocode.code === "SHP108").promocode.expires);
+  assert.equal(showUntil, Date.parse("2027-01-04T17:59:59.999+03:00"));
+  Date.now = () => showUntil;
+  assert.equal((await (await POST(request())).json()).revalidated, true);
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "SHP108"));
+  const showCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => showUntil + 1;
+  assert.equal(JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort()), showCustomBefore);
+  const showAfter = await (await POST(request())).json();
+  assert.equal(showAfter.changed, false);
+  assert.equal(showAfter.revalidated, true);
+  const afterShow = await getCoupons();
+  assert.ok(!afterShow.some(c => c.promocode.code === "SHP108"));
+  assert.ok(afterShow.some(c => c.promocode.code === "LPP101"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+
+  // Dec23 reviewed Avito is code-free; raw widget omits the expiry. The
+  // exact project/post/ERID has a shorter verified deadline, not transferable
+  // to a different placement. Keep the synthetic evergreen widget row.
+  const raw = JSON.parse(fixture("SYNTHETIC_LIVE_UNCHANGED", "2027-01-10T23:59:59+03:00"));
+  raw.data.push({ project: { id: 3161, name: "Авито Путешествия" }, groups: [{
+    promocodes: [], landing: [{ name: "Бронирование жилья", post_id: 17626795,
+      link: "https://avito.prfl.me/sites/sh1ilg?erid=2RanynQ1BRW",
+      ord_marker: "2RanynQ1BRW", ord_custom_text: "Реклама. ООО КЕХ еКоммерц. erid: 2RanynQ1BRW" }],
+  }] });
+  body = JSON.stringify(raw);
+  const avitoUntil = Date.parse("2026-12-29T23:59:59.999+03:00");
+  Date.now = () => avitoUntil;
+  const avitoFirst = await (await POST(request())).json();
+  assert.equal(avitoFirst.revalidated, true);
+  const avitoBefore = (await getCoupons()).find(c => c.id === 17626795);
+  assert.equal(avitoBefore.promocode.expires, "2026-12-29T23:59:59.999+03:00");
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => avitoUntil + 1;
+  const avitoAfter = await (await POST(request())).json();
+  assert.equal(avitoAfter.changed, false);
+  assert.equal(avitoAfter.revalidated, true);
+  assert.equal((await getCoupons()).some(c => c.id === 17626795), false);
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+
 } finally {
   Date.now = originalNow;
   globalThis.fetch = originalFetch;

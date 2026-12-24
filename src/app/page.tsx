@@ -16,9 +16,8 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { getCoupons, getStores, getUsesStats } from "@/lib/perfluence";
-import { pickExpiringDeals, offerKey, isPromoHighlightEligible } from "@/lib/hotDeals";
+import { selectHomeEditorialOffers } from "@/lib/homePriorityOffers";
 import { buildHeroQuickIndex } from "@/lib/searchIndex";
-import { isRealPromoCode } from "@/lib/dedupe";
 import { withoutForbiddenTravelCoPromotion, withoutForbiddenTanukiCoPromotion, withoutForbiddenFloristBeautyCoPromotion, withoutForbiddenGroceryCoPromotion, withoutForbiddenSberAnalizyCreditCardCoPromotion } from "@/lib/publisherPlacementRules";
 
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -63,12 +62,7 @@ export default async function Home() {
   // Publisher restrictions: Yandex Travel cannot appear with MTS Music;
   // Tanuki cannot be featured alongside FARFOR or Ёёёёёёё/Ёбидоёби.
   const curatedCoupons = withoutForbiddenSberAnalizyCreditCardCoPromotion(withoutForbiddenGroceryCoPromotion(withoutForbiddenFloristBeautyCoPromotion(withoutForbiddenTanukiCoPromotion(withoutForbiddenTravelCoPromotion(coupons)))));
-  const hotDeals = pickExpiringDeals(curatedCoupons, 4);
-  const excludedOffers = new Set(hotDeals.map(offerKey));
-  const excludedStores = new Set(hotDeals.map((c) => c.store.slug));
-  const featuredCoupons = curatedCoupons.filter((c) => isRealPromoCode(c.promocode.code) && isPromoHighlightEligible(c) && !excludedOffers.has(offerKey(c)) && !excludedStores.has(c.store.slug))
-    .filter((c, index, list) => list.findIndex((item) => item.store.slug === c.store.slug) === index)
-    .slice(0, 4);
+  const { featuredCoupons, hotDeals } = selectHomeEditorialOffers(curatedCoupons);
 
   // На первый экран отдаём только 6 популярных магазинов для быстрых кнопок;
   // живой поиск при вводе текста запрашивает /api/search, чтобы не тащить
@@ -117,17 +111,15 @@ export default async function Home() {
         {/* 2. Hero + ЕДИНСТВЕННЫЙ крупный поиск + Trust bar */}
         <Hero search={searchIndex} couponCount={coupons.length} proofTotal={proofTotal} seasonal={getCurrentSeasonalPromo()} />
 
+        {/* Быстрый выбор реального промокода: одна внутренняя ссылка на точную карточку. */}
+        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-8">
+          <HomeOffersPreview coupons={featuredCoupons} totalCount={coupons.length} />
+        </div>
+
         {/* 3. Популярные магазины в стиле Пикабу — быстрый вход по круглым брендам */}
         <div className="mx-auto max-w-7xl px-4 pt-2.5 sm:px-6 sm:pt-8">
           <Reveal>
             <PopularStores />
-          </Reveal>
-        </div>
-
-        {/* Высокомаржинальные карты и кэшбэк выше в структуре главной */}
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
-          <Reveal>
-            <HomeFinanceShowcase />
           </Reveal>
         </div>
 
@@ -158,9 +150,10 @@ export default async function Home() {
           </Reveal>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
+        {/* Финансовая витрина сохранена, но ниже запросов и актуальных промокодов. */}
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
           <Reveal>
-            <HomeOffersPreview coupons={featuredCoupons} totalCount={coupons.length} />
+            <HomeFinanceShowcase />
           </Reveal>
         </div>
 
