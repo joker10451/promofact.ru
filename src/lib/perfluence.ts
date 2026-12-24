@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
-import { withPoizonSelectionTerms } from "@/lib/poizonSelectionOffer";
+import { withPoizonSelectionTerms, supersededByReviewedPoizonSelection } from "@/lib/poizonSelectionOffer";
 import type { Affiliate, Coupon, Promocode, Store } from "@/lib/types";
 import { CATEGORIES } from "@/lib/categoryTaxonomy";
 import { isCouponActive } from "@/lib/couponExpiry";
@@ -1175,7 +1175,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const reviewedDec24Placements = getReviewedDec24SitePlacements();
   const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [

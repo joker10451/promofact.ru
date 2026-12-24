@@ -249,7 +249,7 @@ export default async function StorePage({
 
 
   // Уникальный SEO-текст: собирается из реальных фактов магазина, а не шаблона.
-  const buyerGuide = store.coupons.length > 0 ? getStoreBuyerGuide(slug) : null;
+  const buyerGuide = store.coupons.length > 0 ? getStoreBuyerGuide(slug, store.coupons) : null;
   const storeArticle = buildStoreArticle(
     {
       name: store.name,
