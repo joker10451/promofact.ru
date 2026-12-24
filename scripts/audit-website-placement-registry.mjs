@@ -37,7 +37,7 @@ if (args.length < 1 || args.length > 4) {
     for (const row of shadow.findings) {
       counts[row.action] = (counts[row.action] ?? 0) + 1;
       reasonCounts[row.reason] = (reasonCounts[row.reason] ?? 0) + 1;
-      if (row.action === "quarantine" || row.action === "replace-with-verified-site") {
+      if (row.action === "quarantine" || row.action === "replace-with-verified-site" || row.action === "review-safe-cutoff") {
         const bucket = byStore[row.slug] ??= {};
         bucket[row.reason] = (bucket[row.reason] ?? 0) + 1;
       }

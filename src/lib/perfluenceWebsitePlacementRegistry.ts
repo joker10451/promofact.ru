@@ -237,14 +237,24 @@ export function classifyPlacementUrl(value: unknown): PlacementChannel {
     return "unknown";
   } catch { return "unknown"; }
 }
-function exactMarker(link: unknown, marker: unknown, disclosure: unknown): boolean {
+function exactUrlMarker(link: unknown, marker: unknown): boolean {
   const url = safeHttps(link);
-  if (!url || typeof marker !== "string" || !/^[a-z0-9]{8,40}$/i.test(marker) ||
-      typeof disclosure !== "string" || !/реклама/iu.test(disclosure)) return false;
+  return !!(url && typeof marker === "string" && /^[a-z0-9]{8,40}$/i.test(marker) &&
+    url.searchParams.getAll("erid").length === 1 && url.searchParams.get("erid") === marker);
+}
+function exactMarker(link: unknown, marker: unknown, disclosure: unknown): boolean {
+  if (!exactUrlMarker(link, marker) || typeof disclosure !== "string" || !/реклама/iu.test(disclosure)) return false;
   const declared = [...disclosure.matchAll(/\berid\s*[:=]\s*([a-z0-9]{8,40})\b/gi)];
   return (disclosure.match(/\berid\b/gi) || []).length === 1 &&
-    declared.length === 1 && declared[0][1] === marker &&
-    url.searchParams.getAll("erid").length === 1 && url.searchParams.get("erid") === marker;
+    declared.length === 1 && declared[0][1] === marker;
+}
+function validReportReference(value: unknown, postId: string, projectId: number): boolean {
+  const source = safeHttps(value);
+  return !!(source && /^\d+$/.test(postId) && source.hostname === "dash.perfluence.net" &&
+    source.pathname === "/posts/update/" + postId && !source.hash &&
+    [...source.searchParams.keys()].every(k => k === "project_id") &&
+    (!source.searchParams.has("project_id") ||
+      (source.searchParams.getAll("project_id").length === 1 && source.searchParams.get("project_id") === String(projectId))));
 }
 function finiteNonnegativeOrNull(value: unknown): boolean {
   return value === null || (typeof value === "number" && Number.isFinite(value) && value >= 0);
@@ -260,12 +270,7 @@ function exactOfferWindow(event: WebsitePlacementEvent, now: number): { reason?:
   const account = trustedAccount(event.account, event.projectId, "website", now);
   if (!account || account.status !== "approved" || account.policy !== "allowed") return { reason: "site-account-not-currently-approved" };
   if (typeof event.storeSlug !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(event.storeSlug) || typeof event.code !== "string" || !event.code.trim()) return { reason: "invalid-identity" };
-  const source = safeHttps(event.sourceReportUrl);
-  if (!source || source.hostname !== "dash.perfluence.net" ||
-      source.pathname !== "/posts/update/" + event.postId || source.hash ||
-      [...source.searchParams.keys()].some(k => k !== "project_id") ||
-      (source.searchParams.has("project_id") &&
-        (source.searchParams.getAll("project_id").length !== 1 || source.searchParams.get("project_id") !== String(event.projectId)))) {
+  if (!validReportReference(event.sourceReportUrl, event.postId, event.projectId)) {
     return { reason: "unverified-site-report-reference" };
   }
   if (event.reviewState !== "confirmed") return { reason: "ambiguous-site-report-terms" };
@@ -368,8 +373,28 @@ export interface CodeChannelEvidence {
   websiteAccount?: AccountObservation;
   telegramAccount?: AccountObservation;
   globalPolicy: PolicyStatus;
-  /** True only after a fresh and exhaustive check of this code's current website reports. */
-  noCurrentWebsiteReportConfirmed: boolean;
+  /** A bare claimant flag is not accepted: require scoped, current cabinet search provenance. */
+  websiteReportSearch?: {
+    projectId: number;
+    accountId: string;
+    channel: "website";
+    code: string;
+    status: "no-current-site-report";
+    scope: "all-current-reports";
+    checkedAt: string;
+    sourceProjectReportsUrl: string;
+  };
+  /** Partial evidence: report exists, but do not grant full eligibility until all offer/account fields are reviewed. */
+  publishedSiteReport?: {
+    accountId: string;
+    channel: "website";
+    status: "published";
+    code: string;
+    postId: string;
+    sourceReportUrl: string;
+    observedAt: string;
+    reviewState: "terms-or-link-review-pending";
+  };
   telegramReport?: {
     accountId: string;
     channel: "telegram";
@@ -379,7 +404,7 @@ export interface CodeChannelEvidence {
     observedAt: string;
     affiliateUrl: string;
     erid: string;
-    ordText: string;
+    ordText?: string; // if independently observed; not required for report-status classification
   };
   genericPublicCode?: PublicGenericCodeEvidence;
 }
@@ -388,19 +413,22 @@ export interface ChannelMatrixRow {
   slug: string;
   code: string;
   renderedAffiliate: "none" | "website" | "telegram" | "mixed" | "unknown" | "external";
-  websiteReport: "verified" | "quarantined" | "confirmed-absent" | "unknown";
+  websiteReport: "verified" | "quarantined" | "published-site-record-confirmed" | "confirmed-absent" | "unknown";
   telegramReport: "verified" | "unknown";
   projectRoute: PublicationRoute;
   genericNonAffiliateInfo: "verified-independent-review" | "not-proven";
+  requiresSafeCutoff: boolean;
   attributionStatus: "verified-site" | "telegram-only-code-confirmed" | "telegram-link-status-unknown" |
-    "site-report-unknown" | "quarantined-site" | "review-verified-site-replacement" | "external-or-unclassified";
+    "site-report-unknown" | "quarantined-site" | "review-verified-site-replacement" |
+    "published-site-record-terms-or-link-review-pending" | "external-or-unclassified";
 }
 export interface ShadowFinding {
   rowId?: number;
   slug: string;
-  action: "unchanged-external" | "review-legacy-site" | "quarantine" | "verified-site" | "replace-with-verified-site";
+  action: "unchanged-external" | "review-legacy-site" | "quarantine" | "verified-site" | "replace-with-verified-site" | "review-safe-cutoff";
   reason: string;
   key?: string;
+  safeUntilExclusive?: number;
 }
 function inferPublicMarker(row: CatalogRow): string | undefined {
   // Public /api/catalog intentionally omits ordMarker. This is diagnostic only;
@@ -433,6 +461,12 @@ function sameVerifiedPublicOffer(row: CatalogRow, event: WebsitePlacementEvent):
     !!promo?.isUniversal === (offer.audience === "universal") &&
     (offer.minimumOrderRub === null ? promo.minimumOrder == null :
       promo.minimumOrder?.value === offer.minimumOrderRub && promo.minimumOrder.currency === "RUB");
+}
+
+function rowRequiresSafeCutoff(row: CatalogRow, resolution: RegistryResolution): boolean {
+  const publicExpiry = deadline(row.promocode?.expires, "day-end");
+  return resolution.state === "verified" && Number.isFinite(resolution.safeUntilExclusive) &&
+    (!Number.isFinite(publicExpiry) || publicExpiry + 1 > resolution.safeUntilExclusive!);
 }
 
 /** Compare a read-only public snapshot with the reviewed registry. NO writes. */
@@ -469,7 +503,10 @@ export function planWebsitePlacementShadow(
       if (!channelReason && markerOkay && sameVerifiedPublicOffer(row, resolution.latest) &&
           !verifiedSeen.has(resolution.key)) {
         verifiedSeen.add(resolution.key);
-        findings.push({ ...diagnostic, action: "verified-site", reason: "exact-site-identity-and-terms" });
+        const needsCutoff = rowRequiresSafeCutoff(row, resolution);
+        findings.push({ ...diagnostic, action: needsCutoff ? "review-safe-cutoff" : "verified-site",
+          reason: needsCutoff ? "public-expiry-exceeds-verified-window" : "exact-site-identity-and-terms",
+          safeUntilExclusive: resolution.safeUntilExclusive });
       } else {
         findings.push({ ...diagnostic, action: "replace-with-verified-site",
           reason: verifiedSeen.has(resolution.key) ? "duplicate-site-identity" :
@@ -520,16 +557,28 @@ export function buildPlacementChannelMatrix(
     // Equal-time conflict is unknown, never a proof of absence.
     const ev = latest.length && new Set(latest.map(stableStringify)).size === 1 ? latest[0] : undefined;
     const telegram = ev?.telegramReport;
-    const reportSource = safeHttps(telegram?.sourceReportUrl);
     const telegramVerified = !!(telegram && telegram.accountId === TELEGRAM_ACCOUNT_ID &&
       telegram.channel === "telegram" && telegram.status === "published" &&
-      typeof telegram.postId === "string" && /^\d+$/.test(telegram.postId) &&
-      reportSource?.hostname === "dash.perfluence.net" &&
-      reportSource.pathname === "/posts/update/" + telegram.postId && !reportSource.search && !reportSource.hash &&
+      typeof telegram.postId === "string" && validReportReference(telegram.sourceReportUrl, telegram.postId, ev!.projectId) &&
       fresh(telegram.observedAt, now) && classifyPlacementUrl(telegram.affiliateUrl) === "telegram" &&
-      exactMarker(telegram.affiliateUrl, telegram.erid, telegram.ordText));
+      exactUrlMarker(telegram.affiliateUrl, telegram.erid) &&
+      (telegram.ordText === undefined || exactMarker(telegram.affiliateUrl, telegram.erid, telegram.ordText)));
+    const partial = ev?.publishedSiteReport;
+    const partialVerified = !!(partial && partial.accountId === WEBSITE_ACCOUNT_ID && partial.channel === "website" &&
+      partial.status === "published" && normalizePlacementCode(partial.code) === normalizePlacementCode(code) &&
+      partial.reviewState === "terms-or-link-review-pending" && fresh(partial.observedAt, now) &&
+      typeof partial.postId === "string" && validReportReference(partial.sourceReportUrl, partial.postId, ev!.projectId));
+    const search = ev?.websiteReportSearch;
+    const searchSource = safeHttps(search?.sourceProjectReportsUrl);
+    const confirmedAbsent = !!(search && search.projectId === ev?.projectId &&
+      search.accountId === WEBSITE_ACCOUNT_ID && search.channel === "website" &&
+      normalizePlacementCode(search.code) === normalizePlacementCode(code) &&
+      search.status === "no-current-site-report" && search.scope === "all-current-reports" &&
+      fresh(search.checkedAt, now) && searchSource?.hostname === "dash.perfluence.net" &&
+      searchSource.pathname === "/project/" + search.projectId + "/posts" && !searchSource.search && !searchSource.hash);
     const websiteReport: ChannelMatrixRow["websiteReport"] = site?.state ??
-      (ev?.noCurrentWebsiteReportConfirmed === true ? "confirmed-absent" : "unknown");
+      (partialVerified && !confirmedAbsent ? "published-site-record-confirmed" :
+        confirmedAbsent && !partialVerified ? "confirmed-absent" : "unknown");
     const projectRoute = ev && validProject(ev.projectId)
       ? resolvePublicationRoute({ projectId: ev.projectId, website: ev.websiteAccount,
         telegram: ev.telegramAccount, globalPolicy: ev.globalPolicy }, now).route : "DEFER";
@@ -538,15 +587,17 @@ export function buildPlacementChannelMatrix(
       evaluateIndependentPublicCode({ projectId: ev.projectId, website: ev.websiteAccount,
         globalPolicy: ev.globalPolicy, evidence: ev.genericPublicCode }, now).eligible
         ? "verified-independent-review" : "not-proven";
+    const requiresSafeCutoff = !!site && rowRequiresSafeCutoff(row, site);
     let attributionStatus: ChannelMatrixRow["attributionStatus"];
     if (!isPerfluenceLike(row, links)) attributionStatus = "external-or-unclassified";
     else if (site?.state === "quarantined") attributionStatus = "quarantined-site";
     else if (site?.state === "verified") attributionStatus =
-      site.latest && sameVerifiedPublicOffer(row, site.latest) ? "verified-site" : "review-verified-site-replacement";
+      site.latest && !requiresSafeCutoff && sameVerifiedPublicOffer(row, site.latest) ? "verified-site" : "review-verified-site-replacement";
+    else if (websiteReport === "published-site-record-confirmed") attributionStatus = "published-site-record-terms-or-link-review-pending";
     else if (websiteReport === "confirmed-absent" && telegramVerified) attributionStatus = "telegram-only-code-confirmed";
     else if (channels.has("telegram")) attributionStatus = "telegram-link-status-unknown";
     else attributionStatus = "site-report-unknown";
     return { rowId: row.id, slug, code, renderedAffiliate, websiteReport,
-      telegramReport: telegramVerified ? "verified" : "unknown", projectRoute, genericNonAffiliateInfo, attributionStatus };
+      telegramReport: telegramVerified ? "verified" : "unknown", projectRoute, genericNonAffiliateInfo, requiresSafeCutoff, attributionStatus };
   });
 }

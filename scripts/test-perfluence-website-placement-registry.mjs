@@ -144,7 +144,12 @@ const externalRow = {...siteRow,id:3,store:{id:8_000_001,slug:"external"},promoc
   affiliate:{link:"https://other.example/click?from=prfl.me",ordText:"Реклама"}};
 const old = JSON.stringify([siteRow,tgRow,externalRow]);
 const shadow = planWebsitePlacementShadow([tgRow, siteRow, externalRow,siteRow],resolve([record,newerTelegram]));
-assert.deepEqual(shadow.findings.map(x=>x.action), ["replace-with-verified-site","verified-site","unchanged-external","replace-with-verified-site"]);
+assert.deepEqual(shadow.findings.map(x=>x.action), ["replace-with-verified-site","review-safe-cutoff","unchanged-external","replace-with-verified-site"]);
+assert.equal(shadow.findings[1].reason, "public-expiry-exceeds-verified-window");
+assert.equal(shadow.findings[1].safeUntilExclusive, one([record]).safeUntilExclusive);
+const short = {...record,offer:{...offer,couponExpiresAt:at(now+5)}};
+const shortRow = {...siteRow,promocode:{...siteRow.promocode,expires:at(now+5)}};
+assert.equal(planWebsitePlacementShadow([shortRow],resolve([short])).findings[0].action,"verified-site");
 assert.equal(JSON.stringify([siteRow,tgRow,externalRow]), old);
 const missing = planWebsitePlacementShadow([externalRow],resolve([record]));
 assert.deepEqual(missing.missingVerifiedKeys,[websiteRegistryKey(99,record.code)]);
@@ -157,12 +162,14 @@ assert.equal(planWebsitePlacementShadow([{...siteRow,affiliate:{...siteRow.affil
 // Any "Telegram-only" conclusion requires a separately inspected exact
 // published TG report AND a documented current site report search.
 const codeEvidence = {projectId:99,code:record.code,observedAt:at(),websiteAccount:site,telegramAccount:tg,
-  globalPolicy:"allowed",noCurrentWebsiteReportConfirmed:true,
+  globalPolicy:"allowed",websiteReportSearch:{projectId:99,accountId:siteId,channel:"website",
+    code:record.code,status:"no-current-site-report",scope:"all-current-reports",checkedAt:at(),
+    sourceProjectReportsUrl:"https://dash.perfluence.net/project/99/posts"},
   telegramReport:{accountId:tgId,channel:"telegram",status:"published",postId:"999",
     sourceReportUrl:"https://dash.perfluence.net/posts/update/999",observedAt:at(),
     affiliateUrl:telegramLink,erid:telegramMarker,ordText:ordText.replace(marker,telegramMarker)}};
 assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[],now)[0].attributionStatus,"telegram-link-status-unknown");
-assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[{...codeEvidence,noCurrentWebsiteReportConfirmed:false}],now)[0].attributionStatus,"telegram-link-status-unknown");
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[{...codeEvidence,websiteReportSearch:undefined,noCurrentWebsiteReportConfirmed:true}],now)[0].attributionStatus,"telegram-link-status-unknown");
 const matrix=buildPlacementChannelMatrix([tgRow],resolve([]),[codeEvidence],now)[0];
 assert.equal(matrix.attributionStatus,"telegram-only-code-confirmed");
 assert.equal(matrix.websiteReport,"confirmed-absent");
@@ -170,5 +177,12 @@ assert.equal(matrix.telegramReport,"verified");
 assert.equal(matrix.renderedAffiliate,"telegram");
 assert.equal(matrix.projectRoute,"SITE_FIRST","Approved website account still has site-first routing, even if this code lacks a site report");
 assert.equal(buildPlacementChannelMatrix([tgRow],resolve([record]),[codeEvidence],now)[0].attributionStatus,"review-verified-site-replacement");
-assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[codeEvidence,{...codeEvidence,noCurrentWebsiteReportConfirmed:false}],now)[0].attributionStatus,"telegram-link-status-unknown");
+const partial = {...codeEvidence,websiteReportSearch:undefined,publishedSiteReport:{accountId:siteId,channel:"website",
+  status:"published",code:record.code,postId:"123",sourceReportUrl:"https://dash.perfluence.net/posts/update/123",
+  observedAt:at(),reviewState:"terms-or-link-review-pending"}};
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[partial],now)[0].websiteReport,"published-site-record-confirmed");
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[partial],now)[0].attributionStatus,"published-site-record-terms-or-link-review-pending");
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[{...codeEvidence,publishedSiteReport:partial.publishedSiteReport}],now)[0].websiteReport,"unknown");
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[{...codeEvidence,websiteReportSearch:{...codeEvidence.websiteReportSearch,code:"another"}}],now)[0].attributionStatus,"telegram-link-status-unknown");
+assert.equal(buildPlacementChannelMatrix([tgRow],resolve([]),[codeEvidence,{...codeEvidence,websiteReportSearch:undefined,noCurrentWebsiteReportConfirmed:true}],now)[0].attributionStatus,"telegram-link-status-unknown");
 console.log("PASS: site-first publication, explicit TG-only, independent public code, registry ordering, tombstones, conflicts, dates, links, terms, shadow matrix and immutable external catalogue.");
