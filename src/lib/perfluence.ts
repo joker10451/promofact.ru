@@ -10,7 +10,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
-import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement, isDec24WebsiteOnlyPlacement } from "@/lib/perfluenceDec24SitePlacements";
+import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
@@ -534,7 +534,6 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
   if (!isApprovedOct28PublisherPlacement(c)) return false;
-  if (isDec24WebsiteOnlyPlacement(c)) return c.affiliate.landingLink === c.affiliate.link && isPublicPerfluenceWidgetCoupon(c);
   // The publisher dashboard confirms only the Perfluence placement here.
   // Five earlier Admitad rows appeared with the empty headline "по промокоду",
   // no specified expiry and a misleading price-as-discount "−1 ₽". Quarantine
@@ -854,8 +853,7 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
 
 /** Public fallback snapshot: only active, verified Perfluence widget offers. */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
-  const widget = (await getPerfluenceAuditCoupons())
-    .filter((coupon) => !supersededByDec24SitePlacement(coupon))
+  return (await getPerfluenceAuditCoupons())
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
     .map(withPoizonSelectionTerms)
@@ -865,7 +863,6 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter(isApprovedPublicCouponPlacement)
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
-  return [...getReviewedDec24SitePlacements().filter(isPublishableWidgetOffer), ...widget];
 }
 
 function parseBundledExternalCoupons(): Coupon[] {
