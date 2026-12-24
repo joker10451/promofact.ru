@@ -26,16 +26,16 @@ export default function HomeOffersPreview({
   const visibleCoupons = now === null ? coupons : coupons.filter((c) => isCouponActive(c.promocode.expires, now));
   return (
     <section aria-labelledby="home-offers-heading">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-3 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="home-offers-heading" className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-            Промокоды из каталога
+          <h2 id="home-offers-heading" className="font-display text-xl font-extrabold text-ink sm:text-3xl">
+            Быстрый выбор промокода
           </h2>
-          <p className="mt-2 text-sm text-ink/60">
+          <p className="mt-1 text-xs text-ink/60 sm:text-sm">
             {visibleCoupons.length} из {totalCount} {plural(totalCount, "предложения", "предложений", "предложений")}. Остальные — в каталоге с поиском и фильтрами.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link href="/collections/akcii-bez-promokoda"
             className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-bold text-ink/80 transition-colors hover:border-ink hover:text-ink">
             Акции без кода <span aria-hidden="true">→</span>
@@ -48,10 +48,10 @@ export default function HomeOffersPreview({
       </div>
 
       {visibleCoupons.length > 0 ? (
-        <div className="grid pl-px pt-px sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 pl-px pt-px min-[360px]:grid-cols-2 lg:grid-cols-4">
           {visibleCoupons.map((coupon) => (
-            <article key={`${coupon.store.slug}-${coupon.id}`} className="group -ml-px -mt-px flex min-w-0 flex-col border border-line bg-white p-4 sm:p-5">
-              <div className="flex items-center gap-3">
+            <article key={`${coupon.store.slug}-${coupon.id}`} className="group -ml-px -mt-px flex min-w-0 flex-col border border-line bg-white p-3 sm:p-5">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white p-1">
                   <StoreLogo slug={coupon.store.slug} name={coupon.store.name} logo={coupon.store.logo} site={coupon.store.site} size={34} />
                 </span>
@@ -60,14 +60,14 @@ export default function HomeOffersPreview({
                   <p className="truncate text-xs text-ink/50">{coupon.store.category}</p>
                 </div>
               </div>
-              <h3 className="mt-4 line-clamp-3 min-h-12 text-sm font-extrabold leading-snug text-ink sm:text-base">
+              <h3 className="mt-2 break-words text-sm font-extrabold leading-snug text-ink sm:mt-4 sm:text-base">
                 {nbspMoney(coupon.promocode.bonusName || "Действующий промокод магазина")}
               </h3>
               <p className="mt-2 text-xs text-ink/60">
-                {coupon.promocode.isFirstOrderOnly ? "Для первого заказа" : "Условия и ограничения — на странице предложения"}
+                {coupon.promocode.customerTypeLabel?.trim() || (coupon.promocode.isFirstOrderOnly ? "Для первого заказа" : "Условия и ограничения — на странице предложения")}
               </p>
               <div className="mt-auto pt-4">
-                <Link href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}
+                <Link href={`/store/${coupon.store.slug}#coupon-${coupon.id}`} prefetch={false}
                   onClick={(event) => {
                     if (!isCouponActive(coupon.promocode.expires)) {
                       event.preventDefault();
@@ -76,7 +76,7 @@ export default function HomeOffersPreview({
                     // Internal navigation only: never inflate affiliate_click.
                     ymReachGoal("home_offer_open", homeCouponAnalyticsContext(coupon, "home_offers_preview"));
                   }}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ink px-3 py-2.5 text-xs font-extrabold text-white transition-colors group-hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:text-sm">
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ink px-2 py-2.5 text-center text-xs font-extrabold text-white transition-colors group-hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:text-sm">
                   Смотреть промокод <span className="ml-2" aria-hidden="true">→</span>
                 </Link>
                 <p className="mt-3 min-h-[2.5rem] break-words text-[11px] leading-relaxed text-ink/50">

@@ -4,6 +4,7 @@ import StoreLogo from "@/components/StoreLogo";
 import { plural } from "@/lib/format";
 import { withoutLegacyTwins } from "@/lib/storeDisplayName";
 import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
+import { isHomeWebsitePlacementAllowed } from "@/lib/homePriorityOffers";
 
 export default async function PopularStores() {
   let stores: Awaited<ReturnType<typeof getStores>> = [];
@@ -13,7 +14,7 @@ export default async function PopularStores() {
     stores = withoutLegacyTwins(availableStores);
     // Share the homepage's publisher restrictions; do not reintroduce a paused
     // or incompatible merchant through a stale fixed brand shortcut.
-    recommended = withoutForbiddenCoPromotions(coupons);
+    recommended = withoutForbiddenCoPromotions(coupons).filter(c => c.store.slug !== "plati-po-miru" || isHomeWebsitePlacementAllowed(c));
   } catch {
     stores = [];
   }
@@ -64,7 +65,7 @@ export default async function PopularStores() {
           {top.slice(0, 12).map((s, index) => (
             <Link
               key={s.slug}
-              href={`/store/${s.slug}`}
+              href={s.slug === "plati-po-miru" ? `/store/${s.slug}#coupon-${s.coupons[0].id}` : `/store/${s.slug}`}
               className={`${index >= 6 ? "hidden sm:flex" : "flex"} group -ml-px -mt-px min-w-0 flex-col items-center justify-center border border-line bg-white px-2 py-3 sm:py-5 text-center transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red`}
             >
               <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] shrink-0 items-center justify-center rounded-lg bg-white p-1.5">

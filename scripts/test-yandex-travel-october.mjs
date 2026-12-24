@@ -68,7 +68,6 @@ assert.equal(withoutForbiddenTravelCoPromotion(offers).length, 4,
   "When no forbidden partner is present, Travel offers remain available");
 const homepage = fs.readFileSync("src/app/page.tsx", "utf8");
 assert(homepage.includes("withoutForbiddenTravelCoPromotion(coupons)") &&
-  homepage.includes("pickExpiringDeals(curatedCoupons") &&
-  homepage.includes("featuredCoupons = curatedCoupons.filter"),
+  homepage.includes("selectHomeEditorialOffers(curatedCoupons)"),
   "Curated homepage must enforce the partner co-publication rule");
 console.log("YANDEX TRAVEL: renewed 2,500 RUB code, Moscow 10:59 expiry, separate links, stale snapshot suppression and MTS Music rule PASS");
