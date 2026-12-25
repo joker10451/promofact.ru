@@ -95,7 +95,7 @@ async function run() {
     fs.mkdirSync(afterScreenshotsDir, { recursive: true });
 
     let passedTests = 0;
-    const totalTests = 16;
+    const totalTests = 17;
 
     // --- СЦЕНАРИЙ 1: Найти магазин через поиск (раскладка, транслит) ---
     console.log("\n[Тест 1] Сценарий: Найти магазин через поиск (опечатка раскладки, транслит, клавиатура)");
@@ -1642,6 +1642,51 @@ async function run() {
       await context.close();
       passedTests++;
     }
+
+    // SCENARIO 17: real hydrated card, terms modal, table and coupon detail
+    // must format the permanent date-only FARFOR fixture as Moscow Dec 31.
+    // The modal opens only after React hydrates, avoiding an SSR-only false pass.
+    // No partner links or copy buttons are activated by this scenario.
+    console.log("\n[Test 17] Coupon deadline parity across Moscow and New York");
+    for (const timezoneId of ["Europe/Moscow", "America/New_York"]) {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId });
+      try {
+        const page = await context.newPage();
+        // Keep all external navigation blocked: this is a display-only regression.
+        await page.route(/https?:\/\//, async (route) =>
+          new URL(route.request().url()).origin === BASE_URL ? route.continue() : route.abort());
+        const response = await page.goto(BASE_URL + "/store/farfor", { waitUntil: "domcontentloaded" });
+        assert.equal(response?.status(), 200);
+        const card = page.locator("#coupon-99233301");
+        await card.waitFor({ state: "visible", timeout: 10000 });
+        const terms = card.getByRole("button", { name: "Условия акции", exact: true });
+        const modal = page.locator('div[role="dialog"][aria-modal="true"]').filter({ hasText: "Действует:" });
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await terms.click();
+          try { await modal.waitFor({ state: "visible", timeout: 2500 }); break; }
+          catch { await page.waitForTimeout(500); }
+        }
+        await modal.waitFor({ state: "visible", timeout: 5000 });
+        const cardCopy = await card.innerText();
+        const modalCopy = await modal.innerText();
+        assert.match(cardCopy, /до 31 декабря/, `${timezoneId}: card`);
+        assert.match(modalCopy, /Действует:\s*до 31 декабря/, `${timezoneId}: hydrated modal`);
+        assert.doesNotMatch(cardCopy + modalCopy, /до 30 декабря/, timezoneId);
+        await modal.getByRole("button", { name: "Закрыть", exact: true }).click();
+        const row = page.locator('section[aria-label^="Сводная таблица"] tbody tr').filter({ hasText: "FA••••T1" });
+        assert.equal(await row.count(), 1);
+        assert.match(await row.locator("td").nth(4).innerText(), /^до 31 дек\.?$/, `${timezoneId}: summary table`);
+        const detail = await page.goto(BASE_URL + "/store/farfor/FARFORTEST1", { waitUntil: "domcontentloaded" });
+        assert.equal(detail?.status(), 200);
+        assert.match(await page.getByText("Действует до 31.12.2028.", {exact:true}).innerText(), /31\.12\.2028/);
+        // Structured dates remain the source's date-only value, not a local day.
+        const structured = await page.locator('script[type="application/ld+json"]').allTextContents();
+        assert.ok(structured.some((entry) => JSON.parse(entry).validThrough === "2028-12-31"), "Source cutoff unchanged");
+      } finally {
+        await context.close();
+      }
+    }
+    passedTests++;
 
     await browser.close();
 

@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { getStores, getUsesStats } from "@/lib/perfluence";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { isReviewedSokolovOfflineBarcode } from "@/lib/sokolovOfflineOffer";
+import { formatExpires } from "@/lib/format";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -95,6 +96,7 @@ export default async function CouponPage({
   if (!coupon) notFound();
 
   const p = coupon.promocode;
+  const expiryLabel = formatExpires(p.expires, { month: "numeric", year: "numeric" });
   const isBarcode = Boolean(p.isBarcode);
   const label = isBarcode ? "Штрихкод" : "Промокод";
   const pageUrl = `${SITE_URL}/store/${slug}/${code}`;
@@ -182,9 +184,9 @@ export default async function CouponPage({
         {p.region && (
           <p className="mt-2 leading-relaxed text-ink/70">Регион: {p.region}</p>
         )}
-        {p.expires && (
+        {expiryLabel && (
           <p className="mt-2 leading-relaxed text-ink/70">
-            Действует до {new Date(p.expires).toLocaleDateString("ru-RU")}.
+            Действует до {expiryLabel}.
           </p>
         )}
         {isReviewedSokolovOfflineBarcode(coupon) ? (
