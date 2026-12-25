@@ -93,8 +93,9 @@ function TableCopyButton({
 
 function formatExpiryDate(coupon: Coupon): string {
   const label = formatExpires(coupon.promocode.expires, { month: "short" });
+  if (label) return `до ${label}`;
   // Partner does not specify a date; never fabricate the end of the month.
-  return label ? `до ${label}` : "Срок не указан";
+  return "Срок не указан";
 }
 
 export default function StoreSummaryTable({
