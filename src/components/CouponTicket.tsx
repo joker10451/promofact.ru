@@ -120,6 +120,7 @@ export default function CouponTicket({
   isDetailPage?: boolean;
 }) {
   const { promocode, store, affiliate } = coupon;
+  const expiryLabel = formatExpires(promocode.expires);
   const usesOfferCardTerms = store.slug === "t-bank"
     && (placement === "store_coupon" || neutralFinanceCodeCopy)
     && /\b(?:DRIVE2026|VZLET)\b/i.test([promocode.code, promocode.terms].join(" "));
@@ -872,11 +873,7 @@ export default function CouponTicket({
             {promocode.region?.trim() && !isNationwideRegion(promocode.region) && <> · {promocode.region.trim()}</>}
           </span>
           <span>
-            {promocode.expires
-              ? `до ${promocode.expires.includes("T")
-                  ? `${new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" }).format(new Date(promocode.expires))} МСК`
-                  : formatExpires(promocode.expires)}`
-              : "срок не указан"}
+            {expiryLabel ? `до ${expiryLabel}` : "срок не указан"}
           </span>
         </div>
 
@@ -1053,7 +1050,7 @@ export default function CouponTicket({
                   <div>
                     <span className="text-ink/60 block">Действует:</span>
                     <span className="font-bold text-ink">
-                      {promocode.expires ? `до ${formatExpires(promocode.expires)}` : "Срок не указан"}
+                      {expiryLabel ? `до ${expiryLabel}` : "Срок не указан"}
                     </span>
                   </div>
                   <div>

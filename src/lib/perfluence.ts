@@ -11,6 +11,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
 import { getReviewedDec24Attribution, isReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
+import { getReviewedDec25SitePlacements, isReviewedDec25SitePlacement, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
@@ -533,6 +534,7 @@ function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
   if (isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
+  if (supersededByDec25SitePlacement(c)) return isReviewedDec25SitePlacement(c);
   if (supersededByDec24Attribution(c)) return isReviewedDec24Attribution(c);
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
@@ -858,8 +860,9 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
  * independently audited website placements that replace their stale widget
  * counterparts. Raw source diagnostics remain getPerfluenceAuditCoupons(). */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
-  const reviewed = getReviewedDec24Attribution().filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
+  const reviewed = [...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
   const existing = (await getPerfluenceAuditCoupons())
+    .filter(coupon => !supersededByDec25SitePlacement(coupon))
     .filter(coupon => !supersededByDec24Attribution(coupon))
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
@@ -1181,10 +1184,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
-  const reviewedDec24Placements = [...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
-  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c));
+  const reviewedDec24Placements = [...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [

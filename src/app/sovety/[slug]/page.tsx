@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import TrackedAffiliateLink from "@/components/TrackedAffiliateLink";
 import CouponTicket from "@/components/CouponTicket";
+import SunlightGuideOffers from "@/components/SunlightGuideOffers";
 import NewsletterBox from "@/components/NewsletterBox";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import YandexAdBlock from "@/components/YandexAdBlock";
@@ -21,6 +22,7 @@ import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/arti
 import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
 import { getKassirFeeGuideOffers, isKassirFeeGuideCode } from "@/lib/kassirArticleOffers";
 import { reviewedArticleCouponScope } from "@/lib/reviewedArticleCouponScope";
+import { SUNLIGHT_GUIDE_SLUG } from "@/lib/sunlightGuideOffers";
 import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
 
 export const revalidate = false;
@@ -95,8 +97,9 @@ export default async function ArticlePage({
   const isPerekrestokPauseGuide = slug === "promokody-perekrestok-dostavka";
   const isPyaterochkaDeliveryGuide = slug === "kak-vygodno-zakazyvat-v-pyaterochke";
   const isPlatiDecemberGuide = slug === "promokody-plati-po-miru-dekabr-2026";
+  const isSunlightGuide = slug === SUNLIGHT_GUIDE_SLUG;
   const platiGuideOfferIds = new Set([17527860001, 17527862001]);
-  const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide
+  const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide || isSunlightGuide
     ? []
     : isKassirDecemberGuide
       ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")
@@ -147,6 +150,8 @@ export default async function ArticlePage({
   );
 
   const relevantCoupons = (() => {
+    // SUNLIGHT uses only live catalog cards, never frozen SSR or unrelated hits.
+    if (isSunlightGuide) return [];
     const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
@@ -302,7 +307,7 @@ export default async function ArticlePage({
               <span>•</span>
               <span>3–4 мин чтения</span>
               <span>•</span>
-              <span className="text-mint-dark"><Icon name="check" size={11} className="inline" /> Актуально</span>
+              <span className="text-mint-dark"><Icon name="check" size={11} className="inline" /> {isSunlightGuide ? "Условия меняются" : "Актуально"}</span>
             </div>
 
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-ink">
@@ -396,6 +401,8 @@ export default async function ArticlePage({
                 </Fragment>
               ))}
             </div>
+
+            {isSunlightGuide && <SunlightGuideOffers />}
 
             {article.ctaButton && (
               <div className="mt-8 border-y border-line py-5 sm:flex sm:items-center sm:justify-between gap-4">

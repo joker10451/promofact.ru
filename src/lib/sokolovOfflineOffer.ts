@@ -38,8 +38,18 @@ export function isReviewedSokolovOfflineBarcode(coupon: BarcodeIdentity): boolea
     cutoff >= Date.parse("2026-12-31T23:59:00+03:00") && cutoff <= expiryTimestamp("2026-12-31");
 }
 export function withReviewedSokolovOfflineBarcode(coupon: Coupon): Coupon {
-  if (!isReviewedSokolovOfflineBarcode(coupon) || coupon.affiliate.ordMarker !== SOKOLOV_OFFLINE.marker) return coupon;
-  return { ...coupon, promocode: { ...coupon.promocode,
+  if (coupon.affiliate.ordMarker !== SOKOLOV_OFFLINE.marker) return coupon;
+  // The actual 25 Dec live widget snapshot supplies the exact ORD field
+  // separately from the advertiser disclosure. Complete only that exact bare
+  // disclosure, then require all existing identity/URL/source/date checks.
+  // Never weaken the public CatalogCoupon predicate or rewrite a different
+  // marker, link, advertiser, code, title or deadline.
+  const bareLegal = 'Реклама. ООО "СВ Ритейл", ИНН 7716918034.';
+  const candidate = coupon.affiliate.ordText === bareLegal
+    ? { ...coupon, affiliate: { ...coupon.affiliate, ordText: SOKOLOV_OFFLINE.legal } }
+    : coupon;
+  if (!isReviewedSokolovOfflineBarcode(candidate)) return coupon;
+  return { ...candidate, promocode: { ...candidate.promocode,
     terms: SOKOLOV_OFFLINE.terms, isFirstOrderOnly: false, isUniversal: false,
     customerTypeLabel: SOKOLOV_OFFLINE.label, barcodeImage: SOKOLOV_OFFLINE.imagePath,
   }};
