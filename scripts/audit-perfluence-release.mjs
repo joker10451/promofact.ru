@@ -29,10 +29,15 @@ const { carriesOverduePlacement, isExhaustedCode } = await import("../src/lib/ov
 // unexpected synthetic identity must fail the full parity check below.
 // Date-only tracking deadline uses the preceding day's last instant, not
 // the end of the unspecified deadline day. SUNLIGHT expiry is exact.
+const now = Date.now();
 const reviewedGroups = [
-  [2417, "food-band", 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", "7743486432",
-    [["DVJ352", "2027-01-21"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-21"], ["DVF351", "2027-01-21"],
-      ["DVG350", "2027-01-21"], ["DVA351", "2027-01-21"], ["DVB351", "2027-01-21"], ["DVS350", "2027-01-21"]]],
+  now < Date.parse("2026-12-24T21:31:23+03:00") ?
+    [2417, "food-band", 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", "7743486432",
+      [["DVJ352", "2027-01-21"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-21"], ["DVF351", "2027-01-21"],
+        ["DVG350", "2027-01-21"], ["DVA351", "2027-01-21"], ["DVB351", "2027-01-21"], ["DVS350", "2027-01-21"]]] :
+    [2417, "food-band", 17637023, "https://foodbandru.prfl.me/sites/tp4cml", "2RanyoJ292t", "7743486432",
+      [["DVJ352", "2027-01-22"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-22"], ["DVF351", "2027-01-22"],
+        ["DVG350", "2027-01-22"], ["DVA351", "2027-01-22"], ["DVB351", "2027-01-22"], ["DVS350", "2027-01-22"]]],
   [1100, "sunlight-ru", 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE", "7731316845",
     [["pfnd82854", "2026-12-25"], ["pfdc53396", "2026-12-25"], ["pfd18869", "2026-12-25"], ["pfdn87833", "2026-12-25"]]],
   [1341, "vkusvill-dostavka", 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", "1217700253671",
@@ -59,7 +64,6 @@ function isDec19GrantOnly(c) {
 }
 
 const feed = JSON.parse(fs.readFileSync("src/data/perfluence-feed.json", "utf8"));
-const now = Date.now();
 const parsed = parsePayload(JSON.stringify(feed));
 const active = parsed.filter((c) => isCouponActive(c.promocode.expires, now));
 const verified = active.filter(isPublicPerfluenceWidgetCoupon);
@@ -71,6 +75,9 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter((c) => !isDec19GrantOnly(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
+assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&
+  ["https://foodbandru.prfl.me/sites/77rpnv?erid=2Ranym4eiB6", "https://foodbandru.prfl.me/sites/tp4cml?erid=2RanyoJ292t"].includes(c.affiliate.link)),
+  "Conflicting DVL351 minimum must stay out of public snapshot for both exact Food Band posts");
 assert(!publicSnapshot.some(isDec19GrantOnly),
   "The two Dec 19 flash offers must stay out of the generic public snapshot");
 assert(publicSnapshot.every((c) =>

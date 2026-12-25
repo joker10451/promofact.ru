@@ -28,6 +28,13 @@ const placement = (store: Coupon["store"], post: number, url: string, marker: st
 // SUNLIGHT coupon expiry, in contrast, was confirmed through 25 Dec 23:59.
 const foodSite = placement(food, 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6",
   "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-21");
+// Authenticated #17637023 published 24 Dec 21:31:23 MSK; results tracking
+// ends DATE-only 23 Jan, ORD removal 31 Jan. Keep the older reviewed post
+// for pre-publication historical checks only. The new post is a rotation
+// of the same eight confirmed codes, not eight additional offers.
+const foodRotationStart = Date.parse("2026-12-24T21:31:23+03:00");
+const foodLatestSite = placement(food, 17637023, "https://foodbandru.prfl.me/sites/tp4cml", "2RanyoJ292t",
+  "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-22");
 const sunSite = placement(sun, 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE",
   'Реклама. ООО "Солнечный Свет", ИНН 7731316845.', "2026-12-25");
 const vkusLegal = "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru.";
@@ -52,14 +59,16 @@ function add(p: ReturnType<typeof placement>, index: number, code: string, title
   } });
 }
 const jan31 = "2027-01-31";
-add(foodSite, 1, "DVJ352", "Скидка до 35% на всё меню от 745 ₽", allFood, jan31, false, 745, "Москва");
-add(foodSite, 2, "DVV6", "Скидка 25% на всё меню от 2 200 ₽", allFood + " Не суммируется с другими акциями.", "2027-01-10", false, 2200, "Москва");
-add(foodSite, 3, "DVD351", "Пицца Барбекю в подарок при заказе от 1 290 ₽", allFood, jan31, false, 1290, "Москва");
-add(foodSite, 4, "DVF351", "Сет 4 пиццы за 999 ₽", firstFood, jan31, true, undefined, "Москва");
-add(foodSite, 5, "DVG350", "Сет 4 ролла за 1 490 ₽", allFood, jan31, false, undefined, "Москва");
-add(foodSite, 6, "DVA351", "1 кг роллов за 1 290 ₽", allFood, jan31, false, undefined, "Москва");
-add(foodSite, 7, "DVB351", "Сет 4 пиццы за 1 299 ₽", allFood, jan31, false, undefined, "Москва");
-add(foodSite, 8, "DVS350", "Сет горячих роллов за 990 ₽", allFood, jan31, false, undefined, "Москва");
+for (const p of [foodSite, foodLatestSite]) {
+  add(p, 1, "DVJ352", "Скидка до 35% на всё меню от 745 ₽", allFood, jan31, false, 745, "Москва");
+  add(p, 2, "DVV6", "Скидка 25% на всё меню от 2 200 ₽", allFood + " Не суммируется с другими акциями.", "2027-01-10", false, 2200, "Москва");
+  add(p, 3, "DVD351", "Пицца Барбекю в подарок при заказе от 1 290 ₽", allFood, jan31, false, 1290, "Москва");
+  add(p, 4, "DVF351", "Сет 4 пиццы за 999 ₽", firstFood, jan31, true, undefined, "Москва");
+  add(p, 5, "DVG350", "Сет 4 ролла за 1 490 ₽", allFood, jan31, false, undefined, "Москва");
+  add(p, 6, "DVA351", "1 кг роллов за 1 290 ₽", allFood, jan31, false, undefined, "Москва");
+  add(p, 7, "DVB351", "Сет 4 пиццы за 1 299 ₽", allFood, jan31, false, undefined, "Москва");
+  add(p, 8, "DVS350", "Сет горячих роллов за 990 ₽", allFood, jan31, false, undefined, "Москва");
+}
 
 for (const [i, code, title, first, min] of [
   [1, "pfnd82854", "Скидка 5 000 ₽ от 30 000 ₽", true, 30000],
@@ -73,8 +82,9 @@ add(vkusSite, 2, "VSYGG5G", "Скидка 250 ₽ на первую покупк
 add(vkusSite, 3, "VSDJR76", "Скидка 200 ₽ на первую покупку от 1 000 ₽", "На первую покупку.", jan31, true, 1000);
 add(vkusOldSite, 1, "30V8RX3X", "Скидка 300 ₽ на первую покупку от 1 500 ₽", "На первую покупку.", jan31, true, 1500);
 
-// DVL351 (conflicting minimum), 50VBJY4H (Telegram-only), 35VEM5EY (absent)
-// are deliberately outside this change. Their existing behavior is untouched.
+// DVL351 is deliberately not restored: both checked website posts have a
+// contradictory minimum (table 1790, detail 1590). The two exact placements
+// are held below, pending clarification. 50VBJY4H and 35VEM5EY stay untouched.
 const key = (c: Coupon) => c.store.id + ":" + c.promocode.code.trim().toUpperCase();
 const byCode = new Map(rows.map(c => [key(c), c]));
 // Verified historical placements for this exact VkusVill project. October
@@ -96,6 +106,13 @@ const samePlacement = (actual: URL, known: string) => {
  * Telegram record reappear once the exact reviewed website placement expires. */
 export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boolean {
   if (!Number.isFinite(now) || now < reviewStart || !isPerfluencePartnerLink(c.affiliate.link)) return false;
+  // DVL351's contradictory minimum is specific to these two reviewed
+  // website posts. Do not copy the other eight offers' permission to it.
+  const knownFoodLinks = [foodSite.affiliate.link, foodLatestSite.affiliate.link];
+  if (c.store.id === food.id && c.store.slug === food.slug && c.promocode.code.trim().toUpperCase() === "DVL351") {
+    const url = new URL(c.affiliate.link);
+    return knownFoodLinks.some(link => samePlacement(url, link));
+  }
   const k = key(c);
   const reviewed = byCode.get(k);
   if (!reviewed || c.store.slug !== reviewed.store.slug) return false;
@@ -103,14 +120,16 @@ export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boole
   if (channel === "telegram") return true;
   if (channel !== "website") return false;
   const url = new URL(c.affiliate.link);
-  const known = reviewed.store.id === 1341 ? oldVkusSiteLinks : [reviewed.affiliate.link];
+  const known = reviewed.store.id === food.id ? knownFoodLinks : reviewed.store.id === 1341 ? oldVkusSiteLinks : [reviewed.affiliate.link];
   // Do not permanently tombstone a separately issued future website placement.
   // Normal publisher/ERID approval rules continue to govern unmatched sources.
   return known.some(link => samePlacement(url, link));
 }
 
 export function getReviewedDec24Attribution(now = Date.now()): Coupon[] {
-  return rows.filter(c => now >= reviewStart && isCouponActive(c.promocode.expires, now) &&
+  return rows.filter(c => now >= reviewStart &&
+    (c.store.id !== food.id || c.affiliate.link === (now < foodRotationStart ? foodSite : foodLatestSite).affiliate.link) &&
+    isCouponActive(c.promocode.expires, now) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
     perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));

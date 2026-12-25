@@ -146,6 +146,25 @@ try {
   // Dec24 attribution is another catalog source independent of the raw
   // widget: the reviewed Sunlight placement expires while Food Band remains.
   const { getReviewedDec24Attribution } = await import("../src/lib/perfluenceDec24Attribution.ts");
+  // An exact website post rotation is also a time-dependent source change;
+  // it must invalidate the cache once with an identical unchanged widget.
+  const foodSwitch = Date.parse("2026-12-24T21:31:23+03:00");
+  Date.now = () => foodSwitch - 1;
+  assert.equal((await (await POST(request())).json()).revalidated, true);
+  const foodDigest = readLiveWidgetSnapshot().digest;
+  const beforeFoodRotation = (await getCoupons()).filter(c => c.store.id === 2417 && c.promocode.code === "DVJ352");
+  assert.equal(beforeFoodRotation.length, 1);
+  assert.equal(beforeFoodRotation[0].affiliate.ordMarker, "2Ranym4eiB6");
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => foodSwitch;
+  const foodAfter = await (await POST(request())).json();
+  assert.equal(foodAfter.changed, false);
+  assert.equal(foodAfter.revalidated, true);
+  assert.equal(readLiveWidgetSnapshot().digest, foodDigest);
+  const afterFoodRotation = (await getCoupons()).filter(c => c.store.id === 2417 && c.promocode.code === "DVJ352");
+  assert.equal(afterFoodRotation.length, 1);
+  assert.equal(afterFoodRotation[0].affiliate.ordMarker, "2RanyoJ292t");
+  assert.equal((await (await POST(request())).json()).revalidated, false);
   const sunUntil = Date.parse(getReviewedDec24Attribution(Date.parse("2026-12-24T18:00:00+03:00"))
     .find(c => c.promocode.code === "pfnd82854").promocode.expires);
   assert.equal(sunUntil, Date.parse("2026-12-25T23:59:59.999+03:00"));
@@ -155,7 +174,7 @@ try {
   const sunCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
   const sunBefore = await getCoupons();
   assert.ok(sunBefore.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
-  assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2Ranym4eiB6"));
+  assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
   Date.now = () => sunUntil + 1;
   assert.equal(JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort()), sunCustomBefore,
@@ -166,7 +185,7 @@ try {
   assert.equal(sunAfter.revalidated, true, "Reviewed attribution expiry invalidates once independently of raw widget");
   const sunAfterCatalog = await getCoupons();
   assert.ok(!sunAfterCatalog.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
-  assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2Ranym4eiB6"));
+  assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
 
   // Dec22 site placement expires mid-day (not a raw widget row); the
