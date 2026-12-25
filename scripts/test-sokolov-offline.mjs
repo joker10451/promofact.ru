@@ -8,7 +8,8 @@ import { applyReviewedCatalogMetadata } from "../src/lib/reviewedCatalogCorrecti
 import { refineOffer } from "../src/lib/offerRefiner.ts";
 import { toCatalogCoupon } from "../src/lib/catalogCoupon.ts";
 import { parsePayload, getPerfluenceCoupons, getCoupons } from "../src/lib/perfluence.ts";
-import { isCouponActive } from "../src/lib/couponExpiry.ts";
+import { isCouponActive, expiryTimestamp } from "../src/lib/couponExpiry.ts";
+import { formatExpires } from "../src/lib/format.ts";
 
 const rawWidget = { data: [{ project:{id:s.projectId,name:"SOKOLOV Offline",site:"https://sokolov.ru/"}, groups:[{
   links_for_subscribers:[{link:s.link.split("?")[0]}], landing:[{link:s.link.split("?")[0],ord_marker:s.marker,ord_custom_text:s.legal}],
@@ -23,6 +24,46 @@ assert.equal(out.promocode.customerTypeLabel,s.label);
 assert.equal(out.promocode.terms,s.terms);
 assert.equal(out.promocode.barcodeImage,s.imagePath);
 assert.equal(out.promocode.expires,raw.promocode.expires);
+assert.equal(out.promocode.expires, "2026-12-31");
+// The exact reviewed date-only coupon must display the same calendar date
+// during SSR and after browser hydration, regardless of visitor time zone.
+const originalTZ = process.env.TZ;
+try {
+  for (const tz of ["Europe/Moscow", "America/New_York", "Pacific/Honolulu", "Pacific/Kiritimati"]) {
+    process.env.TZ = tz;
+    assert.equal(Intl.DateTimeFormat().resolvedOptions().timeZone, tz);
+    assert.equal(formatExpires(out.promocode.expires), "31 декабря", tz);
+    assert.match(formatExpires(out.promocode.expires, { month: "short" }), /^31 дек\.?$/, tz);
+    assert.equal(formatExpires(out.promocode.expires, { month: "numeric", year: "numeric" }), "31.12.2026", tz);
+    assert.equal(formatExpires("2027-01-01"), "1 января", tz);
+    assert.equal(formatExpires("2028-02-29"), "29 февраля", tz);
+    // Exact instants, including offsets that cross Moscow's year boundary;
+    // a source timestamp without an offset already means Moscow time.
+    for (const [source, day, time] of [
+      ["2026-12-31T23:59:00+03:00", "31 декабря", "23:59"],
+      ["2026-12-31T21:00:00Z", "1 января", "00:00"],
+      ["2026-12-31T23:00:00-05:00", "1 января", "07:00"],
+      ["2027-01-01T00:00:00+04:00", "31 декабря", "23:00"],
+      ["2026-12-31T00:59:00", "31 декабря", "00:59"],
+      ["2027-01-31T23:59:00+03:00", "31 января", "23:59"],
+    ]) {
+      const shown = formatExpires(source);
+      assert.ok(shown.startsWith(day) && shown.endsWith(time + " МСК"), `${tz}: ${source} -> ${shown}`);
+      for (const options of [{ month: "short" }, { month: "numeric", year: "numeric" }]) {
+        assert.ok(formatExpires(source, options).endsWith(time + " МСК"), `${tz}: time precision retained`);
+      }
+    }
+    for (const source of [null, undefined, "", "invalid-date"]) assert.equal(formatExpires(source), null);
+    // The formatting change must not alter eligibility by even one millisecond.
+    const cutoff = Date.parse("2026-12-31T23:59:59.999+03:00");
+    assert.equal(expiryTimestamp(out.promocode.expires), cutoff, tz);
+    assert.equal(isCouponActive(out.promocode.expires, cutoff), true, tz);
+    assert.equal(isCouponActive(out.promocode.expires, cutoff + 1), false, tz);
+  }
+} finally {
+  if (originalTZ === undefined) delete process.env.TZ; else process.env.TZ = originalTZ;
+}
+console.log("Coupon dates: exact SOKOLOV, date-only, explicit and naive timestamps, 4 time zones PASS");
 assert.equal(out.affiliate,raw.affiliate);
 assert.equal(out.id,raw.id);
 assert.equal(matches(toCatalogCoupon(out)),true);
