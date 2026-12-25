@@ -58,6 +58,21 @@ export function refineOffer(
       condition: benefit[4], fullTerms: terms && terms !== title ? title + ". " + terms : title, isNoCode };
   }
 
+  // Restored Published website placements: keep booking count and order audience
+  // in the visible card instead of reducing them to a generic minimum spend.
+  const recoveredAvito = storeName === "Авито Путешествия" && isNoCode &&
+    /^Скидка 5 000 ₽ на одно первое или повторное оплаченное бронирование жилья от 40 000 ₽$/u.test(title);
+  const recoveredFish = storeName === "Важная Рыба" && /^(SPTB1068|УГОРЬ549|ТЕМПУРА291)$/iu.test(code);
+  if (recoveredAvito || recoveredFish) {
+    const benefit = title.match(/^Скидка\s+(\d[\d \u00a0\u202f]*?)\s*(%|₽)\s+(.+)$/iu);
+    if (benefit) return { type: benefit[2] === "%" ? "percent" : "rub",
+      discount: "−" + benefit[1] + (benefit[2] === "₽" ? " ₽" : "%"),
+      condition: benefit[3], fullTerms: terms || title, isNoCode };
+    const gift = title.match(/^(.+?\s+в\s+подарок)\s+(.+)$/iu);
+    if (gift && recoveredFish) return { type: "gift", discount: gift[1],
+      condition: gift[2].replace(/^при первом заказе/iu, "На первый заказ"), fullTerms: terms || title, isNoCode };
+  }
+
   // Keep the source restrictions in the ticket itself, not only inside the modal.
   // Read values from the current title, so a later campaign cannot inherit old terms.
   const globusReviewed = /^глобус$/iu.test(storeName.trim()) && /^(?:p29f8zk|p30f8kc|p31fr6l|p32fc6s)$/iu.test(code);

@@ -251,6 +251,47 @@ try {
   assert.equal((await getCoupons()).some(c => c.id === 17626795), false);
   assert.equal((await (await POST(request())).json()).revalidated, false);
 
+
+  // Published recoveries are independent of raw rows. On an unchanged live
+  // widget without the Avito landing, activate all four and stop at their
+  // verified cutoffs; stale TG copies cannot resurface or replace the site link.
+  const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");
+  const recoveryFixture = JSON.parse(fixture("SYNTHETIC_LIVE_UNCHANGED", "2027-01-10T23:59:59+03:00"));
+  const staleFish = "2RanykKurGU";
+  recoveryFixture.data.push({ project: { id: 1977, name: "Важная Рыба" }, groups: [{
+    promocodes: ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].map((code,i)=>({ id: 1977001+i, code,
+      name: "Устаревший бонус", date:"2027-01-31T23:59:59+03:00", ord_marker:staleFish,
+      ord_custom_text:"Реклама. erid: "+staleFish })),
+    landing: [{ link:"https://vipfish1.prfl.me/smart_zakupka/ny6255?erid="+staleFish }],
+  }] });
+  body = JSON.stringify(recoveryFixture);
+  Date.now = () => recoveryStart-1;
+  assert.equal((await POST(request())).status,200);
+  const recoveryIds=new Set([17626795,17540776001,17540776002,17540776003]);
+  assert.ok(!(await getCoupons()).some(c=>recoveryIds.has(c.id)));
+  const recoveryDigest=readLiveWidgetSnapshot().digest;
+  Date.now = () => recoveryStart;
+  const activated=await (await POST(request())).json();
+  assert.equal(activated.changed,false);assert.equal(activated.revalidated,true);
+  const { getPerfluenceCoupons } = await import("../src/lib/perfluence.ts");
+  for(const list of [await getCoupons(),await getPerfluenceCoupons()]) {
+    assert.equal(list.filter(c=>recoveryIds.has(c.id)).length,4);
+    assert.ok(!list.some(c=>c.store.id===1977 && ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].includes(c.promocode.code) && c.affiliate.link.includes("/smart_zakupka/")));
+  }
+  assert.equal((await (await POST(request())).json()).revalidated,false);
+  Date.now=()=>Date.parse("2026-12-29T23:59:59.999+03:00")+1;
+  assert.equal((await (await POST(request())).json()).revalidated,true);
+  assert.ok(!(await getCoupons()).some(c=>c.id===17626795));
+  Date.now=()=>Date.parse("2026-12-31T23:59:59.999+03:00")+1;
+  const recoveredExpired=await (await POST(request())).json();
+  assert.equal(recoveredExpired.changed,false);assert.equal(recoveredExpired.revalidated,true);
+  for(const list of [await getCoupons(),await getPerfluenceCoupons()]){
+    assert.ok(!list.some(c=>recoveryIds.has(c.id)));
+    assert.ok(!list.some(c=>c.store.id===1977 && ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].includes(c.promocode.code)));
+  }
+  assert.equal(readLiveWidgetSnapshot().digest,recoveryDigest);
+  assert.equal((await (await POST(request())).json()).revalidated,false);
+
 } finally {
   Date.now = originalNow;
   globalThis.fetch = originalFetch;
