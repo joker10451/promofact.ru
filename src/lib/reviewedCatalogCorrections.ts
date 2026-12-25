@@ -1,5 +1,6 @@
 import type { Coupon } from "@/lib/types";
 import type { RefinedOffer } from "@/lib/offerRefiner";
+import { SOKOLOV_OFFLINE, withReviewedSokolovOfflineBarcode } from "@/lib/sokolovOfflineOffer";
 
 /**
  * Source-backed interpretations checked against the public catalogue and the
@@ -13,6 +14,8 @@ export function refineReviewedCatalogOffer(title: string, terms: string, code: s
     type, discount, condition, fullTerms: terms || title, isNoCode,
     ...(missingCodeClaim ? { missingCodeClaim: true } : {}),
   });
+  if (store === "SOKOLOV Offline" && code === SOKOLOV_OFFLINE.code && t === SOKOLOV_OFFLINE.title && terms === SOKOLOV_OFFLINE.terms)
+    return make("gift", "Бесплатная подвеска", SOKOLOV_OFFLINE.condition);
   if (store === "IRNBY" && isNoCode) {
     if (/^Email рассылка Промокод на скидку 1000₽$/iu.test(t) && /при покупке от 1000 рублей/iu.test(terms) && /ссылка с промокодом приходит сразу на почту/iu.test(terms))
       return make("default", "1 000 ₽ по коду из рассылки", "Первый заказ от 1 000 ₽; код приходит на почту. Есть исключения.", true);
@@ -84,6 +87,8 @@ export function isQuarantinedCatalogCoupon(c: Coupon): boolean {
 
 /** Reconcile only explicit source restrictions; no change to links or coupon IDs. */
 export function applyReviewedCatalogMetadata(c: Coupon): Coupon {
+  const sokolov = withReviewedSokolovOfflineBarcode(c);
+  if (sokolov !== c) return sokolov;
   const p = c.promocode, code = p.code.trim().toUpperCase(), terms = p.terms || "", title = p.bonusName || "";
   // Two independent regional placements have identical headings but different
   // ERIDs and explicit country-only restrictions; their raw region is RU.
