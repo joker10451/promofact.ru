@@ -1,0 +1,60 @@
+name: VK — проверка и управление очередью (без публикации)
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Inspect, list, upsert or revoke exact review'
+        type: choice
+        options:
+          - inspect
+          - list
+          - upsert
+          - revoke
+        default: inspect
+      kind:
+        description: 'Тип записи'
+        type: choice
+        options:
+          - offer
+          - information
+        default: offer
+      payload:
+        description: 'Точный JSON: couponId / review / id+expectedReviewedAt. Только публичные данные, никаких токенов.'
+        type: string
+        default: '{}'
+      dry_run:
+        description: 'Предпросмотр. Для сохранения/отзыва выбрать false.'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vk-editorial-posts
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Проверить / сохранить / отозвать запись
+        env:
+          VK_OWNER_ID: ${{ secrets.VK_OWNER_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VK_REVIEW_JSON: ${{ inputs.payload }}
+          OPERATION: ${{ inputs.operation }}
+          KIND: ${{ inputs.kind }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("--operation=$OPERATION" "--kind=$KIND")
+          if [ "$DRY_RUN" = "false" ]; then ARGS+=("--apply"); fi
+          node --loader ./scripts/ts-loader.mjs scripts/vk-review-operator.mjs "${ARGS[@]}"

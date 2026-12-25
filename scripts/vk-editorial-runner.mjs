@@ -1,14 +1,12 @@
 /** Separate VK workflow. No Telegram payload, no borrowed affiliate link or banner. */
 import { pathToFileURL } from "node:url";
-import { readFile } from "node:fs/promises";
 import { expiryTimestamp } from "../src/lib/couponExpiry.ts";
 import { buildVkCandidate, selectVkCandidates, vkFingerprint } from "../src/lib/vkEditorial.ts";
 import { selectVkInformation, vkInfoIdeas } from "../src/lib/vkInformation.ts";
+import { loadVkReviewQueue, queueConfigured, sameReview } from "./vk-reviewed-queue.mjs";
 
 const SITE = "https://promofact.ru";
 const API = "https://api.vk.com/method/wall.post";
-const DEFAULT_REVIEWS = new URL("../src/data/vk-reviewed-offers.json", import.meta.url);
-const INFO_REVIEWS = new URL("../src/data/vk-reviewed-information.json", import.meta.url);
 const TIMEOUT = 15_000;
 
 function request(fetchImpl, url, init = {}) {
@@ -64,7 +62,7 @@ export function exactCardVisible(html, coupon) {
     (!coupon.affiliate.ordText || text.includes(clean(coupon.affiliate.ordText))));
 }
 
-async function currentCatalog(fetchImpl, now) {
+export async function currentCatalog(fetchImpl, now) {
   const res = await request(fetchImpl, freshUrl("/api/catalog", now), {
     headers: { "Cache-Control": "no-cache", Accept: "application/json" },
   });
@@ -74,7 +72,7 @@ async function currentCatalog(fetchImpl, now) {
   return payload.coupons;
 }
 
-async function siteCardOk(fetchImpl, c, now) {
+export async function siteCardOk(fetchImpl, c, now) {
   const res = await request(fetchImpl, freshUrl("/store/" + c.store.slug, now), {
     headers: { "Cache-Control": "no-cache", Accept: "text/html" },
   });
@@ -129,7 +127,7 @@ async function finish(fetchImpl, config, candidate, postId, now) {
   return Array.isArray(result) && result.length === 1 && result[0].delivery_key === candidate.deliveryKey;
 }
 
-async function infoPageOk(fetchImpl, item, now) {
+export async function infoPageOk(fetchImpl, item, now) {
   const response = await request(fetchImpl, freshUrl(item.path, now), {
     headers: { "Cache-Control": "no-cache", Accept: "text/html" },
   });
@@ -171,7 +169,7 @@ async function sendReserved(fetchImpl, config, final, now) {
 
 export async function runVkEditorial({
   dryRun = true, store, reviews, informationReviews = [], env = process.env, fetchImpl = globalThis.fetch,
-  now = () => Date.now(),
+  now = () => Date.now(), refreshReviews,
 } = {}) {
   if (store && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(store)) throw new Error("Invalid store filter");
   const ownerId = env.VK_OWNER_ID?.trim() || "";
@@ -184,14 +182,21 @@ export async function runVkEditorial({
     ...(dryRun && !store ? { unapprovedIdeas: vkInfoIdeas().map(({ id, text, url }) => ({ id, text, url })) } : {}),
   };
   if (!/^-[1-9]\d{0,14}$/.test(ownerId)) throw new Error("Explicit VK community owner ID required");
+  if (!dryRun && typeof refreshReviews !== "function") throw Error("Durable review source required before publication");
   const config = dryRun ? null : publicationConfig(env);
+  const stillActive = async (item, kind) => {
+    const current = await refreshReviews();
+    const rows = kind === "offer" ? current?.reviews : current?.informationReviews;
+    if (!Array.isArray(rows)) throw Error("Review queue recheck unavailable");
+    return rows.some(r => sameReview(r, item.review));
+  };
   const catalogue = reviews.length ? await currentCatalog(fetchImpl, now()) : [];
   const candidates = selectVkCandidates(catalogue, reviews, ownerId, now(), store);
   const info = store ? [] : selectVkInformation(informationReviews, ownerId, now());
   const reasons = { reviewed: reviews.length + informationReviews.length, matching: candidates.length + info.length };
   if (!candidates.length && !info.length) return { status: "no-eligible-offers", sent: 0, ...reasons };
 
-  // A preview reads only the website. It cannot reserve delivery or post.
+  // Preview reads only the website and already loaded review data, never reserves or posts.
   if (dryRun) {
     const previews = [];
     for (const candidate of candidates.slice(0, 3)) {
@@ -211,6 +216,7 @@ export async function runVkEditorial({
   for (const candidate of candidates) {
     if (!await siteCardOk(fetchImpl, candidate.coupon, now())) continue;
     if (!buildVkCandidate(candidate.coupon, candidate.review, ownerId, now())) continue;
+    if (!await stillActive(candidate, "offer")) continue;
     if (!await reserve(fetchImpl, config, candidate)) continue;
 
     // After committing our reservation, re-fetch the current source, not a queued
@@ -221,6 +227,7 @@ export async function runVkEditorial({
         !await siteCardOk(fetchImpl, latest[0], now())) {
       return { status: "source-changed-after-reserve", sent: 0, manualReview: true };
     }
+    if (!await stillActive(candidate, "offer")) return { status: "review-revoked-or-replaced-after-reserve", sent: 0, manualReview: true };
     const final = buildVkCandidate(latest[0], candidate.review, ownerId, now());
     if (!final || final.text !== candidate.text) return { status: "expired-after-reserve", sent: 0, manualReview: true };
 
@@ -232,8 +239,10 @@ export async function runVkEditorial({
   for (const item of info) {
     if (!await infoPageOk(fetchImpl, item, now())) continue;
     if (!selectVkInformation(informationReviews, ownerId, now()).some(c => c.id === item.id)) continue;
+    if (!await stillActive(item, "information")) continue;
     if (!await reserve(fetchImpl, config, item)) continue;
     if (!await infoPageOk(fetchImpl, item, now())) return { status: "source-changed-after-reserve", sent: 0, manualReview: true };
+    if (!await stillActive(item, "information")) return { status: "review-revoked-or-replaced-after-reserve", sent: 0, manualReview: true };
     const final = selectVkInformation(informationReviews, ownerId, now()).find(c => c.id === item.id);
     if (!final || final.text !== item.text) return { status: "expired-after-reserve", sent: 0, manualReview: true };
     return sendReserved(fetchImpl, config, final, now);
@@ -241,23 +250,37 @@ export async function runVkEditorial({
   return { status: "no-delivery-slot", sent: 0, ...reasons };
 }
 
+/** Production entry point. The checked-in arrays are not a live input. */
+export async function runVkScheduled({
+  dryRun = true, store, env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(),
+} = {}) {
+  if (!dryRun && env.VK_AUTOPUBLISH_ENABLED !== "true") return { status: "disabled", sent: 0 };
+  if (!queueConfigured(env)) {
+    if (!dryRun) throw Error("Durable review queue not configured");
+    return { status: "review-queue-not-configured", sent: 0,
+      unapprovedIdeas: vkInfoIdeas().map(({ id, text, url }) => ({ id, text, url })) };
+  }
+  const ownerId = env.VK_OWNER_ID?.trim() || "";
+  const refreshReviews = () => loadVkReviewQueue({ ownerId, env, fetchImpl, now: now() });
+  const initial = await refreshReviews();
+  return runVkEditorial({ dryRun, store, env, fetchImpl, now, ...initial, refreshReviews });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   // Publication is opt-in via both --publish and the protected environment flag.
-  // No fallback demo post, no network side effects on the no-argument invocation.
+  // Never use checked-in examples, or fallback to them if a durable read fails.
   try {
-    const reviews = JSON.parse(await readFile(DEFAULT_REVIEWS, "utf8"));
-    const informationReviews = JSON.parse(await readFile(INFO_REVIEWS, "utf8"));
     const args = process.argv.slice(2);
     if (args.length === 1 && args[0] === "--ideas") {
       console.log(JSON.stringify({ status: "unapproved-information-ideas", sent: 0, ideas: vkInfoIdeas().map(({ id, text, url }) => ({ id, text, url })) }, null, 2));
     } else {
-    if (args.some(arg => arg !== "--publish" && arg !== "--dry-run" && !arg.startsWith("--store=")) ||
-        (args.includes("--publish") && args.includes("--dry-run"))) throw new Error("Invalid options");
-    const result = await runVkEditorial({
-      dryRun: !args.includes("--publish"), reviews, informationReviews, store: args.find(a => a.startsWith("--store="))?.slice(8),
-    });
-    console.log(JSON.stringify(result, null, 2));
-    if (result.manualReview) process.exitCode = 1;
+      if (args.some(arg => arg !== "--publish" && arg !== "--dry-run" && !arg.startsWith("--store=")) ||
+          (args.includes("--publish") && args.includes("--dry-run"))) throw new Error("Invalid options");
+      const result = await runVkScheduled({
+        dryRun: !args.includes("--publish"), store: args.find(a => a.startsWith("--store="))?.slice(8),
+      });
+      console.log(JSON.stringify(result, null, 2));
+      if (result.manualReview) process.exitCode = 1;
     }
   } catch {
     // The transport can include credentials in a thrown error; log no raw response.

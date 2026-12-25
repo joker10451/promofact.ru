@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { buildVkCandidate, selectVkCandidates, vkFingerprint, vkDeliveryKey } from "../src/lib/vkEditorial.ts";
-import { runVkEditorial, exactCardVisible } from "./vk-editorial-runner.mjs";
+import { runVkEditorial, runVkScheduled, exactCardVisible } from "./vk-editorial-runner.mjs";
 
 const now = Date.parse("2026-12-25T10:00:00+03:00");
 const owner = "-123456789";
@@ -150,7 +150,7 @@ const mockFetch = async (target, init) => {
   }
   throw Error("unexpected request");
 };
-const run = opts => runVkEditorial({ reviews: [review()], env, fetchImpl: mockFetch, now: () => now, ...opts });
+const run = opts => runVkEditorial({ reviews: [review()], env, fetchImpl: mockFetch, now: () => now, refreshReviews: async () => ({ reviews: [review()], informationReviews: [] }), ...opts });
 const clear = () => { calls.length = 0; catalogReads = 0; storeReads = 0; };
 assert.equal((await run({ reviews: [] })).status, "no-reviewed-offers");
 assert.equal(calls.length, 0);
@@ -235,7 +235,7 @@ const infoFetch = async (target, init) => {
   if (url.pathname === "/rest/v1/posting_deliveries") return json([{ delivery_key: selectVkInformation(infoReviews, owner, now)[0].deliveryKey }]);
   throw new Error("Unexpected info request");
 };
-const runInfo = opts => runVkEditorial({ reviews: [], informationReviews: infoReviews, env, fetchImpl: infoFetch, now: () => now, ...opts });
+const runInfo = opts => runVkEditorial({ reviews: [], informationReviews: infoReviews, env, fetchImpl: infoFetch, now: () => now, refreshReviews: async () => ({ reviews: [], informationReviews: infoReviews }), ...opts });
 assert.equal((await runInfo()).previews.length, 2);
 assert.ok(infoCalls.every(x => x[0] === "promofact.ru"));
 assert.equal(infoSent, 0);
@@ -243,6 +243,110 @@ assert.equal((await runInfo({ dryRun: false })).status, "posted");
 assert.equal(infoSent, 1);
 assert.equal((await runInfo({ dryRun: false, store: "fixture-bakery" })).status, "no-reviewed-offers");
 assert.equal(infoSent, 1);
+
+// Durable queue is the only production input. Verify the actual scheduled
+// entry point, no static fallback, and revocation between reserve and send.
+const { loadVkReviewQueue, reviewIdentity, sameReview } = await import("./vk-reviewed-queue.mjs");
+const { runVkReviewOperator } = await import("./vk-review-operator.mjs");
+const row = (r = review(), kind = "offer") => ({
+  owner_id: owner, kind, review_id: kind === "offer" ? String(r.couponId) : r.id,
+  review: r, reviewed_at: r.reviewedAt, valid_until: r.validUntil, revoked_at: null,
+});
+let dbRows = [row()];
+let unavailable = false;
+let revokeOnReserve = false;
+const dynamicFetch = async (target, init) => {
+  const u = new URL(target);
+  if (u.pathname === "/rest/v1/vk_reviewed_queue") {
+    calls.push({ host: u.host, path: u.pathname, method: "GET" });
+    assert.equal(u.searchParams.get("owner_id"), "eq." + owner);
+    assert.equal(u.searchParams.get("revoked_at"), "is.null");
+    assert.equal(u.searchParams.get("valid_until"), "gt." + new Date(now).toISOString());
+    assert.equal(init.headers.Authorization, "Bearer mock-db-key");
+    return unavailable ? json({}, 503) : json(dbRows);
+  }
+  const response = await mockFetch(target, init);
+  if (revokeOnReserve && u.pathname === "/rest/v1/rpc/reserve_vk_editorial_delivery") dbRows = [];
+  return response;
+};
+const dynamicRun = opts => runVkScheduled({ env, fetchImpl: dynamicFetch, now: () => now, ...opts });
+clear(); reserved = false;
+assert.equal((await dynamicRun()).status, "preview");
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); reserved = false;
+assert.equal((await dynamicRun({ dryRun: false })).status, "posted");
+assert.equal(calls.filter(c => c.path === "/rest/v1/vk_reviewed_queue").length, 3, "initial, pre-reservation and final review checks");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 1);
+clear(); reserved = false; revokeOnReserve = true;
+assert.equal((await dynamicRun({ dryRun: false })).status, "review-revoked-or-replaced-after-reserve");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 0);
+assert.equal(reserved, true);
+clear(); reserved = false; revokeOnReserve = false;
+assert.equal((await dynamicRun({ dryRun: false })).status, "no-reviewed-offers");
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); unavailable = true;
+await assert.rejects(dynamicRun({ dryRun: false }), /queue unavailable/);
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); unavailable = false; dbRows = [row()];
+assert.equal((await dynamicRun({ env: { ...env, SUPABASE_SERVICE_ROLE_KEY: "" } })).status, "review-queue-not-configured");
+await assert.rejects(dynamicRun({ dryRun: false, env: { ...env, SUPABASE_SERVICE_ROLE_KEY: "" } }), /queue not configured/);
+assert.equal(calls.length, 0);
+await assert.rejects(run({ dryRun: false, refreshReviews: undefined }), /Durable review source required/);
+assert.equal(calls.length, 0);
+const load = () => loadVkReviewQueue({ ownerId: owner, env, fetchImpl: dynamicFetch, now });
+dbRows = [row(), row()];
+await assert.rejects(load(), /Duplicate review queue identity/);
+dbRows = [{ ...row(), owner_id: "-999" }];
+await assert.rejects(load(), /Invalid review queue row/);
+dbRows = [row(review(coupon, { validUntil: new Date(now - 1).toISOString() }))];
+assert.equal((await load()).reviews.length, 0, "expired evidence response is ignored");
+dbRows = [row()];
+assert.equal((await load()).reviews.length, 1);
+assert.ok(sameReview(review(), Object.fromEntries(Object.entries(review()).reverse())), "JSONB key ordering is irrelevant");
+assert.equal(sameReview(review(), review(coupon, { summary: "Изменили" })), false);
+assert.equal(reviewIdentity("offer", review(coupon, { permissionSource: "https://example.test/permission?access_token=SENSITIVE" })), null);
+assert.equal(reviewIdentity("offer", { ...review(), unexpected: "secret" }), null);
+
+// Operator never receives a wall.post code path and uses no delivery reservation.
+// All writes are explicit --apply; the exact public card must still exist.
+const opCalls = [];
+let upsertConflict = false;
+const operatorFetch = async (target, init) => {
+  const u = new URL(target);
+  opCalls.push({ host: u.host, path: u.pathname, method: init.method || "GET" });
+  if (u.pathname === "/rest/v1/rpc/upsert_vk_review") {
+    const body = JSON.parse(init.body);
+    assert.equal(body.p_owner_id, owner);
+    assert.equal(body.p_review_id, "501");
+    assert.deepEqual(body.p_review, review());
+    return json(!upsertConflict);
+  }
+  if (u.pathname === "/rest/v1/rpc/revoke_vk_review") {
+    const body = JSON.parse(init.body);
+    assert.equal(body.p_review_id, "501");
+    assert.equal(body.p_expected_reviewed_at, review().reviewedAt);
+    return json(true);
+  }
+  return dynamicFetch(target, init);
+};
+const op = opts => runVkReviewOperator({ env, fetchImpl: operatorFetch, now: () => now, kind: "offer", ...opts });
+assert.equal((await op({ operation: "inspect", input: { couponId: 501 } })).fingerprint, vkFingerprint(coupon));
+assert.equal((await op({ operation: "list" })).queue.length, 1);
+assert.equal((await op({ operation: "upsert", input: review() })).status, "review-preview");
+assert.ok(opCalls.every(c => c.method === "GET"));
+assert.equal((await op({ operation: "upsert", input: review(), apply: true })).status, "review-stored");
+assert.equal(opCalls.filter(c => c.path === "/rest/v1/rpc/upsert_vk_review").length, 1);
+await assert.rejects(op({ operation: "upsert", input: review(coupon, { fingerprint: "0".repeat(64) }), apply: true }), /invalid/);
+assert.equal(opCalls.filter(c => c.path === "/rest/v1/rpc/upsert_vk_review").length, 1);
+upsertConflict = true;
+assert.equal((await op({ operation: "upsert", input: review(), apply: true })).status, "review-not-stored-conflict");
+assert.equal((await op({ operation: "revoke", input: { id: "501", expectedReviewedAt: review().reviewedAt } })).status, "revoke-preview");
+assert.equal(opCalls.filter(c => c.path === "/rest/v1/rpc/revoke_vk_review").length, 0);
+assert.equal((await op({ operation: "revoke", input: { id: "501", expectedReviewedAt: review().reviewedAt }, apply: true })).status, "review-revoked");
+assert.ok(opCalls.every(c => c.host !== "api.vk.com" && c.path !== "/rest/v1/rpc/reserve_vk_editorial_delivery"));
+assert.ok(opCalls.every(c => c.method === "GET" || ["/rest/v1/rpc/revoke_vk_review", "/rest/v1/rpc/upsert_vk_review"].includes(c.path)));
+assert.equal(fs.readFileSync("src/data/vk-reviewed-offers.json","utf8").trim(),"[]");
+assert.equal(fs.readFileSync("src/data/vk-reviewed-information.json","utf8").trim(),"[]");
 
 // Legacy generation is incapable of wall writes; source checks guard both old
 // TG crosspost call sites and removed API path.
@@ -260,7 +364,7 @@ try {
   assert.equal((await route.POST(req("other-secret"))).status, 401);
   assert.equal((await route.POST(req("test-dedicated-secret"))).status, 410);
   const preview = await route.POST(req("test-dedicated-secret", "?dryRun=true"));
-  assert.deepEqual(await preview.json(), { dryRun: true, previews: [], status: "no-reviewed-offers" });
+  assert.deepEqual(await preview.json(), { dryRun: true, previews: [], status: "use-private-vk-workflow" });
 } finally {
   if (prevSecret === undefined) delete process.env.VK_POSTING_SECRET;
   else process.env.VK_POSTING_SECRET = prevSecret;
