@@ -1,0 +1,37 @@
+{
+  "id": 1763664813190,
+  "promocode": {
+    "id": 1763664813190,
+    "code": "2ACHR8ML",
+    "bonusName": "Бесплатная подвеска в подарок при предъявлении штрихкода на кассе магазина",
+    "terms": null,
+    "expires": "2026-12-31",
+    "isHit": false,
+    "isUniversal": false,
+    "isFirstOrderOnly": true,
+    "customerTypeLabel": "1-й заказ",
+    "region": "RU",
+    "isBarcode": true,
+    "barcodeImage": "https://barcode.tec-it.com/barcode.ashx?data=2ACHR8ML&code=Code128",
+    "group": null
+  },
+  "store": {
+    "id": 3510,
+    "name": "SOKOLOV Offline",
+    "slug": "sokolov-offline",
+    "logo": "/media/p/f/8/b/f8b08f6d-0814-4e86-ba54-e0d7a1bab945.png",
+    "category": "Разное",
+    "categorySlug": "raznoe",
+    "about": "SOKOLOV – это международный ювелирный бренд с офисами в России и Европе, известный не только в нашей стране, но и далеко за ее пределами. Сегодня украшения SOKOLOV можно приобрести в более чем 8 тыс. ювелирных магазинов по всему миру. Огромный ассортимент - более 42 000 самых актуальных и модных моделей.",
+    "conditions": "Купоны действуют в розничных флагманских магазинах и на сайте SOKOLOV.",
+    "site": "https://sokolov.ru/",
+    "activeBloggers": 3653
+  },
+  "affiliate": {
+    "link": "https://sokolov.prfl.me/sites/ubbxdy?erid=2RanymFPnZa",
+    "landingLink": "https://sokolov.prfl.me/sites/ubbxdy?erid=2RanymFPnZa",
+    "ordMarker": "2RanymFPnZa",
+    "ordText": "Реклама. ООО \"СВ Ритейл\", ИНН 7716918034."
+  },
+  "extraLinks": []
+}
