@@ -1,0 +1,267 @@
+/** Separate VK workflow. No Telegram payload, no borrowed affiliate link or banner. */
+import { pathToFileURL } from "node:url";
+import { readFile } from "node:fs/promises";
+import { expiryTimestamp } from "../src/lib/couponExpiry.ts";
+import { buildVkCandidate, selectVkCandidates, vkFingerprint } from "../src/lib/vkEditorial.ts";
+import { selectVkInformation, vkInfoIdeas } from "../src/lib/vkInformation.ts";
+
+const SITE = "https://promofact.ru";
+const API = "https://api.vk.com/method/wall.post";
+const DEFAULT_REVIEWS = new URL("../src/data/vk-reviewed-offers.json", import.meta.url);
+const INFO_REVIEWS = new URL("../src/data/vk-reviewed-information.json", import.meta.url);
+const TIMEOUT = 15_000;
+
+function request(fetchImpl, url, init = {}) {
+  return fetchImpl(url, {
+    redirect: "error", cache: "no-store", signal: AbortSignal.timeout(TIMEOUT), ...init,
+  });
+}
+
+function freshUrl(path, now) {
+  const url = new URL(path, SITE);
+  url.searchParams.set("_vk_verify", String(now));
+  return url.href;
+}
+
+function decodeHtml(html) {
+  return html.replace(/&(amp|quot|apos|lt|gt|nbsp|#x[0-9a-f]+|#\d+);/gi, (whole, entity) => {
+    const known = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+    if (known[entity.toLowerCase()]) return known[entity.toLowerCase()];
+    const n = entity.startsWith("#x") || entity.startsWith("#X")
+      ? parseInt(entity.slice(2), 16) : parseInt(entity.slice(1), 10);
+    return Number.isInteger(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : whole;
+  });
+}
+
+const clean = str => str.replace(/\s+/gu, " ").trim();
+
+export function exactCardVisible(html, coupon) {
+  // Do not match Next's serialized hydration data or an unrelated offer.
+  // Limit evidence to a real server-rendered article and its actual href.
+  const surface = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<!--[\s\S]*?-->/gi, "");
+  const cards = surface.match(/<article\b[^>]*>[\s\S]*?<\/article\s*>/gi) || [];
+  const matching = cards.filter(card => {
+    const begin = card.slice(0, card.indexOf(">") + 1);
+    return new RegExp('(?:^|\\s)id=["\']coupon-' + coupon.id + '["\'](?:\\s|>)', "i").test(begin);
+  });
+  if (matching.length !== 1) return false;
+  const card = matching[0];
+  const target = coupon.affiliate.link || coupon.affiliate.landingLink || coupon.store.site;
+  const hrefs = Array.from(card.matchAll(/<a\b[^>]*\shref=(["'])(.*?)\1/gi), m => decodeHtml(m[2]));
+  const text = clean(decodeHtml(card.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ")));
+  // The actual site deliberately masks non-Perfluence tracking hrefs in SSR
+  // to avoid crawler-generated partner clicks. Do not hover or reveal them.
+  // Prove the exact internal coupon anchor + expected masked code + visible
+  // legal/deadline instead; public API fingerprint proves the full source.
+  const protectedAnchor = target && !target.includes("prfl.me") && hrefs.includes("#coupon-" + coupon.id);
+  const code = coupon.promocode.code;
+  const mask = code.length > 5 ? code.slice(0, 2) + "••••" + code.slice(-2) : "••••••••";
+  const expiry = expiryTimestamp(coupon.promocode.expires);
+  if (!target || !Number.isFinite(expiry) || /Уточните (?:условия|код)/iu.test(text)) return false;
+  const date = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Europe/Moscow" }).format(new Date(expiry));
+  return Boolean((hrefs.includes(target) || protectedAnchor) &&
+    (text.includes(mask) || text.includes(code)) && text.toLocaleLowerCase("ru-RU").includes(date.toLocaleLowerCase("ru-RU")) &&
+    (!coupon.affiliate.ordText || text.includes(clean(coupon.affiliate.ordText))));
+}
+
+async function currentCatalog(fetchImpl, now) {
+  const res = await request(fetchImpl, freshUrl("/api/catalog", now), {
+    headers: { "Cache-Control": "no-cache", Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error("Catalogue unavailable");
+  const payload = await res.json();
+  if (!Array.isArray(payload.coupons)) throw new Error("Invalid catalogue format");
+  return payload.coupons;
+}
+
+async function siteCardOk(fetchImpl, c, now) {
+  const res = await request(fetchImpl, freshUrl("/store/" + c.store.slug, now), {
+    headers: { "Cache-Control": "no-cache", Accept: "text/html" },
+  });
+  return res.ok && exactCardVisible(await res.text(), c);
+}
+
+function publicationConfig(env) {
+  const ownerId = env.VK_OWNER_ID?.trim() || "";
+  const token = env.VK_USER_TOKEN?.trim() || "";
+  const sbUrl = env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
+  const sbKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim() || "";
+  let url;
+  try { url = new URL(sbUrl); } catch { /* fail closed */ }
+  if (!/^-[1-9]\d{0,14}$/.test(ownerId) || !token || !url ||
+      url.protocol !== "https:" || url.username || url.password || !sbKey) {
+    throw new Error("VK user token, explicit owner, or durable ledger configuration missing");
+  }
+  return { ownerId, token, sbOrigin: url.origin, sbKey };
+}
+
+async function reserve(fetchImpl, config, candidate) {
+  const res = await request(fetchImpl, config.sbOrigin + "/rest/v1/rpc/reserve_vk_editorial_delivery", {
+    method: "POST",
+    headers: {
+      apikey: config.sbKey, Authorization: "Bearer " + config.sbKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_key: candidate.deliveryKey, p_store: candidate.storeSlug || candidate.coupon.store.slug }),
+  });
+  if (!res.ok) throw new Error("Durable VK reservation unavailable; no post attempted");
+  const result = await res.json();
+  if (typeof result !== "boolean") throw new Error("Invalid reservation response; no post attempted");
+  return result;
+}
+
+async function finish(fetchImpl, config, candidate, postId, now) {
+  const url = new URL("/rest/v1/posting_deliveries", config.sbOrigin);
+  url.searchParams.set("delivery_key", "eq." + candidate.deliveryKey);
+  url.searchParams.set("channel", "eq.vk");
+  url.searchParams.set("status", "eq.pending");
+  url.searchParams.set("select", "delivery_key");
+  const res = await request(fetchImpl, url.href, {
+    method: "PATCH",
+    headers: {
+      apikey: config.sbKey, Authorization: "Bearer " + config.sbKey,
+      "Content-Type": "application/json", Prefer: "return=representation",
+    },
+    body: JSON.stringify({ status: "sent", sent_at: new Date(now).toISOString(), message_id: postId }),
+  });
+  if (!res.ok) return false;
+  const result = await res.json();
+  return Array.isArray(result) && result.length === 1 && result[0].delivery_key === candidate.deliveryKey;
+}
+
+async function infoPageOk(fetchImpl, item, now) {
+  const response = await request(fetchImpl, freshUrl(item.path, now), {
+    headers: { "Cache-Control": "no-cache", Accept: "text/html" },
+  });
+  if (!response.ok) return false;
+  const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>|<!--[\s\S]*?-->/gi, "");
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => clean(decodeHtml(m[1].replace(/<[^>]+>/g, " "))));
+  return headings.length === 1 && headings[0] === item.heading;
+}
+
+async function sendReserved(fetchImpl, config, final, now) {
+  const ownerId = config.ownerId;
+  let postId;
+  try {
+    // The official 5.199 schema defines wall.post user-token access and negative
+    // owner_id/from_group. Use URL encoded body, not secrets in URL/log output.
+    const res = await request(fetchImpl, API, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        v: "5.199", access_token: config.token, owner_id: ownerId, from_group: "1",
+        message: final.text, attachments: final.url, guid: final.deliveryKey,
+      }).toString(),
+    });
+    const result = await res.json();
+    if (res.ok && !result.error && Number.isSafeInteger(result.response?.post_id) && result.response.post_id > 0) {
+      postId = result.response.post_id;
+    }
+  } catch { /* never retry ambiguous provider timeout/network response */ }
+  if (!postId) return { status: "send-uncertain", sent: 0, manualReview: true };
+
+  let completed = false;
+  try { completed = await finish(fetchImpl, config, final, postId, now()); } catch { /* manual reconciliation */ }
+  return {
+    status: completed ? "posted" : "posted-ledger-unconfirmed",
+    sent: 1, postId, postUrl: "https://vk.com/wall" + ownerId + "_" + postId,
+    manualReview: !completed,
+  };
+}
+
+export async function runVkEditorial({
+  dryRun = true, store, reviews, informationReviews = [], env = process.env, fetchImpl = globalThis.fetch,
+  now = () => Date.now(),
+} = {}) {
+  if (store && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(store)) throw new Error("Invalid store filter");
+  const ownerId = env.VK_OWNER_ID?.trim() || "";
+  if (!dryRun && env.VK_AUTOPUBLISH_ENABLED !== "true") {
+    return { status: "disabled", sent: 0 };
+  }
+  if (!Array.isArray(reviews) || !Array.isArray(informationReviews)) throw new Error("Invalid VK review registry");
+  if (reviews.length === 0 && (informationReviews.length === 0 || store)) return {
+    status: "no-reviewed-offers", sent: 0,
+    ...(dryRun && !store ? { unapprovedIdeas: vkInfoIdeas().map(({ id, text, url }) => ({ id, text, url })) } : {}),
+  };
+  if (!/^-[1-9]\d{0,14}$/.test(ownerId)) throw new Error("Explicit VK community owner ID required");
+  const config = dryRun ? null : publicationConfig(env);
+  const catalogue = reviews.length ? await currentCatalog(fetchImpl, now()) : [];
+  const candidates = selectVkCandidates(catalogue, reviews, ownerId, now(), store);
+  const info = store ? [] : selectVkInformation(informationReviews, ownerId, now());
+  const reasons = { reviewed: reviews.length + informationReviews.length, matching: candidates.length + info.length };
+  if (!candidates.length && !info.length) return { status: "no-eligible-offers", sent: 0, ...reasons };
+
+  // A preview reads only the website. It cannot reserve delivery or post.
+  if (dryRun) {
+    const previews = [];
+    for (const candidate of candidates.slice(0, 3)) {
+      if (!await siteCardOk(fetchImpl, candidate.coupon, now())) continue;
+      if (!buildVkCandidate(candidate.coupon, candidate.review, ownerId, now())) continue;
+      previews.push({ id: candidate.coupon.id, store: candidate.coupon.store.slug, text: candidate.text, url: candidate.url });
+    }
+    for (const item of info) {
+      if (previews.length >= 3) break;
+      if (await infoPageOk(fetchImpl, item, now()) && selectVkInformation(informationReviews, ownerId, now()).some(c => c.id === item.id)) {
+        previews.push({ id: item.id, kind: "own-site-information", text: item.text, url: item.url });
+      }
+    }
+    return { status: "preview", sent: 0, ...reasons, previews, historyChecked: false };
+  }
+
+  for (const candidate of candidates) {
+    if (!await siteCardOk(fetchImpl, candidate.coupon, now())) continue;
+    if (!buildVkCandidate(candidate.coupon, candidate.review, ownerId, now())) continue;
+    if (!await reserve(fetchImpl, config, candidate)) continue;
+
+    // After committing our reservation, re-fetch the current source, not a queued
+    // Telegram post, and check its exact visible card and wall-clock deadline.
+    // On ANY uncertainty the reservation remains pending and is never retried automatically.
+    const latest = (await currentCatalog(fetchImpl, now())).filter(c => c.id === candidate.coupon.id);
+    if (latest.length !== 1 || vkFingerprint(latest[0]) !== candidate.review.fingerprint ||
+        !await siteCardOk(fetchImpl, latest[0], now())) {
+      return { status: "source-changed-after-reserve", sent: 0, manualReview: true };
+    }
+    const final = buildVkCandidate(latest[0], candidate.review, ownerId, now());
+    if (!final || final.text !== candidate.text) return { status: "expired-after-reserve", sent: 0, manualReview: true };
+
+    return sendReserved(fetchImpl, config, final, now);
+
+  }
+  // Independently reviewed informational fallback only, never a generic code,
+  // Telegram payload, or branded deal. The same durable caps apply.
+  for (const item of info) {
+    if (!await infoPageOk(fetchImpl, item, now())) continue;
+    if (!selectVkInformation(informationReviews, ownerId, now()).some(c => c.id === item.id)) continue;
+    if (!await reserve(fetchImpl, config, item)) continue;
+    if (!await infoPageOk(fetchImpl, item, now())) return { status: "source-changed-after-reserve", sent: 0, manualReview: true };
+    const final = selectVkInformation(informationReviews, ownerId, now()).find(c => c.id === item.id);
+    if (!final || final.text !== item.text) return { status: "expired-after-reserve", sent: 0, manualReview: true };
+    return sendReserved(fetchImpl, config, final, now);
+  }
+  return { status: "no-delivery-slot", sent: 0, ...reasons };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // Publication is opt-in via both --publish and the protected environment flag.
+  // No fallback demo post, no network side effects on the no-argument invocation.
+  try {
+    const reviews = JSON.parse(await readFile(DEFAULT_REVIEWS, "utf8"));
+    const informationReviews = JSON.parse(await readFile(INFO_REVIEWS, "utf8"));
+    const args = process.argv.slice(2);
+    if (args.length === 1 && args[0] === "--ideas") {
+      console.log(JSON.stringify({ status: "unapproved-information-ideas", sent: 0, ideas: vkInfoIdeas().map(({ id, text, url }) => ({ id, text, url })) }, null, 2));
+    } else {
+    if (args.some(arg => arg !== "--publish" && arg !== "--dry-run" && !arg.startsWith("--store=")) ||
+        (args.includes("--publish") && args.includes("--dry-run"))) throw new Error("Invalid options");
+    const result = await runVkEditorial({
+      dryRun: !args.includes("--publish"), reviews, informationReviews, store: args.find(a => a.startsWith("--store="))?.slice(8),
+    });
+    console.log(JSON.stringify(result, null, 2));
+    if (result.manualReview) process.exitCode = 1;
+    }
+  } catch {
+    // The transport can include credentials in a thrown error; log no raw response.
+    console.error("VK editorial run stopped: configuration, registry, source or ledger unavailable. No automatic retry.");
+    process.exitCode = 1;
+  }
+}
