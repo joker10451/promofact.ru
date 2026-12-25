@@ -17,7 +17,6 @@ import { submitReport } from "./perfluence-report.mjs";
 import { generatePromoBanner } from "./banner-generator.mjs";
 import { getFlashDeals } from "./perfluence-flash-deals.mjs";
 import { applyChannelPromo, buildPerfluenceTelegramIntro, getPerfluenceTelegramExpiryBlock, readPerfluenceBoolean } from "./perfluence-telegram-intro.mjs";
-import { postToVk } from "./vk-crossposter.mjs";
 import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
 import { getProxyUrl, requestJson } from "./http-client.mjs";
@@ -1111,22 +1110,6 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
 
   if (!activePost) {
     console.log("\n❌ Нет подходящего контента для публикации (Perfluence / Pampadu / Статьи исчерпаны или на кулдауне).");
-    const announce = scored[0];
-    if (announce && !options.dryRun) {
-      try {
-        const vkResult = await postToVk({
-          storeName: announce.storeName,
-          storeSlug: announce.storeSlug,
-          code: announce.code,
-          bonus: announce.bonus,
-          terms: announce.terms,
-          siteMode: true,
-        });
-        if (vkResult.ok) console.log(` -> 🌐 ВК: анонс опубликован (${vkResult.postUrl})`);
-      } catch (e) {
-        console.warn(" -> ⚠ ВК: анонс не опубликован:", e.message);
-      }
-    }
     return;
   }
 
@@ -1192,29 +1175,8 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     url: activePost.url,
   });
 
-  // ФАЗА 4.1: Автоматический кросспостинг во ВКонтакте (сообщество vk.com/promofact, пропускает без VK_ACCESS_TOKEN)
-  try {
-    const vkResult = await postToVk({
-      storeName: activePost.storeName,
-      storeSlug: activePost.storeSlug,
-      siteUrl: activePost.vkUrl,
-      code: primaryCode,
-      bonus: activePost.vkTitle || activePost.bonus,
-      terms: activePost.terms || "",
-      affUrl: activePost.affUrl,
-      ordMarker: activePost.ordMarker,
-      ordText: activePost.ordText,
-      bannerPath: activePost.bannerPath || null,
-      flashDeal: activePost.flashDeal,
-      // Сообщество ВК ведёт на сайт со всей маркировкой и кнопками.
-      siteMode: true,
-    });
-    if (vkResult.ok) {
-      console.log(` -> 🌐 Кросспостинг в VK: успешно опубликован (${vkResult.postUrl})`);
-    }
-  } catch (vkErr) {
-    console.warn(" -> ⚠ Ошибка кросспостинга во ВКонтакте:", vkErr.message);
-  }
+  // VK now runs its own editorial workflow. Never pass a TG candidate,
+  // banner, affiliate URL or advertising marker to another platform.
 
   // ФАЗА 4.2: Мгновенное SEO-оповещение поисковых систем (IndexNow: Яндекс, Bing)
   console.log("\n[Фаза 4.2] Мгновенное оповещение Яндекс и Bing (IndexNow)...");

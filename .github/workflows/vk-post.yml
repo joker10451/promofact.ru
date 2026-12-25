@@ -1,58 +1,70 @@
-name: Post to VKontakte Group — ручной запуск
+name: VK — отдельная редакционная очередь
 
 on:
-  # Публикация по расписанию отключена намеренно: посты уходят только вручную,
-  # через «Run workflow» в GitHub Actions, с явным выбором магазина.
+  # 11:17 / 17:47 MSK. Both the workflow variable AND explicit verified
+  # reviews are required for an actual scheduled publication.
+  schedule:
+    - cron: '17 8 * * *'
+    - cron: '47 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry Run (test without sending)'
+        description: 'Предпросмотр без отправки (false — только точный ручной пилот)'
         type: boolean
-        default: false
+        default: true
       store:
-        description: 'Slug магазина (опционально, например pyaterochka, kinopoisk)'
+        description: 'Slug магазина (только предпросмотр)'
         type: string
+      review:
+        description: 'Точный reviewSelector (необязательно для preview, обязателен для ручного пилота)'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vk-editorial-posts
+  cancel-in-progress: false
 
 jobs:
   post:
+    # No scheduled activity until the owner deliberately enables this variable.
+    if: github.event_name == 'workflow_dispatch' || vars.VK_AUTOPUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger VK Posting API
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Посмотреть очередь / опубликовать один проверенный пост
+        env:
+          VK_AUTOPUBLISH_ENABLED: ${{ vars.VK_AUTOPUBLISH_ENABLED }}
+          VK_MANUAL_PILOT_PERMIT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'false' && secrets.VK_MANUAL_PILOT_PERMIT || '' }}
+          VK_OWNER_ID: ${{ secrets.VK_OWNER_ID }}
+          VK_USER_TOKEN: ${{ (github.event_name == 'schedule' || github.event.inputs.dry_run == 'false') && secrets.VK_USER_TOKEN || '' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          STORE: ${{ github.event.inputs.store }}
+          REVIEW: ${{ github.event.inputs.review }}
         run: |
-          DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
-          STORE="${{ github.event.inputs.store || '' }}"
-          
-          URL="https://promofact.ru/api/vk/post"
-          PARAMS=""
-          
-          if [ "$DRY_RUN" = "true" ]; then
-            PARAMS="${PARAMS}dryRun=true&"
-          fi
-          
-          if [ -n "$STORE" ]; then
-            PARAMS="${PARAMS}store=${STORE}&"
-          fi
-          
-          # Remove trailing &
-          PARAMS="${PARAMS%&}"
-          
-          if [ -n "$PARAMS" ]; then
-            TARGET_URL="${URL}?${PARAMS}"
+          ARGS=()
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            ARGS=("--publish")
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "false" ]; then
+            if [ -z "$REVIEW" ] || [ -n "$STORE" ]; then
+              echo "Ручной пилот требует точный reviewSelector без фильтра магазина."
+              exit 1
+            fi
+            ARGS=("--pilot=$REVIEW")
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            ARGS=("--dry-run")
+            if [ -n "$STORE" ]; then ARGS+=("--store=$STORE"); fi
+            if [ -n "$REVIEW" ]; then ARGS+=("--review=$REVIEW"); fi
           else
-            TARGET_URL="${URL}"
-          fi
-          
-          echo "Sending request to $TARGET_URL (dry_run=$DRY_RUN, store=$STORE)"
-          
-          AUTH_SECRET=$(printf '%s' "${{ secrets.VK_POSTING_SECRET || secrets.TELEGRAM_POSTING_SECRET }}" | tr -d '\r\n')
-          
-          HTTP_STATUS=$(curl -s -o response.json -w "%{http_code}" -X POST "$TARGET_URL" \
-            -H "Authorization: Bearer $AUTH_SECRET")
-          
-          echo "Response HTTP Status: $HTTP_STATUS"
-          cat response.json
-          
-          if [ "$HTTP_STATUS" -ne 200 ]; then
-            echo "::error::API request failed with status $HTTP_STATUS"
             exit 1
           fi
+          node --loader ./scripts/ts-loader.mjs scripts/vk-editorial-runner.mjs "${ARGS[@]}"
