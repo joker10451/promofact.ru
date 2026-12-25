@@ -88,6 +88,31 @@ const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, mark
     organization };
 }));
 assert.equal(reviewedExpected.length, now >= reviewedDec25Start ? 22 : 16);
+// Four previously Published site placements recovered on 25 Dec after the
+// Telegram queue cleanup; Avito has a genuine no-code landing with its original post ID.
+const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");
+const recoveredRows = [
+  [17626795,3161,"avito-puteshestviya","", "2026-12-29", "https://avito.prfl.me/sites/sh1ilg", "2RanynQ1BRW", 'ООО "КЕХ еКоммерц", ИНН 7710668349, ОГРН 5077746422859'],
+  [17540776001,1977,"vazhnaya-ryba","SPTB1068", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776002,1977,"vazhnaya-ryba","УГОРЬ549", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776003,1977,"vazhnaya-ryba","ТЕМПУРА291", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+];
+if (now >= recoveryStart) reviewedExpected.push(...recoveredRows.map(([id, project, slug, code, date, path, marker, organization]) => {
+  const link=path+"?erid="+marker;
+  return { id, store:{ id:project,slug }, promocode:{ code,expires:date+"T23:59:59.999+03:00" },
+    affiliate:{ link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker }, organization };
+}));
+function isKnownRecoveryCopy(c) {
+  if (now < recoveryStart) return false;
+  const row = recoveredRows.find(([id, project, slug, code]) => c.store.id===project && c.store.slug===slug &&
+    c.promocode.code.trim().toUpperCase()===code && (project!==3161 || c.id===id));
+  if (!row) return false;
+  try {
+    const actual=new URL(c.affiliate.link), known=new URL(row[5]);
+    if (actual.protocol!=="https:" || actual.username || actual.password || actual.port || actual.origin!==known.origin) return false;
+    return actual.pathname===known.pathname || (row[1]===1977 && decodeURIComponent(actual.pathname).split("/").filter(Boolean)[0]?.toLowerCase()==="smart_zakupka");
+  } catch { return false; }
+}
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
@@ -107,7 +132,7 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
-  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c));
+  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&

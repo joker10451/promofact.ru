@@ -8,6 +8,7 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getCustomCoupons } from "@/lib/customCoupons";
 import { getReviewedDec21OzonPlacements } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements } from "@/lib/perfluenceDec22SitePlacements";
+import { getReviewedPublishedRecovery, supersededByPublishedRecovery } from "@/lib/perfluenceDec25PublishedRecovery";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { getReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
@@ -51,7 +52,8 @@ async function refresh(): Promise<RefreshResult> {
     ...getReviewedDec24SitePlacements(now),
     ...getReviewedDec24Attribution(now),
     ...getReviewedDec25SitePlacements(now),
-    ...active.flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
+    ...getReviewedPublishedRecovery(verified, now),
+    ...active.filter(c => !supersededByPublishedRecovery(c, now)).flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
   ];
   // Even an unchanged payload can have newly expired offers. Do not trigger
   // a full cache invalidation every minute when nothing actually changed.
