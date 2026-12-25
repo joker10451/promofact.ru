@@ -1,6 +1,6 @@
 import { SITE_URL, siteLink, telegramBotLink } from "@/lib/site";
 import type { Coupon } from "@/lib/types";
-import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices } from "@/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices, isSocialCouponRestricted, isSocialPublicationRestricted } from "@/lib/telegramPublicationPolicy.mjs";
 
 export interface TelegramPostOptions {
   botToken?: string;
@@ -218,7 +218,7 @@ export async function sendCouponToTelegram(
     return { ok: false, error: "TELEGRAM_CHANNEL_ID не задан" };
   }
 
-  if (isSberDevicesTelegramRestricted(coupon.store)) return { ok: false, error: "Telegram placement prohibited for this store" };
+  if (isSocialCouponRestricted(coupon)) return { ok: false, error: "Telegram placement prohibited for this store" };
 
   const { text, buttons } = formatTelegramPost(coupon);
   const replyMarkup = {
@@ -254,7 +254,7 @@ export async function sendCouponToTelegram(
       body.disable_notification = true;
     }
 
-    if (isSberDevicesTelegramRestricted(coupon.store)) return { ok: false, error: "Telegram placement prohibited for this store" };
+    if (isSocialCouponRestricted(coupon)) return { ok: false, error: "Telegram placement prohibited for this store" };
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -265,7 +265,7 @@ export async function sendCouponToTelegram(
     if (!data.ok) {
       // Если sendPhoto упал (например, Telegram не смог скачать картинку), пробуем фоллбек на sendMessage
       if (endpoint.includes("sendPhoto")) {
-        if (isSberDevicesTelegramRestricted(coupon.store)) return { ok: false, error: "Telegram placement prohibited for this store" };
+        if (isSocialCouponRestricted(coupon)) return { ok: false, error: "Telegram placement prohibited for this store" };
         const fallbackRes = await fetch(
           `https://api.telegram.org/bot${token}/sendMessage`,
           {
@@ -481,7 +481,8 @@ export async function sendCustomPostToTelegram(
   const adminId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
   const privateAdminNotice = !meta && opts?.notifyAdmin === false && /^\d+$/.test(chatId) && chatId === adminId && Number(chatId) > 0;
   const blocked = () => isSberDevicesTelegramRestricted({ id: meta?.storeId, name: meta?.storeName }) ||
-      (!privateAdminNotice && mentionsRestrictedTelegramSberDevices([post.text, JSON.stringify(post.buttons)].join(" ")));
+      (!privateAdminNotice && (mentionsRestrictedTelegramSberDevices([post.text, JSON.stringify(post.buttons)].join(" ")) ||
+        isSocialPublicationRestricted({ store: { id: meta?.storeId, name: meta?.storeName }, content: JSON.stringify(post) })));
   if (blocked()) {
     return { ok: false, error: "Telegram placement prohibited for this store" };
   }

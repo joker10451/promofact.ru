@@ -1,3 +1,4 @@
+import { assertSocialCampaignOpen } from "../src/lib/telegramPublicationPolicy.mjs";
 import fs from "node:fs";
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
@@ -36,6 +37,7 @@ const buttons = [
 ];
 
 async function run() {
+  assertSocialCampaignOpen();
   const formData = new FormData();
   formData.append("chat_id", CHANNEL_ID);
   formData.append("caption", caption);
@@ -47,7 +49,8 @@ async function run() {
   formData.append("photo", blob, "pyaterochka.jpg");
 
   console.log("Sending photo to " + CHANNEL_ID + "...");
-  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+  assertSocialCampaignOpen();
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
     method: "POST",
     body: formData,
   });

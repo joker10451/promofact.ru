@@ -1,3 +1,4 @@
+import { assertSocialCampaignOpen } from "../src/lib/telegramPublicationPolicy.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -77,6 +78,7 @@ const markup = {
 };
 
 async function post() {
+  assertSocialCampaignOpen();
   if (!BOT_TOKEN) {
     throw new Error("TELEGRAM_BOT_TOKEN не найден в .env.local!");
   }
@@ -95,6 +97,7 @@ async function post() {
     formData.append("parse_mode", "HTML");
     formData.append("reply_markup", JSON.stringify(markup));
 
+    assertSocialCampaignOpen();
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
       method: "POST",
       body: formData,
@@ -102,6 +105,7 @@ async function post() {
     resData = await res.json();
   } else {
     console.warn("⚠️ Баннер не найден, отправка текстовым сообщением...");
+    assertSocialCampaignOpen();
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

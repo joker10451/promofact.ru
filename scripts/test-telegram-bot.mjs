@@ -32,6 +32,9 @@ import { buildBannerHtml } from "./banner-generator.mjs";
 import { sendTelegramPost } from "./pipeline-orchestrator.mjs";
 import { getProxyUrl } from "./http-client.mjs";
 
+// Historical compatibility cases model pre-global-cutoff behavior; explicit boundary cases override this clock.
+Date.now = () => Date.parse("2026-12-25T13:00:00+03:00");
+
 // 1. Deeplink & URL helpers
 assert.equal(
   telegramBotLink("repeat_yandeks-lavka").startsWith("https://t.me/"),
@@ -606,3 +609,68 @@ try {
   else process.env.TELEGRAM_POSTING_SECRET = postSecret;
 }
 console.log("SberDevices Telegram-only midnight cutoff, project activation, bot, dry-run/live API and send guard PASS");
+
+// Global Perfluence cutoff, exactly midnight MSK (not process time zone).
+const globalPolicy = await import('../src/lib/telegramPublicationPolicy.mjs');
+const deadline = Date.parse('2026-12-30T21:00:00Z');
+assert.equal(globalPolicy.PERFLUENCE_SOCIAL_RESTRICTED_FROM, deadline);
+assert.equal(globalPolicy.perfluenceSocialClosed(deadline - 1), false);
+assert.equal(globalPolicy.perfluenceSocialClosed(deadline), true);
+assert.equal(globalPolicy.perfluenceSocialClosed(NaN), true);
+assert.equal(globalPolicy.isSocialCouponRestricted(siteLavkaCoupon, deadline - 1), false);
+assert.equal(globalPolicy.isSocialCouponRestricted(siteLavkaCoupon, deadline), true);
+assert.equal(globalPolicy.isSocialCouponRestricted(pampaduCoupon, deadline), false);
+assert.equal(globalPolicy.isSocialCouponRestricted({...pampaduCoupon, affiliate: {...pampaduCoupon.affiliate, sourceLink: 'https://mixed.prfl.me/sites/example'}}, deadline), true);
+assert.equal(globalPolicy.isSocialPublicationRestricted({source:'unknown'}, deadline), true);
+assert.equal(globalPolicy.isSocialPublicationRestricted({source:'independent-editorial',content:'Editorial news'}, deadline), false);
+assert.equal(globalPolicy.isSocialPublicationRestricted({source:'independent-editorial',content:'https://mixed.prfl.me/sites/example'}, deadline), true);
+assert.equal(globalPolicy.isPerfluenceAccountPublicationRestricted(2584, WEBSITE_ACCOUNT_ID, deadline), false);
+assert.equal(globalPolicy.isPerfluenceAccountPublicationRestricted(2584, TELEGRAM_ACCOUNT_ID, deadline - 1), false);
+assert.equal(globalPolicy.isPerfluenceAccountPublicationRestricted(2584, TELEGRAM_ACCOUNT_ID, deadline), true);
+assert.equal(globalPolicy.isPerfluenceAccountPublicationRestricted(2584, 'unknown', deadline), true);
+assert.equal(globalPolicy.isPerfluenceAccountPublicationRestricted(3716, 'youtube', cutoff), true);
+const globalNow = Date.now, globalFetch = globalThis.fetch;
+const globalAdmin = process.env.TELEGRAM_ADMIN_CHAT_ID;
+const globalProxy = new Map(['HTTPS_PROXY','https_proxy','HTTP_PROXY','http_proxy','ALL_PROXY','all_proxy'].map(k=>[k,process.env[k]]));
+const globalCalls = [];
+const fixtureOpts = {botToken:'fixture', channelId:'@fixture', notifyAdmin:false};
+try {
+  for(const key of globalProxy.keys()) delete process.env[key];
+  Date.now = () => deadline - 1;
+  const queuedReply = buildStoreReplyPayload(lavkaStore);
+  globalThis.fetch = async (url, init) => { globalCalls.push({url:String(url),body:init?.body}); return new Response(JSON.stringify({ok:true,result:{message_id:123}})); };
+  assert.equal((await sendCouponToTelegram(siteLavkaCoupon, fixtureOpts)).ok,true);
+  assert.equal(globalCalls.length,1);
+  Date.now = () => deadline;
+  globalCalls.length = 0;
+  assert.equal(isProjectAllowed(2584,'Test',WEBSITE_ACCOUNT_ID),true);
+  assert.equal(isProjectAllowed(2584,'Test',TELEGRAM_ACCOUNT_ID),false);
+  assert.equal((await sendCouponToTelegram(siteLavkaCoupon,fixtureOpts)).ok,false);
+  assert.equal((await sendCustomPostToTelegram({text:'Unknown promotion'},undefined,fixtureOpts)).ok,false);
+  assert.equal((await sendTelegramPost('Unknown promotion',[],null,{source:'perfluence'})).ok,false);
+  assert.equal(globalCalls.length,0);
+  assert.equal((await sendCouponToTelegram(pampaduCoupon,fixtureOpts)).ok,true);
+  assert.equal(globalCalls.length,1);
+  process.env.TELEGRAM_ADMIN_CHAT_ID='123456';
+  assert.equal((await sendCustomPostToTelegram({text:'Admin status'},undefined,{...fixtureOpts,channelId:'123456'})).ok,true);
+  assert.equal(globalCalls.length,2);
+  await dispatchBotWebhookResult('fixture',{chatId:1001,reply:queuedReply});
+  assert.equal(globalCalls.length,3);
+  assert.doesNotMatch(String(globalCalls[2].body), /prfl\.me|Промокод:/i);
+  Date.now=()=>deadline-1;
+  globalCalls.length=0;
+  globalThis.fetch=async (url,init)=>{globalCalls.push({url:String(url),body:init?.body});Date.now=()=>deadline;return new Response(JSON.stringify({ok:false,description:'fixture'}));};
+  assert.equal((await sendCouponToTelegram({...siteLavkaCoupon,store:{...siteLavkaCoupon.store,logo:'https://fixture.invalid/photo.png'}},fixtureOpts)).ok,false);
+  assert.equal(globalCalls.length,1);
+  assert.match(globalCalls[0].url,/sendPhoto$/);
+  Date.now=()=>deadline-1;
+  globalCalls.length=0;
+  assert.equal((await sendTelegramPost('Perfluence promotion',[],'https://fixture.invalid/photo.png',{source:'perfluence'})).ok,false);
+  assert.equal(globalCalls.length,1);
+  assert.match(globalCalls[0].url,/sendPhoto$/);
+} finally {
+  Date.now=globalNow; globalThis.fetch=globalFetch;
+  if(globalAdmin===undefined) delete process.env.TELEGRAM_ADMIN_CHAT_ID; else process.env.TELEGRAM_ADMIN_CHAT_ID=globalAdmin;
+  for(const [k,v] of globalProxy) {if(v===undefined) delete process.env[k]; else process.env[k]=v;}
+}
+console.log('Perfluence global midnight cutoff: source evidence, account, channel, retry, bot queue, admin and independent network PASS');
