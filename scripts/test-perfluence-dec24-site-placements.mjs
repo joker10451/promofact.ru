@@ -128,3 +128,5 @@ try {
 } finally { Date.now = savedNow; }
 
 console.log("PASS Dec24: exact 14 verified website placements, caps, Moscow start/expiry, stale/dedupe, site-only ERID identity, and public merged Plati catalog.");
+
+await import("./test-perfluence-dec25-site-placements.mjs");

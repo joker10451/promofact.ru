@@ -24,8 +24,8 @@ const { isCouponActive } = await import("../src/lib/couponExpiry.ts");
 const { carriesOverduePlacement, isExhaustedCode } = await import("../src/lib/overduePlacements.ts");
 
 // Independently enumerate the only authenticated website-post additions to
-// this public fallback snapshot (publisher account 3074542, review 24 Dec).
-// Do NOT derive the expected rows from getReviewedDec24Attribution(): an
+// this public fallback snapshot (publisher account 3074542, 24–25 Dec).
+// Do NOT derive expected rows from a production reviewed-placement helper: an
 // unexpected synthetic identity must fail the full parity check below.
 // Date-only tracking deadline uses the preceding day's last instant, not
 // the end of the unspecified deadline day. SUNLIGHT expiry is exact.
@@ -45,6 +45,41 @@ const reviewedGroups = [
   [1341, "vkusvill-dostavka", 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", "1217700253671",
     [["30V8RX3X", "2027-01-02"]]],
 ];
+// Four new authenticated site placements scheduled on 25 Dec; no tracking
+// date shown, so the independently verified nominal cutoffs govern all six.
+const reviewedDec25Start = Date.parse("2026-12-25T14:01:00+03:00");
+const reviewedDec25Groups = [
+  [1135, "yandeks-puteshestviya", 17640213, "https://travelyandex.prfl.me/sites/jnxxoa", "2RanymjP94g", "7704340327",
+    [["PF-SHASHLYK2O-T64QZ", "2026-12-25"]]],
+  [3750, "yandeks-tsvety", 17640218, "https://yaflowers.prfl.me/sites/yheddd", "2Ranymum436", "9705114405",
+    [["mxd162", "2026-12-27"]]],
+  [4579, "fmart", 17640222, "https://fmart-flowers.prfl.me/sites/jw2iec", "2Ranyn1h1AU", "1237700524060",
+    [["FMPE10000cbak", "2026-12-27"], ["FMPE25mjwz9", "2026-12-31"]]],
+  [2548, "m-kosmetik", 17640225, "https://mgntksm1.prfl.me/sites/2ykolz", "2RanynStnxL", "2310031475",
+    [["25DFKI3VCN", "2026-12-25"], ["Гирлянда", "2026-12-29"]]],
+];
+if (now >= reviewedDec25Start) reviewedGroups.push(...reviewedDec25Groups);
+// Independently exclude known exact source copies from raw widget parity:
+// identical canonical rows must not count twice, and a conflicting marker on
+// the same known path is not a new legitimate placement. Separate website
+// paths or other project codes remain in the full ordinary parity check.
+function isKnownDec25SourceCopy(c) {
+  if (now < reviewedDec25Start) return false;
+  const group = reviewedDec25Groups.find(([project,slug,,,,,codes]) =>
+    c.store.id === project && c.store.slug === slug &&
+    codes.some(([code]) => code.toUpperCase() === c.promocode.code.trim().toUpperCase()));
+  if (!group) return false;
+  try {
+    const actual = new URL(c.affiliate.link);
+    const known = new URL(group[3]);
+    const partner = actual.protocol === "https:" && !actual.username && !actual.password &&
+      !actual.port && (actual.hostname === "prfl.me" || actual.hostname.endsWith(".prfl.me"));
+    if (!partner) return false;
+    const channel = decodeURIComponent(actual.pathname).split("/").filter(Boolean)[0]?.toLowerCase();
+    return channel === "smart_zakupka" ||
+      (actual.origin === known.origin && actual.pathname === known.pathname);
+  } catch { return false; }
+}
 const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, marker, organization, codes]) => codes.map(([code, date], idx) => {
   const link = url + "?erid=" + marker;
   return { id: post * 1000 + idx + 1, store: { id: project, slug },
@@ -52,7 +87,7 @@ const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, mark
     affiliate: { link, landingLink: link, ordMarker: marker, ordText: "Реклама. " + organization + " erid: " + marker },
     organization };
 }));
-assert.equal(reviewedExpected.length, 16);
+assert.equal(reviewedExpected.length, now >= reviewedDec25Start ? 22 : 16);
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
@@ -72,7 +107,7 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
-  .filter((c) => !isDec19GrantOnly(c));
+  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&
