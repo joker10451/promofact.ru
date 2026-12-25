@@ -25,6 +25,7 @@ import https from "node:https";
 import http from "node:http";
 
 const APP_DIR = path.resolve(".next/server/app");
+const PUBLIC_DIR = path.resolve("public");
 const SITE_URL = "https://promofact.ru";
 const REPORT_PATH = path.resolve("audit-seo-report.json");
 
@@ -40,6 +41,27 @@ function normalizeUrlPath(urlOrPath) {
   if (p === "") p = "/";
   if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
   return p;
+}
+
+// Next serves public/ files at the root URL independently of prerendered
+// HTML routes. A real downloadable asset (including the SOKOLOV barcode GIF)
+// is therefore a valid link, not an orphan route. Check the actual file,
+// never skip an extension: absent assets must still be reported as broken.
+function isExistingPublicFile(target) {
+  if (!target.startsWith("/") || target.startsWith("//")) return false;
+  try {
+    const root = fs.realpathSync(PUBLIC_DIR);
+    const candidate = path.resolve(root, "." + decodeURIComponent(target));
+    const insidePublic = (file) => {
+      const relative = path.relative(root, file);
+      return Boolean(relative && relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative));
+    };
+    if (!insidePublic(candidate)) return false;
+    const real = fs.realpathSync(candidate);
+    return insidePublic(real) && fs.statSync(real).isFile();
+  } catch {
+    return false;
+  }
 }
 
 function probeHttp(url) {
@@ -349,7 +371,7 @@ async function runAudit() {
       if (!incomingLinks.has(target)) incomingLinks.set(target, new Set());
       incomingLinks.get(target).add(sourceRoute);
 
-      if (!buildRouteMap.has(target)) {
+      if (!buildRouteMap.has(target) && !isExistingPublicFile(target)) {
         brokenLinks.push({ source: sourceRoute, target });
       }
     }
