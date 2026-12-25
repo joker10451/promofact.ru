@@ -38,6 +38,7 @@ const { parsePayload, getCoupons, getPerfluenceCoupons } = await import("../src/
 const { refineOffer } = await import("../src/lib/offerRefiner.ts");
 const { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } = await import("../src/lib/reviewedCatalogCorrections.ts");
 const { getCouponAudience } = await import("../src/lib/storeCouponAudience.ts");
+const { isCouponActive } = await import("../src/lib/couponExpiry.ts");
 const { COLLECTIONS, getCollectionCoupons, MIN_INDEXABLE_COLLECTION_OFFERS } = await import("../src/lib/collections.ts");
 const { LEGACY_STORE_REDIRECTS } = await import("../src/lib/legacyRedirects.ts");
 // Retain the exact source interpretation as a fixture so a future feed rotation
@@ -70,6 +71,51 @@ const tested = [
   [82333223332, "−10%", /только белорусская версия сайта/, false],
 ];
 const render = (c) => refineOffer(c.promocode.bonusName, c.promocode.terms, c.promocode.code, c.store.name, c.promocode.isFirstOrderOnly);
+const matchesReviewedTerms = (candidate, source) => candidate.id === source.id &&
+  candidate.store.id === source.store.id && candidate.promocode.code === source.promocode.code &&
+  candidate.promocode.bonusName === source.promocode.bonusName && candidate.promocode.terms === source.promocode.terms &&
+  candidate.affiliate.ordMarker === source.affiliate.ordMarker;
+const assertPreservesSource = (c, source) => {
+  assert.equal(c.id, source.id);
+  assert.equal(c.store.id, source.store.id);
+  assert.equal(c.promocode.code, source.promocode.code);
+  assert.equal(c.promocode.bonusName, source.promocode.bonusName);
+  assert.equal(c.promocode.expires, source.promocode.expires, `source expiry ${source.id}`);
+  assert.equal(c.promocode.terms, source.promocode.terms);
+  assert.equal(c.affiliate.ordMarker, source.affiliate.ordMarker);
+};
+const assertReviewedInterpretation = (c, source, discount, condition, missing) => {
+  assertPreservesSource(c, source);
+  const actual = render(c);
+  assert.equal(actual.discount, discount, `heading ${c.id}`);
+  assert.match(actual.condition, condition, `condition ${c.id}`);
+  assert.equal(Boolean(actual.missingCodeClaim), missing, `missing-code warning ${c.id}`);
+  assert.equal(actual.fullTerms, source.promocode.terms || source.promocode.bonusName);
+};
+// Regression for an external feed that rotated only the expiry between PR and
+// push (PRO32 79190791907). The reviewed interpretation stays valid, but the
+// latest parsed source owns its date. Never silently substitute either date.
+const historical = raw.find(c => c.id === 79190791907);
+assert.equal(historical.promocode.expires, "2026-12-31");
+const parsedDate = (date) => parsePayload(JSON.stringify({ data: [{
+  project: { id: historical.store.id, name: "Pro32.com", site: "https://pro32.com" },
+  groups: [{ promocodes: [{ id: historical.id, code: historical.promocode.code,
+    name: historical.promocode.bonusName, promo_terms: historical.promocode.terms,
+    date, ord_marker: historical.affiliate.ordMarker }] }],
+}] }))[0];
+const originalDate = parsedDate("31.12.2026"), rotatedDate = parsedDate("31.12.2027");
+assert.equal(originalDate.promocode.expires, "2026-12-31");
+assert.equal(rotatedDate.promocode.expires, "2027-12-31");
+for (const source of [originalDate, rotatedDate]) {
+  assert.ok(matchesReviewedTerms(source, historical), "date-only rotation retains reviewed interpretation");
+  assertReviewedInterpretation(applyReviewedCatalogMetadata(source), source, "10% / 5%", /10% на TS и US на 3 устройства; 5%/, false);
+}
+assert.throws(() => assertPreservesSource(rotatedDate, originalDate), /source expiry 79190791907/);
+assert.throws(() => assertPreservesSource(originalDate, rotatedDate), /source expiry 79190791907/);
+const afterOriginalExpiry = Date.parse("2027-01-01T00:00:00+03:00");
+assert.equal(isCouponActive(originalDate.promocode.expires, afterOriginalExpiry), false);
+assert.equal(isCouponActive(rotatedDate.promocode.expires, afterOriginalExpiry), true);
+assert.equal(isCouponActive(rotatedDate.promocode.expires, Date.parse("2028-01-01T00:00:00+03:00")), false);
 const savedNow = Date.now;
 try {
   Date.now = () => Date.parse("2026-12-24T19:18:00+03:00");
@@ -78,25 +124,19 @@ try {
   for (const [id, discount, condition, missing] of tested) {
     const source = raw.find(c => c.id === id);
     assert.ok(source, `source record ${id} still exists`);
-    const latest = currentRaw.find(c => c.id === id && c.promocode.bonusName === source.promocode.bonusName &&
-      c.promocode.terms === source.promocode.terms && c.affiliate.ordMarker === source.affiliate.ordMarker);
+    // Historical regression runs independently even when the current feed
+    // contains the same offer. For the live/bundled variant compare against the
+    // exact current source, not a stale expiry from the historical fixture.
+    assertReviewedInterpretation(applyReviewedCatalogMetadata(source), source, discount, condition, missing);
+    const latest = currentRaw.find(c => matchesReviewedTerms(c, source));
     const current = latest && publicCoupons.find(c => c.id === id);
-    if (current) currentMatches++;
-    const c = current || applyReviewedCatalogMetadata(source);
-    assert.equal(c.promocode.code, source.promocode.code);
-    assert.equal(c.promocode.expires, source.promocode.expires);
-    assert.equal(c.promocode.terms, source.promocode.terms);
     if (current) {
-      assert.equal(c.affiliate.link, latest.affiliate.link);
-      assert.ok(c.affiliate.ordText.includes(latest.affiliate.ordMarker));
-      if (latest.affiliate.ordText.trim()) assert.ok(c.affiliate.ordText.startsWith(latest.affiliate.ordText));
+      currentMatches++;
+      assertReviewedInterpretation(current, latest, discount, condition, missing);
+      assert.equal(current.affiliate.link, latest.affiliate.link);
+      assert.ok(current.affiliate.ordText.includes(latest.affiliate.ordMarker));
+      if (latest.affiliate.ordText.trim()) assert.ok(current.affiliate.ordText.startsWith(latest.affiliate.ordText));
     }
-    assert.equal(c.affiliate.ordMarker, source.affiliate.ordMarker);
-    const actual = render(c);
-    assert.equal(actual.discount, discount, `heading ${id}`);
-    assert.match(actual.condition, condition, `condition ${id}`);
-    assert.equal(Boolean(actual.missingCodeClaim), missing, `missing-code warning ${id}`);
-    assert.equal(actual.fullTerms, source.promocode.terms || source.promocode.bonusName);
   }
   for (const [id, label] of [[812570, "Первые 3 заказа новых клиентов"], [93183731837, "Только новые клиенты"], [85994359943, "Только новые клиенты"], [38903, "Уточнить аудиторию"]]) {
     const current = publicCoupons.find(c => c.id === id);
