@@ -64,3 +64,5 @@ for (const c of [a, make(true, "pfdc53396")]) {
 console.log("PASS: Avito + 10 Sunlight codes, six benefit groups, expiry, no-duplicate and wrong-placement controls.");
 
 await import("./test-perfluence-dec24-attribution.mjs");
+
+await import("./test-sunlight-guide-truth.mjs");

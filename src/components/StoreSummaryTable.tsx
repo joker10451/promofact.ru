@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import type { Coupon } from "@/lib/types";
 import { refineOffer } from "@/lib/offerRefiner";
 import { isRealPromoCode } from "@/lib/dedupe";
-import { isPoizonSelection } from "@/lib/poizonSelectionOffer";
+import { formatExpires } from "@/lib/format";
 import { isCouponActive, expiryTimestamp } from "@/lib/couponExpiry";
 import { getAttributedCouponHref, prepareAttributedCouponClick } from "@/lib/admitadOutboundLink";
 import { ymReachGoal } from "@/components/YandexMetrika";
@@ -92,20 +92,8 @@ function TableCopyButton({
 }
 
 function formatExpiryDate(coupon: Coupon): string {
-  const rawExpires = coupon.promocode.expires;
-  if (rawExpires) {
-    try {
-      const d = new Date(rawExpires);
-      if (!isNaN(d.getTime())) {
-        if (rawExpires.includes("T") || isPoizonSelection(coupon)) {
-          return `до ${d.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} МСК`;
-        }
-        return `до ${d.toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Europe/Moscow" })}`;
-      }
-    } catch {
-      // fallback below
-    }
-  }
+  const label = formatExpires(coupon.promocode.expires, { month: "short" });
+  if (label) return `до ${label}`;
   // Partner does not specify a date; never fabricate the end of the month.
   return "Срок не указан";
 }

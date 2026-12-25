@@ -165,6 +165,21 @@ try {
   assert.equal(afterFoodRotation.length, 1);
   assert.equal(afterFoodRotation[0].affiliate.ordMarker, "2RanyoJ292t");
   assert.equal((await (await POST(request())).json()).revalidated, false);
+  // Dec25 reviewed offers enter independently of identical widget input.
+  const dec25Start = Date.parse("2026-12-25T14:01:00+03:00");
+  Date.now = () => dec25Start - 1;
+  await POST(request());
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  assert.ok(!(await getCoupons()).some(c => c.promocode.code === "PF-SHASHLYK2O-T64QZ"));
+  const dec25Digest = readLiveWidgetSnapshot().digest;
+  Date.now = () => dec25Start;
+  const dec25Added = await (await POST(request())).json();
+  assert.equal(dec25Added.changed, false);
+  assert.equal(dec25Added.revalidated, true);
+  assert.equal(readLiveWidgetSnapshot().digest, dec25Digest);
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "PF-SHASHLYK2O-T64QZ" && c.affiliate.ordMarker === "2RanymjP94g"));
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "25DFKI3VCN" && c.affiliate.ordMarker === "2RanynStnxL"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
   const sunUntil = Date.parse(getReviewedDec24Attribution(Date.parse("2026-12-24T18:00:00+03:00"))
     .find(c => c.promocode.code === "pfnd82854").promocode.expires);
   assert.equal(sunUntil, Date.parse("2026-12-25T23:59:59.999+03:00"));
@@ -185,6 +200,9 @@ try {
   assert.equal(sunAfter.revalidated, true, "Reviewed attribution expiry invalidates once independently of raw widget");
   const sunAfterCatalog = await getCoupons();
   assert.ok(!sunAfterCatalog.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.ok(!sunAfterCatalog.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN"].includes(c.promocode.code)));
+  assert.ok(sunAfterCatalog.some(c => c.promocode.code === "mxd162"));
+
   assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
 

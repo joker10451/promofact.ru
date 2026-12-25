@@ -45,7 +45,13 @@ export function refineOffer(
   const dec24Reviewed = (storeName === "Ситидрайв" && /^(SAVE1480|1500DRIVE202|POEHALI92|BACK163)$/i.test(code)) ||
     (storeName === "Яндекс Лавка" && /^(55LUG6|300SOK463|40AIST5|56PFNY117)$/i.test(code)) ||
     (storeName === "Яндекс Путешествия" && /^(PF-ALL2O27-CP3PS|PF-ESHELETO-IENGEX|PF-CHUDO27-ASVQH|SHARJAH26)$/i.test(code));
-  if (dec24Reviewed) {
+  // The six exact 25 Dec site placements retain caps, app/selection
+  // requirements and one-repeat limits in the visible headline as well.
+  const dec25Reviewed = (storeName === "Яндекс Путешествия" && /^PF-SHASHLYK2O-T64QZ$/i.test(code)) ||
+    (storeName === "Яндекс Цветы" && /^mxd162$/i.test(code)) ||
+    (storeName === "FMART" && /^(FMPE10000cbak|FMPE25mjwz9)$/i.test(code)) ||
+    (storeName === "М.Косметик" && /^(25DFKI3VCN|Гирлянда)$/iu.test(code));
+  if (dec24Reviewed || dec25Reviewed) {
     const benefit = title.match(/^Скидка\s+(до\s+)?(\d[\d \u00a0\u202f]*?)\s*(%|₽)\s+(.+)$/iu);
     if (benefit) return { type: benefit[3] === "%" ? "percent" : "rub",
       discount: (benefit[1] ? "до " : "−") + benefit[2] + (benefit[3] === "₽" ? " ₽" : "%"),
