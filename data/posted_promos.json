@@ -11,6 +11,18 @@
   ],
   "history": [
     {
+      "id": 1798210154663,
+      "sourceType": "perfluence",
+      "code": "CEBC3E25C0C5",
+      "store": "SOKOLOV на Ozon",
+      "storeSlug": "sokolov-na-ozon",
+      "storeId": 4106,
+      "messageId": 195,
+      "postUrl": "https://t.me/smart_zakupka/195",
+      "expires": "26.12.2026",
+      "date": "2026-12-25T14:49:14.663Z"
+    },
+    {
       "id": 1798123889784,
       "sourceType": "perfluence",
       "code": "VSTCLCZ",

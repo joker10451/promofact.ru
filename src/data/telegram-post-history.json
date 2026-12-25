@@ -709,5 +709,18 @@
       "VSTCLCZ"
     ],
     "url": "https://promofact.ru/store/vkusvill-dostavka"
+  },
+  {
+    "messageId": 195,
+    "store": "sokolov-na-ozon",
+    "storeName": "SOKOLOV на Ozon",
+    "storeId": 4106,
+    "date": "2026-12-25T14:49:14.663Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "CEBC3E25C0C5"
+    ],
+    "url": "https://promofact.ru/store/sokolov-na-ozon"
   }
 ]
