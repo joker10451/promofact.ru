@@ -1,3 +1,4 @@
+import { isPerfluenceAccountPublicationRestricted, PERFLUENCE_SOCIAL_BLOCK_REASON } from "../src/lib/telegramPublicationPolicy.mjs";
 /**
  * scripts/perfluence-flash-deals.mjs
  * 
@@ -156,6 +157,7 @@ export async function getFlashDeals(forceRefresh = false) {
  * вызывает create-publication по AJAX (0.2 сек) и моментально активирует оффер.
  */
 export async function activateProjectForChannel(projectId, accountId = "3074542") {
+  if (isPerfluenceAccountPublicationRestricted(projectId, accountId)) return { success: false, error: PERFLUENCE_SOCIAL_BLOCK_REASON };
   const cookieHeader = getSessionCookies();
   if (!cookieHeader) {
     return { success: false, error: "Сессия Perfluence отсутствует" };
@@ -186,7 +188,12 @@ export async function activateProjectForChannel(projectId, accountId = "3074542"
     // Проверяем, есть ли ссылка "Получить промокод" / create-publication
     const createLinks = [...html.matchAll(/href="(\/blogger\/posts\/create-publication\?[^"]*accountId=(\d+)[^"]*)"/gi)]
       .map(m => m[1].replace(/&amp;/g, "&"))
-      .filter(l => l.includes(`accountId=${accountId}`));
+      .filter(l => {
+        const action = new URL(l, "https://dash.perfluence.net");
+        return action.origin === "https://dash.perfluence.net" &&
+          action.searchParams.getAll("accountId").length === 1 && action.searchParams.get("accountId") === String(accountId) &&
+          action.searchParams.getAll("projectId").length === 1 && action.searchParams.get("projectId") === String(projectId);
+      });
 
     if (createLinks.length === 0) {
       // Возможно, оффер уже активирован
@@ -202,6 +209,7 @@ export async function activateProjectForChannel(projectId, accountId = "3074542"
     const triggerUrl = `https://dash.perfluence.net${targetLink}`;
     console.log(`[FlashActivate] Активация проекта #${projectId} для площадки ${accountId} -> ${triggerUrl}`);
 
+    if (isPerfluenceAccountPublicationRestricted(projectId, accountId)) return { success: false, error: PERFLUENCE_SOCIAL_BLOCK_REASON };
     const actRes = await fetch(triggerUrl, {
       headers: {
         Cookie: cookieHeader,

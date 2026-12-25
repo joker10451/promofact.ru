@@ -11,6 +11,7 @@
 // устройства ввода» (TV and Limited Input) в Google Cloud Console.
 import fs from "node:fs";
 import path from "node:path";
+import { isSocialPublicationRestricted, PERFLUENCE_SOCIAL_BLOCK_REASON } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const OUT_DIRS = [
   path.join(process.cwd(), "coupon-video", "out"),
@@ -113,6 +114,14 @@ async function accessToken(env) {
   return data.access_token;
 }
 
+// This uploader is specifically for generated promotion videos. The MP4 has
+// no authoritative non-Perfluence provenance, even if its description only
+// links to the website. Do not treat unknown videos as independent editorial.
+function ensureUploadAllowed(slug, meta) {
+  if (isSocialPublicationRestricted({ store: { slug }, content: JSON.stringify(meta || {}), source: "unknown" })) {
+    throw new Error(PERFLUENCE_SOCIAL_BLOCK_REASON);
+  }
+}
 async function upload(slug, token) {
   const video = findOutFile([`${slug}-site-final.mp4`, `${slug}.mp4`]);
   if (!video) throw new Error("нет файла ролика");
@@ -126,6 +135,7 @@ async function upload(slug, token) {
     status: { privacyStatus: "public", selfDeclaredMadeForKids: false },
   };
 
+  ensureUploadAllowed(slug, meta);
   const init = await fetch(
     "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
     {
@@ -142,6 +152,7 @@ async function upload(slug, token) {
   if (!init.ok) throw new Error(`инициализация: ${init.status} ${(await init.text()).slice(0, 160)}`);
   const location = init.headers.get("location");
 
+  ensureUploadAllowed(slug, meta); // recheck immediately before the final public upload
   const put = await fetch(location, {
     method: "PUT",
     headers: { "Content-Type": "video/mp4" },
@@ -179,9 +190,14 @@ if (dryRun) {
   process.exit(0);
 }
 
+const allowed = slugs.filter(slug => {
+  try { ensureUploadAllowed(slug, metaFor(slug)); return true; }
+  catch (err) { console.log(`ПРОПУСК: ${slug} — ${err.message}`); return false; }
+});
+if (!allowed.length) process.exit(1);
 const token = await accessToken(env);
 let ok = 0;
-for (const slug of slugs) {
+for (const slug of allowed) {
   try {
     const url = await upload(slug, token);
     ok += 1;

@@ -1,6 +1,7 @@
 const fs = require('fs');
 
 async function main() {
+  const { perfluenceSocialClosed } = await import("../src/lib/telegramPublicationPolicy.mjs");
   const envContent = fs.readFileSync('.env.local', 'utf8');
   const getEnv = (key) => {
     const match = envContent.match(new RegExp(`^${key}="?([^"\\r\\n]+)"?`, 'm'));
@@ -16,7 +17,7 @@ async function main() {
   console.log('VK configured:', Boolean(vkToken && vkOwnerId));
 
   // --- 1. ПУБЛИКАЦИЯ В TELEGRAM ---
-  if (botToken && channelId) {
+  if (botToken && channelId && !perfluenceSocialClosed()) {
     const tgText = [
       '🔥 <b>ХИТ! Скидка в Важная Рыба (СПб)</b>\n',
       '<b>Скидка 15% на каждый заказ от 3 999 ₽</b>\n',
@@ -42,6 +43,7 @@ async function main() {
       ]
     };
 
+    if (perfluenceSocialClosed()) return;
     const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

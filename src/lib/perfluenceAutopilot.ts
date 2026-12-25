@@ -2,7 +2,7 @@ import { getPerfluenceCookieString, fetchLiveNotifications } from "@/lib/perflue
 import { PERFLUENCE_STORE_ALIASES } from "@/lib/perfluenceStoreAliases";
 import { addRuntimeOverdueErids } from "@/lib/overduePlacements";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
-import { isSberDevicesTelegramRestricted } from "@/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, isPerfluenceAccountPublicationRestricted, isPerfluenceReportRestricted, reportFormAllowed, reportFormHeading } from "@/lib/telegramPublicationPolicy.mjs";
 import { translit } from "@/lib/translit";
 
 export const WEBSITE_ACCOUNT_ID = "3074542";
@@ -128,7 +128,7 @@ export function isProjectAllowed(projectId: number, projectName: string, account
   if (accountId === WEBSITE_ACCOUNT_ID && WEBSITE_BLOCKED_PROJECT_IDS.has(projectId)) return false;
   if (projectName && FORBIDDEN_KEYWORD_RE.test(projectName)) return false;
   const slug = resolveStoreSlug(projectId, projectName);
-  if (accountId === TELEGRAM_ACCOUNT_ID && isSberDevicesTelegramRestricted({ id: projectId, slug, name: projectName })) return false;
+  if (isPerfluenceAccountPublicationRestricted(projectId, accountId) || (accountId === TELEGRAM_ACCOUNT_ID && isSberDevicesTelegramRestricted({ id: projectId, slug, name: projectName }))) return false;
   if (slug && isPausedPublisherStore(slug)) return false;
   if (accountId === WEBSITE_ACCOUNT_ID && (slug === "winlab" || slug === "flor2u")) return false;
   return true;
@@ -264,9 +264,15 @@ export function parseAccountTileActions(
   for (const m of clean.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const href = m[1].trim();
     const label = m[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    if (href.includes("/blogger/project/request") && /Подать заявку/i.test(label)) {
+    let action: URL;
+    try {
+      action = new URL(href, "https://dash.perfluence.net");
+    } catch { continue; }
+    if (action.origin !== "https://dash.perfluence.net" || action.username || action.password) continue;
+    if (action.pathname === "/blogger/project/request" && action.searchParams.getAll("account_id").length === 1 &&
+        action.searchParams.get("account_id") === accountId && /Подать заявку/i.test(label)) {
       requestHref = href;
-    } else if (href.includes("/blogger/posts/create-publication") && href.includes(`accountId=${accountId}`)) {
+    } else if (action.pathname === "/blogger/posts/create-publication" && action.searchParams.getAll("accountId").length === 1 && action.searchParams.get("accountId") === accountId) {
       if (/Повторить/i.test(label)) {
         repeatHrefs.push(href);
       } else if (/Получить\s*(?:промокод|ссылку|код)/i.test(label)) {
@@ -378,6 +384,7 @@ export async function submitPerfluenceReportHttp(
   postId: string,
   postUrl: string,
 ): Promise<{ ok: boolean; needsScreenshot: boolean; reason?: string }> {
+  if (isPerfluenceReportRestricted(postUrl)) return { ok: false, needsScreenshot: false, reason: "SOCIAL_PUBLICATION_RESTRICTED" };
   const formUrl = `/posts/update/${postId}`;
   const formRes = await pfFetch(formUrl, cookieHeader);
   if (formRes.sessionExpired) return { ok: false, needsScreenshot: false, reason: "SESSION_EXPIRED" };
@@ -398,6 +405,7 @@ export async function submitPerfluenceReportHttp(
   params.append("Post[is_ord_marker_approved]", "1");
   params.append("Post[status]", "published");
 
+  if (!reportFormAllowed(postUrl, reportFormHeading(formRes.html))) return { ok: false, needsScreenshot: false, reason: "SOCIAL_PUBLICATION_RESTRICTED" };
   const submitRes = await pfFetch(formUrl, cookieHeader, {
     method: "POST",
     headers: {
@@ -567,7 +575,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
   }
   report.scheduledPosts = schedRes.posts;
   const scheduledKeys = new Set(schedRes.posts.map((p) => `${p.projectId}:${p.accountId || p.accountName}`));
-  let scheduledTgCount = schedRes.posts.filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID && !isSberDevicesTelegramRestricted({ id: p.projectId, name: p.projectName })).length;
+  let scheduledTgCount = schedRes.posts.filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID && isProjectAllowed(p.projectId, p.projectName, p.accountId)).length;
 
   const liveWidgetProjectIds = new Set<number>();
   if (widgetUrl) {
@@ -799,6 +807,10 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
         reservedTg = true;
       }
       activationAttempts++;
+      if (!isProjectAllowed(projectId, projectName, accountId)) {
+        if (reservedTg) scheduledTgCount--;
+        continue;
+      }
       const act = await pfFetch(targetHref, cookieHeader, { headers: { "X-Requested-With": "XMLHttpRequest" } });
       if (act.sessionExpired) {
         if (reservedTg) scheduledTgCount--;

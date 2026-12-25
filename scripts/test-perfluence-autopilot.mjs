@@ -22,6 +22,9 @@ const {
 } = await import("../src/lib/overduePlacements.ts");
 const { GET, POST } = await import("../src/app/api/perfluence-live/autopilot/route.ts");
 
+// Historical compatibility cases model pre-global-cutoff behavior; explicit boundary cases override this clock.
+Date.now = () => Date.parse("2026-12-25T13:00:00+03:00");
+
 // 1. Tile HTML parsing for Available request + new landing + repeat publication
 const mixedTile = `
   <div id="pb-tile-3074542" class="card border-success">
@@ -679,3 +682,39 @@ try {
 }
 
 console.log("PASS: Perfluence autopilot parsing, safety denylist, API auth, Yii2 validation, Netprint pause, TG cap, #post-screen_post upload, HTTP screenshot upload, modal rejection & idle alert suppression");
+
+// Actual report submission HTTP/PW helpers, never perform a real request.
+const policy = await import('../src/lib/telegramPublicationPolicy.mjs');
+const socialDeadline=Date.parse('2026-12-30T21:00:00Z');
+const siteReport='https://promofact.ru/store/test';
+const tgReport='https://t.me/fixture/123';
+const ytReport='https://youtu.be/fixture';
+const siteHeading='Пост promofact.ru для проекта «Тест»';
+const tgHeading='Пост smart_zakupka для проекта «Тест»';
+assert.equal(policy.reportFormAllowed(siteReport,siteHeading,socialDeadline),true);
+assert.equal(policy.reportFormAllowed(siteReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(siteReport,'',socialDeadline),false);
+assert.equal(policy.reportFormAllowed(tgReport,tgHeading,socialDeadline-1),true);
+assert.equal(policy.reportFormAllowed(tgReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(ytReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(ytReport,'Пост Youtube для проекта «СберДевайсы»',Date.parse('2026-12-25T00:00:00+03:00')),false);
+const oldClock=Date.now, oldGlobalFetch=globalThis.fetch;
+const calls=[];
+try {
+  Date.now=()=>socialDeadline;
+  globalThis.fetch=async(url,init)=>{calls.push({url:String(url),method:init?.method||'GET'});return new Response(init?.method==='POST'?'':`<h1>${siteHeading}</h1><input name="_csrf" value="fixture"><input name="Post[post_link]">`,{status:init?.method==='POST'?302:200});};
+  for(const url of [tgReport,ytReport]) {
+    assert.equal((await submitPerfluenceReportHttp('fixture','123',url)).reason,'SOCIAL_PUBLICATION_RESTRICTED');
+    await assert.rejects(submitReportHttp('123',url),/restricted/i);
+    await assert.rejects(submitReportPlaywright('123',url),/restricted/i);
+  }
+  assert.equal(calls.length,0);
+  assert.equal((await submitPerfluenceReportHttp('fixture','123',siteReport)).ok,true);
+  assert.deepEqual(calls.map(c=>c.method),['GET','POST']);
+  calls.length=0;
+  Date.now=()=>socialDeadline-1;
+  globalThis.fetch=async(url,init)=>{calls.push({url:String(url),method:init?.method||'GET'});Date.now=()=>socialDeadline;return new Response(`<h1>${tgHeading}</h1><input name="_csrf" value="fixture"><input name="Post[post_link]">`);};
+  assert.equal((await submitPerfluenceReportHttp('fixture','123',tgReport)).reason,'SOCIAL_PUBLICATION_RESTRICTED');
+  assert.deepEqual(calls.map(c=>c.method),['GET']);
+} finally {Date.now=oldClock;globalThis.fetch=oldGlobalFetch;}
+console.log('Perfluence report deadline: TG/YouTube refusal, verified site submission, final form race PASS');

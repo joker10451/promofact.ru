@@ -7,7 +7,7 @@ import { convertKeyboardLayout, matchStoreSearch, normalizeSearchTerm } from "@/
 import { CHANNELS, siteLink, telegramBotLink } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { Coupon } from "@/lib/types";
-import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices } from "@/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices, containsPerfluenceSource, perfluenceSocialClosed, isSocialCouponRestricted, couponSocialSource } from "@/lib/telegramPublicationPolicy.mjs";
 
 export interface BotInlineButton {
   text: string;
@@ -17,6 +17,8 @@ export interface BotInlineButton {
 }
 
 export interface BotReplyPayload {
+  /** Provenance of promotional content retained until the final send/retry. */
+  requiresPerfluencePermission?: boolean;
   text: string;
   buttons: BotInlineButton[][];
 }
@@ -142,7 +144,7 @@ function formatBotDate(iso: string | null | undefined): string {
  * только внутри Mini App / страницы promofact.ru/store/[slug].
  */
 export function canUseDirectTelegramAffiliateLink(coupon: Coupon): boolean {
-  if (isSberDevicesTelegramRestricted(coupon.store)) return false;
+  if (isSocialCouponRestricted(coupon)) return false;
   if (coupon.promocode.group === "pampadu") return true;
   const link = coupon.affiliate?.link || "";
   return link.includes("/smart_zakupka/");
@@ -242,6 +244,9 @@ export function buildStoreReplyPayload(
   opts: { preferRepeat?: boolean; sourceTag?: string } = {},
 ): BotReplyPayload {
   if (isSberDevicesTelegramRestricted(store)) return restrictedStoreReply();
+  const eligibleCoupons = store.coupons.filter(c => !isSocialCouponRestricted(c));
+  if (!eligibleCoupons.length && perfluenceSocialClosed()) return restrictedStoreReply();
+  store = { ...store, coupons: eligibleCoupons };
   const ordered = sortCouponsForBot(store.coupons, opts.preferRepeat);
   const top = ordered.slice(0, 3);
   const repeatCount = store.coupons.filter((c) => {
@@ -298,7 +303,7 @@ export function buildStoreReplyPayload(
   ]);
   buttons.push([{ text: "🔍 Все разделы и поиск", callback_data: "menu" }]);
 
-  return { text: lines.join("\n"), buttons };
+  return { text: lines.join("\n"), buttons, requiresPerfluencePermission: top.some(c => couponSocialSource(c) !== "other-network") };
 }
 
 function restrictedStoreReply(): BotReplyPayload {
@@ -342,7 +347,7 @@ export function buildMembershipGatePayload(target: string): BotReplyPayload {
 export function buildRepeatDigestPayload(coupons: Coupon[]): BotReplyPayload {
   const byStore = new Map<string, Coupon>();
   for (const c of coupons) {
-    if (isSberDevicesTelegramRestricted(c.store)) continue;
+    if (isSocialCouponRestricted(c)) continue;
     const aud = getCouponAudience(c.promocode);
     if (aud !== "repeat-order" && aud !== "universal") continue;
     if (!byStore.has(c.store.slug)) {
@@ -388,7 +393,7 @@ export function buildRepeatDigestPayload(coupons: Coupon[]): BotReplyPayload {
   ]);
   quickButtons.push([{ text: "⬅️ В меню", callback_data: "menu" }]);
 
-  return { text: lines.join("\n"), buttons: quickButtons };
+  return { text: lines.join("\n"), buttons: quickButtons, requiresPerfluencePermission: picks.some(c => couponSocialSource(c) !== "other-network") };
 }
 
 export function findMatchingStoresForBot(query: string, stores: StoreInfo[]): StoreInfo[] {
@@ -568,7 +573,7 @@ async function resolveGatedAction(
     const slug = target.slice("sub:".length);
     const stores = await deps.getStoresFn();
     const store = stores.find((s) => s.slug === slug);
-    if (isSberDevicesTelegramRestricted(store || { slug })) return { reply: restrictedStoreReply() };
+    if (isSberDevicesTelegramRestricted(store || { slug }) || (perfluenceSocialClosed() && !store?.coupons.some(c => !isSocialCouponRestricted(c)))) return { reply: restrictedStoreReply() };
     await deps.subscribeStoreFn(user.id, slug);
     const storeName = store?.name || slug;
     const storeLink = siteLink(`/store/${slug}`, "tg_bot", "webapp", `sub_${slug}`);
@@ -649,8 +654,10 @@ export async function processTelegramBotUpdate(
   editMessageId?: number;
 } | null> {
   const deps: Required<BotDependencies> = {
-    getStoresFn: async () => (await (injectedDeps.getStoresFn || getStores)()).filter(s => !isSberDevicesTelegramRestricted(s)),
-    getCouponsFn: async () => (await (injectedDeps.getCouponsFn || getCoupons)()).filter(c => !isSberDevicesTelegramRestricted(c.store)),
+    getStoresFn: async () => (await (injectedDeps.getStoresFn || getStores)()).filter(s => !isSberDevicesTelegramRestricted(s))
+      .map(s => ({ ...s, coupons: s.coupons.filter(c => !isSocialCouponRestricted(c)) }))
+      .filter(s => !perfluenceSocialClosed() || s.coupons.length > 0),
+    getCouponsFn: async () => (await (injectedDeps.getCouponsFn || getCoupons)()).filter(c => !isSocialCouponRestricted(c)),
     checkMembershipFn: injectedDeps.checkMembershipFn || ((uid) => checkTelegramChannelMembership(uid)),
     trackUserFn: injectedDeps.trackUserFn || trackBotUserDb,
     subscribeStoreFn: injectedDeps.subscribeStoreFn || subscribeStoreDb,
@@ -833,7 +840,7 @@ export async function dispatchBotWebhookResult(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         callback_query_id: result.callbackQueryId,
-        text: mentionsRestrictedTelegramSberDevices(result.callbackNotice) ? undefined : result.callbackNotice,
+        text: mentionsRestrictedTelegramSberDevices(result.callbackNotice) || (perfluenceSocialClosed() && result.reply?.requiresPerfluencePermission) ? undefined : result.callbackNotice,
       }),
     }).catch(() => {});
   }
@@ -846,7 +853,8 @@ export async function dispatchBotWebhookResult(
     ...b, callback_data: b.callback_data?.startsWith("unsub:") ? undefined : b.callback_data,
   }));
   const makePayload = () => {
-    const reply = mentionsRestrictedTelegramSberDevices([originalReply.text, JSON.stringify(promoButtons)].join(" "))
+    const content = [originalReply.text, JSON.stringify(promoButtons)].join(" ");
+    const reply = mentionsRestrictedTelegramSberDevices(content) || (perfluenceSocialClosed() && (originalReply.requiresPerfluencePermission || containsPerfluenceSource(content)))
       ? restrictedStoreReply() : originalReply;
     return {
       chat_id: result.chatId,

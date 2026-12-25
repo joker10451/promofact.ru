@@ -21,7 +21,7 @@ import { postToVk } from "./vk-crossposter.mjs";
 import { checkNewEarnings } from "./perfluence-earnings-monitor.mjs";
 import { pingIndexNow } from "./indexnow-ping.mjs";
 import { getProxyUrl, requestJson } from "./http-client.mjs";
-import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices } from "../src/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, perfluenceSocialClosed, isSocialPublicationRestricted, isPerfluenceAccountPublicationRestricted, couponSocialSource } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const _tsModuleCache = new Map();
 function importTsModule(relPath) {
@@ -180,8 +180,10 @@ async function deleteTelegramMessage(messageId) {
 export async function sendTelegramPost(text, buttons = [], imageUrl = null, extra = {}) {
   const replyMarkup = buttons.length > 0 ? { inline_keyboard: buttons } : undefined;
   const disableWebPagePreview = extra.disableWebPagePreview ?? false;
-  const blocked = () => isSberDevicesTelegramRestricted(extra.store || {}) ||
-    mentionsRestrictedTelegramSberDevices([extra.restrictedSberContent ? "sberdevices" : "", text, JSON.stringify(buttons)].join(" "));
+  const blocked = () => isSocialPublicationRestricted({
+    store: extra.store || {}, source: extra.source,
+    content: [extra.restrictedSberContent ? "sberdevices" : "", text, JSON.stringify(buttons)].join(" "),
+  });
   const denied = { ok: false, description: "Telegram placement prohibited for this store" };
 
   // Если есть локальный файл или ссылка на баннер — шлем как фото с подписью (строго <= 980 симв., иначе переходим к sendMessage)
@@ -484,7 +486,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     ].filter((id) => Number.isFinite(id) && id > 0)),
   ];
   const shouldActivateTg =
-    wantPerfluence &&
+    wantPerfluence && !perfluenceSocialClosed() &&
     !options.dryRun &&
     Boolean(options.takeOffers) &&
     !options.siteScreenshotsOnly &&
@@ -553,7 +555,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
         autopilotReport.needsScreenshotPosts = [];
       }
 
-      const tgScheduled = (autopilotReport.scheduledPosts || []).filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID);
+      const tgScheduled = (autopilotReport.scheduledPosts || []).filter((p) => p.accountId === TELEGRAM_ACCOUNT_ID && !isPerfluenceAccountPublicationRestricted(p.projectId, p.accountId));
       const tgMatches = [];
       for (const schedPost of tgScheduled) {
         if (tgMatches.length >= 8) break;
@@ -575,6 +577,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
         const closedTgPostIds = new Set();
         for (const { schedPost, matchedUrl } of tgMatches) {
           try {
+            if (isPerfluenceAccountPublicationRestricted(schedPost.projectId, schedPost.accountId)) continue;
             await submitReport(schedPost.postId, matchedUrl, { headless: true });
             closedTgPostIds.add(schedPost.postId);
             console.log(` ✓ ТГ-отчёт #${schedPost.postId} (${matchedUrl}) сдан!`);
@@ -598,7 +601,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
 
   // ФАЗА 3: Загрузка готовых офферов из виджета Perfluence (с резервом из локального фида при таймауте)
   let items = [];
-  if (wantPerfluence) {
+  if (wantPerfluence && !perfluenceSocialClosed()) {
     console.log("\n[Фаза 3] Анализ активных офферов из Perfluence API...");
     try {
       if (WIDGET_URL) {
@@ -723,7 +726,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   // [Фаза 3.1] Мониторинг флеш-акций (активация уже выполнена на Фазе 2 при takeOffers)
   let flashDeals = [];
   const flashMap = new Map();
-  if (wantPerfluence) {
+  if (wantPerfluence && !perfluenceSocialClosed()) {
     console.log("\n[Фаза 3.1] Мониторинг «Флеш-акций» и повышенных ставок рекламодателей...");
     try {
 
@@ -798,7 +801,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   if (autopilotReport?.scheduledPosts?.length) {
     const { TELEGRAM_ACCOUNT_ID } = await getPerfluenceAutopilot();
     for (const p of autopilotReport.scheduledPosts) {
-      if (p.accountId === TELEGRAM_ACCOUNT_ID && Number.isFinite(p.projectId) && !isSberDevicesTelegramRestricted({ id: p.projectId, name: p.projectName })) {
+      if (p.accountId === TELEGRAM_ACCOUNT_ID && Number.isFinite(p.projectId) && !isPerfluenceAccountPublicationRestricted(p.projectId, p.accountId)) {
         scheduledTgProjectIds.add(Number(p.projectId));
       }
     }
@@ -880,9 +883,9 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   // окажется с чужим erid. Поэтому идём по уникальным магазинам сверху вниз
   // и берём первый, у кого в кабинете есть публикация для канала.
   let selected = null;
-  if (wantPerfluence && uniqueStoreCandidates.length > 0 && fs.existsSync(SESSION_FILE)) {
+  if (wantPerfluence && !perfluenceSocialClosed() && uniqueStoreCandidates.length > 0 && fs.existsSync(SESSION_FILE)) {
     for (const candidate of uniqueStoreCandidates.slice(0, 25)) {
-      if (isSberDevicesTelegramRestricted({ id: candidate.storeId, slug: candidate.storeSlug, name: candidate.storeName })) continue;
+      if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted({ id: candidate.storeId, slug: candidate.storeSlug, name: candidate.storeName })) continue;
       const channelData = await fetchChannelSpecificOffer(candidate.storeId, "smart_zakupka");
       if (!channelData || !channelData.affUrl || !channelData.ordMarker) {
         console.log(
@@ -929,10 +932,13 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   const pampaduCandidates = allowFinanceInAuto
     ? buildPampaduCandidates(tgHistory, now, { force: mode === "pampadu" })
     : [];
-  const articleCandidates = buildArticleCandidates(tgHistory, now, {
+  // Current article/digest candidates promote dynamically populated pages. No independently
+  // reviewed non-Perfluence scope exists for these auto-candidates; defer rather than
+  // treating a promofact.ru link as proof that the advertised content is independent.
+  const articleCandidates = perfluenceSocialClosed() ? [] : buildArticleCandidates(tgHistory, now, {
     includeFinance: allowFinanceInAuto || mode === "article",
   });
-  const digestCandidates = buildDigestCandidates(tgHistory, now, { force: mode === "digest" });
+  const digestCandidates = perfluenceSocialClosed() ? [] : buildDigestCandidates(tgHistory, now, { force: mode === "digest" });
   const track = selectHybridTrack({
     mode,
     hasPerfluenceCandidate: Boolean(selected),
@@ -1131,9 +1137,16 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   }
 
   // Final wall-clock gate: neither --force nor a queued/flash/article candidate may bypass it.
-  if (isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }) ||
-      mentionsRestrictedTelegramSberDevices([activePost.restrictedSberContent ? "sberdevices" : "", activePost.text, activePost.url, activePost.affUrl, JSON.stringify(activePost.buttons)].join(" "))) {
-    console.warn(" -> Публикация СберДевайсов в Telegram запрещена с 25.12.2026 МСК.");
+  const source = activePost.kind === "pampadu"
+    ? couponSocialSource({ promocode: { group: "pampadu" }, affiliate: { link: activePost.affUrl, landingLink: activePost.affUrl } })
+    : activePost.kind;
+  const activeBlocked = () => isSocialPublicationRestricted({
+    store: { id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName },
+    source,
+    content: [activePost.restrictedSberContent ? "sberdevices" : "", activePost.text, activePost.url, activePost.affUrl, JSON.stringify(activePost.buttons)].join(" "),
+  });
+  if (activeBlocked()) {
+    console.warn(" -> Perfluence: размещение в Telegram ограничено или источник не подтверждён.");
     return;
   }
 
@@ -1151,7 +1164,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
     activePost.text,
     activePost.buttons,
     activePost.bannerPath || null,
-    { disableWebPagePreview: !activePost.enableLinkPreview, store: { id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }, restrictedSberContent: activePost.restrictedSberContent },
+    { disableWebPagePreview: !activePost.enableLinkPreview, store: { id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName }, restrictedSberContent: activePost.restrictedSberContent, source },
   );
 
   if (!postRes.ok) {
@@ -1237,7 +1250,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   }
 
   // ФАЗА 5: Авто-сдача отчета в Perfluence (включая отложенные посты со скриншотом через Playwright)
-  if (activePost.kind === "perfluence" && fs.existsSync(SESSION_FILE) && activePost.storeId) {
+  if (activePost.kind === "perfluence" && !activeBlocked() && fs.existsSync(SESSION_FILE) && activePost.storeId) {
     console.log(`\n[Фаза 5] Авто-сдача отчета в Perfluence для проекта #${activePost.storeId}...`);
     try {
       await submitReport(activePost.storeId, postUrl, { headless: true });
@@ -1252,7 +1265,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   const sbKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || fileEnv.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   const publicBotToken = (process.env.TELEGRAM_PUBLIC_BOT_TOKEN || fileEnv.TELEGRAM_PUBLIC_BOT_TOKEN || BOT_TOKEN || "").trim();
   if (sbUrl.startsWith("http") && sbKey && !sbKey.includes("SENSITIVE") && publicBotToken && activePost.storeSlug &&
-      !isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName })) {
+      !activeBlocked()) {
     try {
       const subsUrl = `${sbUrl}/rest/v1/tg_store_subscriptions?select=id,telegram_user_id,last_notified_at&store_slug=eq.${encodeURIComponent(activePost.storeSlug)}&limit=50`;
       const subsRes = await fetch(subsUrl, { headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` } });
@@ -1264,7 +1277,7 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
           const lastMs = sub.last_notified_at ? Date.parse(sub.last_notified_at) : 0;
           if (Number.isFinite(lastMs) && lastMs > cutoffMs) continue;
           const storeWebUrl = withUtm(`https://promofact.ru/store/${activePost.storeSlug}`, "tg_alert", "bot", activePost.storeSlug);
-          if (isSberDevicesTelegramRestricted({ id: activePost.storeId, slug: activePost.storeSlug, name: activePost.storeName })) break;
+          if (activeBlocked()) break;
           await fetch(`https://api.telegram.org/bot${publicBotToken}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
