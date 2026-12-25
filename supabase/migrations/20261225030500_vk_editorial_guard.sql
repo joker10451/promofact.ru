@@ -26,3 +26,19 @@ end;
 $$;
 revoke all on function public.reserve_vk_editorial_delivery(text,text) from public, anon, authenticated;
 grant execute on function public.reserve_vk_editorial_delivery(text,text) to service_role;
+
+
+-- Read-only preview against the actual delivery ledger. It intentionally does
+-- not lock, reserve, or remove anything; the real reservation is authoritative
+-- if availability changes between the preview and the approved pilot.
+create function public.preview_vk_editorial_delivery(p_key text, p_store text)
+returns boolean language sql stable security invoker set search_path = '' as $$
+  select coalesce(p_key ~ '^[0-9a-f]{64}$' and p_store ~ '^[a-z0-9]+(-[a-z0-9]+)*$', false)
+    and not exists(select 1 from public.posting_deliveries where delivery_key = p_key)
+    and (select count(*) from public.posting_deliveries where channel = 'vk' and
+         reserved_at >= (pg_catalog.date_trunc('day', now() at time zone 'Europe/Moscow')) at time zone 'Europe/Moscow') < 2
+    and not exists(select 1 from public.posting_deliveries where channel = 'vk' and reserved_at > now() - interval '4 hours')
+    and not exists(select 1 from public.posting_deliveries where channel = 'vk' and store_slug = p_store and reserved_at > now() - interval '7 days');
+$$;
+revoke all on function public.preview_vk_editorial_delivery(text,text) from public, anon, authenticated;
+grant execute on function public.preview_vk_editorial_delivery(text,text) to service_role;

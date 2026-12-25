@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { buildVkCandidate, selectVkCandidates, vkFingerprint, vkDeliveryKey } from "../src/lib/vkEditorial.ts";
 import { runVkEditorial, runVkScheduled, exactCardVisible } from "./vk-editorial-runner.mjs";
 
@@ -108,6 +109,8 @@ let missingCard = false;
 let sendUncertain = false;
 let finishBad = false;
 let reserveAvailable = true;
+let previewAvailable = true;
+let malformedPreview = false;
 const json = (obj, status = 200) => Response.json(obj, { status });
 const mockFetch = async (target, init) => {
   const u = new URL(target);
@@ -119,6 +122,13 @@ const mockFetch = async (target, init) => {
   if (u.origin === "https://promofact.ru" && u.pathname === "/store/fixture-bakery") {
     storeReads++;
     return new Response(missingCard ? "<html>empty</html>" : card);
+  }
+  if (u.pathname === "/rest/v1/rpc/preview_vk_editorial_delivery") {
+    assert.equal(init?.method || "GET", "GET");
+    assert.equal(u.searchParams.get("p_key"), candidate.deliveryKey);
+    assert.equal(u.searchParams.get("p_store"), candidate.coupon.store.slug);
+    assert.equal(init.headers.Authorization, "Bearer mock-db-key");
+    return !previewAvailable ? json({}, 503) : malformedPreview ? json({ value: true }) : json(!reserved);
   }
   if (u.pathname === "/rest/v1/rpc/reserve_vk_editorial_delivery") {
     assert.equal(init.method, "POST");
@@ -156,10 +166,15 @@ assert.equal((await run({ reviews: [] })).status, "no-reviewed-offers");
 assert.equal(calls.length, 0);
 assert.equal((await run({ dryRun: false, env: { ...env, VK_AUTOPUBLISH_ENABLED: "false" } })).status, "disabled");
 assert.equal(calls.length, 0);
-assert.equal((await run()).status, "preview");
+const initialPreview = await run({ env: { ...env, VK_USER_TOKEN: "" } });
+assert.equal(initialPreview.status, "preview");
+assert.equal(initialPreview.historyChecked, true);
+assert.equal(initialPreview.previews[0].slotAvailable, true);
+assert.match(initialPreview.previews[0].pilotPermit, /^offer:501:[0-9a-f]{64}:[0-9a-f]{64}$/);
 assert.equal(catalogReads, 1);
 assert.equal(storeReads, 1);
-assert.ok(calls.every(c => c.host === "promofact.ru" && c.method === "GET"));
+assert.ok(calls.every(c => c.method === "GET"));
+assert.equal(calls.filter(c => c.path === "/rest/v1/rpc/preview_vk_editorial_delivery").length, 1);
 clear();
 assert.equal((await run({ dryRun: false })).status, "posted");
 assert.equal(catalogReads, 2);
@@ -217,6 +232,13 @@ const infoFetch = async (target, init) => {
     if (!item) throw new Error("Unexpected info path");
     return new Response("<h1>" + item.heading + "</h1>");
   }
+  if (url.pathname === "/rest/v1/rpc/preview_vk_editorial_delivery") {
+    assert.equal(init.method || "GET", "GET");
+    const item = selectVkInformation(infoReviews, owner, now).find(c => url.searchParams.get("p_key") === c.deliveryKey);
+    assert.ok(item);
+    assert.equal(url.searchParams.get("p_store"), item.storeSlug);
+    return json(!infoReserved);
+  }
   if (url.pathname === "/rest/v1/rpc/reserve_vk_editorial_delivery") {
     const candidate = selectVkInformation(infoReviews, owner, now)[0];
     assert.equal(JSON.parse(init.body).p_key, candidate.deliveryKey);
@@ -237,12 +259,22 @@ const infoFetch = async (target, init) => {
 };
 const runInfo = opts => runVkEditorial({ reviews: [], informationReviews: infoReviews, env, fetchImpl: infoFetch, now: () => now, refreshReviews: async () => ({ reviews: [], informationReviews: infoReviews }), ...opts });
 assert.equal((await runInfo()).previews.length, 2);
-assert.ok(infoCalls.every(x => x[0] === "promofact.ru"));
+assert.ok(infoCalls.every(x => x[2] === "GET"));
+assert.equal(infoCalls.filter(x => x[1] === "/rest/v1/rpc/preview_vk_editorial_delivery").length, 2);
 assert.equal(infoSent, 0);
 assert.equal((await runInfo({ dryRun: false })).status, "posted");
 assert.equal(infoSent, 1);
 assert.equal((await runInfo({ dryRun: false, store: "fixture-bakery" })).status, "no-reviewed-offers");
 assert.equal(infoSent, 1);
+infoReserved = false;
+const infoPreview = (await runInfo()).previews[0];
+assert.match(infoPreview.pilotPermit, /^information:calculator-percent-vs-fixed:[0-9a-f]{64}:[0-9a-f]{64}$/);
+const manualInfo = opts => runInfo({ dryRun: false, manualReview: infoPreview.reviewSelector,
+  env: { ...env, VK_AUTOPUBLISH_ENABLED: "false", VK_MANUAL_PILOT_PERMIT: infoPreview.pilotPermit }, ...opts });
+assert.equal((await manualInfo()).status, "posted");
+assert.equal(infoSent, 2);
+assert.equal((await manualInfo()).status, "no-delivery-slot");
+assert.equal(infoSent, 2);
 
 // Durable queue is the only production input. Verify the actual scheduled
 // entry point, no static fallback, and revocation between reserve and send.
@@ -255,6 +287,8 @@ const row = (r = review(), kind = "offer") => ({
 let dbRows = [row()];
 let unavailable = false;
 let revokeOnReserve = false;
+let revokeOnPreview = false;
+let revokeBeforeReserve = false;
 const dynamicFetch = async (target, init) => {
   const u = new URL(target);
   if (u.pathname === "/rest/v1/vk_reviewed_queue") {
@@ -263,16 +297,88 @@ const dynamicFetch = async (target, init) => {
     assert.equal(u.searchParams.get("revoked_at"), "is.null");
     assert.equal(u.searchParams.get("valid_until"), "gt." + new Date(now).toISOString());
     assert.equal(init.headers.Authorization, "Bearer mock-db-key");
+    if (revokeBeforeReserve && calls.filter(c => c.path === u.pathname).length >= 2) dbRows = [];
     return unavailable ? json({}, 503) : json(dbRows);
   }
   const response = await mockFetch(target, init);
+  if (revokeOnPreview && u.pathname === "/rest/v1/rpc/preview_vk_editorial_delivery") dbRows = [];
   if (revokeOnReserve && u.pathname === "/rest/v1/rpc/reserve_vk_editorial_delivery") dbRows = [];
   return response;
 };
 const dynamicRun = opts => runVkScheduled({ env, fetchImpl: dynamicFetch, now: () => now, ...opts });
 clear(); reserved = false;
-assert.equal((await dynamicRun()).status, "preview");
+const actualPreview = await dynamicRun({ env: { ...env, VK_USER_TOKEN: "" } });
+assert.equal(actualPreview.status, "preview");
+assert.equal(actualPreview.historyChecked, true);
+assert.equal(actualPreview.previews[0].slotAvailable, true);
 assert.ok(calls.every(c => c.method === "GET"));
+const { reviewSelector: exactReview, pilotPermit: manualPermit } = actualPreview.previews[0];
+assert.equal((await dynamicRun({ exactReview })).previews.length, 1);
+const pilotEnv = { ...env, VK_AUTOPUBLISH_ENABLED: "false", VK_MANUAL_PILOT_PERMIT: manualPermit };
+const livePilot = (opts = {}) => dynamicRun({ dryRun: false, manualReview: exactReview, env: pilotEnv, ...opts });
+
+// Cron remains off even when the exact manual permission is configured.
+clear();
+assert.equal((await dynamicRun({ dryRun: false, env: pilotEnv })).status, "disabled");
+assert.equal(calls.length, 0);
+assert.equal((await livePilot({ env: { ...env, VK_MANUAL_PILOT_PERMIT: "" } })).status, "pilot-not-authorized");
+assert.equal(calls.length, 0, "an enabled schedule is NOT an exact manual permit");
+assert.equal((await livePilot({ env: { ...pilotEnv, VK_MANUAL_PILOT_PERMIT: manualPermit + "a" } })).status, "pilot-not-authorized");
+assert.equal(calls.length, 0);
+assert.equal((await livePilot({ manualReview: "offer:502:" + "0".repeat(64) })).status, "pilot-not-authorized");
+assert.equal(calls.length, 0);
+await assert.rejects(livePilot({ manualReview: "" }), /Invalid exact pilot review selector/);
+await assert.rejects(livePilot({ store: "fixture-bakery" }), /exclusive exact permit/);
+await assert.rejects(livePilot({ dryRun: true }), /exclusive exact permit/);
+await assert.rejects(dynamicRun({ dryRun: false, exactReview }), /preview-only/);
+const wrongPayload = manualPermit.slice(0, -64) + "0".repeat(64);
+assert.equal((await livePilot({ env: { ...pilotEnv, VK_MANUAL_PILOT_PERMIT: wrongPayload } })).status, "selected-review-not-eligible");
+assert.ok(calls.every(c => c.method === "GET"));
+clear();
+assert.equal((await livePilot()).status, "posted");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 1);
+assert.equal(calls.filter(c => c.path === "/rest/v1/vk_reviewed_queue").length, 3);
+clear();
+assert.equal((await livePilot()).status, "no-delivery-slot");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 0);
+const blockedPreview = await dynamicRun({ exactReview });
+assert.equal(blockedPreview.historyChecked, true);
+assert.equal(blockedPreview.previews[0].slotAvailable, false, "pending/sent reservation visible in preview");
+assert.equal(calls.filter(c => c.path === "/rest/v1/rpc/preview_vk_editorial_delivery").length, 1);
+clear();
+previewAvailable = false;
+await assert.rejects(dynamicRun({ exactReview }), /preview ledger unavailable/);
+assert.ok(calls.every(c => c.method === "GET"));
+clear();
+previewAvailable = true; malformedPreview = true;
+await assert.rejects(dynamicRun({ exactReview }), /Invalid preview ledger response/);
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); malformedPreview = false; reserved = false; sendUncertain = true;
+assert.equal((await livePilot()).status, "send-uncertain");
+clear(); sendUncertain = false;
+assert.equal((await livePilot()).status, "no-delivery-slot");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 0);
+
+clear(); reserved = false;
+dbRows = [];
+assert.equal((await livePilot()).status, "selected-review-not-eligible", "revoked after preview, before manual run");
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); dbRows = [row()]; revokeOnPreview = true;
+assert.equal((await dynamicRun({ exactReview })).previews.length, 0, "revoked while previewing");
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); dbRows = [row()]; revokeOnPreview = false; revokeBeforeReserve = true;
+assert.equal((await livePilot()).status, "no-delivery-slot", "review revoked before reservation");
+assert.equal(reserved, false);
+assert.ok(calls.every(c => c.method === "GET"));
+clear(); revokeBeforeReserve = false;
+dbRows = [row(review(coupon, { summary: "Новое доказательство той же акции.", reviewedAt: new Date(now - 1000).toISOString() })), row(infoReviews[0], "information")];
+assert.equal((await livePilot()).status, "selected-review-not-eligible", "old exact revision cannot fall back to another reviewed post");
+assert.ok(calls.every(c => c.method === "GET"));
+assert.equal((await dynamicRun({ exactReview })).status, "selected-review-not-eligible");
+clear(); dbRows = [row(), row(infoReviews[0], "information")]; revokeOnReserve = true;
+assert.equal((await livePilot()).status, "review-revoked-or-replaced-after-reserve");
+assert.equal(calls.filter(c => c.host === "api.vk.com").length, 0);
+clear(); reserved = false; revokeOnReserve = false; dbRows = [row()];
 clear(); reserved = false;
 assert.equal((await dynamicRun({ dryRun: false })).status, "posted");
 assert.equal(calls.filter(c => c.path === "/rest/v1/vk_reviewed_queue").length, 3, "initial, pre-reservation and final review checks");
@@ -332,6 +438,7 @@ const operatorFetch = async (target, init) => {
 const op = opts => runVkReviewOperator({ env, fetchImpl: operatorFetch, now: () => now, kind: "offer", ...opts });
 assert.equal((await op({ operation: "inspect", input: { couponId: 501 } })).fingerprint, vkFingerprint(coupon));
 assert.equal((await op({ operation: "list" })).queue.length, 1);
+assert.equal((await op({ operation: "list" })).queue[0].reviewSelector, exactReview);
 assert.equal((await op({ operation: "upsert", input: review() })).status, "review-preview");
 assert.ok(opCalls.every(c => c.method === "GET"));
 assert.equal((await op({ operation: "upsert", input: review(), apply: true })).status, "review-stored");
@@ -369,4 +476,23 @@ try {
   if (prevSecret === undefined) delete process.env.VK_POSTING_SECRET;
   else process.env.VK_POSTING_SECRET = prevSecret;
 }
-console.log("VK editorial: exact destination/permission/fingerprint/expiry/marking, public card proof, dry-run, duplicate/uncertain delivery, legacy bypass, PASS");
+// Exercise the real workflow shell dispatcher with a fake node function.
+// The scheduled branch cannot accept a manually supplied permit or store,
+// and manual live never uses --publish even when the cron variable is true.
+const workflow = fs.readFileSync(".github/workflows/vk-post.yml", "utf8");
+const command = workflow.split("        run: |\n").at(-1).split("\n").map(line => line.slice(10)).join("\n");
+const dispatch = (event, dry, review = "", store = "") => {
+  const result = spawnSync("bash", ["-ec", 'node() { printf "%s\\n" "$@"; };\n' + command], {
+    encoding: "utf8", env: { ...process.env, EVENT_NAME: event, DRY_RUN: dry, REVIEW: review, STORE: store,
+      VK_AUTOPUBLISH_ENABLED: "true" },
+  });
+  assert.ifError(result.error);
+  return { code: result.status, args: result.stdout.trim().split("\n").filter(x => x.startsWith("--")).slice(1) };
+};
+assert.deepEqual(dispatch("schedule", "false", exactReview, "fixture-bakery"), { code: 0, args: ["--publish"] });
+assert.deepEqual(dispatch("workflow_dispatch", "true", exactReview), { code: 0, args: ["--dry-run", "--review="+exactReview] });
+assert.deepEqual(dispatch("workflow_dispatch", "false", exactReview), { code: 0, args: ["--pilot="+exactReview] });
+assert.equal(dispatch("workflow_dispatch", "false").code, 1);
+assert.equal(dispatch("workflow_dispatch", "false", exactReview, "fixture-bakery").code, 1);
+assert.equal(dispatch("untrusted_event", "false", exactReview).code, 1);
+console.log("VK editorial: exact destination/permission/fingerprint/expiry/marking, public card proof, read-only ledger preview, isolated exact pilot, duplicate/uncertain delivery, legacy bypass, PASS");

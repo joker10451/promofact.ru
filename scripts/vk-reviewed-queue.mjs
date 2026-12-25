@@ -1,4 +1,5 @@
 /** Service-role-only queue adapter. No VK API calls, no secret-bearing logs. */
+import { createHash } from "node:crypto";
 const MAX_ROWS = 100;
 const OFFER_KEYS = new Set([
   "couponId", "ownerId", "fingerprint", "permissionSource", "permissionKind", "reviewedAt", "validUntil",
@@ -99,10 +100,22 @@ export async function loadVkReviewQueue({ ownerId, env = process.env, fetchImpl 
   return { reviews, informationReviews };
 }
 
+const canonicalReview = x => JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b]) => a.localeCompare(b))));
 export function sameReview(a, b) {
-  if (!a || !b) return false;
-  const canonical = x => JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b]) => a.localeCompare(b))));
-  return canonical(a) === canonical(b);
+  return Boolean(a && b && canonicalReview(a) === canonicalReview(b));
+}
+
+export function reviewSelector(kind, review) {
+  const identity = reviewIdentity(kind, review);
+  if (!identity) throw Error("Invalid exact review selector");
+  const revision = createHash("sha256").update(canonicalReview(review)).digest("hex");
+  return kind + ":" + identity.id + ":" + revision;
+}
+
+export function validReviewSelector(value) {
+  if (typeof value !== "string") return false;
+  const [kind, id, revision, ...extra] = value.split(":");
+  return extra.length === 0 && validReviewId(id, kind) && /^[0-9a-f]{64}$/.test(revision || "");
 }
 
 export async function upsertVkReview({ kind, review, env, fetchImpl, now }) {

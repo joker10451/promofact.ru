@@ -7,7 +7,7 @@ import { readFile } from "node:fs/promises";
 import { buildVkCandidate, vkFingerprint } from "../src/lib/vkEditorial.ts";
 import { VK_INFORMATION, selectVkInformation, vkInfoFingerprint } from "../src/lib/vkInformation.ts";
 import { currentCatalog, siteCardOk, infoPageOk } from "./vk-editorial-runner.mjs";
-import { validOwner, validReviewId, reviewIdentity, upsertVkReview, revokeVkReview, loadVkReviewQueue } from "./vk-reviewed-queue.mjs";
+import { validOwner, validReviewId, reviewIdentity, reviewSelector, upsertVkReview, revokeVkReview, loadVkReviewQueue } from "./vk-reviewed-queue.mjs";
 
 export async function runVkReviewOperator({
   operation, kind, input, apply = false, env = process.env,
@@ -21,6 +21,7 @@ export async function runVkReviewOperator({
     // Output evidence identities, not the raw approval payload or config keys.
     const summarize = (r, k) => ({
       kind: k, id: k === "offer" ? r.couponId : r.id, fingerprint: r.fingerprint,
+      reviewSelector: reviewSelector(k, r),
       reviewedAt: r.reviewedAt, validUntil: r.validUntil, classification: r.classification,
     });
     return { status: "active-reviews", sent: 0, queue: [

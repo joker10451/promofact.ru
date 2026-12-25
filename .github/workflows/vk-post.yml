@@ -9,11 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Предпросмотр без отправки (по умолчанию)'
+        description: 'Предпросмотр без отправки (false — только точный ручной пилот)'
         type: boolean
         default: true
       store:
-        description: 'Slug магазина (опционально; не отменяет проверок)'
+        description: 'Slug магазина (только предпросмотр)'
+        type: string
+      review:
+        description: 'Точный reviewSelector (необязательно для preview, обязателен для ручного пилота)'
         type: string
 
 permissions:
@@ -38,19 +41,30 @@ jobs:
       - name: Посмотреть очередь / опубликовать один проверенный пост
         env:
           VK_AUTOPUBLISH_ENABLED: ${{ vars.VK_AUTOPUBLISH_ENABLED }}
+          VK_MANUAL_PILOT_PERMIT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'false' && secrets.VK_MANUAL_PILOT_PERMIT || '' }}
           VK_OWNER_ID: ${{ secrets.VK_OWNER_ID }}
-          VK_USER_TOKEN: ${{ secrets.VK_USER_TOKEN }}
+          VK_USER_TOKEN: ${{ (github.event_name == 'schedule' || github.event.inputs.dry_run == 'false') && secrets.VK_USER_TOKEN || '' }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           EVENT_NAME: ${{ github.event_name }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           STORE: ${{ github.event.inputs.store }}
+          REVIEW: ${{ github.event.inputs.review }}
         run: |
           ARGS=()
-          if [ "$EVENT_NAME" = "schedule" ] || [ "$DRY_RUN" = "false" ]; then
+          if [ "$EVENT_NAME" = "schedule" ]; then
             ARGS=("--publish")
-          else
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "false" ]; then
+            if [ -z "$REVIEW" ] || [ -n "$STORE" ]; then
+              echo "Ручной пилот требует точный reviewSelector без фильтра магазина."
+              exit 1
+            fi
+            ARGS=("--pilot=$REVIEW")
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             ARGS=("--dry-run")
+            if [ -n "$STORE" ]; then ARGS+=("--store=$STORE"); fi
+            if [ -n "$REVIEW" ]; then ARGS+=("--review=$REVIEW"); fi
+          else
+            exit 1
           fi
-          if [ -n "$STORE" ]; then ARGS+=("--store=$STORE"); fi
           node --loader ./scripts/ts-loader.mjs scripts/vk-editorial-runner.mjs "${ARGS[@]}"
