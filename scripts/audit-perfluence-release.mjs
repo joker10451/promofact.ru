@@ -118,6 +118,28 @@ function isKnownRecoveryCopy(c) {
     return actual.pathname===known.pathname || (row[1]===1977 && decodeURIComponent(actual.pathname).split("/").filter(Boolean)[0]?.toLowerCase()==="smart_zakupka");
   } catch { return false; }
 }
+// Independent, enumerated evidence for the 26 Dec cross-source reconciliation.
+const reconcileStart = Date.parse("2026-12-26T17:33:00+03:00");
+const reconcileGroups = [
+  [2533,"kassir-ru",17595106,"https://kssr.prfl.me/sites/jc8ldt","2Ranynrhd5W","7841075409",[[9724,"NSP529","2027-01-14"],[17790,"NPP1580","2027-01-14"]]],
+  [2233,"yandex-plus",17536346,"https://yaplus45.prfl.me/sites/iureo3","2RanykQ7M7S","7736207543",[[17109,"7WLYFFLU9K","2027-01-02"]]],
+  [223201,"yandex-knigi",17536349,"https://yabooks45.prfl.me/sites/f6lrik","2RanykT5Kg8","7736207543",[[17110,"76P8XXT9AP","2027-01-02"]]],
+  [1100,"sunlight-ru",17626751,"https://sunlight.prfl.me/sites/0r45r7","2Ranyo7WVqE","7731316845",[[17413,"pfnd92428","2026-12-28"],[15523,"pfdc64274","2026-12-28"],[17415,"pfd46400","2026-12-28"],[17412,"pfdn53615","2026-12-28"]]],
+  [3611,"megamarket",17575270,"https://megamarket1.prfl.me/sites/iheob7","2RanykRe2n8","1167746803180",[[17744,"LAPKI20","2026-12-31"]]],
+  [4176,"poizon",17625713,"https://poizon.prfl.me/sites/d5p6i7","2Ranymxi1vk","9909735626",[[15107,"PERFD8O7X","2027-01-30"]]],
+  [4338,"geltek",17530369,"https://geltek.prfl.me/sites/mykw8n","2RanynaSRvC","7729523682",[[17067,"WOW-L6DH","2026-12-31"]]],
+  [1102,"elementaree",17594968,"https://elementaree.prfl.me/sites/lby4i0","2RanynSxp8C","7724417578",[[10029,"leam99","2027-01-14"],[15067,"NY27_CB3","2026-12-30"]]],
+  [2451,"sberzdorovie",17597329,"https://docdoc.prfl.me/sites/9nubve","2RanynhJ95v","9710011437",[[14533,"SH500perf-sale434","2027-01-14"]]],
+  [4447,"carte-blanche",17643077,"https://carteblanche.prfl.me/sites/irgurs","2Ranym7ZL9i","7743238687",[[16114,"YC3CDA841698","2026-12-26"]]],
+  [3468,"sberzdorovie",0,"https://sberanalizy.prfl.me/sites/n15pye","2Ranym67gwE","1197746310618",[[2026122209,"PERPREGA309361","2027-01-20"]]],
+];
+if (now >= reconcileStart) for (const [id,slug,post,url,marker,organization,rows] of reconcileGroups) {
+  const link=url+"?erid="+marker;
+  for (const [bonus,code,date] of rows) reviewedExpected.push({
+    id:post*100000+bonus,store:{id,slug},promocode:{code,expires:date+"T23:59:59.999+03:00"},
+    affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization
+  });
+}
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only

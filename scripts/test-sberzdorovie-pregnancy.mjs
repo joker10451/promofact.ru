@@ -127,7 +127,11 @@ if (sourceDental && isReviewedDentalSitePlacement(sourceDental) && !isDentalPlac
 }
 const knownSberCodes = new Set(["PERE7A4E5", "PERPREGT259702", "PERPREGA309361", "SHD56E28", "SH40NOV0I6VB", "SH403216B6"]);
 for (const coupon of sberStore.coupons) {
-  assert.ok(knownSberCodes.has(coupon.promocode.code) ||
+  const reviewedConsultation = coupon.promocode.code === "SH500perf-sale434" && coupon.store.id === 2451 &&
+    coupon.id === 17597329 * 100000 + 14533 && coupon.affiliate.link === "https://docdoc.prfl.me/sites/9nubve?erid=2RanynhJ95v" &&
+    coupon.affiliate.ordMarker === "2RanynhJ95v" && coupon.promocode.expires === "2027-01-14T23:59:59.999+03:00" &&
+    coupon.promocode.isFirstOrderOnly && /ПРОТИВОПОКАЗАНИЯ/.test(coupon.affiliate.ordText);
+  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation ||
     (isReviewedDentalSitePlacement(coupon) && isDentalPlacementLive()), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
   assert.match(coupon.affiliate.ordText, /erid:\s*[A-Za-z0-9]+/i,
     `Medical ad ${coupon.promocode.code} must carry an erid disclosure`);
@@ -175,7 +179,7 @@ for (const [code, audience] of Object.entries(expectedAudience)) {
     assert.equal(getCouponAudience(present.promocode), expected);
   }
 }
-assert.equal(sberStore.coupons.filter(c => getCouponAudience(c.promocode) === "first-order").length, 0);
+assert.deepEqual(sberStore.coupons.filter(c => getCouponAudience(c.promocode) === "first-order").map(c => c.promocode.code), shownSberCodes.includes("SH500perf-sale434") ? ["SH500perf-sale434"] : []);
 const article = buildStoreArticle({
   name: sberStore.name,
   category: sberStore.category,

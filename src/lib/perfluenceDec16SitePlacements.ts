@@ -3,6 +3,7 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import type { Affiliate, Coupon, Store } from "@/lib/types";
+import { getCouponAudience } from "@/lib/storeCouponAudience";
 
 const from = Date.parse("2026-12-16T00:00:00+03:00");
 const expires = "2026-12-31T23:59:59+03:00";
@@ -49,6 +50,46 @@ const KASSIR_REPEAT_SITE = siteAffiliate(
   "https://kssr.prfl.me/sites/svofmw", "2Ranykj8R3S",
   'Реклама. ООО "Кассир.Ру-Национальный Билетный Оператор", ИНН 7841075409.',
 );
+
+// The site publication #17595106 was re-reviewed on 26 Dec. Its advertised
+// tracking period closes before the nominal coupon expiry (31 Jan).
+// Never rebuild the older shop-only December fallbacks after the new review;
+// only consume the exact rows already approved in the merged catalog.
+export const KASSIR_DEC26_REVIEW_FROM = Date.parse("2026-12-26T17:33:00+03:00");
+export const KASSIR_DEC26_EXPIRES = "2027-01-14T23:59:59.999+03:00";
+const KASSIR_DEC26_SOURCE = "https://kssr.prfl.me/sites/jc8ldt?erid=2Ranynrhd5W";
+const KASSIR_DEC26_BONUSES = {
+  NPP1580: { id: 17595106 * 100000 + 17790, audience: "first-order" },
+  NSP529: { id: 17595106 * 100000 + 9724, audience: "repeat-order" },
+} as const;
+
+export function isKassirDec26ReviewedOffer(c: Coupon, now = Date.now()): boolean {
+  const code = c.promocode.code as keyof typeof KASSIR_DEC26_BONUSES;
+  const reviewed = KASSIR_DEC26_BONUSES[code];
+  return Number.isFinite(now) && now >= KASSIR_DEC26_REVIEW_FROM &&
+    Boolean(reviewed) && c.store.slug === "kassir-ru" && c.store.id === KASSIR_REPEAT_PROJECT &&
+    c.id === reviewed.id && c.promocode.id === reviewed.id &&
+    c.promocode.expires === KASSIR_DEC26_EXPIRES && isCouponActive(c.promocode.expires, now) &&
+    getCouponAudience(c.promocode) === reviewed.audience &&
+    c.affiliate.link === KASSIR_DEC26_SOURCE && c.affiliate.landingLink === KASSIR_DEC26_SOURCE &&
+    c.affiliate.ordMarker === "2Ranynrhd5W" && c.affiliate.ordText.includes("7841075409") &&
+    isPublicPerfluenceWidgetCoupon(c) && !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
+    !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id);
+}
+
+function withKassirDec26ReviewedOffers<T extends Store & { coupons: Coupon[] }>(store: T, now: number): T {
+  const isFeeCode = (c: Coupon) => c.store.id === KASSIR_REPEAT_PROJECT &&
+    c.store.slug === "kassir-ru" &&
+    ["NPP1580", "NSP529"].includes(c.promocode.code.trim().toUpperCase());
+  const seen = new Set<string>();
+  const coupons = store.coupons.filter(c => {
+    if (!isFeeCode(c)) return true;
+    if (!isKassirDec26ReviewedOffer(c, now) || seen.has(c.promocode.code)) return false;
+    seen.add(c.promocode.code);
+    return true;
+  });
+  return coupons.length === store.coupons.length ? store : { ...store, coupons };
+}
 
 // Website post 17567789 is published, but the widget currently emits NSP529
 // only with the Telegram placement. Never copy those Telegram attributes.
@@ -97,6 +138,9 @@ function withReviewedKassirRepeatSitePlacement<T extends Store & { coupons: Coup
 // These freshly issued placements run on the two standalone store pages.
 // Prefer the confirmed site record for this exact code until its published expiry.
 export function withDec16SitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  if (store.slug === "kassir-ru" && now >= KASSIR_DEC26_REVIEW_FROM) {
+    return withKassirDec26ReviewedOffers(store, now);
+  }
   store = withReviewedKassirRepeatSitePlacement(store, now);
   const p = placements[store.slug as keyof typeof placements];
   if (!p || now < from || !isCouponActive(expires, now) || isPausedPublisherStore(store.slug) || isPausedPublisherProject(p.project)) return store;

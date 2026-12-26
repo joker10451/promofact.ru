@@ -193,7 +193,19 @@ export const EXHAUSTED_PROMO_CODES: ReadonlySet<string> = new Set([
   "PERPREGA309361", // СберЗдоровье: старое размещение 11 Nov 2026; обновлённая ссылка 28 Nov (sites/4fkgs6?erid=2RanynAWCDA) разрешена явно
 ]);
 
-export function isExhaustedCode(c: Pick<Coupon, "promocode"> & Partial<Pick<Coupon, "affiliate">>): boolean {
+// Published website post #17624276: nominal code validity is 31 January, but
+// code tracking ends on 21 January (date-only, fail closed at Moscow midnight).
+export const SBER_PREGNANCY_TRACKING_END = "2027-01-20T23:59:59.999+03:00";
+
+export function isPastReviewedSberPregnancyTracking(c: Pick<Coupon, "promocode"> & Partial<Pick<Coupon, "affiliate">>, now = Date.now()): boolean {
+  return c.promocode.code.trim().toUpperCase() === "PERPREGA309361" &&
+    c.affiliate?.ordMarker === "2Ranym67gwE" &&
+    c.affiliate?.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE" &&
+    (!Number.isFinite(now) || now > Date.parse(SBER_PREGNANCY_TRACKING_END));
+}
+
+export function isExhaustedCode(c: Pick<Coupon, "promocode"> & Partial<Pick<Coupon, "affiliate">>, now = Date.now()): boolean {
+  if (isPastReviewedSberPregnancyTracking(c, now)) return true;
   const code = c.promocode.code.trim().toUpperCase();
   if (
     code === "PERPREGA309361" &&
