@@ -80,7 +80,15 @@ assert.equal(byCode.DVJ352.promocode.expires, "2027-01-21T23:59:59.999+03:00");
 assert.equal(byCode.DVV6.promocode.expires, "2027-01-10T23:59:59.999+03:00");
 assert.equal(byCode["30V8RX3X"].promocode.expires, "2027-01-02T23:59:59.999+03:00");
 assert.equal(byCode.VSTCLCZ.promocode.expires, "2027-01-16T23:59:59.999+03:00");
-assert.equal(byCode.pfdc53396.promocode.expires, "2026-12-25T23:59:59.999+03:00");
+for (const [code,min,first] of [["pfnd82854",30000,true],["pfdc53396",15000,false],["pfd18869",80000,false],["pfdn87833",5000,true]]) {
+  const promo = byCode[code].promocode;
+  assert.equal(promo.expires, "2026-12-28T23:59:59.999+03:00");
+  assert.equal(promo.minimumOrder.value,min);
+  assert.equal(promo.isFirstOrderOnly,first);
+  assert.equal(promo.isUniversal,!first);
+  assert.match(promo.terms,/Хит-цена/);
+  assert.match(promo.terms,/подарочные карты/);
+}
 for (const [base, code] of [[byCode.VSTCLCZ,"50VBJY4H"],[byCode.VSTCLCZ,"35VEM5EY"]]) {
   const held = {...base,promocode:{...base.promocode,code}};
   assert.equal(supersedes(held,t),false);
@@ -180,9 +188,21 @@ try {
   for (const c of await getCoupons()) if (latestFood.some(x => x.id === c.id)) {
     assert.equal(toCatalogCoupon(c).affiliate.link, latestLink);
   }
-  Date.now = () => Date.parse("2026-12-26T00:00:00+03:00");
+  // Renewal is visible immediately after the previous (25 Dec) cutoff and
+  // through the last millisecond on 28 Dec. Only the four exact approved
+  // identities may be rendered: no duplicate alternates or expired offers.
+  const sunRows = list.filter(c => c.store.id === 1100);
+  const sunCodes = sunRows.map(c => c.promocode.code).sort();
+  for (const timestamp of ["2026-12-26T00:00:00+03:00", "2026-12-28T23:59:59.999+03:00"]) {
+    Date.now = () => Date.parse(timestamp);
+    for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
+      assertCurrent(all, sunRows, oldLink);
+      assert.deepEqual(all.filter(c => c.store.id === 1100 && c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE").map(c => c.promocode.code).sort(),sunCodes);
+    }
+  }
+  Date.now = () => Date.parse("2026-12-29T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
-    assert.ok(!all.some(c => c.store.id === 1100 && list.some(x => x.store.id === 1100 && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
+    assert.ok(!all.some(c => c.store.id === 1100 && (c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" || sunCodes.some(x => x.toUpperCase() === c.promocode.code.toUpperCase()))));
   }
   Date.now = () => Date.parse("2027-01-22T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
@@ -191,7 +211,10 @@ try {
   }
   Date.now = () => Date.parse("2027-01-23T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
-    assert.ok(!all.some(c => list.some(x => x.store.id === c.store.id && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
+    // These audited placements expire; a separately issued future website
+    // placement can legitimately reuse the code with its own tracking.
+    assert.ok(!all.some(c => [...list, ...latestFood].some(x => x.store.id === c.store.id &&
+      x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase() && x.affiliate.link === c.affiliate.link)));
     assert.ok(!all.some(isConflictedFood));
   }
 } finally {
