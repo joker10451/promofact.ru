@@ -552,6 +552,15 @@ function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
   if (isPastReviewedSberPregnancyTracking(c) || isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
+  if (Date.now() >= DEC26_REVIEW_START && c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361") {
+    // The audited fixture and historical publications stay quarantined. Only
+    // the exact re-reviewed public Dec22 row passes, through its tracking end.
+    const r = getReviewedDec22SitePlacements().find(x => x.id === 2026122209 && x.promocode.code === "PERPREGA309361");
+    return !!r && c.id === r.id && c.store.id === r.store.id &&
+      JSON.stringify(c.promocode) === JSON.stringify(r.promocode) && c.affiliate.link === r.affiliate.link &&
+      c.affiliate.landingLink === r.affiliate.landingLink && c.affiliate.ordMarker === r.affiliate.ordMarker &&
+      c.affiliate.ordText === r.affiliate.ordText && !c.extraLinks.length;
+  }
   if (supersededByDec26Offer(c)) return exactDec26Offer(c);
   if (supersededByPublishedRecovery(c)) return isReviewedPublishedRecovery(c);
   if (supersededByDec25SitePlacement(c)) return isReviewedDec25SitePlacement(c);
@@ -902,7 +911,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
   // These exact Dec22 curated rows already pass the same campaign checks as the merged catalog.
-  return [...pregnancy.filter(isPublishableWidgetOffer), ...reviewed, ...existing];
+  return [...pregnancy.filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement), ...reviewed, ...existing];
 }
 
 function parseBundledExternalCoupons(): Coupon[] {

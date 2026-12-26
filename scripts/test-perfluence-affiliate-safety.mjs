@@ -102,7 +102,15 @@ assert(winlabAudit.findings.some((f) => f.severity === "warning" &&
 
 const { getPerfluenceCoupons, getPerfluenceAuditCoupons, normalizeAffiliateLink } =
   await import("../src/lib/perfluence.ts");
-const outdatedSberCoupon = (await getPerfluenceCoupons()).find((c) => c.promocode.code === "PERPREGA309361");
+const pregnancyRows = (await getPerfluenceCoupons()).filter(c => c.promocode.code === "PERPREGA309361");
+assert.ok(pregnancyRows.length <= 1, "No duplicate historical medical placements");
+const outdatedSberCoupon = pregnancyRows.find(c =>
+  c.id !== 2026122209 || c.store.slug !== "sberzdorovie" ||
+  c.affiliate.ordMarker !== "2Ranym67gwE" ||
+  c.affiliate.link !== "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE" ||
+  c.affiliate.landingLink !== c.affiliate.link ||
+  c.promocode.expires !== "2027-01-20T23:59:59.999+03:00" ||
+  Date.now() < Date.parse("2026-12-26T17:33:00+03:00") || Date.now() > Date.parse(c.promocode.expires));
 assert.equal(outdatedSberCoupon, undefined, "Publisher-confirmed obsolete SberHealth coupon must not be public");
 const auditCoupon = (await getPerfluenceAuditCoupons()).find((c) => c.promocode.code === "PERPREGA309361");
 assert.ok(auditCoupon?.affiliate.sourceLink, "Unfiltered audit feed retains provenance");

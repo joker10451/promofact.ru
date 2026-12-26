@@ -34,7 +34,7 @@ const placements = {
     legal: "Реклама. ООО «ТК КОУЗИ ХОУМ», ИНН 7743238687.", tracking: "2027-01-25" },
 } as const;
 type Slug = keyof typeof placements;
-const labels = { first: "1-й заказ", all: "Первый и повторные заказы", inactive: "Новый пользователь или без активной подписки", once: "На один заказ" } as const;
+const labels = { first: "1-й заказ", all: "Первый и повторные заказы", inactive: "Новый пользователь или без активной подписки", once: "Для всех пользователей, одно применение" } as const;
 type Bonus = readonly [Slug, number, string, string, keyof typeof labels, string, string, number?, string?];
 const bonuses: readonly Bonus[] = [
   ["kassir-ru",9724,"NSP529","2027-01-31","all","Скидка 50% на сервисный сбор на каждый заказ","Скидка только на сервисный сбор, а не на стоимость билета. Действует на первый и повторные заказы. Исключения: Егор Крид, МОТ, The Hatters, XOLIDAYBOY, Дима Билан, Филипп Киркоров, Медиа Баскет, события РФС, мюзикл «Любовь без памяти», Ленинград, Zivert, Sqwoz Bab, Олег Газманов. Возможны исключения в отдельных городах."],
@@ -79,7 +79,7 @@ const records = bonuses.map(([slug, bonus, code, nominal, audience, title, terms
     affiliate: { link, landingLink: link, ordMarker: p.marker, ordText: p.legal + " erid: " + p.marker },
     promocode: { id, code, bonusName: title, terms, expires: effectiveEnd(nominal, p.tracking),
       isHit: false, isUniversal: (audience === "all" || audience === "once") && code !== "NSP529", isFirstOrderOnly: audience === "first",
-      customerTypeLabel: labels[audience], minimumOrder: min ? { value: min, currency: "RUB" } : null,
+      customerTypeLabel: slug === "sunlight-ru" && audience === "all" ? "Для всех пользователей" : labels[audience], minimumOrder: min ? { value: min, currency: "RUB" } : null,
       region: region ?? "RU", isBarcode: false, barcodeImage: null, group: "perfluence" } };
   return row;
 });
