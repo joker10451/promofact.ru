@@ -1,5 +1,5 @@
 import { isCouponActive } from "@/lib/couponExpiry";
-import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
+import { carriesOverduePlacement, isExhaustedCode, SBER_PREGNANCY_TRACKING_END } from "@/lib/overduePlacements";
 import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { STABLE_STORES } from "@/lib/stableStores";
@@ -62,11 +62,20 @@ const reviewed: Coupon[] = placements.map((p, index) => {
 });
 
 export function getReviewedDec22SitePlacements(now = Date.now()): Coupon[] {
-  return reviewed.filter((c, i) => isCouponActive(c.promocode.expires, now) &&
+  // On 26 Dec the same Published post #17624276 (code PERPREGA309361,
+  // source project 2332) was rechecked: 30% from 1,000 ₽, first/repeat for
+  // pregnant users, code valid through 31 Jan; tracking only through 20 Jan.
+  // Preserve the pre-review deadline for historical evaluations.
+  const offerRows = reviewed.map(c => now >= Date.parse("2026-12-26T17:33:00+03:00") &&
+    c.promocode.code === "PERPREGA309361" && c.affiliate.ordMarker === "2Ranym67gwE" &&
+    c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE"
+    ? { ...c, promocode: { ...c.promocode, expires: SBER_PREGNANCY_TRACKING_END } }
+    : c);
+  return offerRows.filter((c, i) => isCouponActive(c.promocode.expires, now) &&
     (!placements[i].starts || now >= Date.parse(placements[i].starts!)) &&
     (c.promocode.code !== "PF-TEPLOI5-AKLTE" || now >= Date.parse("2026-12-21T08:30:00+03:00")) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
-    !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
+    !carriesOverduePlacement(c) && !isExhaustedCode(c, now) &&
     perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));
 }
 export function sameDec22SiteCoupon(a: Coupon, b: Coupon): boolean {

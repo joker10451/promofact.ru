@@ -77,6 +77,30 @@ assert.match(reviewed.find(c => c.promocode.code === "PERPREGA309361").affiliate
 assert.equal(reviewed.find(c => !c.promocode.code).store.slug, "netology");
 console.log("Dec22 site placements: reviewed code/link/ERID pairs, audience and expiry PASS");
 
+import { isExhaustedCode, isPastReviewedSberPregnancyTracking } from "../src/lib/overduePlacements.ts";
+const pregnancyAt = now => getReviewedDec22SitePlacements(now).filter(c => c.promocode.code === "PERPREGA309361");
+const renewedAt = Date.parse("2026-12-26T17:33:00+03:00");
+const pregnancyEnd = Date.parse("2027-01-20T23:59:59.999+03:00");
+const beforeReview = pregnancyAt(renewedAt - 1);
+const renewed = pregnancyAt(renewedAt);
+assert.equal(beforeReview.length, 1);
+assert.equal(renewed.length, 1);
+assert.equal(beforeReview[0].promocode.expires, "2026-12-31T23:59:59+03:00");
+assert.deepEqual(renewed[0], { ...beforeReview[0], promocode: {
+  ...beforeReview[0].promocode, expires: "2027-01-20T23:59:59.999+03:00"
+}}, "only this verified existing placement's display deadline changes");
+assert.deepEqual(pregnancyAt(pregnancyEnd), renewed);
+assert.deepEqual(pregnancyAt(pregnancyEnd + 1), []);
+assert.ok(!isExhaustedCode(renewed[0], pregnancyEnd));
+assert.ok(isExhaustedCode(renewed[0], pregnancyEnd + 1), "raw feed cannot revive expired renewed post");
+assert.ok(!isPastReviewedSberPregnancyTracking(renewed[0], pregnancyEnd));
+assert.ok(isPastReviewedSberPregnancyTracking(renewed[0], pregnancyEnd + 1));
+assert.ok(isExhaustedCode({ ...renewed[0], affiliate: { ...renewed[0].affiliate,
+  link: "https://sberanalizy.prfl.me/smart_zakupka/n15pye?erid=2Ranym67gwE" } }, renewedAt));
+assert.ok(!isPastReviewedSberPregnancyTracking({ ...renewed[0], promocode: { ...renewed[0].promocode, code: "SHD56E28" } }, pregnancyEnd + 1));
+assert.ok(!getReviewedDec22SitePlacements(Date.parse("2027-01-01T00:00:00+03:00")).some(c => c.promocode.code === "SHD56E28"));
+console.log("Dec26 pregnancy renewal: exact source, historical deadline, Moscow millisecond tracking cutoff and no Telegram revival PASS");
+
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
 const poizonReviewed = reviewed.filter(c => c.store.slug === "poizon");
 const poizonResult = dedupeCoupons([{ source: "custom", coupons: poizonReviewed }]).coupons;
@@ -167,3 +191,16 @@ try {
   assert.ok(!(await getCoupons()).some(c => c.store.slug === "poizon" && codes.includes(c.promocode.code)));
 } finally { Date.now = oldNow; }
 console.log("Poizon #17625713 reviewed website: 5 independent codes, correct link and terms, actual catalog, no Telegram resurrection after expiry PASS");
+
+const pregnancyClock = Date.now;
+try {
+  Date.now = () => pregnancyEnd;
+  const live = (await getCoupons()).filter(c => c.store.slug === "sberzdorovie" && c.promocode.code === "PERPREGA309361");
+  assert.equal(live.length, 1, "one exact published website coupon at tracking cutoff");
+  assert.equal(live[0].affiliate.link, renewed[0].affiliate.link);
+  assert.equal(live[0].affiliate.ordMarker, renewed[0].affiliate.ordMarker);
+  assert.equal(live[0].promocode.expires, renewed[0].promocode.expires);
+  Date.now = () => pregnancyEnd + 1;
+  assert.ok(!(await getCoupons()).some(c => c.store.slug === "sberzdorovie" && c.promocode.code === "PERPREGA309361"), "catalog may not resurrect this code from its nominal widget date");
+} finally { Date.now = pregnancyClock; }
+console.log("Dec26 pregnancy renewal: actual catalog at tracking boundary PASS");

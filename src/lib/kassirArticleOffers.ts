@@ -1,5 +1,5 @@
 import type { Coupon, Store } from "@/lib/types";
-import { withDec16SitePlacement } from "@/lib/perfluenceDec16SitePlacements";
+import { isKassirDec26ReviewedOffer, KASSIR_DEC26_REVIEW_FROM, withDec16SitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 import { isPublicPerfluenceWidgetCoupon } from "@/lib/perfluenceAffiliateSafety";
@@ -25,9 +25,16 @@ export function getKassirFeeGuideOffers(
 ): Coupon[] {
   const end = "2026-12-31T23:59:59+03:00";
   if (!store || !Number.isFinite(now) || store.slug !== "kassir-ru" ||
-      now < Date.parse("2026-12-16T00:00:00+03:00") || !isCouponActive(end, now) ||
+      now < Date.parse("2026-12-16T00:00:00+03:00") ||
       isPausedPublisherProject(2533) || isPausedPublisherStore(store.slug)) return [];
   const candidates = withDec16SitePlacement(store, now).coupons;
+  if (now >= KASSIR_DEC26_REVIEW_FROM) {
+    return reviewed.flatMap(r => {
+      const c = candidates.find(c => c.promocode.code === r.code && isKassirDec26ReviewedOffer(c, now));
+      return c ? [c] : [];
+    });
+  }
+  if (!isCouponActive(end, now)) return [];
   return reviewed.flatMap(r => {
     const link = `https://kssr.prfl.me/sites/${r.path}?erid=${r.erid}`;
     const c = candidates.find(c => isKassirFeeGuideCode(c) && c.id === r.id &&

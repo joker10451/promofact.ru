@@ -189,15 +189,17 @@ try {
     assert.equal(toCatalogCoupon(c).affiliate.link, latestLink);
   }
   // Renewal is visible immediately after the previous (25 Dec) cutoff and
-  // through the last millisecond on 28 Dec. Only the four exact approved
-  // identities may be rendered: no duplicate alternates or expired offers.
+  // through the last millisecond on 28 Dec; four additional exact codes are
+  // approved from the separate 26 Dec review, not before.
   const sunRows = list.filter(c => c.store.id === 1100);
   const sunCodes = sunRows.map(c => c.promocode.code).sort();
   for (const timestamp of ["2026-12-26T00:00:00+03:00", "2026-12-28T23:59:59.999+03:00"]) {
     Date.now = () => Date.parse(timestamp);
+    const expected = Date.now() >= Date.parse("2026-12-26T17:33:00+03:00")
+      ? [...sunCodes, "pfnd92428", "pfdc64274", "pfd46400", "pfdn53615"].sort() : sunCodes;
     for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
       assertCurrent(all, sunRows, oldLink);
-      assert.deepEqual(all.filter(c => c.store.id === 1100 && c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE").map(c => c.promocode.code).sort(),sunCodes);
+      assert.deepEqual(all.filter(c => c.store.id === 1100 && c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE").map(c => c.promocode.code).sort(),expected);
     }
   }
   Date.now = () => Date.parse("2026-12-29T00:00:00+03:00");

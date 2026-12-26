@@ -193,12 +193,17 @@ try {
   assert.deepEqual(sunPlacementCodes(renewed), sunCodes, "No coupon loss at old cutoff");
   assert.ok(!renewed.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN"].includes(c.promocode.code)));
   assert.ok(renewed.some(c => c.promocode.code === "mxd162"));
+  const dec26Review=Date.parse("2026-12-26T17:33:00+03:00");
+  Date.now=()=>dec26Review-1; await POST(request());
+  Date.now=()=>dec26Review; const newlyReviewed=await (await POST(request())).json();
+  assert.equal(newlyReviewed.changed,false); assert.equal(newlyReviewed.revalidated,true);
+  assert.equal((await (await POST(request())).json()).revalidated,false);
   Date.now = () => sunUntil;
   assert.equal((await (await POST(request())).json()).revalidated, true);
   const sunDigest = readLiveWidgetSnapshot().digest;
   const sunCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
   const sunBefore = await getCoupons();
-  assert.deepEqual(sunPlacementCodes(sunBefore), sunCodes, "All four renewed codes valid immediately before expiry");
+  assert.deepEqual(sunPlacementCodes(sunBefore), [...sunCodes,"pfnd92428","pfdc64274","pfd46400","pfdn53615"].sort(), "Eight exact approved codes valid immediately before expiry");
   assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
   Date.now = () => sunUntil + 1;

@@ -91,7 +91,7 @@
     "test:revenue-links-aravia": "node --loader ./scripts/ts-loader.mjs scripts/test-revenue-links-aravia.mjs",
     "audit:affiliate": "node --loader ./scripts/ts-loader.mjs scripts/audit-affiliate-links.mjs",
     "test:perfluence-affiliate-safety": "node --loader ./scripts/ts-loader.mjs scripts/test-perfluence-affiliate-safety.mjs",
-    "test:perfluence-release": "node --loader ./scripts/ts-loader.mjs scripts/audit-perfluence-release.mjs",
+    "test:perfluence-release": "node --loader ./scripts/ts-loader.mjs scripts/audit-perfluence-release.mjs && node scripts/test-perfluence-dec26-reconciliation.mjs",
     "test:visitor-freshness": "node --loader ./scripts/ts-loader.mjs scripts/test-visitor-freshness.mjs",
     "test:seo-collections": "node --loader ./scripts/ts-loader.mjs scripts/test-seo-collections-growth.mjs",
     "test:seo-store-guides": "node --loader ./scripts/ts-loader.mjs scripts/test-seo-store-guides.mjs",

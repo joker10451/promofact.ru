@@ -272,6 +272,12 @@ function sameConditionChannelKey(c: Coupon): string | null {
   if (!isSitePlacementLink(c) && !isTelegramChannelLink(c)) return null;
   // Two independently issued Poizon website codes have identical repeat-order terms.
   // Keep both approved site codes; the normal final channel filter still excludes Telegram.
+  // This Published SUNLIGHT post lists two valid personal codes for each
+  // benefit. Preserve the earlier and new code; the exact-code key still dedupes.
+  if (c.store.id === 1100 && c.store.slug === "sunlight-ru" &&
+      ["PFND92428", "PFDC64274", "PFD46400", "PFDN53615"].includes(normalizeCode(c.promocode.code)) &&
+      c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" &&
+      c.affiliate.ordMarker === "2Ranyo7WVqE") return null;
   if (c.store.slug === "poizon" &&
       ["ENCER8XKX", "ENCEKY55M"].includes(normalizeCode(c.promocode.code)) &&
       c.affiliate.link === "https://poizon.prfl.me/sites/m58lru?erid=2RanykwDmFA" &&

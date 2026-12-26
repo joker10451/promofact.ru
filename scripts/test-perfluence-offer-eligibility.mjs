@@ -222,7 +222,8 @@ assert.deepEqual(repaired.coupons.map((c) => c.promocode.code), ["NPP1580", "NSP
 assert.equal(repaired.coupons[2], unrelated);
 assert.equal(onlyWrongChannel.coupons[1], telegram);
 assert.deepEqual(withDec16SitePlacement(repaired, launchDec16).coupons.map((c) => c.id), repaired.coupons.map((c) => c.id));
-assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-31T23:59:59+03:00")).coupons.map((c) => c.promocode.code), ["NPP1580", "NSP529", "NGP101"]);
+assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-26T17:32:59.999+03:00")).coupons.map((c) => c.promocode.code), ["NPP1580", "NSP529", "NGP101"]);
+assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-31T23:59:59+03:00")).coupons, [unrelated]);
 assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, afterDec31).coupons, [unrelated]);
 assert.deepEqual(withDec16SitePlacement(onlyWrongChannel, Date.parse("2026-12-15T23:59:59+03:00")).coupons, [unrelated]);
 const freshHref = "https://kssr.prfl.me/sites/test-renewal?erid=TESTKASSIR123";
@@ -231,7 +232,7 @@ const freshSite = {
   promocode: { ...repeat.promocode, id: 1777777709724, expires: "2027-01-02T23:59:59+03:00" },
   affiliate: { link: freshHref, landingLink: freshHref, ordMarker: "TESTKASSIR123", ordText: "Реклама. erid: TESTKASSIR123" },
 };
-for (const time of [launchDec16, afterDec31]) {
+for (const time of [launchDec16, Date.parse("2026-12-26T17:32:59.999+03:00")]) {
   const output = withDec16SitePlacement({ ...kassir, coupons: [telegram, freshSite, freshSite, unrelated] }, time);
   assert.deepEqual(output.coupons.filter((c) => c.promocode.code === "NSP529"), [freshSite]);
   assert.ok(output.coupons.includes(unrelated));
@@ -271,6 +272,49 @@ assert.deepEqual(getKassirFeeGuideOffers(onlyWrongChannel, Date.parse("2026-12-1
 assert.deepEqual(getKassirFeeGuideOffers(onlyWrongChannel, afterDec31), []);
 assert.deepEqual(getKassirFeeGuideOffers({...kassir, coupons: [freshSite, unrelated]}, launchDec16).map(c => c.promocode.code), ["NPP1580"], "guide does not advertise an unreviewed rotated ERID");
 console.log("KASSIR exact early guide: ordering, source, terms, no unrelated offer, future/expired cutoff PASS");
+
+{
+  const verifiedAt = Date.parse("2026-12-26T17:33:00+03:00");
+  const expiry = "2027-01-14T23:59:59.999+03:00";
+  const affiliate = {
+    link: "https://kssr.prfl.me/sites/jc8ldt?erid=2Ranynrhd5W",
+    landingLink: "https://kssr.prfl.me/sites/jc8ldt?erid=2Ranynrhd5W",
+    ordMarker: "2Ranynrhd5W",
+    ordText: "Реклама. ООО «Кассир.Ру-Национальный Билетный Оператор», ИНН 7841075409. erid: 2Ranynrhd5W",
+  };
+  const make = (c, bonusId) => {
+    const id = 17595106 * 100000 + bonusId;
+    return { ...c, id, affiliate, promocode: { ...c.promocode, id, expires: expiry } };
+  };
+  const newFirst = make(siteOnly.coupons.find(c => c.promocode.code === "NPP1580"), 17790);
+  const newRepeat = make(repeat, 9724);
+  const incoming = {
+    ...kassir,
+    coupons: [unrelated, ...siteOnly.coupons, telegram, freshSite, newRepeat, newFirst, newRepeat, newFirst],
+  };
+  for (const now of [verifiedAt, afterDec31, Date.parse(expiry)]) {
+    const visible = withDec16SitePlacement(incoming, now);
+    assert.deepEqual(visible.coupons, [unrelated, newRepeat, newFirst]);
+    assert.deepEqual(getKassirFeeGuideOffers(incoming, now), [newFirst, newRepeat]);
+  }
+  for (const wrong of [
+    { ...newFirst, id: 17595106 },
+    { ...newFirst, promocode: { ...newFirst.promocode, id: 17595106 } },
+    { ...newFirst, promocode: { ...newFirst.promocode, expires: "2027-01-31" } },
+    { ...newFirst, promocode: { ...newFirst.promocode, isFirstOrderOnly: false, customerTypeLabel: "Для всех пользователей" } },
+    { ...newFirst, affiliate: { ...affiliate, landingLink: telegram.affiliate.link } },
+    { ...newFirst, affiliate: { ...affiliate, ordMarker: "2RanynG6MJ4" } },
+    { ...newFirst, affiliate: { ...affiliate, ordText: "Реклама. erid: 2Ranynrhd5W" } },
+  ]) {
+    const unverified = { ...onlyWrongChannel, coupons: [...onlyWrongChannel.coupons, ...siteOnly.coupons, wrong] };
+    assert.deepEqual(withDec16SitePlacement(unverified, verifiedAt).coupons, [unrelated]);
+    assert.deepEqual(getKassirFeeGuideOffers(unverified, verifiedAt), []);
+  }
+  const afterExpiry = Date.parse(expiry) + 1;
+  assert.deepEqual(withDec16SitePlacement(incoming, afterExpiry).coupons, [unrelated]);
+  assert.deepEqual(getKassirFeeGuideOffers(incoming, afterExpiry), []);
+  console.log("KASSIR Dec26 exact reviewed catalog: two codes, source identity, duplicate rejection, fail-closed after review, cutoff and article parity PASS");
+}
 
 
 {
