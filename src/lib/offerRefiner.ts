@@ -47,8 +47,8 @@ export function refineOffer(
     (storeName === "Яндекс Путешествия" && /^(PF-ALL2O27-CP3PS|PF-ESHELETO-IENGEX|PF-CHUDO27-ASVQH|SHARJAH26)$/i.test(code));
   // The six exact 25 Dec site placements retain caps, app/selection
   // requirements and one-repeat limits in the visible headline as well.
-  const dec25Reviewed = (storeName === "Яндекс Путешествия" && /^PF-SHASHLYK2O-T64QZ$/i.test(code)) ||
-    (storeName === "Яндекс Цветы" && /^mxd162$/i.test(code)) ||
+  const dec25Reviewed = (storeName === "Яндекс Путешествия" && /^(PF-SHASHLYK2O-T64QZ|PF-ZAGAR2O-VL9AA)$/i.test(code)) ||
+    (storeName === "Яндекс Цветы" && /^(mxd162|pvd831)$/i.test(code)) ||
     (storeName === "FMART" && /^(FMPE10000cbak|FMPE25mjwz9)$/i.test(code)) ||
     (storeName === "М.Косметик" && /^(25DFKI3VCN|Гирлянда)$/iu.test(code));
   if (dec24Reviewed || dec25Reviewed) {

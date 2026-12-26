@@ -58,6 +58,11 @@ const reviewedDec25Groups = [
   [2548, "m-kosmetik", 17640225, "https://mgntksm1.prfl.me/sites/2ykolz", "2RanynStnxL", "2310031475",
     [["25DFKI3VCN", "2026-12-25"], ["Гирлянда", "2026-12-29"]]],
 ];
+const reviewedDec26Start = Date.parse("2026-12-26T14:30:00+03:00");
+if (now >= reviewedDec26Start) reviewedDec25Groups.push(
+  [1135, "yandeks-puteshestviya", 17645277, "https://travelyandex.prfl.me/sites/mkixbj", "2Ranynhdy7A", "7704340327",
+    [["PF-ZAGAR2O-VL9AA", "2026-12-27"]]]
+);
 if (now >= reviewedDec25Start) reviewedGroups.push(...reviewedDec25Groups);
 // Independently exclude known exact source copies from raw widget parity:
 // identical canonical rows must not count twice, and a conflicting marker on
@@ -87,7 +92,7 @@ const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, mark
     affiliate: { link, landingLink: link, ordMarker: marker, ordText: "Реклама. " + organization + " erid: " + marker },
     organization };
 }));
-assert.equal(reviewedExpected.length, now >= reviewedDec25Start ? 22 : 16);
+assert.equal(reviewedExpected.length, now >= reviewedDec26Start ? 23 : now >= reviewedDec25Start ? 22 : 16);
 // Four previously Published site placements recovered on 25 Dec after the
 // Telegram queue cleanup; Avito has a genuine no-code landing with its original post ID.
 const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");

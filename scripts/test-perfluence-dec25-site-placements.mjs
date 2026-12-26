@@ -110,10 +110,88 @@ try {
       for(const list of [await getCoupons(),await getPerfluenceCoupons(),await actualApi()]) assertCurrent(list,now);
     }
   }
+  // Dec26 authenticated site publication: only the new personal code rotates.
+  // Distinct older published links are not replaced with the new ERID.
+  const start26=Date.parse("2026-12-26T14:30:00+03:00");
+  const until26=Date.parse(end(27));
+  const code26="PF-ZAGAR2O-VL9AA";
+  const oldTravelCodes=new Set(["PF-ALL2O27-CP3PS","PF-CHUDO27-ASVQH","SHARJAH26"]);
+  const oldTravelIdentity=list=>list.filter(c=>oldTravelCodes.has(c.promocode.code))
+    .map(c=>[c.id,c.promocode.code,c.affiliate.link,c.affiliate.ordText,c.promocode.expires]).sort();
+  const travelRows=list=>list.filter(c=>c.store.id===1135&&c.promocode.code===code26);
+  Date.now=()=>start26-1;
+  const oldTravel=oldTravelIdentity(await getCoupons());
+  assert.equal(oldTravel.length,3);
+  assert.equal(travelRows(await getCoupons()).length,0);
+  assert.equal(travelRows(await getPerfluenceCoupons()).length,0);
+  assert.equal(travelRows(await actualApi()).length,0);
+  Date.now=()=>start26;
+  const newSite=reviewed(start26).find(c=>c.promocode.code===code26);
+  assert.ok(newSite);
+  assert.equal(newSite.id,17645277001);
+  assert.equal(newSite.affiliate.link,"https://travelyandex.prfl.me/sites/mkixbj?erid=2Ranynhdy7A");
+  assert.equal(newSite.affiliate.landingLink,newSite.affiliate.link);
+  assert.equal(newSite.affiliate.ordMarker,"2Ranynhdy7A");
+  assert.equal(newSite.affiliate.ordText,'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327. erid: 2Ranynhdy7A');
+  assert.equal(newSite.promocode.expires,end(27));
+  assert.equal(newSite.promocode.isUniversal,true);
+  assert.equal(newSite.promocode.isFirstOrderOnly,false);
+  assert.equal(newSite.promocode.minimumOrder,null);
+  assert.match(newSite.promocode.terms,/Для всех пользователей приложения и сайта.*100 000 ₽.*00:01 МСК.*23:59 МСК.*01\.07\.2027 по 31\.08\.2027.*одно применение.*100% предоплата.*Не суммируется с баллами Яндекс Плюс/u);
+  const visible26=refineOffer(newSite.promocode.bonusName,newSite.promocode.terms,code26,newSite.store.name,false);
+  assert.equal(visible26.discount,"−20%");
+  assert.match(visible26.condition,/одно бронирование жилья.*100 000 ₽.*01\.07–31\.08\.2027/u);
+  assert.ok(exact(newSite,start26));
+  assert.ok(!exact(newSite,start26-1));
+  const badMarker={...newSite,affiliate:{...newSite.affiliate,link:newSite.affiliate.link.replace("2Ranynhdy7A","CONFLICT1234")}};
+  const wrongChannel={...newSite,affiliate:{...newSite.affiliate,link:newSite.affiliate.link.replace("/sites/","/smart_zakupka/")}};
+  for (const raw of [badMarker,wrongChannel]) {
+    assert.equal(supersedes(raw,start26-1),false);
+    assert.ok(supersedes(raw,start26));
+    assert.ok(supersedes(raw,until26+1));
+    assert.ok(!exact(raw,start26));
+  }
+  for(const now of [start26,until26,until26+1]){
+    Date.now=()=>now;
+    for(const list of [await getCoupons(),await getPerfluenceCoupons(),await actualApi()]){
+      const matches=travelRows(list);
+      assert.equal(matches.length,now<=until26?1:0);
+      if(matches.length){
+        assert.equal(matches[0].id,newSite.id);
+        assert.equal(matches[0].affiliate.link,newSite.affiliate.link);
+        assert.equal(matches[0].affiliate.ordText,newSite.affiliate.ordText);
+      }
+      assert.ok(!list.some(c=>c.promocode.code==="PF-SHASHLYK2O-T64QZ"));
+    }
+    assert.deepEqual(oldTravelIdentity(await getCoupons()),oldTravel);
+  }
+  Date.now=()=>start26;
+  const travelSearch=await search(new Request("https://promofact.invalid/api/catalog/search?q="+code26));
+  assert.equal(travelSearch.status,200);
+  assert.equal(travelRows((await travelSearch.json()).coupons).length,1);
+  // Flowers has an already published site link: preserve source identity and
+  // show the exact cap on the card, rather than only in detailed prose.
+  const flowerCard=refineOffer("Скидка 40% (не более 1250 ₽) на первый заказ от 3000 ₽ в приложении",
+    "", "pvd831","Яндекс Цветы",true);
+  assert.equal(flowerCard.discount,"−40%");
+  assert.match(flowerCard.condition,/не более 1250 ₽.*первый заказ от 3000 ₽ в приложении/u);
+  // A later feed may legitimately omit the expired 26 Dec promotion. Test
+  // its catalog identity whenever the archived source is still available.
+  const flowerRaw=(await getPerfluenceAuditCoupons()).find(c=>c.store.id===3750&&c.promocode.code==="pvd831"&&
+    c.affiliate.link==="https://yaflowers.prfl.me/sites/hbo0rk?erid=2RanymennFn");
+  if(flowerRaw){
+    const flower=(await getCoupons()).find(c=>c.id===flowerRaw.id);
+    assert.ok(flower);
+    assert.equal(flower.id,1764389617907);
+    assert.equal(flower.affiliate.link,flowerRaw.affiliate.link);
+    const card=refineOffer(flower.promocode.bonusName,flower.promocode.terms,flower.promocode.code,flower.store.name,flower.promocode.isFirstOrderOnly);
+    assert.equal(card.discount,"−40%");
+    assert.match(card.condition,/не более 1250 ₽.*первый заказ от 3000 ₽ в приложении/u);
+  }
   Date.now=()=>t;
   assert.equal(JSON.stringify(await getPerfluenceAuditCoupons()),rawBefore,"Never mutate raw diagnostic feed");
 } finally {
   Date.now=originalNow;
   if (oldEnv===undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV=oldEnv;
 }
-console.log("PASS Dec25: six exact website placements, caps, audience, site-only ERID identity, visible card text, +1ms Moscow cutoffs, merged/fallback/API/scoped search and historic offer preservation.");
+console.log("PASS Dec25/26: seven exact website placements, Flower card cap, audience, site-only ERID identity, visible card text, +1ms Moscow cutoffs, merged/fallback/API/scoped search and historic offer preservation.");

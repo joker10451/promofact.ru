@@ -16,6 +16,12 @@ type Placement = { slug: Slug; post: number; url: string; marker: string; legal:
 const travel: Placement = { slug: "yandeks-puteshestviya", post: 17640213,
   url: "https://travelyandex.prfl.me/sites/jnxxoa", marker: "2RanymjP94g",
   legal: 'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327.' };
+// Separate 26 Dec authenticated site post #17645277, notice #118945.
+// Do not rotate the older distinct published site codes to this new link.
+const travelDec26: Placement = { slug: "yandeks-puteshestviya", post: 17645277,
+  url: "https://travelyandex.prfl.me/sites/mkixbj", marker: "2Ranynhdy7A",
+  legal: 'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327.' };
+const travelDec26Start = Date.parse("2026-12-26T14:30:00+03:00");
 const flowers: Placement = { slug: "yandeks-tsvety", post: 17640218,
   url: "https://yaflowers.prfl.me/sites/yheddd", marker: "2Ranymum436",
   legal: 'Реклама. ООО "ЯНДЕКС.ЕДА", ИНН 9705114405.' };
@@ -26,8 +32,12 @@ const kosmetik: Placement = { slug: "m-kosmetik", post: 17640225,
   url: "https://mgntksm1.prfl.me/sites/2ykolz", marker: "2RanynStnxL",
   legal: 'Реклама. АО "Тандер", ИНН 2310031475.' };
 type Row = Placement & { index: number; code: string; title: string; terms: string;
-  ends: string; audience: "first" | "all" | "first-one-repeat" | "one-order"; min?: number };
+  ends: string; starts?: number; audience: "first" | "all" | "first-one-repeat" | "one-order"; min?: number };
 const definitions: readonly Row[] = [
+  { ...travelDec26, index: 1, code: "PF-ZAGAR2O-VL9AA",
+    title: "Скидка 20% на одно бронирование жилья (максимум 100 000 ₽), проживание 01.07–31.08.2027",
+    terms: "Для всех пользователей приложения и сайта при бронировании отелей и иного жилья. Максимальная скидка 100 000 ₽. Бронирование с 26 декабря 2026 года, 00:01 МСК, по 27 декабря 2026 года, 23:59 МСК включительно; проживание с 01.07.2027 по 31.08.2027. Одно бронирование, одно применение на аккаунт. 100% предоплата. Не суммируется с баллами Яндекс Плюс.",
+    starts: travelDec26Start, ends: end("2026-12-27"), audience: "one-order" },
   { ...travel, index: 1, code: "PF-SHASHLYK2O-T64QZ",
     title: "Скидка 20% на одно бронирование жилья (максимум 100 000 ₽), проживание 01–14.05.2027",
     terms: "Для всех пользователей приложения и сайта при бронировании отелей и иного жилья. Максимальная скидка 100 000 ₽. Бронирование с 00:01 до 23:59 МСК 25 декабря 2026 года включительно; проживание с 01.05.2027 по 14.05.2027. Одно бронирование, одно применение на аккаунт. 100% предоплата. Не суммируется с баллами Яндекс Плюс.",
@@ -72,7 +82,7 @@ const reviewed: Coupon[] = definitions.map(r => {
     extraLinks: [] };
 });
 const key = (c: Coupon) => c.store.id + ":" + c.store.slug + ":" + c.promocode.code.trim().toUpperCase();
-const byCode = new Map(reviewed.map(c => [key(c), c]));
+const byCode = new Map(reviewed.map((c, i) => [key(c), { coupon: c, starts: definitions[i].starts ?? reviewedFrom }]));
 
 /** Keep same-code raw site/TG copies out of the public catalog, including
  * after expiry, without changing unrelated codes or their historic reports.
@@ -81,17 +91,17 @@ const byCode = new Map(reviewed.map(c => [key(c), c]));
 export function supersededByDec25SitePlacement(c: Coupon, now = Date.now()): boolean {
   if (!Number.isFinite(now) || now < reviewedFrom || !isPerfluencePartnerLink(c.affiliate.link)) return false;
   const match = byCode.get(key(c));
-  if (!match) return false;
+  if (!match || now < match.starts) return false;
   const channel = perfluencePlacementChannel(c.affiliate.link);
   if (channel === "telegram") return true;
   if (channel !== "website") return false;
   const actual = new URL(c.affiliate.link);
-  const known = new URL(match.affiliate.link);
+  const known = new URL(match.coupon.affiliate.link);
   return actual.origin === known.origin && actual.pathname === known.pathname;
 }
 
 export function getReviewedDec25SitePlacements(now = Date.now()): Coupon[] {
-  return reviewed.filter(c => now >= reviewedFrom && isCouponActive(c.promocode.expires, now) &&
+  return reviewed.filter((c, i) => now >= (definitions[i].starts ?? reviewedFrom) && isCouponActive(c.promocode.expires, now) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
     perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));

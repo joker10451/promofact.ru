@@ -33,6 +33,7 @@ import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
+import { isQuarantinedDentalSitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { isDec19ShortSiteCoupon } from "@/lib/perfluenceDec19SitePlacements";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
@@ -538,8 +539,8 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 // The SberHealth consultation placement is in the widget but not reviewed
 // for this catalog. Keep it available in diagnostics, not on public surfaces.
 function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
-  return c.store.slug === "sberzdorovie" &&
-    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434";
+  return isQuarantinedDentalSitePlacement(c) || (c.store.slug === "sberzdorovie" &&
+    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434");
 }
 
 /**

@@ -210,3 +210,16 @@ export function isDentalPlacementLive(now = Date.now()): boolean {
     isPublicPerfluenceWidgetCoupon({ affiliate: DENTAL_SITE_AFFILIATE }) &&
     !carriesOverduePlacement({ affiliate: DENTAL_SITE_AFFILIATE });
 }
+
+// The code-free dental advert has no partner expiry. Its already-reviewed
+// website placement must obey the same internal deadline as its article.
+export function isReviewedDentalSitePlacement(c: Coupon): boolean {
+  return c.store.id === 2451 && c.store.slug === "sberzdorovie" &&
+    c.id === 17595103 && c.promocode.id === 17595103 && c.promocode.code.trim() === "" &&
+    c.affiliate.link === DENTAL_SITE_AFFILIATE.link &&
+    c.affiliate.ordMarker === DENTAL_SITE_AFFILIATE.ordMarker;
+}
+
+export function isQuarantinedDentalSitePlacement(c: Coupon, now = Date.now()): boolean {
+  return isReviewedDentalSitePlacement(c) && !isDentalPlacementLive(now);
+}
