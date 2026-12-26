@@ -552,7 +552,8 @@ function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
   if (isPastReviewedSberPregnancyTracking(c) || isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
-  if (Date.now() >= DEC26_REVIEW_START && c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361") {
+  if (Date.now() >= DEC26_REVIEW_START && c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361" &&
+      (c.id === 2026122209 || c.affiliate.ordMarker === "2Ranym67gwE" || c.affiliate.link.startsWith("https://sberanalizy.prfl.me/sites/n15pye?"))) {
     // The audited fixture and historical publications stay quarantined. Only
     // the exact re-reviewed public Dec22 row passes, through its tracking end.
     const r = getReviewedDec22SitePlacements().find(x => x.id === 2026122209 && x.promocode.code === "PERPREGA309361");
