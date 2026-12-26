@@ -722,5 +722,18 @@
       "CEBC3E25C0C5"
     ],
     "url": "https://promofact.ru/store/sokolov-na-ozon"
+  },
+  {
+    "messageId": 196,
+    "store": "yandeks-tsvety",
+    "storeName": "Яндекс Цветы",
+    "storeId": 3750,
+    "date": "2026-12-26T14:13:57.038Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "mxd162"
+    ],
+    "url": "https://promofact.ru/store/yandeks-tsvety"
   }
 ]
