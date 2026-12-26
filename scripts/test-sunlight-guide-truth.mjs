@@ -5,11 +5,11 @@ import { toCatalogCoupon } from "../src/lib/catalogCoupon.ts";
 import { getReviewedDec24Attribution } from "../src/lib/perfluenceDec24Attribution.ts";
 import { SUNLIGHT_GUIDE_SLUG, sunlightGuideOffers, sunlightGuideNextExpiry } from "../src/lib/sunlightGuideOffers.ts";
 
-const end = Date.parse("2026-12-25T23:59:59.999+03:00");
+const end = Date.parse("2026-12-28T23:59:59.999+03:00");
 const article = getArticle(SUNLIGHT_GUIDE_SLUG, end);
 assert.ok(article);
 const copy = JSON.stringify(article);
-assert.doesNotMatch(copy, /pfnd82854|pfdc53396|pfd18869|pfdn87833|pfdn53615|pfs526851|pfs195416|(?:14|17|25) декабря/i);
+assert.doesNotMatch(copy, /pfnd82854|pfdc53396|pfd18869|pfdn87833|pfdn53615|pfs526851|pfs195416|(?:14|17|25|28) декабря/i);
 assert.match(copy, /условный пример, не действующую акцию/);
 assert.match(copy, /13 500 ₽/);
 assert.equal(article.ctaButton.href, "/store/sunlight-ru");
@@ -42,8 +42,8 @@ const bad = [
   withAffiliate({link:sample.affiliate.link+"&erid=2Ranyo7WVqE",landingLink:sample.affiliate.link+"&erid=2Ranyo7WVqE"}),
 ];
 for (const row of bad) assert.deepEqual(sunlightGuideOffers([row], end), []);
-assert.equal(sunlightGuideOffers([withPromo({expires:"2026-12-25"})], end).length, 1, "Business date-only expires at Moscow midnight");
-assert.deepEqual(sunlightGuideOffers([withPromo({expires:"2026-12-25"})], end+1), []);
+assert.equal(sunlightGuideOffers([withPromo({expires:"2026-12-28"})], end).length, 1, "Business date-only expires at Moscow midnight");
+assert.deepEqual(sunlightGuideOffers([withPromo({expires:"2026-12-28"})], end+1), []);
 assert.equal(sunlightGuideOffers([{...sample, id:sample.id+99, promocode:{...sample.promocode,id:sample.id+99,code:"NEW_VERIFIED",expires:"2027-01-03"}}], end+1).length, 1, "Future valid catalog rows do not require another article edit");
 
 // Real public scoped catalog entry point at both sides of the boundary. The
@@ -59,6 +59,8 @@ try {
     assert.equal(response.status, 200);
     return (await response.json()).coupons;
   };
+  const previousCutoff = Date.parse("2026-12-26T00:00:00+03:00");
+  assert.deepEqual(new Set(sunlightGuideOffers(await read(previousCutoff),previousCutoff).map(c => c.promocode.code)), expected);
   const old = await read(end);
   assert.deepEqual(new Set(sunlightGuideOffers(old,end).map(c => c.promocode.code)), expected);
   assert.deepEqual(sunlightGuideOffers(old,end+1), []);

@@ -39,7 +39,7 @@ const reviewedGroups = [
       [["DVJ352", "2027-01-22"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-22"], ["DVF351", "2027-01-22"],
         ["DVG350", "2027-01-22"], ["DVA351", "2027-01-22"], ["DVB351", "2027-01-22"], ["DVS350", "2027-01-22"]]],
   [1100, "sunlight-ru", 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE", "7731316845",
-    [["pfnd82854", "2026-12-25"], ["pfdc53396", "2026-12-25"], ["pfd18869", "2026-12-25"], ["pfdn87833", "2026-12-25"]]],
+    [["pfnd82854", "2026-12-28"], ["pfdc53396", "2026-12-28"], ["pfd18869", "2026-12-28"], ["pfdn87833", "2026-12-28"]]],
   [1341, "vkusvill-dostavka", 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", "1217700253671",
     [["VSTCLCZ", "2027-01-16"], ["VSYGG5G", "2027-01-16"], ["VSDJR76", "2027-01-16"]]],
   [1341, "vkusvill-dostavka", 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", "1217700253671",
@@ -58,6 +58,11 @@ const reviewedDec25Groups = [
   [2548, "m-kosmetik", 17640225, "https://mgntksm1.prfl.me/sites/2ykolz", "2RanynStnxL", "2310031475",
     [["25DFKI3VCN", "2026-12-25"], ["Гирлянда", "2026-12-29"]]],
 ];
+const reviewedDec26Start = Date.parse("2026-12-26T14:30:00+03:00");
+if (now >= reviewedDec26Start) reviewedDec25Groups.push(
+  [1135, "yandeks-puteshestviya", 17645277, "https://travelyandex.prfl.me/sites/mkixbj", "2Ranynhdy7A", "7704340327",
+    [["PF-ZAGAR2O-VL9AA", "2026-12-27"]]]
+);
 if (now >= reviewedDec25Start) reviewedGroups.push(...reviewedDec25Groups);
 // Independently exclude known exact source copies from raw widget parity:
 // identical canonical rows must not count twice, and a conflicting marker on
@@ -87,7 +92,7 @@ const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, mark
     affiliate: { link, landingLink: link, ordMarker: marker, ordText: "Реклама. " + organization + " erid: " + marker },
     organization };
 }));
-assert.equal(reviewedExpected.length, now >= reviewedDec25Start ? 22 : 16);
+assert.equal(reviewedExpected.length, now >= reviewedDec26Start ? 23 : now >= reviewedDec25Start ? 22 : 16);
 // Four previously Published site placements recovered on 25 Dec after the
 // Telegram queue cleanup; Avito has a genuine no-code landing with its original post ID.
 const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");

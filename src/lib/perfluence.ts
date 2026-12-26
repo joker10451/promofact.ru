@@ -33,6 +33,7 @@ import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
+import { isQuarantinedDentalSitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { isDec19ShortSiteCoupon } from "@/lib/perfluenceDec19SitePlacements";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
@@ -381,6 +382,21 @@ export function parsePayload(payloadJson: string): Coupon[] {
           str(p.name || p.comment).trim(),
         ) &&
         !explicitFirstOrder;
+      // Perfluence confirmed this exact website placement (post 17522207).
+      // Its repeat_order=false contradicts both the universal flag and the explicit
+      // unlimited-order terms. Bind the exception to the confirmed source and copy;
+      // a different placement or changed eligibility must follow the normal rules.
+      const sberDevicesAllOrdersTitle = "скидка 10% на каждый заказ сбердевайсов на wildberries";
+      const isConfirmedSberDevicesAllOrders =
+        projectId === 3716 && num(p.project_id) === 3716 && postId === 17522207 &&
+        str(p.code).trim().toUpperCase() === "PFNWB1" &&
+        ordMarker === "2Ranykdr56C" &&
+        affiliate.link === "https://sberdevaysy1.prfl.me/sites/tv7vmk?erid=2Ranykdr56C" &&
+        bool(p.is_universal) && !explicitFirstOrder &&
+        stripHtml(p.name).toLowerCase() === sberDevicesAllOrdersTitle &&
+        stripHtml(p.comment).toLowerCase() === sberDevicesAllOrdersTitle &&
+        stripHtml(p.promo_terms || p.terms).toLowerCase() ===
+          "скидка суммируется с акциями; действует на тв, боксы и умный дом; действует на любое количество заказов.";
       const isConfirmedNetologyAll = projectId === 4247 && /^65NETOHUFFLE$/i.test(str(p.code).trim()) && /для всех пользователей/iu.test(combinedText);
       // For these website offers the explicit terms override coarse widget flags.
       const globusCode = projectId === 1123 ? str(p.code).trim().toLowerCase() : "";
@@ -392,7 +408,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Первый или один повторный заказ";
       } else if (globusYaroslavl && /один\s+любой\s+заказ/iu.test(combinedText)) {
         customerTypeLabel = "Один заказ, для всех пользователей";
-      } else if (isConfirmedNetologyAll) {
+      } else if (isConfirmedNetologyAll || isConfirmedSberDevicesAllOrders) {
         customerTypeLabel = "Для всех пользователей";
       } else if (isConfirmedPoizonRepeatOffer) {
         customerTypeLabel = "На повторный заказ";
@@ -523,8 +539,8 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 // The SberHealth consultation placement is in the widget but not reviewed
 // for this catalog. Keep it available in diagnostics, not on public surfaces.
 function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
-  return c.store.slug === "sberzdorovie" &&
-    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434";
+  return isQuarantinedDentalSitePlacement(c) || (c.store.slug === "sberzdorovie" &&
+    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434");
 }
 
 /**

@@ -182,13 +182,23 @@ try {
   assert.equal((await (await POST(request())).json()).revalidated, false);
   const sunUntil = Date.parse(getReviewedDec24Attribution(Date.parse("2026-12-24T18:00:00+03:00"))
     .find(c => c.promocode.code === "pfnd82854").promocode.expires);
-  assert.equal(sunUntil, Date.parse("2026-12-25T23:59:59.999+03:00"));
+  assert.equal(sunUntil, Date.parse("2026-12-28T23:59:59.999+03:00"));
+  const sunCodes = ["pfnd82854", "pfdc53396", "pfd18869", "pfdn87833"].sort();
+  const sunPlacementCodes = (rows) => rows.filter(c => c.store.id === 1100 && c.affiliate.ordMarker === "2Ranyo7WVqE").map(c => c.promocode.code).sort();
+  Date.now = () => Date.parse("2026-12-26T00:00:00+03:00");
+  const previousCutoff = await (await POST(request())).json();
+  assert.equal(previousCutoff.changed, false);
+  assert.equal(readLiveWidgetSnapshot().digest, dec25Digest);
+  const renewed = await getCoupons();
+  assert.deepEqual(sunPlacementCodes(renewed), sunCodes, "No coupon loss at old cutoff");
+  assert.ok(!renewed.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN"].includes(c.promocode.code)));
+  assert.ok(renewed.some(c => c.promocode.code === "mxd162"));
   Date.now = () => sunUntil;
   assert.equal((await (await POST(request())).json()).revalidated, true);
   const sunDigest = readLiveWidgetSnapshot().digest;
   const sunCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
   const sunBefore = await getCoupons();
-  assert.ok(sunBefore.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.deepEqual(sunPlacementCodes(sunBefore), sunCodes, "All four renewed codes valid immediately before expiry");
   assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
   Date.now = () => sunUntil + 1;
@@ -199,9 +209,9 @@ try {
   assert.equal(readLiveWidgetSnapshot().digest, sunDigest);
   assert.equal(sunAfter.revalidated, true, "Reviewed attribution expiry invalidates once independently of raw widget");
   const sunAfterCatalog = await getCoupons();
-  assert.ok(!sunAfterCatalog.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
-  assert.ok(!sunAfterCatalog.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN"].includes(c.promocode.code)));
-  assert.ok(sunAfterCatalog.some(c => c.promocode.code === "mxd162"));
+  assert.deepEqual(sunPlacementCodes(sunAfterCatalog), [], "No stale SUNLIGHT code survives the actual new cutoff");
+  // The other flash offers retain their independent, earlier deadline.
+  assert.ok(!sunAfterCatalog.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN","mxd162"].includes(c.promocode.code)));
 
   assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
