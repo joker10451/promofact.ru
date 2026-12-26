@@ -11,6 +11,17 @@
   ],
   "history": [
     {
+      "id": 1798309218720,
+      "sourceType": "digest",
+      "code": "digest-new-year-2027",
+      "store": "Новогодний гид 2027: подарки, праздничный стол и поездки со ",
+      "storeSlug": "digest-new-year-2027",
+      "messageId": 197,
+      "postUrl": "https://t.me/smart_zakupka/197",
+      "expires": null,
+      "date": "2026-12-26T18:20:18.720Z"
+    },
+    {
       "id": 1798294437037,
       "sourceType": "perfluence",
       "code": "mxd162",
