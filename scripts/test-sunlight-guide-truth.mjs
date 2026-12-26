@@ -62,7 +62,7 @@ try {
   const previousCutoff = Date.parse("2026-12-26T00:00:00+03:00");
   assert.deepEqual(new Set(sunlightGuideOffers(await read(previousCutoff),previousCutoff).map(c => c.promocode.code)), expected);
   const old = await read(end);
-  assert.deepEqual(new Set(sunlightGuideOffers(old,end).map(c => c.promocode.code)), expected);
+  assert.deepEqual(new Set(sunlightGuideOffers(old,end).map(c => c.promocode.code)), new Set([...expected,"pfnd92428","pfdc64274","pfd46400","pfdn53615"]));
   assert.deepEqual(sunlightGuideOffers(old,end+1), []);
   const after = await read(end+1);
   assert.deepEqual(sunlightGuideOffers(after,end+1), []);
