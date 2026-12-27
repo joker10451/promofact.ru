@@ -183,6 +183,10 @@ assert.match(homepageUrgent, /ymReachGoal\("expiring_deal_copy"/);
 assert.match(homepagePreview, /ymReachGoal\("home_offer_open", homeCouponAnalyticsContext\(coupon, "home_offers_preview"\)\)/);
 assert.doesNotMatch(homepagePreview, /ymReachGoal\("affiliate_click"/);
 assert.match(homepagePreview, /event.preventDefault\(\)/);
+assert(homepagePreview.includes('<a href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}'),
+  "Homepage quick CTA must navigate natively to its exact store coupon");
+assert(!homepagePreview.includes('<Link href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}'),
+  "Do not reintroduce the slow RSC navigation for this specific CTA");
 console.log("PASS: homepage copy, affiliate clicks, and internal navigation use distinct funnel goals");
 
 console.log("🎉 Все проверки Revenue Attribution P1.1 успешно пройдены!");

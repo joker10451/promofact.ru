@@ -74,7 +74,9 @@ export default function HomeOffersPreview({
                 {coupon.promocode.customerTypeLabel?.trim() || (coupon.promocode.isFirstOrderOnly ? "Для первого заказа" : "Условия и ограничения — на странице предложения")}
               </p>
               <div className="mt-auto pt-4">
-                <Link href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}
+                {/* Native same-origin navigation reuses cached store HTML and skips
+                    extra RSC prefetch/navigation variants for this compact CTA. */}
+                <a href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}
                   onClick={(event) => {
                     if (!isCouponActive(coupon.promocode.expires)) {
                       event.preventDefault();
@@ -85,7 +87,7 @@ export default function HomeOffersPreview({
                   }}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ink px-2 py-2.5 text-center text-xs font-extrabold text-white transition-colors group-hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:text-sm">
                   Смотреть промокод <span className="ml-2" aria-hidden="true">→</span>
-                </Link>
+                </a>
                 <p className="mt-3 min-h-[2.5rem] break-words text-[11px] leading-relaxed text-ink/50">
                   {coupon.affiliate.ordText || "\u00A0"}
                 </p>
