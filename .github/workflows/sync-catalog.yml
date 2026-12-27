@@ -201,6 +201,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add src/data/perfluence-feed.json src/data/supplemental-projects.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
           git commit -m "chore(catalog): регулярное автообновление каталога партнерских предложений"
+          git pull --rebase origin main
           git push origin main
 
       # Пуш от github-actions[bot] (GITHUB_TOKEN) не запускает workflow по push, поэтому
