@@ -54,6 +54,7 @@ export default async function PopularStores() {
           </div>
           <Link
             href="/promokody"
+            prefetch={false}
             className="text-xs sm:text-sm font-bold text-red hover:text-red-dark transition-colors shrink-0"
           >
             Все магазины ({stores.length}) →
@@ -66,6 +67,7 @@ export default async function PopularStores() {
             <Link
               key={s.slug}
               href={s.slug === "plati-po-miru" ? `/store/${s.slug}#coupon-${s.coupons[0].id}` : `/store/${s.slug}`}
+              prefetch={false}
               className={`${index >= 6 ? "hidden sm:flex" : "flex"} group -ml-px -mt-px min-w-0 flex-col items-center justify-center border border-line bg-white px-2 py-3 sm:py-5 text-center transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red`}
             >
               <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] shrink-0 items-center justify-center rounded-lg bg-white p-1.5">

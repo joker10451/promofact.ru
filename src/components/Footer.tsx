@@ -46,7 +46,7 @@ export default async function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {categories.map((cat) => (
                 <li key={cat.slug}>
-                  <Link href={`/category/${cat.slug}`} className={footerLink}>
+                  <Link href={`/category/${cat.slug}`} prefetch={false} className={footerLink}>
                     {cat.name}
                   </Link>
                 </li>
@@ -54,12 +54,14 @@ export default async function Footer() {
             </ul>
             <Link
               href="/sovety"
+              prefetch={false}
               className="mt-4 inline-block font-semibold text-white/70 hover:text-white transition-colors"
             >
               Советы по экономии →
             </Link>
             <Link
               href="/guide"
+              prefetch={false}
               className="mt-3 block font-semibold text-white/70 transition-colors hover:text-white"
             >
               Как применять промокоды →
@@ -73,78 +75,79 @@ export default async function Footer() {
           </div>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
-              <Link href="/promokody/segodnya" className={footerLink}>
+              <Link href="/promokody/segodnya" prefetch={false} className={footerLink}>
                 Промокоды на сегодня
               </Link>
             </li>
             <li>
-              <Link href="/collections/first-order" className={footerLink}>
+              <Link href="/collections/first-order" prefetch={false} className={footerLink}>
                 Скидки на первый заказ
               </Link>
             </li>
             <li>
-              <Link href="/collections/food-delivery" className={footerLink}>
+              <Link href="/collections/food-delivery" prefetch={false} className={footerLink}>
                 Доставка еды и продуктов
               </Link>
             </li>
             <li>
-              <Link href="/collections/exclusive" className={footerLink}>
+              <Link href="/collections/exclusive" prefetch={false} className={footerLink}>
                 Эксклюзивные промокоды
               </Link>
             </li>
             <li>
-              <Link href="/collections/vecher-kino" className={footerLink}>
+              <Link href="/collections/vecher-kino" prefetch={false} className={footerLink}>
                 Кино, сериалы и подписки
               </Link>
             </li>
             <li>
-              <Link href="/collections/krasota-i-parfyum" className={footerLink}>
+              <Link href="/collections/krasota-i-parfyum" prefetch={false} className={footerLink}>
                 Косметика и парфюмерия
               </Link>
             </li>
             <li>
-              <Link href="/collections/vygodnye-oteli" className={footerLink}>
+              <Link href="/collections/vygodnye-oteli" prefetch={false} className={footerLink}>
                 Отели и путешествия
               </Link>
             </li>
             <li>
-              <Link href="/collections/marketpleysy" className={footerLink}>
+              <Link href="/collections/marketpleysy" prefetch={false} className={footerLink}>
                 Маркетплейсы и гипермаркеты
               </Link>
             </li>
             <li>
-              <Link href="/akcii/den-shopinga-11-11" className={footerLink}>
+              <Link href="/akcii/den-shopinga-11-11" prefetch={false} className={footerLink}>
                 Всемирный день шопинга 11.11
               </Link>
             </li>
             <li>
-              <Link href="/collections/black-friday" className={footerLink}>
+              <Link href="/collections/black-friday" prefetch={false} className={footerLink}>
                 Чёрная Пятница 2026
               </Link>
             </li>
             <li>
-              <Link href="/collections/novyy-god-2027" className={footerLink}>
+              <Link href="/collections/novyy-god-2027" prefetch={false} className={footerLink}>
                 Новый Год 2027
               </Link>
             </li>
             <li>
-              <Link href="/collections/povtornyy-zakaz" className={footerLink}>
+              <Link href="/collections/povtornyy-zakaz" prefetch={false} className={footerLink}>
                 На повторный заказ
               </Link>
             </li>
             <li>
-              <Link href="/collections/akcii-bez-promokoda" className={footerLink}>
+              <Link href="/collections/akcii-bez-promokoda" prefetch={false} className={footerLink}>
                 Акции без промокода
               </Link>
             </li>
             <li>
-              <Link href="/collections/finansy-i-karty" className={footerLink}>
+              <Link href="/collections/finansy-i-karty" prefetch={false} className={footerLink}>
                 Карты и вклады
               </Link>
             </li>
           </ul>
           <Link
             href="/collections"
+            prefetch={false}
             className="mt-4 inline-block font-semibold text-white/70 hover:text-white transition-colors"
           >
             Все подборки скидок →
@@ -177,7 +180,7 @@ export default async function Footer() {
               ["Тюмень", "/gorod/tyumen"],
             ].map(([label, href]) => (
               <li key={href}>
-                <Link href={href} className={footerLink}>
+                <Link href={href} prefetch={false} className={footerLink}>
                   {label}
                 </Link>
               </li>
@@ -185,6 +188,7 @@ export default async function Footer() {
           </ul>
           <Link
             href="/gorod"
+            prefetch={false}
             className="mt-4 inline-block font-semibold text-white/70 hover:text-white transition-colors"
           >
             Все города и регионы →
@@ -277,11 +281,11 @@ export default async function Footer() {
               © {new Date().getFullYear()} {SITE_NAME}. Все права защищены.
             </p>
             <nav aria-label="Служебные страницы" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/45">
-              <Link href="/about" className="hover:text-white">О проекте</Link>
-              <Link href="/contacts" className="hover:text-white">Контакты</Link>
-              <Link href="/privacy" className="hover:text-white">Политика конфиденциальности</Link>
-              <Link href="/cookie" className="hover:text-white">Cookie</Link>
-              <Link href="/sitemap-html" className="hover:text-white">Карта сайта</Link>
+              <Link href="/about" prefetch={false} className="hover:text-white">О проекте</Link>
+              <Link href="/contacts" prefetch={false} className="hover:text-white">Контакты</Link>
+              <Link href="/privacy" prefetch={false} className="hover:text-white">Политика конфиденциальности</Link>
+              <Link href="/cookie" prefetch={false} className="hover:text-white">Cookie</Link>
+              <Link href="/sitemap-html" prefetch={false} className="hover:text-white">Карта сайта</Link>
             </nav>
           </div>
         </div>
