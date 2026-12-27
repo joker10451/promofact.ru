@@ -23,6 +23,7 @@ import { parseExpiryMs } from "./hybrid-post-sources.mjs";
 
 const ROOT = process.cwd();
 const GENERATED_PATH = path.join(ROOT, "src", "data", "generated-articles.json");
+const EARNINGS_RANK_PATH = path.join(ROOT, "src", "data", "earnings-rank.json");
 const PAMPADU_PATH = path.join(ROOT, "src", "data", "pampadu-offers.json");
 const FEED_PATH = path.join(ROOT, "src", "data", "perfluence-feed.json");
 const ARTICLES_TS_PATH = path.join(ROOT, "src", "lib", "articles.ts");
@@ -271,22 +272,36 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
   const titleJoined = existingTitles.join(" ").toLowerCase();
 
   if (slot === "retail") {
+    let earnedRank = new Map();
+    if (fs.existsSync(EARNINGS_RANK_PATH)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(EARNINGS_RANK_PATH, "utf8"));
+        if (Array.isArray(parsed?.projects)) {
+          earnedRank = new Map(parsed.projects.map((id, i) => [Number(id), i]));
+        }
+      } catch {}
+    }
+    const lowRoiIds = new Set([3611, 266, 2657, 3641, 3161]);
     const candidates = [...storeOffers.values()]
       .filter((s) => {
         if (s.categorySlug === "finansy" || (s.categorySlug === "servisy-i-podpiski" && /bank|sber|t-bank|alfa|zenit|otp/.test(s.slug))) return false;
         const candidateSlug = `promokody-${s.slug}`;
         if (existingSlugs.has(candidateSlug)) return false;
-        // Проверяем, нет ли уже отдельного обзорного гайда про этот бренд
-        const shortName = s.name.toLowerCase().replace(/доставка|онлайн/g, "").trim();
+        const shortName = s.name.toLowerCase().replace(/доставка|онлайн|рестораны|на ozon|на wb|\|wb/g, "").trim();
         if (
-          [...existingSlugs].some((sl) => sl.startsWith("promokody-") && sl.includes(s.slug)) ||
-          (shortName.length >= 4 && existingTitles.some((t) => t.toLowerCase().startsWith(`промокоды ${shortName}`)))
+          [...existingSlugs].some((sl) => sl.includes(s.slug)) ||
+          (shortName.length >= 4 && existingTitles.some((t) => t.toLowerCase().includes(shortName)))
         ) {
           return false;
         }
         return true;
       })
-      .sort((a, b) => (b.promos.length * 100 + (b.activeBloggers || 0) / 100) - (a.promos.length * 100 + (a.activeBloggers || 0) / 100));
+      .sort((a, b) => {
+        const aRank = earnedRank.has(Number(a.id)) ? earnedRank.get(Number(a.id)) : (lowRoiIds.has(Number(a.id)) ? 9999 : 500);
+        const bRank = earnedRank.has(Number(b.id)) ? earnedRank.get(Number(b.id)) : (lowRoiIds.has(Number(b.id)) ? 9999 : 500);
+        if (aRank !== bRank) return aRank - bRank;
+        return (b.promos.length * 100 + (b.activeBloggers || 0) / 100) - (a.promos.length * 100 + (a.activeBloggers || 0) / 100);
+      });
 
     const chosen = candidates[0] || [...storeOffers.values()][0];
     if (!chosen) {
@@ -294,13 +309,14 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
     }
 
     const monthPrep = formatMonthPrepRu(mskYmd);
+    const guideYear = String(mskYmd || "2027").slice(0, 4);
     const compatiblePeers = [...storeOffers.values()]
       .filter((p) => p.slug !== chosen.slug && p.categorySlug === chosen.categorySlug && isCompatibleWithSelected([chosen.slug], p.slug))
       .slice(0, 2);
 
     return {
       slot: "retail",
-      suggestedSlug: `promokody-${chosen.slug}-gayd-2026`,
+      suggestedSlug: `promokody-${chosen.slug}-gayd-${guideYear}`,
       primaryStoreSlug: chosen.slug,
       targetStores: [chosen.slug],
       ctaDefault: { text: `Все промокоды ${chosen.name} →`, href: `/store/${chosen.slug}` },
