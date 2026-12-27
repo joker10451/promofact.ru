@@ -16,6 +16,8 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { getCoupons, getStores, getUsesStats } from "@/lib/perfluence";
+import { toCatalogCoupon } from "@/lib/catalogCoupon";
+import { buildCatalogSnapshot, catalogSnapshotAttributes } from "@/lib/catalogSnapshot";
 import { selectHomeEditorialOffers } from "@/lib/homePriorityOffers";
 import { buildHeroQuickIndex } from "@/lib/searchIndex";
 import { withoutForbiddenTravelCoPromotion, withoutForbiddenTanukiCoPromotion, withoutForbiddenFloristBeautyCoPromotion, withoutForbiddenGroceryCoPromotion, withoutForbiddenSberAnalizyCreditCardCoPromotion } from "@/lib/publisherPlacementRules";
@@ -26,7 +28,8 @@ import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
 export const revalidate = 3600; // Обновление не реже чем раз в час; клиент дополнительно скрывает истёкшие купоны.
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [coupons, stores] = await Promise.all([getCoupons(), getStores()]);
+  const coupons = await getCoupons();
+  const stores = await getStores(coupons);
   const now = new Date();
   const months = [
     "январь", "февраль", "март", "апрель", "май", "июнь",
@@ -48,11 +51,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [coupons, stores, uses] = await Promise.all([
-    getCoupons(),
-    getStores(),
-    getUsesStats(),
-  ]);
+  const [coupons, uses] = await Promise.all([getCoupons(), getUsesStats()]);
+  const stores = await getStores(coupons);
+  const snapshot = buildCatalogSnapshot(coupons.map(toCatalogCoupon));
 
   const proofsByCode = Object.fromEntries(uses.usesByCode);
   const proofTotal = Object.values(proofsByCode).reduce((a, b) => a + b, 0);
@@ -107,7 +108,7 @@ export default async function Home() {
       {/* 1. Хедер с лаконичной навигацией */}
       <Header />
 
-      <main className="min-h-screen">
+      <main className="min-h-screen" {...catalogSnapshotAttributes(snapshot)}>
         {/* 2. Hero + ЕДИНСТВЕННЫЙ крупный поиск + Trust bar */}
         <Hero search={searchIndex} couponCount={coupons.length} proofTotal={proofTotal} seasonal={getCurrentSeasonalPromo()} />
 

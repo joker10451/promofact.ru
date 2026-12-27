@@ -71,6 +71,8 @@ async function refresh(): Promise<RefreshResult> {
     // Next 16 immediate expiration for an external update, not SWR "max".
     revalidateTag("perfluence-catalog", { expire: 0 });
     revalidatePath("/", "layout");
+    revalidatePath("/catalog");
+    revalidatePath("/api/catalog");
     revalidatePath("/sitemap.xml");
     lastInvalidatedSignature = signature;
   }

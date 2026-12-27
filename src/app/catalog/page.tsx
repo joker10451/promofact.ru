@@ -9,6 +9,7 @@ import {
   selectInitialCatalogSlice,
   toCatalogCoupon,
 } from "@/lib/catalogCoupon";
+import { buildCatalogSnapshot, catalogSnapshotAttributes } from "@/lib/catalogSnapshot";
 import { SITE_URL } from "@/lib/site";
 
 // Always share the same live active offers with the homepage and store pages.
@@ -33,12 +34,13 @@ export default async function CatalogPage() {
   const proofsByCode = Object.fromEntries(uses.usesByCode);
   const proofsByStore = Object.fromEntries(uses.usesByStore);
   const catalogMeta = buildCatalogMeta(allCoupons);
+  const snapshot = buildCatalogSnapshot(allCoupons.map(toCatalogCoupon));
   const coupons = selectInitialCatalogSlice(allCoupons, 18);
 
   return (
     <>
       <Header />
-      <main className="min-h-screen">
+      <main className="min-h-screen" {...catalogSnapshotAttributes(snapshot)}>
         <div className="border-b border-line bg-white/80">
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11">
             <nav aria-label="Хлебные крошки" className="text-xs font-semibold text-ink/55">

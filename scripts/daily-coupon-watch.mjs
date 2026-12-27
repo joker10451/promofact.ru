@@ -10,6 +10,8 @@ import { getCustomCoupons } from "../src/lib/customCoupons.ts";
 import { isPausedPublisherStore } from "../src/lib/publisherPauses.ts";
 import { inspectCoupons, compareInventories, checkSourceCompleteness, checkPerfluenceAuditProvenance, reconcileCrossSourceChanges } from "./coupon-watch-core.mjs";
 
+import { inspectCatalogParity, catalogParitySummary } from "./catalog-parity-core.mjs";
+
 const OUTPUT = path.resolve("audit-results");
 const STATE_PATH = path.join(OUTPUT, "coupon-watch-state.json");
 const JSON_PATH = path.join(OUTPUT, "coupon-watch-report.json");
@@ -139,6 +141,10 @@ async function inspectSource(name, producer) {
   }
 }
 
+const catalogParity = await inspectCatalogParity(SITE_URL);
+const paritySummary = catalogParitySummary(catalogParity);
+const parityBlocked = catalogParity.status !== "ok" && catalogParity.status !== "recovered";
+
 await inspectSource("manual", () => Promise.resolve(getCustomCoupons(now)));
 // Audit the UNFILTERED feed; the public snapshot intentionally hides
 // unverified affiliate offers, but the watcher must still report them.
@@ -153,6 +159,7 @@ const majorChanges = reconciledChanges.filter((c) =>
   ["removed", "changed"].includes(c.type) && !isPausedPublisherStore(c.slug));
 const outages = errors.filter((e) => e.consecutiveFailures >= 2 || e.anomaly);
 const attention = [
+  ...(catalogParity.status !== "ok" ? ["- **Публичный каталог:** " + paritySummary] : []),
   ...critical.map(getMessageLine),
   ...majorChanges.map(getMessageLine),
   ...outages.map((e) => "- **" + e.source + "** — " + (e.anomaly ? e.message : "источник недоступен " + e.consecutiveFailures + " запуска подряд")),
@@ -161,13 +168,17 @@ const attention = [
 ].slice(0, 75);
 const report = {
   generatedAt: state.generatedAt,
-  sourceReports, criticalCount: totalCriticalFindings, warningCount: totalFindings - totalCriticalFindings,
+  catalogParity, sourceReports, criticalCount: totalCriticalFindings, warningCount: totalFindings - totalCriticalFindings,
   changes: reconciledChanges, expiring, outages, findings, attention, requiresAttention: attention.length > 0,
 };
 const lines = [
   "# Ежедневный контроль промокодов — " + state.generatedAt,
   "",
   "Только чтение. Проверяются актуальные данные без перехода по рекламным ссылкам и без деплоев.",
+  "",
+  "## Сверка главной, каталога и API",
+  "",
+  paritySummary,
   "",
   "| Источник | Статус | Активных | Кодовых | Без кода / штрихкод |",
   "|---|---|---:|---:|---:|",
@@ -202,4 +213,4 @@ fs.writeFileSync(MARKDOWN_PATH, lines.join("\n") + "\n");
 fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
 console.log(lines.join("\n"));
 console.log("JSON report:", JSON_PATH);
-if (totalCriticalFindings || outages.length) process.exitCode = 1;
+if (parityBlocked || totalCriticalFindings || outages.length) process.exitCode = 1;
