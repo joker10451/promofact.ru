@@ -33,9 +33,21 @@ export default function StoreLogo({
   // Priority order:
   // 1. Keep the Podruzhka mark local: the external Yandex favicon is blocked or unavailable on some clients.
   // 2. Local verified brand image in /brands/ (fastest, guaranteed, no external timeout)
-  // 3. Store logo from feed if it's NOT a broken/timed out favicon.yandex.net URL
-  // 4. Brand meta logoUrl
-  const initialUrl = slug === "podruzhka" ? "/brands/podruzhka-mark.svg" : localLogo || (logo && !logo.includes("favicon.yandex.net") && !logo.includes("cdn.aliitems.com") ? logo : null) || brandMeta.logoUrl;
+  // 3. Store logo from feed if it's NOT a slow/blocked third-party favicon service
+  // 4. Instant initial-letter badge fallback (zero network stall on Russian ISPs)
+  const isBlockedFavicon = (url?: string | null) =>
+    Boolean(
+      url &&
+        (url.includes("favicon.yandex.net") ||
+          url.includes("cdn.aliitems.com") ||
+          url.includes("google.com/s2/favicons")),
+    );
+  const initialUrl =
+    slug === "podruzhka"
+      ? "/brands/podruzhka-mark.svg"
+      : localLogo ||
+        (logo && !isBlockedFavicon(logo) ? logo : null) ||
+        (!isBlockedFavicon(brandMeta.logoUrl) ? brandMeta.logoUrl : null);
   const isLocal = initialUrl ? initialUrl.startsWith("/") : false;
   const [hasError, setHasError] = useState(!initialUrl);
   const [hasLoaded, setHasLoaded] = useState(isLocal);

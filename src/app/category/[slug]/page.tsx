@@ -219,7 +219,6 @@ export default async function CategoryPage({
         <JsonLd data={breadcrumb} />
         <JsonLd data={collectionJsonLd} />
         <JsonLd data={faqJsonLd} />
-        <JsonLd data={listing} />
 
         <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
           <Breadcrumbs
