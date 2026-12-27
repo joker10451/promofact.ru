@@ -10852,47 +10852,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 974396,
-            "title": "Финальная распродажа года! Скидка до 70%",
-            "link": "https://yknhc.com/g/uutex7m5yyc7dde8999c997e7bb61c/?i=3&erid=2bL9aMPo2e49hMef4rrUmVtVDJ",
-            "landing_terms": "Скидка по промокоду ФЛЕШ суммируется с ценой, указанной на сайте, и действует только на товары с акционной страницы.\r\nСкидка не суммируется с другими акциями, баллами программы лояльности и товарами с финальной ценой.\r\nАкция действует до 25 декабря включительно."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 182750,
-            "code": "ФЛЕШ",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка по промокоду ФЛЕШ суммируется с ценой, указанной на сайте, и действует только на товары с акционной страницы.\r\nСкидка не суммируется с другими акциями, баллами программы лояльности и товарами с финальной ценой.\r\nАкция действует до 25 декабря включительно.",
-            "date": "27.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 974396,
-            "is_universal": false,
-            "name": "Финальная распродажа года! Скидка до 70%",
-            "promo_terms": "Скидка по промокоду ФЛЕШ суммируется с ценой, указанной на сайте, и действует только на товары с акционной страницы.\r\nСкидка не суммируется с другими акциями, баллами программы лояльности и товарами с финальной ценой.\r\nАкция действует до 25 декабря включительно.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 974396,
-            "ord_marker": "2bL9aMPo2e49hMef4rrUmVtVDJ",
-            "ord_custom_text": "",
-            "discount": "70%",
-            "btn_text": null,
-            "link": "https://yknhc.com/g/uutex7m5yyc7dde8999c997e7bb61c/?i=3&erid=2bL9aMPo2e49hMef4rrUmVtVDJ"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 973290,
             "title": "12% на весь ассортимент",
             "link": "https://yknhc.com/g/0dew5qfec4c7dde8999c997e7bb61c/?i=3&erid=2bL9aMPo2e49hMef4rrUmPxY1V",
@@ -11185,6 +11144,88 @@
       ]
     },
     "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 974340,
+            "title": "Скидка 15% на первый заказ",
+            "link": "https://bednari.com/g/62qztl2f66c7dde8999c6b322319cc/?i=3&erid=2bL9aMPo2e49hMef4rrUmVt9oo",
+            "landing_terms": "Скидка 15% на первый заказ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 28532,
+            "code": "15NEWadmitadTRD",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 15% на первый заказ",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 974340,
+            "is_universal": false,
+            "name": "Скидка 15% на первый заказ",
+            "promo_terms": "Скидка 15% на первый заказ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 974340,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUmVt9oo",
+            "ord_custom_text": "",
+            "discount": "15%",
+            "btn_text": null,
+            "link": "https://bednari.com/g/62qztl2f66c7dde8999c6b322319cc/?i=3&erid=2bL9aMPo2e49hMef4rrUmVt9oo"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 974381,
+            "title": "Скидка 15% на заказ от 8000 руб.",
+            "link": "https://bednari.com/g/7u9q08t12sc7dde8999c6b322319cc/?i=3&erid=2bL9aMPo2e49hMef4rrUmVtUqG",
+            "landing_terms": "Скидка 15% на заказ от 8000 руб."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 28532,
+            "code": "15JadmitadTRD",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 15% на заказ от 8000 руб.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 974381,
+            "is_universal": false,
+            "name": "Скидка 15% на заказ от 8000 руб.",
+            "promo_terms": "Скидка 15% на заказ от 8000 руб.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 974381,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUmVtUqG",
+            "ord_custom_text": "",
+            "discount": "15%",
+            "btn_text": null,
+            "link": "https://bednari.com/g/7u9q08t12sc7dde8999c6b322319cc/?i=3&erid=2bL9aMPo2e49hMef4rrUmVtUqG"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
       {
         "links_for_subscribers": [
           {
@@ -69098,62 +69139,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://gtblg.ru/BzARp"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
-      "id": 7041258,
-      "logo": "",
-      "name": "AliExpress",
-      "category_name": "Магазины и сервисы",
-      "product_info": "",
-      "site": "",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 18647,
-            "title": "AliExpress — Скидки до 90%!",
-            "link": "https://gtblg.ru/PldI8",
-            "landing_terms": "AliExpress — Скидки до 90%!"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 7041258,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "AliExpress — Скидки до 90%!",
-            "date": "",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 18647,
-            "is_universal": true,
-            "name": "AliExpress — Скидки до 90%!",
-            "promo_terms": "AliExpress — Скидки до 90%!",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 18647,
-            "ord_marker": "",
-            "ord_custom_text": "",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://gtblg.ru/PldI8"
           }
         ],
         "has_widget_subscribers_promo": false,
