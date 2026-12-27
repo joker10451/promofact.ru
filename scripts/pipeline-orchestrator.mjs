@@ -242,7 +242,7 @@ export async function sendTelegramPost(text, buttons = [], imageUrl = null, extr
   return res.json || { ok: false, description: res.text };
 }
 
-function findRecentTgPostUrl({
+export function findRecentTgPostUrl({
   projectId,
   projectName,
   historyEntries,
@@ -255,6 +255,12 @@ function findRecentTgPostUrl({
   const targetSlug = resolveStoreSlug(projectId, projectName);
   const channelSlug = String(channelId || "@smart_zakupka").replace(/^@/, "");
   const combined = [...(historyEntries || []), ...[...(tgEntries || [])].reverse()];
+  const deletedMessageIds = new Set(
+    combined
+      .filter((item) => item?.deleted)
+      .map((item) => Number(item.messageId ?? item.message_id))
+      .filter((id) => Number.isFinite(id) && id > 0),
+  );
 
   for (const item of combined) {
     if (!item || item.deleted) continue;
@@ -262,6 +268,7 @@ function findRecentTgPostUrl({
 
     const msgId = Number(item.messageId ?? item.message_id);
     if (!Number.isFinite(msgId) || msgId <= 0) continue;
+    if (deletedMessageIds.has(msgId)) continue;
 
     const ts = Date.parse(item.date || "");
     if (!Number.isFinite(ts) || nowMs - ts < 0 || nowMs - ts > MAX_AGE_MS) continue;

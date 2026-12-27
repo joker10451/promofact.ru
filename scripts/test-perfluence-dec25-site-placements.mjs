@@ -119,12 +119,24 @@ try {
   const oldTravelIdentity=list=>list.filter(c=>oldTravelCodes.has(c.promocode.code))
     .map(c=>[c.id,c.promocode.code,c.affiliate.link,c.affiliate.ordText,c.promocode.expires]).sort();
   const travelRows=list=>list.filter(c=>c.store.id===1135&&c.promocode.code===code26);
+  // A later synced feed may legitimately already carry the exact verified Dec26 site row.
+  const rawTravel26=(await getPerfluenceAuditCoupons()).find(c=>c.store.id===1135&&c.promocode.code===code26&&
+    c.affiliate.link==="https://travelyandex.prfl.me/sites/mkixbj?erid=2Ranynhdy7A"&&c.affiliate.ordMarker==="2Ranynhdy7A");
   Date.now=()=>start26-1;
   const oldTravel=oldTravelIdentity(await getCoupons());
   assert.equal(oldTravel.length,3);
-  assert.equal(travelRows(await getCoupons()).length,0);
   assert.equal(travelRows(await getPerfluenceCoupons()).length,0);
-  assert.equal(travelRows(await actualApi()).length,0);
+  for(const list of [await getCoupons(),await actualApi()]){
+    const before26=travelRows(list);
+    if(rawTravel26){
+      assert.equal(before26.length,1);
+      assert.equal(before26[0].id,rawTravel26.id);
+      assert.equal(before26[0].affiliate.link,rawTravel26.affiliate.link);
+      assert.equal(before26[0].affiliate.ordText,'Реклама. ООО "ЯНДЕКС.ВЕРТИКАЛИ", ИНН 7704340327. erid: 2Ranynhdy7A');
+    } else {
+      assert.equal(before26.length,0);
+    }
+  }
   Date.now=()=>start26;
   const newSite=reviewed(start26).find(c=>c.promocode.code===code26);
   assert.ok(newSite);

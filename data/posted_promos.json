@@ -11,6 +11,45 @@
   ],
   "history": [
     {
+      "id": 1798365001925,
+      "sourceType": "perfluence",
+      "code": "378171574978",
+      "store": "Okko",
+      "storeSlug": "okko",
+      "storeId": 2418,
+      "messageId": 201,
+      "postUrl": "https://t.me/smart_zakupka/201",
+      "expires": "31.01.2027",
+      "erid": "2RanykNspqA",
+      "date": "2026-12-27T09:50:01.925Z"
+    },
+    {
+      "id": 1798364998854,
+      "sourceType": "perfluence",
+      "code": "PF-ZAGAR2O-VL9AA, PF-ALL2O27-CP3PS, PF-CHUDO27-ASVQH, SHARJAH26",
+      "store": "Яндекс Путешествия",
+      "storeSlug": "yandeks-puteshestviya",
+      "storeId": 1135,
+      "messageId": 200,
+      "postUrl": "https://t.me/smart_zakupka/200",
+      "expires": "27.12.2026",
+      "erid": "2RanykrXMzk",
+      "date": "2026-12-27T09:49:58.854Z"
+    },
+    {
+      "id": 1798364995826,
+      "sourceType": "perfluence",
+      "code": "wp7qfrfy",
+      "store": "RUTUBE",
+      "storeSlug": "rutube",
+      "storeId": 3758,
+      "messageId": 199,
+      "postUrl": "https://t.me/smart_zakupka/199",
+      "expires": "28.12.2026",
+      "erid": "2RanykuVLZS",
+      "date": "2026-12-27T09:49:55.826Z"
+    },
+    {
       "id": 1798309218720,
       "sourceType": "digest",
       "code": "digest-new-year-2027",
@@ -746,6 +785,15 @@
       "messageId": 91,
       "deleted": true,
       "deletedAt": "2026-11-28T17:13:01.810Z"
+    },
+    {
+      "code": "JHD_H13J3H1, DSA_23FFF22",
+      "store": "Flor2u",
+      "storeSlug": "flor2u",
+      "postUrl": "https://t.me/smart_zakupka/198",
+      "date": "2026-12-27T08:56:20.587Z",
+      "messageId": 198,
+      "erid": "2RanykxTK88"
     }
   ]
 }
