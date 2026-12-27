@@ -82,7 +82,9 @@
       "messageId": 195,
       "postUrl": "https://t.me/smart_zakupka/195",
       "expires": "26.12.2026",
-      "date": "2026-12-25T14:49:14.663Z"
+      "date": "2026-12-25T14:49:14.663Z",
+      "deleted": true,
+      "deletedAt": "2026-12-27T18:32:24.669Z"
     },
     {
       "id": 1798123889784,
@@ -525,7 +527,9 @@
       "messageId": 135,
       "postUrl": "https://t.me/smart_zakupka/135",
       "expires": null,
-      "date": "2026-11-26T18:41:35.425Z"
+      "date": "2026-11-26T18:41:35.425Z",
+      "deleted": true,
+      "deletedAt": "2026-12-27T18:32:26.115Z"
     },
     {
       "id": 1795634479602,
