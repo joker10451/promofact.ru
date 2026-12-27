@@ -18,6 +18,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { register } from "node:module";
+import { pathToFileURL } from "node:url";
 import { requestJson } from "./http-client.mjs";
 import { parseExpiryMs } from "./hybrid-post-sources.mjs";
 
@@ -75,20 +77,21 @@ function getEnv(name, fileEnv) {
   return (process.env[name] || fileEnv[name] || "").trim();
 }
 
-function loadStableStores() {
+async function loadStableStores() {
   const stores = [];
   const bySlug = new Map();
-  if (!fs.existsSync(STABLE_STORES_PATH)) return { stores, bySlug };
-  const text = fs.readFileSync(STABLE_STORES_PATH, "utf8");
-  const re =
-    /"([a-z0-9-]+)":\s*\{\s*[\s\S]*?id:\s*(-?\d+),[\s\S]*?slug:\s*"([a-z0-9-]+)",[\s\S]*?name:\s*"([^"]+)",[\s\S]*?category:\s*"([^"]+)",[\s\S]*?categorySlug:\s*"([a-z0-9-]+)"/g;
-  for (const m of text.matchAll(re)) {
+  try {
+    register("./scripts/ts-loader.mjs", pathToFileURL("./"));
+  } catch {}
+  const { STABLE_STORES } = await import("../src/lib/stableStores.ts");
+  for (const s of Object.values(STABLE_STORES || {})) {
+    if (!s || !s.slug || !s.name) continue;
     const store = {
-      id: Number.parseInt(m[2], 10),
-      slug: m[3],
-      name: m[4],
-      category: m[5],
-      categorySlug: m[6],
+      id: Number(s.id),
+      slug: String(s.slug),
+      name: String(s.name),
+      category: String(s.category || ""),
+      categorySlug: String(s.categorySlug || ""),
     };
     stores.push(store);
     bySlug.set(store.slug, store);
@@ -303,9 +306,9 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
         return (b.promos.length * 100 + (b.activeBloggers || 0) / 100) - (a.promos.length * 100 + (a.activeBloggers || 0) / 100);
       });
 
-    const chosen = candidates[0] || [...storeOffers.values()][0];
+    const chosen = candidates[0];
     if (!chosen) {
-      throw new Error("Нет активных ритейл-магазинов в Perfluence для генерации обзора");
+      throw new Error("Нет неохваченных активных ритейл-магазинов в Perfluence для генерации обзора");
     }
 
     const monthPrep = formatMonthPrepRu(mskYmd);
@@ -726,7 +729,7 @@ async function main() {
   const mskDate = new Date(nowMs + 3 * 3600 * 1000);
   const mskYmd = mskDate.toISOString().slice(0, 10);
 
-  const storesMeta = loadStableStores();
+  const storesMeta = await loadStableStores();
   const validStoreSlugs = new Set(storesMeta.stores.map((s) => s.slug));
   const validCategorySlugs = loadCategorySlugs();
   const validCollectionSlugs = loadCollectionSlugs();
