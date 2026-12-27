@@ -27,10 +27,14 @@ jobs:
         env:
           ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
           ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
+          ADMITAD_APPROVED_CAMPAIGNS: ${{ secrets.ADMITAD_APPROVED_CAMPAIGNS }}
         run: |
           if [ -z "$ADMITAD_CLIENT_ID" ] || [ -z "$ADMITAD_CLIENT_SECRET" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "ℹ️ ADMITAD_CLIENT_ID / ADMITAD_CLIENT_SECRET не настроены в GitHub Secrets — синк пропущен."
+          elif [ -z "$ADMITAD_APPROVED_CAMPAIGNS" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ ADMITAD_APPROVED_CAMPAIGNS не настроен в GitHub Secrets — fail-closed синк Publisher API пропущен (XML-фид обновляется в sync-catalog.yml)."
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
