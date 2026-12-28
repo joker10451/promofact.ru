@@ -196,7 +196,7 @@ export default function FinanceComparisonHub({
                       <StoreLogo slug={c.storeSlug} name={c.bankName} logo={c.logo} site={c.site} size={32} />
                     </div>
                     <div className="min-w-0">
-                      <Link href={`/store/${c.storeSlug}`} className="font-display text-sm font-extrabold text-ink hover:text-red">
+                      <Link href={`/store/${c.storeSlug}`} prefetch={false} className="font-display text-sm font-extrabold text-ink hover:text-red">
                         {c.bankName}
                       </Link>
                       <p className="mt-0.5 text-xs font-medium text-ink/75">{c.bonusName}</p>
@@ -239,7 +239,7 @@ export default function FinanceComparisonHub({
                 <StoreLogo slug={c.storeSlug} name={c.bankName} logo={c.logo} site={c.site} size={28} />
               </div>
               <div className="min-w-0">
-                <Link href={`/store/${c.storeSlug}`} className="font-display text-sm font-extrabold text-ink">
+                <Link href={`/store/${c.storeSlug}`} prefetch={false} className="font-display text-sm font-extrabold text-ink">
                   {c.bankName}
                 </Link>
                 <div className="text-[11px] font-bold text-mint-dark">{c.graceDays} · {c.serviceFee}</div>
