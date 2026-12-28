@@ -1,6 +1,7 @@
 import { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } from "@/lib/reviewedCatalogCorrections";
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache as cacheForRender } from "react";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
@@ -1338,7 +1339,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   });
 }
 
-const getCachedMergedCoupons = getCombinedCoupons;
+// React cache deduplicates the same merge for a single server render (page,
+// header, footer, metadata). It is not a process-wide or Next Data Cache:
+// API handlers and later requests still apply live expiry/placement checks.
+const getCachedMergedCoupons = cacheForRender(getCombinedCoupons);
 
 function withErid(ordText: string, ordMarker: string): string {
   const marker = ordMarker.trim();

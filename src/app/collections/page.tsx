@@ -133,6 +133,7 @@ export default async function CollectionsIndexPage() {
               <Link
                 key={col.slug}
                 href={`/collections/${col.slug}`}
+                prefetch={false}
                 className="group relative -ml-px -mt-px flex flex-col justify-between border border-line bg-white p-6 transition-colors hover:bg-paper"
               >
                 <div>

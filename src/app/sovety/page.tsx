@@ -84,6 +84,7 @@ export default function SovetyPage() {
               <Link
                 key={a.slug}
                 href={`/sovety/${a.slug}`}
+                prefetch={false}
                 className="group -ml-px -mt-px flex flex-col justify-between border border-line bg-white p-6 transition-colors hover:bg-paper"
               >
                 <div>
