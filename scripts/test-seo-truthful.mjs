@@ -149,3 +149,6 @@ assert.equal(reviewedArticleCouponScope("unrelated-guide", allReviewed), allRevi
 assert.match(article, /const reviewedPool = reviewedArticleCouponScope\(slug, articleCouponPool\)/u);
 assert.match(article, /const hits = reviewedPool\.filter/u, "Generic fallback must use same scoped pool");
 console.log("Reviewed START/PREMIER/Dodo guide copy and exact placement scope PASS");
+
+// Article bylines and section navigation are part of the ordinary SEO CI gate.
+await import("./test-article-presentation.mjs");
