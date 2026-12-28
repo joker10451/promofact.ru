@@ -1013,7 +1013,7 @@ export default function CouponTicket({
                       target="_blank"
                       rel="noopener nofollow"
                       onClick={() => ymReachGoal("tg_post_copy_click")}
-                      className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-[#0088cc]/25 bg-white px-3 py-2 text-[11px] font-semibold text-ink/80 transition-colors hover:border-[#0088cc] hover:text-[#0077b3]"
+                      className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-[#0088cc]/25 bg-white px-3 py-2 text-[11px] font-semibold text-ink/80 transition-colors hover:border-[#0088cc] hover:text-[#0077b3]"
                     >
                       <span>Коды {store.name} на повторный заказ</span>
                       <span className="shrink-0 font-bold text-[#0077b3]">В ТГ @smart_zakupka →</span>
