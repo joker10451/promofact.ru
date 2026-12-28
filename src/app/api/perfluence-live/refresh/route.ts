@@ -13,6 +13,7 @@ import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { getReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
 import { dec26SiteOffers, supersededByDec26Offer } from "@/lib/perfluenceDec26Reconciliation";
+import { reviewedSamokatDec28Offers } from "@/lib/samokatDec28Renewal";
 import { getReviewedDec25SitePlacements, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
 import { MAX_LIVE_WIDGET_BYTES, normalizeWidgetPayload, readLiveWidgetSnapshot,
   saveLiveWidgetSnapshot, widgetDigest } from "@/lib/perfluenceLiveSnapshot";
@@ -54,6 +55,7 @@ async function refresh(): Promise<RefreshResult> {
     ...getReviewedDec24Attribution(now),
     ...getReviewedDec25SitePlacements(now),
     ...dec26SiteOffers(now),
+    ...reviewedSamokatDec28Offers(now),
     ...getReviewedPublishedRecovery(verified, now),
     ...active.filter(c => !supersededByPublishedRecovery(c, now) && !supersededByDec26Offer(c, now)).flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
   ];

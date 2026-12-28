@@ -13,6 +13,7 @@ import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfl
 import { getReviewedDec24Attribution, isReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
 import { getReviewedDec25SitePlacements, isReviewedDec25SitePlacement, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
 import { DEC26_REVIEW_START, dec26SiteOffers, exactDec26Offer, supersededByDec26Offer } from "@/lib/perfluenceDec26Reconciliation";
+import { reviewedSamokatDec28Offers, exactSamokatDec28Offer, supersededBySamokatDec28 } from "@/lib/samokatDec28Renewal";
 import { getReviewedPublishedRecovery, isReviewedPublishedRecovery, supersededByPublishedRecovery } from "@/lib/perfluenceDec25PublishedRecovery";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
@@ -562,6 +563,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
       c.affiliate.landingLink === r.affiliate.landingLink && c.affiliate.ordMarker === r.affiliate.ordMarker &&
       c.affiliate.ordText === r.affiliate.ordText && !c.extraLinks.length;
   }
+  if (supersededBySamokatDec28(c)) return exactSamokatDec28Offer(c);
   if (supersededByDec26Offer(c)) return exactDec26Offer(c);
   if (supersededByPublishedRecovery(c)) return isReviewedPublishedRecovery(c);
   if (supersededByDec25SitePlacement(c)) return isReviewedDec25SitePlacement(c);
@@ -894,9 +896,10 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   const isPregnancyRow = (c: Coupon) => c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361" &&
     c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE";
   const pregnancy = Date.now() >= DEC26_REVIEW_START ? getReviewedDec22SitePlacements().filter(isPregnancyRow) : [];
-  const reviewed = [...dec26SiteOffers(), ...getReviewedPublishedRecovery(raw), ...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
+  const reviewed = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(raw), ...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
   const existing = raw
     .filter(c => !(Date.now() >= DEC26_REVIEW_START && isPregnancyRow(c)))
+    .filter(coupon => !supersededBySamokatDec28(coupon))
     .filter(coupon => !supersededByDec26Offer(coupon))
     .filter(coupon => !supersededByPublishedRecovery(coupon))
     .filter(coupon => !supersededByDec25SitePlacement(coupon))
@@ -1222,10 +1225,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
-  const reviewedDec24Placements = [...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
+  const reviewedDec24Placements = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
   const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c)).filter(c => !supersededByDec26Offer(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededBySamokatDec28(coupon) && !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
