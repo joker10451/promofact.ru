@@ -45,3 +45,28 @@ const route=withDec16SitePlacement(store,start);
 assert.equal(route.coupons.filter(x=>["NSP529","NPP1580"].includes(x.promocode.code)).length,2);
 assert.equal(getKassirFeeGuideOffers(store,Date.parse("2027-01-27T00:00:00+03:00")).length,0);
 console.log("Dec28 KASSIR renewal: 4 exact IDs/links/ERIDs, unchanged terms, tracking and event cutoffs, stale rows, store route and guide PASS");
+
+// Both public aggregation paths must contain one current card, not only the
+// isolated renewal module. Run with bundled fixtures, against exact cutoffs.
+process.env.E2E_FIXTURES="true";
+const {getCombinedCoupons,getPerfluenceCoupons}=await import("../src/lib/perfluence.ts");
+const actualDateNow=Date.now;
+try {
+  for (const [date,expired] of [
+    ["2026-12-28T15:10:00+03:00",[]],
+    ["2027-01-04T18:00:00+03:00",["SHP108"]],
+    ["2027-01-08T18:00:00+03:00",["SHP108","LPP101"]],
+    ["2027-01-27T00:00:00+03:00",expected.map(row=>row[0])],
+  ]) {
+    Date.now=()=>Date.parse(date);
+    for(const [surface,load] of [["merged",getCombinedCoupons],["widget",getPerfluenceCoupons]]) {
+      const rows=await load();
+      for(const [code,id,link] of expected) {
+        const hit=rows.filter(c=>c.store.slug==="kassir-ru" && c.promocode.code===code);
+        assert.equal(hit.length,expired.includes(code)?0:1,surface+" "+date+" "+code);
+        if(hit.length) {assert.equal(hit[0].id,id); assert.equal(hit[0].affiliate.link,link);}
+      }
+    }
+  }
+} finally { Date.now=actualDateNow; }
+console.log("Dec28 KASSIR renewal: merged catalog and widget fallback at all four cutoffs PASS");
