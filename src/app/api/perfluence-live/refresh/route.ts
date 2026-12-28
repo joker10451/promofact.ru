@@ -49,7 +49,7 @@ async function refresh(): Promise<RefreshResult> {
   // preserving the same Dec24 precedence as the public catalog merger.
   const reviewedActive = [
     ...getReviewedDec21OzonPlacements(now),
-    ...getReviewedDec22SitePlacements(now).filter(c => !supersededByDec24SitePlacement(c, now) && !supersededByDec24Attribution(c, now) && !supersededByDec25SitePlacement(c, now)),
+    ...getReviewedDec22SitePlacements(now).filter(c => !supersededByDec26Offer(c, now) && !supersededByDec24SitePlacement(c, now) && !supersededByDec24Attribution(c, now) && !supersededByDec25SitePlacement(c, now)),
     ...getReviewedDec24SitePlacements(now),
     ...getReviewedDec24Attribution(now),
     ...getReviewedDec25SitePlacements(now),

@@ -4,6 +4,8 @@ import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/li
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { STABLE_STORES } from "@/lib/stableStores";
 import { PERFLUENCE_OCT26_WEBSITE_OFFERS } from "@/lib/perfluenceOct26Website";
+import { getReviewedDec22SitePlacements } from "@/lib/perfluenceDec22SitePlacements";
+import { isKassirDec28Code, KASSIR_DEC28_REVIEW_FROM, renewKassirDec28Offer } from "@/lib/kassirDec28Renewal";
 import type { Coupon } from "@/lib/types";
 
 // Verified on Published promofact.ru placements in publisher account 3074542.
@@ -91,9 +93,15 @@ function valid(c: Coupon, now: number): boolean {
     !isPausedPublisherStore(slug) && !isPausedPublisherProject(placements[slug].project) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) && isPublicPerfluenceWidgetCoupon(c);
 }
-export function dec26SiteOffers(now = Date.now()): Coupon[] { return records.filter(c => valid(c, now)); }
+function reviewedRecords(now: number): Coupon[] {
+  return [
+    ...records.map(c => renewKassirDec28Offer(c, now)),
+    ...(now >= KASSIR_DEC28_REVIEW_FROM ? getReviewedDec22SitePlacements(now).filter(isKassirDec28Code) : []),
+  ];
+}
+export function dec26SiteOffers(now = Date.now()): Coupon[] { return reviewedRecords(now).filter(c => valid(c, now)); }
 export function exactDec26Offer(c: Coupon, now = Date.now()): boolean {
-  const r = byCode.get(key(c));
+  const r = reviewedRecords(now).find(x => key(x) === key(c));
   if (!r || !valid(r, now)) return false;
   const p = c.promocode, q = r.promocode;
   return c.id === r.id && p.id === q.id && p.code === q.code && p.expires === q.expires && p.bonusName === q.bonusName &&
@@ -108,6 +116,13 @@ export function exactDec26Offer(c: Coupon, now = Date.now()): boolean {
 // Block known stale sources even after the canonical public cutoff (no resurrection).
 export function supersededByDec26Offer(c: Coupon, now = Date.now()): boolean {
   if (!Number.isFinite(now) || now < DEC26_REVIEW_START) return false;
+  // After renewal, only the four independently reviewed website rows may
+  // appear. Suppress stale cached paths (jc8ldt/svofmw/oyud5y/ar2pjb),
+  // Telegram copies, and unreviewed rotated ERIDs, even after expiry.
+  if (now >= KASSIR_DEC28_REVIEW_FROM && isKassirDec28Code(c)) {
+    const channel = perfluencePlacementChannel(c.affiliate.link);
+    return channel === "website" || channel === "telegram";
+  }
   const r = byCode.get(key(c));
   if (!r) return false;
   const channel = perfluencePlacementChannel(c.affiliate.link);

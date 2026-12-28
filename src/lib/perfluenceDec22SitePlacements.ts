@@ -3,6 +3,7 @@ import { carriesOverduePlacement, isExhaustedCode, SBER_PREGNANCY_TRACKING_END }
 import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { STABLE_STORES } from "@/lib/stableStores";
+import { renewKassirDec28Offer } from "@/lib/kassirDec28Renewal";
 import type { Coupon } from "@/lib/types";
 
 type Placement = { post?: number; id?: number; starts?: string; slug: string; code: string; title: string; terms: string; expires: string; url: string; erid: string; legal: string; audience: "all" | "first" | "repeat" | "pregnant"; min?: number };
@@ -70,7 +71,7 @@ export function getReviewedDec22SitePlacements(now = Date.now()): Coupon[] {
     c.promocode.code === "PERPREGA309361" && c.affiliate.ordMarker === "2Ranym67gwE" &&
     c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE"
     ? { ...c, promocode: { ...c.promocode, expires: SBER_PREGNANCY_TRACKING_END } }
-    : c);
+    : renewKassirDec28Offer(c, now));
   return offerRows.filter((c, i) => isCouponActive(c.promocode.expires, now) &&
     (!placements[i].starts || now >= Date.parse(placements[i].starts!)) &&
     (c.promocode.code !== "PF-TEPLOI5-AKLTE" || now >= Date.parse("2026-12-21T08:30:00+03:00")) &&

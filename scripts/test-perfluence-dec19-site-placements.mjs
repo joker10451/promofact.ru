@@ -131,8 +131,8 @@ for (const [code, post, title, page, end] of [
   const view = refineOffer(c.promocode.bonusName, c.promocode.terms, code, c.store.name, c.promocode.isFirstOrderOnly);
   assert.ok(view.condition.includes(title), view.condition);
   assert.match(view.fullTerms, /20% на билеты.*в Москве.*на каждый заказ.*17:59 МСК/);
-  assert.ok(getReviewedDec22SitePlacements(Date.parse(end) - 1).some(x => x.id === post));
-  assert.ok(!getReviewedDec22SitePlacements(Date.parse(end)).some(x => x.id === post));
+  assert.ok(getReviewedDec22SitePlacements(Date.parse(end) - 1).some(x => x.promocode.code === code));
+  assert.ok(!getReviewedDec22SitePlacements(Date.parse(end)).some(x => x.promocode.code === code));
   for (const other of ["NSP529", "NPP1580", "NGP101"]) {
     assert.equal(sameDec22SiteCoupon(c, {...c, promocode: {...c.promocode, code: other}}), false);
   }
