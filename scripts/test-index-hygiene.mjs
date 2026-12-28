@@ -67,3 +67,6 @@ assert.match(city, /selectGeoOffers\(await getCoupons\(\), city\.name, undefined
 assert.doesNotMatch(read("next.config.ts"), /\/store\/kassir-ru/, "KASSIR.RU has live offers; the stale redirect must stay removed");
 
 console.log("Index hygiene: store rule, seasonal expiry, sitemap/page consistency PASS");
+
+// Check crawler access to actual optimized images without opening search/facet URLs.
+await import("./test-robots-assets.mjs");
