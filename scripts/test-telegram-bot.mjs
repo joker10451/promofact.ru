@@ -264,17 +264,15 @@ const cooldownBlocked = canAutoPostNow(
   [{ date: "2026-11-25T14:00:00Z" }],
   { nowMs },
 );
-assert.equal(cooldownBlocked.allowed, false, "Must block post within 3.5h cooldown");
+assert.equal(cooldownBlocked.allowed, false, "Must block post within 12h cooldown");
 
 const dailyLimitBlocked = canAutoPostNow(
   [
     { date: "2026-11-25T02:00:00Z" },
-    { date: "2026-11-25T06:00:00Z" },
-    { date: "2026-11-25T10:00:00Z" },
   ],
   { nowMs },
 );
-assert.equal(dailyLimitBlocked.allowed, false, "Must enforce max 3 normal posts per MSK day");
+assert.equal(dailyLimitBlocked.allowed, false, "Must enforce max 1 normal post per MSK day");
 
 const forcedOverride = canAutoPostNow([{ date: "2026-11-25T15:20:00Z" }], { nowMs, force: true });
 assert.equal(forcedOverride.allowed, true);

@@ -48,14 +48,14 @@ function getMskHour(tsMs) {
 /**
  * Жёсткий антиспам-гейт для автопостинга в @smart_zakupka:
  * 1) запрещает ночную публикацию («тихие часы» по умолчанию с 22:00 до 08:59 МСК);
- * 2) ограничивает частоту (по умолчанию не чаще 1 раза в 3.5 ч и не более 3 постов в день МСК).
+ * 2) ограничивает частоту (по умолчанию не чаще 1 раза в 12 ч и не более 1 поста в день МСК; +1 для срочной флеш-акции).
  */
 export function canAutoPostNow(
   history,
   {
     nowMs = Date.now(),
-    minCooldownHours = Number(process.env.POST_TELEGRAM_COOLDOWN_HOURS || 3.5),
-    maxPerDay = 3,
+    minCooldownHours = Number(process.env.POST_TELEGRAM_COOLDOWN_HOURS || 12),
+    maxPerDay = 1,
     isUrgentFlashDeal = false,
     quietStartHour = 22,
     quietEndHour = 9,
