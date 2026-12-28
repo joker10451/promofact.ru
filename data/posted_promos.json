@@ -34,7 +34,9 @@
       "postUrl": "https://t.me/smart_zakupka/200",
       "expires": "27.12.2026",
       "erid": "2RanykrXMzk",
-      "date": "2026-12-27T09:49:58.854Z"
+      "date": "2026-12-27T09:49:58.854Z",
+      "deleted": true,
+      "deletedAt": "2026-12-28T23:28:18.187Z"
     },
     {
       "id": 1798364995826,
@@ -47,7 +49,9 @@
       "postUrl": "https://t.me/smart_zakupka/199",
       "expires": "28.12.2026",
       "erid": "2RanykuVLZS",
-      "date": "2026-12-27T09:49:55.826Z"
+      "date": "2026-12-27T09:49:55.826Z",
+      "deleted": true,
+      "deletedAt": "2026-12-28T23:28:18.694Z"
     },
     {
       "id": 1798309218720,
