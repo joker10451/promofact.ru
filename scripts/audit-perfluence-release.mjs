@@ -151,6 +151,22 @@ if (kassirRenewed) for (const [id,code,url,marker,expires] of [
   reviewedExpected.push({id,store:{id:2533,slug:"kassir-ru"},promocode:{code,expires},
     affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization});
 }
+// Samokat #17654997: exact four observed website identities, independently
+// pinned here so the public fallback cannot silently add/change a promotion.
+const samokatStart = Date.parse("2026-12-28T00:00:00+03:00");
+const samokatIds = [
+  [1765499717621, "DCK6SBHHB"], [1765499717772, "DQDQESU"],
+  [1765499717895, "DCHWQ4JXW"], [1765499717894, "DCJFGLRJ4"],
+];
+if (now >= samokatStart) for (const [id, code] of samokatIds) {
+  const link = "https://samokat1.prfl.me/sites/32z13u?erid=2RanyoMtBYY", organization = "7811657720";
+  reviewedExpected.push({ id, store: { id: 305, slug: "samokat" }, promocode: { code, expires: "2026-12-31T23:59:59.999+03:00" },
+    affiliate: { link, landingLink: link, ordMarker: "2RanyoMtBYY", ordText: 'Реклама. ООО "Умный Ритейл", ИНН 7811657720. erid: 2RanyoMtBYY' }, organization });
+}
+function isKnownSamokatRenewalCopy(c) {
+  return now >= samokatStart && c.store.slug === "samokat" &&
+    samokatIds.some(([, code]) => code === c.promocode.code.trim().toUpperCase());
+}
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
@@ -170,7 +186,7 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
-  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c));
+  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c) && !isKnownSamokatRenewalCopy(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&
