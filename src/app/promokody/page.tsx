@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import StoreLogoStatic from "@/components/StoreLogoStatic";
 import { plural } from "@/lib/format";
@@ -52,6 +53,8 @@ export default async function PromokodyIndexPage() {
   };
 
   return (
+    <>
+      <Header />
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <JsonLd data={breadcrumbJsonLd} />
 
@@ -85,6 +88,7 @@ export default async function PromokodyIndexPage() {
             <Link
               key={store.slug}
               href={`/store/${store.slug}`}
+              prefetch={false}
               className="group -ml-px -mt-px flex items-start gap-4 border border-line bg-white p-5 transition-colors hover:bg-paper"
             >
               <div className="flex h-12 w-12 flex-none items-center justify-center rounded-lg border border-line/50 bg-white p-1">
@@ -119,5 +123,6 @@ export default async function PromokodyIndexPage() {
         })}
       </div>
     </main>
+    </>
   );
 }

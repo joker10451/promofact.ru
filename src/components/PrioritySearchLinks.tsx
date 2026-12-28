@@ -44,6 +44,7 @@ export default function PrioritySearchLinks({ stores }: { stores: StoreInfo[] })
           <Link
             key={item.slug}
             href={`/store/${item.slug}#offers`}
+            prefetch={false}
             className="flex min-h-24 flex-col justify-between border-l-2 border-line bg-transparent px-3 py-2 transition-colors hover:border-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:min-h-24 sm:px-4"
           >
             <span className="text-sm font-extrabold leading-snug text-ink">{item.label}</span>

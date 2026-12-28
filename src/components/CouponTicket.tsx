@@ -431,6 +431,7 @@ export default function CouponTicket({
           <div className="flex min-w-0 items-start gap-3">
             <Link
               href={`/store/${store.slug}`}
+              prefetch={false}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line/60 bg-white p-1 transition-colors hover:border-ink/30"
               title={`Все промокоды ${store.name}`}
             >
@@ -445,6 +446,7 @@ export default function CouponTicket({
             <div className="min-w-0 flex-1 pt-0.5">
               <Link
                 href={`/store/${store.slug}`}
+                prefetch={false}
                 className="block break-words font-sans text-base font-extrabold leading-snug text-ink transition-colors hover:text-red"
                 title={`Все промокоды ${store.name}`}
               >
@@ -452,6 +454,7 @@ export default function CouponTicket({
               </Link>
               <Link
                 href={`/category/${store.categorySlug || "all"}`}
+                prefetch={false}
                 className="mt-1 block break-words text-xs font-medium leading-snug text-ink/65 transition-colors hover:text-ink"
               >
                 {store.category}

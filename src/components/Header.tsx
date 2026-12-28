@@ -6,6 +6,7 @@ import CatalogMenus from "@/components/CatalogMenus";
 import Icon from "@/components/Icon";
 import { getCurrentSeasonalPromo } from "@/lib/seasonalEvents";
 import HeaderSearchTrigger from "@/components/HeaderSearchTrigger";
+import HeaderNavigationStatus from "@/components/HeaderNavigationStatus";
 import { getCategories } from "@/lib/perfluence";
 import {
   CATEGORY_GROUPS,
@@ -89,6 +90,7 @@ export default async function Header() {
           {/* Навигация */}
           <CatalogMenus groups={groups} seasonal={seasonal} />
 
+          {/* Keep default Next.js route prefetch for primary navigation; large card lists use intent-only links. */}
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 text-[13px] xl:text-sm font-bold text-ink/70 shrink-0">
             {nav.map((item) => (
               <Link
@@ -102,6 +104,7 @@ export default async function Header() {
               >
                 {item.isHot && <Icon name="flame" size={13} />}
                 {item.label}
+                <HeaderNavigationStatus />
               </Link>
             ))}
           </nav>
@@ -113,9 +116,10 @@ export default async function Header() {
 
           <Link
             href="/catalog#catalog"
-            className="hidden sm:flex lg:hidden xl:flex items-center gap-1.5 rounded-lg bg-red px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-bold text-white hover:bg-red-dark transition-colors whitespace-nowrap"
+            className="relative hidden sm:flex lg:hidden xl:flex items-center gap-1.5 rounded-lg bg-red px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-bold text-white hover:bg-red-dark transition-colors whitespace-nowrap"
           >
             <span>Все купоны →</span>
+            <HeaderNavigationStatus />
           </Link>
         </div>
       </div>

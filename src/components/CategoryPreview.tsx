@@ -54,6 +54,7 @@ export default async function CategoryPreview() {
           <Link
             key={category.slug}
             href={`/category/${category.slug}`}
+            prefetch={false}
             className="group -ml-px -mt-px flex min-h-32 min-w-0 snap-start flex-col items-start border border-line bg-white p-3.5 transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:p-4"
           >
             <span className="mb-3 inline-flex text-ink/70 transition-colors group-hover:text-red">

@@ -120,6 +120,7 @@ export default function MegaMenu({ groups }: { groups: MegaMenuGroup[] }) {
                     <li key={c.slug}>
                       <Link
                         href={`/category/${c.slug}`}
+                        prefetch={false}
                         onClick={() => setOpen(false)}
                         className="group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-paper"
                       >

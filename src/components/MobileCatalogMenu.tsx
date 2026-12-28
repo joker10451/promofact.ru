@@ -157,6 +157,7 @@ export default function MobileCatalogMenu({
                           <Link
                             key={c.slug}
                             href={`/category/${c.slug}`}
+                            prefetch={false}
                             onClick={() => setOpen(false)}
                             className="flex items-center gap-3 rounded-xl px-2 py-2.5 active:bg-paper"
                           >
