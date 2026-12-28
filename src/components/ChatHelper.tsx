@@ -459,7 +459,7 @@ export default function ChatHelper() {
             rel="noopener nofollow"
             className="block bg-mint/10 px-4 py-2 text-center text-xs font-semibold text-ink/70 hover:text-ink"
           >
-            Или напишите в ТГ @smart_zakupka
+            Канал ПромоФакт в ТГ (@smart_zakupka)
           </a>
         </div>
       )}

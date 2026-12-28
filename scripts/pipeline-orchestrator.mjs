@@ -860,6 +860,15 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
       score -= 80;
     }
 
+    // Приоритет кодам на повторный заказ и для всех (именно ради них люди остаются в канале)
+    if (c.repeatOrder) {
+      score += 100;
+    } else if (c.isUniversal && !c.firstOrderOnly) {
+      score += 60;
+    } else if (c.firstOrderOnly && !flashDeal) {
+      score -= 40;
+    }
+
     // Бонус за скидку в рублях или высокий процент
     if (c.bonus.includes("%") || c.bonus.includes("₽") || c.isHit) {
       score += 15;
