@@ -1223,7 +1223,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
   const reviewedDec24Placements = [...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
-  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c));
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c)).filter(c => !supersededByDec26Offer(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
     coupons.filter((coupon) => !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)

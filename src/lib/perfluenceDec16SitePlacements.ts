@@ -3,6 +3,7 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import type { Affiliate, Coupon, Store } from "@/lib/types";
+import { KASSIR_DEC28_REVIEW_FROM, KASSIR_DEC28_EXPIRES, KASSIR_DEC28_PLACEMENTS } from "@/lib/kassirDec28Renewal";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
 
 const from = Date.parse("2026-12-16T00:00:00+03:00");
@@ -66,13 +67,18 @@ const KASSIR_DEC26_BONUSES = {
 export function isKassirDec26ReviewedOffer(c: Coupon, now = Date.now()): boolean {
   const code = c.promocode.code as keyof typeof KASSIR_DEC26_BONUSES;
   const reviewed = KASSIR_DEC26_BONUSES[code];
+  const renewal = now >= KASSIR_DEC28_REVIEW_FROM && reviewed ? KASSIR_DEC28_PLACEMENTS[code] : null;
+  const id = renewal?.id ?? reviewed?.id;
+  const source = renewal ? renewal.link + "?erid=" + renewal.erid : KASSIR_DEC26_SOURCE;
+  const marker = renewal?.erid ?? "2Ranynrhd5W";
+  const expiry = renewal ? KASSIR_DEC28_EXPIRES : KASSIR_DEC26_EXPIRES;
   return Number.isFinite(now) && now >= KASSIR_DEC26_REVIEW_FROM &&
     Boolean(reviewed) && c.store.slug === "kassir-ru" && c.store.id === KASSIR_REPEAT_PROJECT &&
-    c.id === reviewed.id && c.promocode.id === reviewed.id &&
-    c.promocode.expires === KASSIR_DEC26_EXPIRES && isCouponActive(c.promocode.expires, now) &&
+    c.id === id && c.promocode.id === id &&
+    c.promocode.expires === expiry && isCouponActive(c.promocode.expires, now) &&
     getCouponAudience(c.promocode) === reviewed.audience &&
-    c.affiliate.link === KASSIR_DEC26_SOURCE && c.affiliate.landingLink === KASSIR_DEC26_SOURCE &&
-    c.affiliate.ordMarker === "2Ranynrhd5W" && c.affiliate.ordText.includes("7841075409") &&
+    c.affiliate.link === source && c.affiliate.landingLink === source &&
+    c.affiliate.ordMarker === marker && c.affiliate.ordText.includes("7841075409") &&
     isPublicPerfluenceWidgetCoupon(c) && !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id);
 }

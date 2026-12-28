@@ -292,7 +292,7 @@ console.log("KASSIR exact early guide: ordering, source, terms, no unrelated off
     ...kassir,
     coupons: [unrelated, ...siteOnly.coupons, telegram, freshSite, newRepeat, newFirst, newRepeat, newFirst],
   };
-  for (const now of [verifiedAt, afterDec31, Date.parse(expiry)]) {
+  for (const now of [verifiedAt, Date.parse("2026-12-28T15:10:00+03:00") - 1]) {
     const visible = withDec16SitePlacement(incoming, now);
     assert.deepEqual(visible.coupons, [unrelated, newRepeat, newFirst]);
     assert.deepEqual(getKassirFeeGuideOffers(incoming, now), [newFirst, newRepeat]);

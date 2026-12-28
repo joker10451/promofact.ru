@@ -120,8 +120,11 @@ function isKnownRecoveryCopy(c) {
 }
 // Independent, enumerated evidence for the 26 Dec cross-source reconciliation.
 const reconcileStart = Date.parse("2026-12-26T17:33:00+03:00");
+const kassirRenewed = now >= Date.parse("2026-12-28T15:10:00+03:00");
 const reconcileGroups = [
-  [2533,"kassir-ru",17595106,"https://kssr.prfl.me/sites/jc8ldt","2Ranynrhd5W","7841075409",[[9724,"NSP529","2027-01-14"],[17790,"NPP1580","2027-01-14"]]],
+  kassirRenewed
+    ? [2533,"kassir-ru",17655006,"https://kssr.prfl.me/sites/36bg6q","2RanynuCjxG","7841075409",[[9724,"NSP529","2027-01-26"],[17790,"NPP1580","2027-01-26"]]]
+    : [2533,"kassir-ru",17595106,"https://kssr.prfl.me/sites/jc8ldt","2Ranynrhd5W","7841075409",[[9724,"NSP529","2027-01-14"],[17790,"NPP1580","2027-01-14"]]],
   [2233,"yandex-plus",17536346,"https://yaplus45.prfl.me/sites/iureo3","2RanykQ7M7S","7736207543",[[17109,"7WLYFFLU9K","2027-01-02"]]],
   [223201,"yandex-knigi",17536349,"https://yabooks45.prfl.me/sites/f6lrik","2RanykT5Kg8","7736207543",[[17110,"76P8XXT9AP","2027-01-02"]]],
   [1100,"sunlight-ru",17626751,"https://sunlight.prfl.me/sites/0r45r7","2Ranyo7WVqE","7731316845",[[17413,"pfnd92428","2026-12-28"],[15523,"pfdc64274","2026-12-28"],[17415,"pfd46400","2026-12-28"],[17412,"pfdn53615","2026-12-28"]]],
@@ -139,6 +142,14 @@ if (now >= reconcileStart) for (const [id,slug,post,url,marker,organization,rows
     id:post*100000+bonus,store:{id,slug},promocode:{code,expires:date+"T23:59:59.999+03:00"},
     affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization
   });
+}
+if (kassirRenewed) for (const [id,code,url,marker,expires] of [
+  [17655008,"SHP108","https://kassir.prfl.me/sites/85jr4y","2RanynyehoJ","2027-01-04T17:59:59.999+03:00"],
+  [17655010,"LPP101","https://kassiroz.prfl.me/sites/7e4sjp","2Ranyo2cgMz","2027-01-08T17:59:59.999+03:00"],
+]) {
+  const link=url+"?erid="+marker, organization="7841075409";
+  reviewedExpected.push({id,store:{id:2533,slug:"kassir-ru"},promocode:{code,expires},
+    affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization});
 }
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 

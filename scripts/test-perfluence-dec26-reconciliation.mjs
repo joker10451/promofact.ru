@@ -22,8 +22,8 @@ for (const [code,end,project,path,marker] of assertions) {
   assert.equal(c.affiliate.ordMarker,marker);assert.equal(c.affiliate.link,c.affiliate.landingLink);
   assert.equal(new URL(c.affiliate.link).searchParams.get("erid"),marker);
   assert.ok(c.affiliate.ordText.includes(marker)); const stop=Date.parse(end+"T23:59:59.999+03:00");
-  assert.equal(Date.parse(p.expires),stop); assert.ok(exactDec26Offer(c,stop)); assert.ok(!exactDec26Offer(c,stop+1));
-  assert.ok(!dec26SiteOffers(stop+1).some(x=>x.promocode.code===code));
+  assert.equal(Date.parse(p.expires),stop); assert.ok(exactDec26Offer(c,["NSP529","NPP1580"].includes(code) ? start : stop)); assert.ok(!exactDec26Offer(c,stop+1));
+  assert.ok(!dec26SiteOffers(stop+1).some(x=>x.id===c.id));
   for (const bad of [{...c,id:c.id+1},{...c,promocode:{...p,terms:"different"}},{...c,store:{...c.store,id:project+1}},{...c,affiliate:{...c.affiliate,ordMarker:"wrong"}},{...c,affiliate:{...c.affiliate,landingLink:"https://example.test/"}},{...c,extraLinks:[{link:"https://example.test/",title:"other"}]}]) assert.ok(!exactDec26Offer(bad,start),code);
   assert.ok(supersededByDec26Offer(c,stop+1));
   assert.ok(!supersededByDec26Offer({...c,promocode:{...p,code:"SOMETHING-ELSE"}},start));

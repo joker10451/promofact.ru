@@ -71,7 +71,7 @@ export default async function ActionPage({
       : [],
   );
   const kassirOffers = [
-    { code: "NSP529", expires: "2026-12-31", text: "До 31 декабря: скидка 50% на сервисный сбор, а не на стоимость билета." },
+    { code: "NSP529", expires: "2027-01-26", text: "До 26 января: скидка 50% на сервисный сбор, а не на стоимость билета." },
     { code: "NGP101", expires: "2026-12-27", text: "До 27 декабря: скидка 20% на подборку детских представлений в Санкт-Петербурге." },
   ].filter((offer) => kassirCodes.has(offer.code) && !isActionExpired(offer));
 
