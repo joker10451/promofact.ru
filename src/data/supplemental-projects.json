@@ -17221,6 +17221,49 @@
       {
         "links_for_subscribers": [
           {
+            "id": 974668,
+            "title": "Цены пополам! Скидки до 50%!",
+            "link": "https://iatjw.com/g/mpfyfr9i0dc7dde8999cb09e931874/?i=3&erid=2bL9aMPo2e49hMef4rrxdema3r",
+            "landing_terms": "Цены пополам! Скидки до 50%!",
+            "date_end": "03.01.2027",
+            "erid": "2bL9aMPo2e49hMef4rrxdema3r"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 9014647,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Цены пополам! Скидки до 50%!",
+            "date": "03.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 974668,
+            "is_universal": true,
+            "name": "Цены пополам! Скидки до 50%!",
+            "promo_terms": "Цены пополам! Скидки до 50%!",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 974668,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdema3r",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://iatjw.com/g/mpfyfr9i0dc7dde8999cb09e931874/?i=3&erid=2bL9aMPo2e49hMef4rrxdema3r"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 967048,
             "title": "Скидки до -50% на одежду и обувь!",
             "link": "https://iatjw.com/g/16hua4dog2c7dde8999cb09e931874/?i=3&erid=2bL9aMPo2e49hMef4rrUYHSZhR",
@@ -37845,50 +37888,6 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 82613,
-            "title": "Новый год в стиле SMEG",
-            "link": "https://go.2038.pro/0841d8e82723e341?erid=2VfnxvcxSds&m=33",
-            "landing_terms": "Скидки до 20%. Участвует малая бытовая техника SMEG: чайники, тостеры, кофеварки, блендеры, миксеры. Для всех пользователей.",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxvcxSds",
-            "ord_custom_text": "Реклама. ООО КОЛОРС ГРУП, ИНН 7729455915, erid: 2VfnxvcxSds"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000730,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидки до 20%. Участвует малая бытовая техника SMEG: чайники, тостеры, кофеварки, блендеры, миксеры. Для всех пользователей.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 82613,
-            "is_universal": true,
-            "name": "Новый год в стиле SMEG",
-            "promo_terms": "Скидки до 20%. Участвует малая бытовая техника SMEG: чайники, тостеры, кофеварки, блендеры, миксеры. Для всех пользователей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 82613,
-            "ord_marker": "2VfnxvcxSds",
-            "ord_custom_text": "Реклама. ООО КОЛОРС ГРУП, ИНН 7729455915, erid: 2VfnxvcxSds",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/0841d8e82723e341?erid=2VfnxvcxSds&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
       }
     ]
   },
@@ -40217,47 +40216,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 150177,
-            "title": "Дополнительная скидка 10% к распродаже по промокоду",
-            "link": "https://go.2038.pro/7a81a5f7a2ffd651?erid=2VfnxxNy82Z&m=34",
-            "landing_terms": "Распродажа со скидками до 80%. По промокоду дополнительная скидка 10%. Суммируется с другими скидками. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. В одном заказе можно применить один промокод. Организатор Акции вправе завершить её досрочно в одностороннем порядке."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 964,
-            "code": "ЧУДО10",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Распродажа со скидками до 80%. По промокоду дополнительная скидка 10%. Суммируется с другими скидками. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. В одном заказе можно применить один промокод. Организатор Акции вправе завершить её досрочно в одностороннем порядке.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 150177,
-            "is_universal": false,
-            "name": "Дополнительная скидка 10% к распродаже по промокоду",
-            "promo_terms": "Распродажа со скидками до 80%. По промокоду дополнительная скидка 10%. Суммируется с другими скидками. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. В одном заказе можно применить один промокод. Организатор Акции вправе завершить её досрочно в одностороннем порядке.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxxNy82Z",
-            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxNy82Z",
-            "discount": 10,
-            "btn_text": null,
-            "link": "https://go.2038.pro/7a81a5f7a2ffd651?erid=2VfnxxNy82Z&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 150179,
             "title": "Скидка 15% на БАД с пептидами ",
             "link": "https://go.2038.pro/69215ea2efa05611?erid=2Vfnxwgx8P7&m=34",
@@ -40290,47 +40248,6 @@
             "discount": 15,
             "btn_text": null,
             "link": "https://go.2038.pro/69215ea2efa05611?erid=2Vfnxwgx8P7&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 150332,
-            "title": "Скидка 15% на Эвалар",
-            "link": "https://go.2038.pro/77802b7c6364b5d1?erid=2VfnxxFass3&m=34",
-            "landing_terms": "В честь дня рождения Эвалар на продукцию Эвалар действуют скидки до 50%, а также дополнительная скидка -15% по промокоду на заказы от 3 500₽ до 30 000₽ при покупке товаров бренда. Скидка по промокоду суммируется с другими скидками на сайте и в приложении Fitomarket.ru. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Действует на неограниченное количество заказов. Организатор Акции вправе завершить её досрочно в одностороннем порядке."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 964,
-            "code": "ПРАЗДНИК15",
-            "is_barcode": false,
-            "image": "",
-            "comment": "В честь дня рождения Эвалар на продукцию Эвалар действуют скидки до 50%, а также дополнительная скидка -15% по промокоду на заказы от 3 500₽ до 30 000₽ при покупке товаров бренда. Скидка по промокоду суммируется с другими скидками на сайте и в приложении Fitomarket.ru. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Действует на неограниченное количество заказов. Организатор Акции вправе завершить её досрочно в одностороннем порядке.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 150332,
-            "is_universal": false,
-            "name": "Скидка 15% на Эвалар",
-            "promo_terms": "В честь дня рождения Эвалар на продукцию Эвалар действуют скидки до 50%, а также дополнительная скидка -15% по промокоду на заказы от 3 500₽ до 30 000₽ при покупке товаров бренда. Скидка по промокоду суммируется с другими скидками на сайте и в приложении Fitomarket.ru. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Действует на неограниченное количество заказов. Организатор Акции вправе завершить её досрочно в одностороннем порядке.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxxFass3",
-            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxFass3",
-            "discount": 15,
-            "btn_text": null,
-            "link": "https://go.2038.pro/77802b7c6364b5d1?erid=2VfnxxFass3&m=34"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -40463,50 +40380,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/088b1fc313c77511?erid=2Vfnxwns54h&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 81812,
-            "title": "Подарочные наборы от Фитомаркет",
-            "link": "https://go.2038.pro/2e6edd43b99b11c1?erid=2VfnxxcJg5j&m=33",
-            "landing_terms": "Выбирайте готовые наборы с любимыми продуктами, находите идеальные подарки для родных и друзей и создавайте праздничное настроение вместе с Фитомаркетом.",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxxcJg5j",
-            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxcJg5j"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000964,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Выбирайте готовые наборы с любимыми продуктами, находите идеальные подарки для родных и друзей и создавайте праздничное настроение вместе с Фитомаркетом.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 81812,
-            "is_universal": true,
-            "name": "Подарочные наборы от Фитомаркет",
-            "promo_terms": "Выбирайте готовые наборы с любимыми продуктами, находите идеальные подарки для родных и друзей и создавайте праздничное настроение вместе с Фитомаркетом.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 81812,
-            "ord_marker": "2VfnxxcJg5j",
-            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxcJg5j",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/2e6edd43b99b11c1?erid=2VfnxxcJg5j&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -43120,94 +42993,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/1b7ab125abe192b1?erid=2VfnxwHUQof&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 85501,
-            "title": "Предновогодняя распродажа. Дети",
-            "link": "https://go.2038.pro/6208f62b4c3639d1?erid=2VfnxxdyyGa&m=33",
-            "landing_terms": "Подборка детской одежды со скидками.",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxxdyyGa",
-            "ord_custom_text": "Реклама. ООО БАНГЛИ, ИНН 1831196900, erid: 2VfnxxdyyGa"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000929,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Подборка детской одежды со скидками.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 85501,
-            "is_universal": true,
-            "name": "Предновогодняя распродажа. Дети",
-            "promo_terms": "Подборка детской одежды со скидками.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 85501,
-            "ord_marker": "2VfnxxdyyGa",
-            "ord_custom_text": "Реклама. ООО БАНГЛИ, ИНН 1831196900, erid: 2VfnxxdyyGa",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/6208f62b4c3639d1?erid=2VfnxxdyyGa&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 85502,
-            "title": "Предновогодняя распродажа. Женщины",
-            "link": "https://go.2038.pro/4fa43f293170cce1?erid=2VfnxxqqsXL&m=33",
-            "landing_terms": "Подборка женской одежды со скидками.",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxxqqsXL",
-            "ord_custom_text": "Реклама. ООО БАНГЛИ, ИНН 1831196900, erid: 2VfnxxqqsXL"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000929,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Подборка женской одежды со скидками.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 85502,
-            "is_universal": true,
-            "name": "Предновогодняя распродажа. Женщины",
-            "promo_terms": "Подборка женской одежды со скидками.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 85502,
-            "ord_marker": "2VfnxxqqsXL",
-            "ord_custom_text": "Реклама. ООО БАНГЛИ, ИНН 1831196900, erid: 2VfnxxqqsXL",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4fa43f293170cce1?erid=2VfnxxqqsXL&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -45993,7 +45778,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 1000 рублей от суммы корзины 20000 рублей. Не действует на товары брендов Stihl, Remeza, Caiman.",
-            "date": "31.12.2026",
+            "date": "31.03.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -46034,7 +45819,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 3% от суммы корзины 2000 рублей до 19999 рублей. Не действует на товары брендов Stihl, Remeza, Caiman.",
-            "date": "31.12.2026",
+            "date": "31.03.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -48046,47 +47831,6 @@
             "ord_marker": "LdtCKZT1N",
             "ord_custom_text": "Реклама. Беляков Роман Владимирович, ИНН 645393378676, erid: LdtCKZT1N",
             "discount": 3000,
-            "btn_text": null,
-            "link": "https://go.2038.pro/f8cd0cb2d51c2c91?erid=LdtCKZT1N&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 154016,
-            "title": "Скидка от 500 ₽ до 5000 ₽ в зависимости от суммы",
-            "link": "https://go.2038.pro/f8cd0cb2d51c2c91?erid=LdtCKZT1N&m=34",
-            "landing_terms": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 744,
-            "code": "ДББОСС",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 154016,
-            "is_universal": false,
-            "name": "Скидка от 500 ₽ до 5000 ₽ в зависимости от суммы",
-            "promo_terms": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "LdtCKZT1N",
-            "ord_custom_text": "Реклама. Беляков Роман Владимирович, ИНН 645393378676, erid: LdtCKZT1N",
-            "discount": 500,
             "btn_text": null,
             "link": "https://go.2038.pro/f8cd0cb2d51c2c91?erid=LdtCKZT1N&m=34"
           }
@@ -59534,6 +59278,50 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 85750,
+            "title": "Успеть до Нового года. 90% на подборку",
+            "link": "https://www.litres.ru/collections/uspet-do-novogo-goda-90-na-podborku/?obj=akcii&objNm=uspetdong2027&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxTxtTY&advcake_method=6&m=33",
+            "landing_terms": "Скидки до 90% на подборку",
+            "date_end": "30.12.2026",
+            "erid": "2VfnxxTxtTY",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxTxtTY"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000957,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидки до 90% на подборку",
+            "date": "30.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 85750,
+            "is_universal": true,
+            "name": "Успеть до Нового года. 90% на подборку",
+            "promo_terms": "Скидки до 90% на подборку",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 85750,
+            "ord_marker": "2VfnxxTxtTY",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxTxtTY",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://www.litres.ru/collections/uspet-do-novogo-goda-90-na-podborku/?obj=akcii&objNm=uspetdong2027&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxTxtTY&advcake_method=6&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
       }
     ]
   },
@@ -59797,370 +59585,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/1b7248a257dd61c1?erid=2VfnxxHQYsU&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
-      "id": 8001111,
-      "logo": "https://static.advcake.ru/upload/logos/mnogomebelicom/7873f70202ef103ac1a946caaa9c2008.jpg",
-      "name": "mnogomebeli.com",
-      "category_name": "Всё для дома",
-      "product_info": "Много Мебели — один из лидеров на рынке магазинов мягкой мебели в России.\nПроизводство и продажа без посредников, а это значит, цены от производителя и огромный выбор мебели! Доставка по всей РФ, рассрочка без переплат, большой ассортимент, акции и скидки.",
-      "site": "https://mnogomebeli.com",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 155042,
-            "title": "Скидка от 500 ₽ до 5000 ₽ в зависимости от суммы",
-            "link": "https://go.2038.pro/4e102b863cbb1351?erid=2VfnxvfrKPP&m=34",
-            "landing_terms": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1111,
-            "code": "ММАДВ",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 155042,
-            "is_universal": false,
-            "name": "Скидка от 500 ₽ до 5000 ₽ в зависимости от суммы",
-            "promo_terms": "Скидка 500 ₽ при покупке от 20 000 до 59 999 ₽; Скидка 2 000 ₽ при покупке от 60 000 до 79 999 ₽; Скидка 3 000 ₽ при покупке от 80 000 до 99 999 ₽; Скидка 5 000 ₽ при покупке от 100 000 ₽. Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxvfrKPP",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxvfrKPP",
-            "discount": 500,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4e102b863cbb1351?erid=2VfnxvfrKPP&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 234001,
-            "title": "Распродажа в Много Мебели",
-            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33",
-            "landing_terms": "Распродажа в Много Мебели",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxcmYNv",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Распродажа в Много Мебели",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 234001,
-            "is_universal": true,
-            "name": "Распродажа в Много Мебели",
-            "promo_terms": "Распродажа в Много Мебели",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 234001,
-            "ord_marker": "2VfnxxcmYNv",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 25950,
-            "title": "Скидка 3000 ₽ на ТВ тумбу",
-            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33",
-            "landing_terms": "Для всех пользователей. Без ограничений на количество покупок",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxyFThYp",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Для всех пользователей. Без ограничений на количество покупок",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 25950,
-            "is_universal": true,
-            "name": "Скидка 3000 ₽ на ТВ тумбу",
-            "promo_terms": "Для всех пользователей. Без ограничений на количество покупок",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 25950,
-            "ord_marker": "2VfnxyFThYp",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54836,
-            "title": "Скидка 10 000 ₽ на матрас Босс Смарт",
-            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxZp9JM",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54836,
-            "is_universal": true,
-            "name": "Скидка 10 000 ₽ на матрас Босс Смарт",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54836,
-            "ord_marker": "2VfnxxZp9JM",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54837,
-            "title": "Скидка на матрасы 180×200",
-            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33",
-            "landing_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxwbUx5B",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54837,
-            "is_universal": true,
-            "name": "Скидка на матрасы 180×200",
-            "promo_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54837,
-            "ord_marker": "2VfnxwbUx5B",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54838,
-            "title": "Скидка на матрасы 160×200",
-            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxEEBKF",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54838,
-            "is_universal": true,
-            "name": "Скидка на матрасы 160×200",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54838,
-            "ord_marker": "2VfnxxEEBKF",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54839,
-            "title": "Скидка на матрасы 140×200",
-            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxyTiP8H",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54839,
-            "is_universal": true,
-            "name": "Скидка на матрасы 140×200",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54839,
-            "ord_marker": "2VfnxyTiP8H",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 79829,
-            "title": "Скидка 5000 ₽",
-            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33",
-            "landing_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "date_end": "15.01.2027",
-            "erid": "2Vfnxw5fCnR",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 79829,
-            "is_universal": true,
-            "name": "Скидка 5000 ₽",
-            "promo_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 79829,
-            "ord_marker": "2Vfnxw5fCnR",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -62366,50 +61790,6 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 84535,
-            "title": "Новогодний розыгрыш от Московской Бизнес Академии — шанс выиграть iPhone 18 Pro Max!",
-            "link": "https://go.2038.pro/2100a560df1454a1?erid=2VfnxxBFABG&m=33",
-            "landing_terms": "При покупке любой образовательной программы и выполнении условий участники автоматически получают возможность выиграть ценные подарки. 🎁 Что разыгрываем: — iPhone 18 Pro Max 256 ГБ; — AirPods Pro 3; — AirPods Max 2; — 5 любых курсов на выбор; — 2 программы «Профессия» на выбор. Как принять участие: Выбрать любую программу Московской Бизнес Академии, включая курсы. Оплатить обучение полностью или через банковскую рассрочку. Начать обучение до 30 декабря 2026 года. 📅 Успеть приобрести программу и принять участие можно до 28 декабря 2026 года включительно. Победителей определим случайным образом 15 января 2027 года, результаты опубликуем в Telegram-канале Академии.",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxxBFABG",
-            "ord_custom_text": "Реклама. АНО АНО ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ МОСКОВСКАЯ БИЗНЕС АКАДЕМИЯ, ИНН 9725034765, erid: 2VfnxxBFABG"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000952,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "При покупке любой образовательной программы и выполнении условий участники автоматически получают возможность выиграть ценные подарки. 🎁 Что разыгрываем: — iPhone 18 Pro Max 256 ГБ; — AirPods Pro 3; — AirPods Max 2; — 5 любых курсов на выбор; — 2 программы «Профессия» на выбор. Как принять участие: Выбрать любую программу Московской Бизнес Академии, включая курсы. Оплатить обучение полностью или через банковскую рассрочку. Начать обучение до 30 декабря 2026 года. 📅 Успеть приобрести программу и принять участие можно до 28 декабря 2026 года включительно. Победителей определим случайным образом 15 января 2027 года, результаты опубликуем в Telegram-канале Академии.",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 84535,
-            "is_universal": true,
-            "name": "Новогодний розыгрыш от Московской Бизнес Академии — шанс выиграть iPhone 18 Pro Max!",
-            "promo_terms": "При покупке любой образовательной программы и выполнении условий участники автоматически получают возможность выиграть ценные подарки. 🎁 Что разыгрываем: — iPhone 18 Pro Max 256 ГБ; — AirPods Pro 3; — AirPods Max 2; — 5 любых курсов на выбор; — 2 программы «Профессия» на выбор. Как принять участие: Выбрать любую программу Московской Бизнес Академии, включая курсы. Оплатить обучение полностью или через банковскую рассрочку. Начать обучение до 30 декабря 2026 года. 📅 Успеть приобрести программу и принять участие можно до 28 декабря 2026 года включительно. Победителей определим случайным образом 15 января 2027 года, результаты опубликуем в Telegram-канале Академии.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 84535,
-            "ord_marker": "2VfnxxBFABG",
-            "ord_custom_text": "Реклама. АНО АНО ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ МОСКОВСКАЯ БИЗНЕС АКАДЕМИЯ, ИНН 9725034765, erid: 2VfnxxBFABG",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/2100a560df1454a1?erid=2VfnxxBFABG&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
       }
     ]
   },
@@ -63755,6 +63135,329 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/bfbfc674d1e981e1?erid=2Vfnxx8bn2N&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8001111,
+      "logo": "https://static.advcake.ru/upload/logos/mnogomebelicom/7873f70202ef103ac1a946caaa9c2008.jpg",
+      "name": "mnogomebeli.com",
+      "category_name": "Всё для дома",
+      "product_info": "Много Мебели — один из лидеров на рынке магазинов мягкой мебели в России.\nПроизводство и продажа без посредников, а это значит, цены от производителя и огромный выбор мебели! Доставка по всей РФ, рассрочка без переплат, большой ассортимент, акции и скидки.",
+      "site": "https://mnogomebeli.com",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 234001,
+            "title": "Распродажа в Много Мебели",
+            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33",
+            "landing_terms": "Распродажа в Много Мебели",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxcmYNv",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Распродажа в Много Мебели",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 234001,
+            "is_universal": true,
+            "name": "Распродажа в Много Мебели",
+            "promo_terms": "Распродажа в Много Мебели",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 234001,
+            "ord_marker": "2VfnxxcmYNv",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 25950,
+            "title": "Скидка 3000 ₽ на ТВ тумбу",
+            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33",
+            "landing_terms": "Для всех пользователей. Без ограничений на количество покупок",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxyFThYp",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Для всех пользователей. Без ограничений на количество покупок",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 25950,
+            "is_universal": true,
+            "name": "Скидка 3000 ₽ на ТВ тумбу",
+            "promo_terms": "Для всех пользователей. Без ограничений на количество покупок",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 25950,
+            "ord_marker": "2VfnxyFThYp",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54836,
+            "title": "Скидка 10 000 ₽ на матрас Босс Смарт",
+            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxZp9JM",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54836,
+            "is_universal": true,
+            "name": "Скидка 10 000 ₽ на матрас Босс Смарт",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54836,
+            "ord_marker": "2VfnxxZp9JM",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54837,
+            "title": "Скидка на матрасы 180×200",
+            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33",
+            "landing_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxwbUx5B",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54837,
+            "is_universal": true,
+            "name": "Скидка на матрасы 180×200",
+            "promo_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54837,
+            "ord_marker": "2VfnxwbUx5B",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54838,
+            "title": "Скидка на матрасы 160×200",
+            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxEEBKF",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54838,
+            "is_universal": true,
+            "name": "Скидка на матрасы 160×200",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54838,
+            "ord_marker": "2VfnxxEEBKF",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54839,
+            "title": "Скидка на матрасы 140×200",
+            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxyTiP8H",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54839,
+            "is_universal": true,
+            "name": "Скидка на матрасы 140×200",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54839,
+            "ord_marker": "2VfnxyTiP8H",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 79829,
+            "title": "Скидка 5000 ₽",
+            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33",
+            "landing_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "date_end": "15.01.2027",
+            "erid": "2Vfnxw5fCnR",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 79829,
+            "is_universal": true,
+            "name": "Скидка 5000 ₽",
+            "promo_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 79829,
+            "ord_marker": "2Vfnxw5fCnR",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -68682,109 +68385,6 @@
   },
   {
     "project": {
-      "id": 8001188,
-      "logo": "https://static.advcake.ru/upload/logos/synergeticru/f014fe14b372811946b1251c88112f22.png",
-      "name": "synergetic.ru (Influence)",
-      "category_name": "Интернет-магазин",
-      "product_info": "SYNERGETIC — российский производитель эффективных экологичных товаров на основе растительных компонентов для заботы о доме, себе и семье.",
-      "site": "https://synergetic.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 78963,
-            "title": "Скидка 10% на любые заказы бренда Sunergetic на Ozon. Промокод применяется на товары по ссылке.",
-            "link": "https://go.2038.pro/59fc6bb5ed2e4f81?erid=2VfnxxfEch3&m=33",
-            "landing_terms": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
-            "date_end": "28.12.2026",
-            "erid": "2VfnxxfEch3",
-            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxfEch3"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001188,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
-            "date": "28.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 78963,
-            "is_universal": true,
-            "name": "Скидка 10% на любые заказы бренда Sunergetic на Ozon. Промокод применяется на товары по ссылке.",
-            "promo_terms": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 78963,
-            "ord_marker": "2VfnxxfEch3",
-            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxfEch3",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/59fc6bb5ed2e4f81?erid=2VfnxxfEch3&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 85746,
-            "title": "Скидка 20% на товары для стирки на Ozon на любой заказ",
-            "link": "https://go.2038.pro/1377645aecaa2f01?erid=2VfnxxD3dwC&m=33",
-            "landing_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxxD3dwC",
-            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxD3dwC"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001188,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 85746,
-            "is_universal": true,
-            "name": "Скидка 20% на товары для стирки на Ozon на любой заказ",
-            "promo_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 85746,
-            "ord_marker": "2VfnxxD3dwC",
-            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxD3dwC",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/1377645aecaa2f01?erid=2VfnxxD3dwC&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000924,
       "logo": "https://static.advcake.ru/upload/logos/hwschoolonline/5cecbd669231e638ba39938e56bbcd9b.png",
       "name": "hwschool.online",
@@ -69083,6 +68683,109 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/6efa395c14a13301?erid=LdtCK9asg&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8001188,
+      "logo": "https://static.advcake.ru/upload/logos/synergeticru/f014fe14b372811946b1251c88112f22.png",
+      "name": "synergetic.ru (Influence)",
+      "category_name": "Интернет-магазин",
+      "product_info": "SYNERGETIC — российский производитель эффективных экологичных товаров на основе растительных компонентов для заботы о доме, себе и семье.",
+      "site": "https://synergetic.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 85746,
+            "title": "Скидка 20% на товары для стирки на Ozon на любой заказ",
+            "link": "https://go.2038.pro/1377645aecaa2f01?erid=2VfnxxD3dwC&m=33",
+            "landing_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxxD3dwC",
+            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxD3dwC"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001188,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 85746,
+            "is_universal": true,
+            "name": "Скидка 20% на товары для стирки на Ozon на любой заказ",
+            "promo_terms": "Скидка 20% Для всех пользователей. Без ограничений на количество покупок",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 85746,
+            "ord_marker": "2VfnxxD3dwC",
+            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxxD3dwC",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/1377645aecaa2f01?erid=2VfnxxD3dwC&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 85748,
+            "title": "Скидка 10% на любые заказы бренда Sunergetic на Ozon. Промокод применяется на товары по ссылке.",
+            "link": "https://go.2038.pro/b6a7886ce0eb7031?erid=2VfnxwhQZGA&m=33",
+            "landing_terms": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxwhQZGA",
+            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxwhQZGA"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001188,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 85748,
+            "is_universal": true,
+            "name": "Скидка 10% на любые заказы бренда Sunergetic на Ozon. Промокод применяется на товары по ссылке.",
+            "promo_terms": "Скидка 10% на все товары на Ozon. Для всех пользователей Без ограничения покупок",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 85748,
+            "ord_marker": "2VfnxwhQZGA",
+            "ord_custom_text": "Реклама. ООО СИНЕРГЕТИК, ИНН 5257123941, erid: 2VfnxwhQZGA",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b6a7886ce0eb7031?erid=2VfnxwhQZGA&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
