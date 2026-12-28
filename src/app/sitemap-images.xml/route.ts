@@ -1,8 +1,9 @@
 import { getAllStores } from "@/lib/perfluence";
 import { getArticles } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
+import { isStoreIndexable, isStoreCatalogIndexable } from "@/lib/storeIndexing";
 
-export const revalidate = false;
+export const revalidate = 21600; // Same refresh window as the primary sitemap.
 
 function xmlEscape(str: string | null | undefined): string {
   if (!str) return "";
@@ -21,7 +22,12 @@ export async function GET() {
   ]);
 
   const storeEntries = stores
-    .filter((s) => s.logo && s.logo.startsWith("http"))
+    .filter((store) =>
+      Array.isArray(store.coupons) &&
+      isStoreIndexable(store.slug, store.coupons.length) &&
+      isStoreCatalogIndexable(store) &&
+      store.logo && store.logo.startsWith("http"),
+    )
     .map((s) => {
       const pageLoc = xmlEscape(`${SITE_URL}/store/${s.slug}`);
       const imgLoc = xmlEscape(s.logo);

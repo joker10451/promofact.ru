@@ -70,3 +70,6 @@ console.log("Index hygiene: store rule, seasonal expiry, sitemap/page consistenc
 
 // Check crawler access to actual optimized images without opening search/facet URLs.
 await import("./test-robots-assets.mjs");
+
+// An image sitemap must never list pages excluded from the canonical sitemap.
+await import("./test-image-sitemap.mjs");
