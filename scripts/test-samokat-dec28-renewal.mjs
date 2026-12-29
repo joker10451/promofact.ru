@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import { SAMOKAT_DEC28_START as start, SAMOKAT_DEC28_EXPIRES as expires, SAMOKAT_DEC28_LINK as link, reviewedSamokatDec28Offers, exactSamokatDec28Offer, supersededBySamokatDec28 } from "../src/lib/samokatDec28Renewal.ts";
 import { isPublicPerfluenceWidgetCoupon } from "../src/lib/perfluenceAffiliateSafety.ts";
 import { getArticle } from "../src/lib/articles.ts";
@@ -67,7 +68,25 @@ console.log("Samokat Dec28: 4 exact IDs, approved website tracking, dates, terms
 // Exercise actual public routes with the bundled fallback (old 17587450
 // rows), not just the newly authored constants. No partner link is fetched.
 process.env.E2E_FIXTURES = "true";
-const { getCombinedCoupons, getPerfluenceCoupons, getStore, isApprovedPublicCouponPlacement } = await import("../src/lib/perfluence.ts");
+// The bundled feed rolls forward. Reconstruct the historical project using
+// the exact archived group from main 4d1c017c745b0e3f98f46630716a110453c8d485
+// (feed blob 02f2892a0c755df781be5d2dbb42da680eb84768). Test data only;
+// all other projects and post-review current data remain untouched.
+const oldGroup = {"links_for_subscribers":[{"id":18976175,"title":"Оформить заказ на сайте или в приложении Самокат","link":"https://samokat1.prfl.me/sites/ugyehj?source=js-widget&source_id=8842","landing_terms":""}],"landing":[],"promocodes":[{"project_id":305,"code":"DQDQESU","is_barcode":false,"image":"","comment":"Скидка 35% на первый заказ от 1 000 ₽","date":"31.12.2026","group":"","is_hit":false,"is_hiting":false,"hit_custom_text":"","hit_bg_color":null,"hit_color":null,"bonus_id":17772,"is_universal":false,"name":"Скидка 35% на первый заказ от 1 000 ₽","promo_terms":"","region_promo":["RU"],"repeat_order":false,"post_id":17587450,"ord_marker":"2Ranyn1Kq96","ord_custom_text":"Реклама. ООО \"Умный Ритейл\", ИНН 7811657720.","discount":35,"btn_text":null,"show":"https://pawss-api.perfluence.net/source-view?post_id=17587450&widget_id=8842&user_id=861964&source=js-widget"},{"project_id":305,"code":"DCK6SBHHB","is_barcode":false,"image":"","comment":"Скидка 350 ₽ на первый заказ от 1 000 ₽","date":"31.12.2026","group":"","is_hit":false,"is_hiting":false,"hit_custom_text":"","hit_bg_color":null,"hit_color":null,"bonus_id":17621,"is_universal":false,"name":"Скидка 350 ₽ на первый заказ от 1 000 ₽","promo_terms":"","region_promo":["RU"],"repeat_order":false,"post_id":17587450,"ord_marker":"2Ranyn1Kq96","ord_custom_text":"Реклама. ООО \"Умный Ритейл\", ИНН 7811657720.","discount":null,"btn_text":null,"show":"https://pawss-api.perfluence.net/source-view?post_id=17587450&widget_id=8842&user_id=861964&source=js-widget"}],"has_widget_subscribers_promo":false,"widget_subscribers_codes_count":0,"widget_subscriber_codes":[]};
+const currentWidget = JSON.parse(readFileSync(new URL("../src/data/perfluence-feed.json",import.meta.url),"utf8"));
+const historicalWidget = structuredClone(currentWidget);
+const historicalProject = historicalWidget.data.find(p=>Number(p.project?.id)===305);
+assert.ok(historicalProject, "Samokat project exists in rolling feed");
+historicalProject.groups = [oldGroup];
+const fixtureUrl = "https://fixture.invalid/samokat-dec28-widget";
+const originalFetch = globalThis.fetch;
+process.env.PERFLUENCE_WIDGET_URL=fixtureUrl;
+let widget=currentWidget;
+globalThis.fetch = async (input, init) => {
+  if (String(input) !== fixtureUrl) throw new Error("Unexpected network request in frozen widget test");
+  return new Response(JSON.stringify(widget), {status:200,headers:{"Content-Type":"application/json"}});
+};
+const { getCombinedCoupons, getPerfluenceCoupons, getStore, isApprovedPublicCouponPlacement, invalidatePerfluenceRuntimeCache } = await import("../src/lib/perfluence.ts");
 const { GET: catalog } = await import("../src/app/api/catalog/route.ts");
 const { GET: search } = await import("../src/app/api/search/route.ts");
 const actualNow = Date.now;
@@ -77,6 +96,8 @@ try {
   for (const c of old) assert.equal(isApprovedPublicCouponPlacement(c), false);
   for (const [ts, count] of [[start - 1, 2], [start, 4], [end, 4], [end + 1, 0]]) {
     Date.now = () => ts;
+    widget = ts < start ? historicalWidget : currentWidget;
+    invalidatePerfluenceRuntimeCache();
     for (const [surface, load] of [
       ["merged", getCombinedCoupons], ["snapshot", getPerfluenceCoupons],
       ["store", async () => (await getStore("samokat"))?.coupons ?? []],
@@ -96,5 +117,5 @@ try {
       }
     }
   }
-} finally { Date.now = actualNow; }
+} finally { Date.now = actualNow; globalThis.fetch=originalFetch; }
 console.log("Samokat Dec28: bundled old/fallback, actual store, search + catalog API and public snapshot at all boundaries PASS");
