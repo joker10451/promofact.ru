@@ -1,4 +1,5 @@
 import { isCouponActive } from "@/lib/couponExpiry";
+import { renewSunlightDec29Offer } from "@/lib/sunlightDec29Renewal";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
@@ -131,7 +132,7 @@ export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boole
 }
 
 export function getReviewedDec24Attribution(now = Date.now()): Coupon[] {
-  return rows.filter(c => now >= reviewStart &&
+  return rows.map(c => renewSunlightDec29Offer(c, now)).filter(c => now >= reviewStart &&
     (c.store.id !== food.id || c.affiliate.link === (now < foodRotationStart ? foodSite : foodLatestSite).affiliate.link) &&
     isCouponActive(c.promocode.expires, now) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
