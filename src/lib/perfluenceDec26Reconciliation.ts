@@ -7,6 +7,7 @@ import { PERFLUENCE_OCT26_WEBSITE_OFFERS } from "@/lib/perfluenceOct26Website";
 import { getReviewedDec22SitePlacements } from "@/lib/perfluenceDec22SitePlacements";
 import { isKassirDec28Code, KASSIR_DEC28_REVIEW_FROM, renewKassirDec28Offer } from "@/lib/kassirDec28Renewal";
 import type { Coupon } from "@/lib/types";
+import { renewSunlightDec29Offer } from "@/lib/sunlightDec29Renewal";
 
 // Verified on Published promofact.ru placements in publisher account 3074542.
 // Keep nominal bonus expiry separate from the earlier tracking/removal deadline.
@@ -95,7 +96,7 @@ function valid(c: Coupon, now: number): boolean {
 }
 function reviewedRecords(now: number): Coupon[] {
   return [
-    ...records.map(c => renewKassirDec28Offer(c, now)),
+    ...records.map(c => renewSunlightDec29Offer(renewKassirDec28Offer(c, now), now)),
     ...(now >= KASSIR_DEC28_REVIEW_FROM ? getReviewedDec22SitePlacements(now).filter(isKassirDec28Code) : []),
   ];
 }
