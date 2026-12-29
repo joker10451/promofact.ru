@@ -1,5 +1,5 @@
 import { isCouponActive } from "@/lib/couponExpiry";
-import { renewSunlightDec29Offer } from "@/lib/sunlightDec29Renewal";
+import { isUnapprovedSunlightDec29Draft, renewSunlightDec29Offer } from "@/lib/sunlightDec29Renewal";
 import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
 import { isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
@@ -111,6 +111,7 @@ const samePlacement = (actual: URL, known: string) => {
  * Telegram record reappear once the exact reviewed website placement expires. */
 export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boolean {
   if (!Number.isFinite(now) || now < reviewStart || !isPerfluencePartnerLink(c.affiliate.link)) return false;
+  if (isUnapprovedSunlightDec29Draft(c)) return true;
   // DVL351's contradictory minimum is specific to these two reviewed
   // website posts. Do not copy the other eight offers' permission to it.
   const knownFoodLinks = [foodSite.affiliate.link, foodLatestSite.affiliate.link];
