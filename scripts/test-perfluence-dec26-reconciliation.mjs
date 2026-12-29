@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {register} from "node:module";
 import {pathToFileURL} from "node:url";
+import {readFileSync} from "node:fs";
 register("./scripts/ts-loader.mjs", pathToFileURL("./"));
 const {dec26SiteOffers, exactDec26Offer, supersededByDec26Offer, DEC26_REVIEW_START: start} = await import("../src/lib/perfluenceDec26Reconciliation.ts");
 const assertions = [
@@ -28,6 +29,23 @@ for (const [code,end,project,path,marker] of assertions) {
   assert.ok(supersededByDec26Offer(c,stop+1));
   assert.ok(!supersededByDec26Offer({...c,promocode:{...p,code:"SOMETHING-ELSE"}},start));
 }
+const renewal = Date.parse("2026-12-29T15:38:00+03:00");
+const renewalEnd = Date.parse("2026-12-29T23:59:59.999+03:00");
+for (const [code,min,first] of [["pfnd92428",30000,true],["pfdc64274",15000,false],["pfd46400",80000,false],["pfdn53615",5000,true]]) {
+  const historical = byCode.get(code);
+  assert.ok(!dec26SiteOffers(renewal-1).some(c=>c.id===historical.id));
+  for (const now of [renewal, renewalEnd]) {
+    const current = dec26SiteOffers(now).find(c=>c.id===historical.id);
+    assert.ok(current,code);
+    assert.deepEqual(current, {...historical,promocode:{...historical.promocode,expires:"2026-12-29T23:59:59.999+03:00"}});
+    assert.equal(current.promocode.minimumOrder.value,min);
+    assert.equal(current.promocode.isFirstOrderOnly,first);
+    assert.equal(current.promocode.isUniversal,!first);
+    assert.ok(exactDec26Offer(current,now));
+    assert.ok(!exactDec26Offer(historical,now));
+  }
+  assert.ok(!dec26SiteOffers(renewalEnd+1).some(c=>c.id===historical.id));
+}
 const p=code=>byCode.get(code).promocode;
 assert.equal(p("NPP1580").isFirstOrderOnly,true); assert.equal(p("NSP529").isFirstOrderOnly,false);
 assert.ok(p("NSP529").terms.includes("Олег Газманов"));assert.equal(byCode.get("76P8XXT9AP").store.slug,"yandex-knigi");
@@ -44,7 +62,30 @@ assert.equal(supersededByDec26Offer({...elem,affiliate:{...elem.affiliate,link:"
 // independent of the wall clock on local machines or CI.
 Date.now=()=>start+60_000;
 process.env.E2E_FIXTURES="true";
-const {getCombinedCoupons,getPerfluenceCoupons}=await import("../src/lib/perfluence.ts");
+// The rolling bundled feed may contain a later, independently reviewed KASSIR
+// placement. Simulate the Dec26 view without that future post, then explicitly
+// exercise the unmodified feed after the Dec28 review. Never alter production data.
+const currentWidget = JSON.parse(readFileSync(new URL("../src/data/perfluence-feed.json",import.meta.url),"utf8"));
+const laterKassirPost = 17655006;
+const laterKassirMarker = "2RanynuCjxG";
+const historicalWidget = structuredClone(currentWidget);
+for (const project of historicalWidget.data) {
+  if (Number(project.project?.id) !== 2533) continue;
+  for (const group of project.groups ?? []) {
+    if (Array.isArray(group.promocodes)) group.promocodes = group.promocodes.filter(c =>
+      !(Number(c.post_id) === laterKassirPost && c.ord_marker === laterKassirMarker
+        && ["NSP529","NPP1580"].includes(c.code)));
+  }
+}
+const fixtureUrl = "https://fixture.invalid/dec26-widget";
+const originalFetch = globalThis.fetch;
+process.env.PERFLUENCE_WIDGET_URL=fixtureUrl;
+let widget = historicalWidget;
+globalThis.fetch = async (input, init) => {
+  if (String(input) !== fixtureUrl) throw new Error("Unexpected network request in frozen widget test");
+  return new Response(JSON.stringify(widget), {status:200,headers:{"Content-Type":"application/json"}});
+};
+const {getCombinedCoupons,getPerfluenceCoupons,invalidatePerfluenceRuntimeCache}=await import("../src/lib/perfluence.ts");
 for (const [surface,load] of [["catalog",getCombinedCoupons],["widget",getPerfluenceCoupons]]) {
   const catalog=await load();
   for(const [code] of assertions) {
@@ -69,4 +110,20 @@ for(const [code] of assertions) {
 }
 const {withDec16SitePlacement}=await import("../src/lib/perfluenceDec16SitePlacements.ts");
 const fees=["NSP529","NPP1580"].map(code=>byCode.get(code)); assert.equal(withDec16SitePlacement({...fees[0].store,coupons:fees},Date.now()).coupons.length,2);
+// Test the *unfiltered* rolling widget with the later review active. Keep
+// the previous uniqueness assertions and independently prove no duplicate
+// current KASSIR rows after renewal.
+widget = currentWidget;
+Date.now = () => renewal;
+invalidatePerfluenceRuntimeCache();
+for (const [surface,load] of [["catalog",getCombinedCoupons],["widget",getPerfluenceCoupons]]) {
+  const catalog=await load();
+  for (const code of ["NSP529","NPP1580"]) {
+    const matches=catalog.filter(c=>c.promocode.code.trim().toUpperCase()===code);
+    assert.equal(matches.length,1,surface+": renewed "+code);
+    assert.equal(matches[0].affiliate.link,"https://kssr.prfl.me/sites/36bg6q?erid=2RanynuCjxG");
+    assert.equal(matches[0].promocode.expires,"2027-01-26T23:59:59.999+03:00");
+  }
+}
+globalThis.fetch=originalFetch;
 console.log("Dec26: 15 canonical codes, sources, terms, cutoffs, holdouts, existing SUNLIGHT and both catalog paths PASS");
