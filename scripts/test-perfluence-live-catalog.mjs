@@ -221,6 +221,33 @@ try {
   assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
 
+  // Exact SUNLIGHT renewal and expiry must invalidate live caches even when
+  // the upstream widget bytes/digest do not change.
+  const renewedReview = Date.parse("2026-12-29T15:38:00+03:00");
+  const renewedUntil = Date.parse("2026-12-29T23:59:59.999+03:00");
+  Date.now = () => renewedReview - 1;
+  await POST(request());
+  assert.deepEqual(sunPlacementCodes(await getCoupons()), []);
+  Date.now = () => renewedReview;
+  const sunRenewed = await (await POST(request())).json();
+  assert.equal(sunRenewed.changed, false);
+  assert.equal(sunRenewed.revalidated, true);
+  assert.equal(readLiveWidgetSnapshot().digest, sunDigest);
+  const eightCodes = [...sunCodes,"pfnd92428","pfdc64274","pfd46400","pfdn53615"].sort();
+  assert.deepEqual(sunPlacementCodes(await getCoupons()), eightCodes);
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => renewedUntil;
+  await POST(request());
+  assert.deepEqual(sunPlacementCodes(await getCoupons()), eightCodes);
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  Date.now = () => renewedUntil + 1;
+  const renewedExpired = await (await POST(request())).json();
+  assert.equal(renewedExpired.changed, false);
+  assert.equal(renewedExpired.revalidated, true);
+  assert.equal(readLiveWidgetSnapshot().digest, sunDigest);
+  assert.deepEqual(sunPlacementCodes(await getCoupons()), []);
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+
   // Dec22 site placement expires mid-day (not a raw widget row); the
   // sibling show and the widget remain valid. Verify an independent boundary.
   const { getReviewedDec22SitePlacements } = await import("../src/lib/perfluenceDec22SitePlacements.ts");
