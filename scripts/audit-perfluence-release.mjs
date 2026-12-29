@@ -30,6 +30,7 @@ const { carriesOverduePlacement, isExhaustedCode } = await import("../src/lib/ov
 // Date-only tracking deadline uses the preceding day's last instant, not
 // the end of the unspecified deadline day. SUNLIGHT expiry is exact.
 const now = Date.now();
+const sunlightDate = now >= Date.parse("2026-12-29T15:38:00+03:00") ? "2026-12-29" : "2026-12-28";
 const reviewedGroups = [
   now < Date.parse("2026-12-24T21:31:23+03:00") ?
     [2417, "food-band", 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6", "7743486432",
@@ -39,7 +40,7 @@ const reviewedGroups = [
       [["DVJ352", "2027-01-22"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-22"], ["DVF351", "2027-01-22"],
         ["DVG350", "2027-01-22"], ["DVA351", "2027-01-22"], ["DVB351", "2027-01-22"], ["DVS350", "2027-01-22"]]],
   [1100, "sunlight-ru", 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE", "7731316845",
-    [["pfnd82854", "2026-12-28"], ["pfdc53396", "2026-12-28"], ["pfd18869", "2026-12-28"], ["pfdn87833", "2026-12-28"]]],
+    [["pfnd82854", sunlightDate], ["pfdc53396", sunlightDate], ["pfd18869", sunlightDate], ["pfdn87833", sunlightDate]]],
   [1341, "vkusvill-dostavka", 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", "1217700253671",
     [["VSTCLCZ", "2027-01-16"], ["VSYGG5G", "2027-01-16"], ["VSDJR76", "2027-01-16"]]],
   [1341, "vkusvill-dostavka", 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", "1217700253671",
@@ -127,7 +128,7 @@ const reconcileGroups = [
     : [2533,"kassir-ru",17595106,"https://kssr.prfl.me/sites/jc8ldt","2Ranynrhd5W","7841075409",[[9724,"NSP529","2027-01-14"],[17790,"NPP1580","2027-01-14"]]],
   [2233,"yandex-plus",17536346,"https://yaplus45.prfl.me/sites/iureo3","2RanykQ7M7S","7736207543",[[17109,"7WLYFFLU9K","2027-01-02"]]],
   [223201,"yandex-knigi",17536349,"https://yabooks45.prfl.me/sites/f6lrik","2RanykT5Kg8","7736207543",[[17110,"76P8XXT9AP","2027-01-02"]]],
-  [1100,"sunlight-ru",17626751,"https://sunlight.prfl.me/sites/0r45r7","2Ranyo7WVqE","7731316845",[[17413,"pfnd92428","2026-12-28"],[15523,"pfdc64274","2026-12-28"],[17415,"pfd46400","2026-12-28"],[17412,"pfdn53615","2026-12-28"]]],
+  [1100,"sunlight-ru",17626751,"https://sunlight.prfl.me/sites/0r45r7","2Ranyo7WVqE","7731316845",[[17413,"pfnd92428",sunlightDate],[15523,"pfdc64274",sunlightDate],[17415,"pfd46400",sunlightDate],[17412,"pfdn53615",sunlightDate]]],
   [3611,"megamarket",17575270,"https://megamarket1.prfl.me/sites/iheob7","2RanykRe2n8","1167746803180",[[17744,"LAPKI20","2026-12-31"]]],
   [4176,"poizon",17625713,"https://poizon.prfl.me/sites/d5p6i7","2Ranymxi1vk","9909735626",[[15107,"PERFD8O7X","2027-01-30"]]],
   [4338,"geltek",17530369,"https://geltek.prfl.me/sites/mykw8n","2RanynaSRvC","7729523682",[[17067,"WOW-L6DH","2026-12-31"]]],
