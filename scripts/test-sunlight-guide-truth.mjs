@@ -66,6 +66,37 @@ try {
   assert.deepEqual(sunlightGuideOffers(old,end+1), []);
   const after = await read(end+1);
   assert.deepEqual(sunlightGuideOffers(after,end+1), []);
+  const renewal = Date.parse("2026-12-29T15:38:00+03:00");
+  const renewedEnd = Date.parse("2026-12-29T23:59:59.999+03:00");
+  const renewedCodes = [...expected, "pfnd92428", "pfdc64274", "pfd46400", "pfdn53615"].sort();
+  const priorByCode = new Map(old.map(c => [c.promocode.code, c]));
+  const limits = new Map([
+    ["pfnd82854", [30000, true]], ["pfnd92428", [30000, true]],
+    ["pfdc53396", [15000, false]], ["pfdc64274", [15000, false]],
+    ["pfd18869", [80000, false]], ["pfd46400", [80000, false]],
+    ["pfdn87833", [5000, true]], ["pfdn53615", [5000, true]],
+  ]);
+  assert.deepEqual(sunlightGuideOffers(await read(renewal-1), renewal-1), []);
+  for (const now of [renewal, renewedEnd]) {
+    const current = sunlightGuideOffers(await read(now), now);
+    assert.deepEqual(current.map(c => c.promocode.code).sort(), renewedCodes);
+    assert.equal(new Set(current.map(c => c.id)).size, 8);
+    for (const c of current) {
+      const prior = priorByCode.get(c.promocode.code);
+      const [min, first] = limits.get(c.promocode.code);
+      assert.equal(c.id, prior.id, "Renewal keeps the original ID");
+      assert.deepEqual(c.affiliate, prior.affiliate);
+      assert.ok(c.promocode.bonusName.replace(/\s/g,"").includes(String(min)), "Exact minimum appears in public headline");
+      assert.equal(c.promocode.isFirstOrderOnly, first);
+      assert.match(c.promocode.customerTypeLabel, first ? /1-й заказ/ : /Для всех пользователей/);
+      assert.equal(c.promocode.expires, "2026-12-29T23:59:59.999+03:00");
+      assert.match(c.promocode.terms, /Хит-цена/);
+      assert.match(c.promocode.terms, /подарочные карты/);
+    }
+    assert.equal(sunlightGuideNextExpiry(current, now), renewedEnd + 1);
+    assert.deepEqual(sunlightGuideOffers(current, renewedEnd + 1), []);
+  }
+  assert.deepEqual(sunlightGuideOffers(await read(renewedEnd + 1), renewedEnd + 1), []);
 } finally {
   Date.now = savedNow;
   if (savedEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = savedEnv;
