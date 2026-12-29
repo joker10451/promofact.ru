@@ -28,6 +28,23 @@ for (const [code,end,project,path,marker] of assertions) {
   assert.ok(supersededByDec26Offer(c,stop+1));
   assert.ok(!supersededByDec26Offer({...c,promocode:{...p,code:"SOMETHING-ELSE"}},start));
 }
+const renewal = Date.parse("2026-12-29T15:38:00+03:00");
+const renewalEnd = Date.parse("2026-12-29T23:59:59.999+03:00");
+for (const [code,min,first] of [["pfnd92428",30000,true],["pfdc64274",15000,false],["pfd46400",80000,false],["pfdn53615",5000,true]]) {
+  const historical = byCode.get(code);
+  assert.ok(!dec26SiteOffers(renewal-1).some(c=>c.id===historical.id));
+  for (const now of [renewal, renewalEnd]) {
+    const current = dec26SiteOffers(now).find(c=>c.id===historical.id);
+    assert.ok(current,code);
+    assert.deepEqual(current, {...historical,promocode:{...historical.promocode,expires:"2026-12-29T23:59:59.999+03:00"}});
+    assert.equal(current.promocode.minimumOrder.value,min);
+    assert.equal(current.promocode.isFirstOrderOnly,first);
+    assert.equal(current.promocode.isUniversal,!first);
+    assert.ok(exactDec26Offer(current,now));
+    assert.ok(!exactDec26Offer(historical,now));
+  }
+  assert.ok(!dec26SiteOffers(renewalEnd+1).some(c=>c.id===historical.id));
+}
 const p=code=>byCode.get(code).promocode;
 assert.equal(p("NPP1580").isFirstOrderOnly,true); assert.equal(p("NSP529").isFirstOrderOnly,false);
 assert.ok(p("NSP529").terms.includes("Олег Газманов"));assert.equal(byCode.get("76P8XXT9AP").store.slug,"yandex-knigi");
