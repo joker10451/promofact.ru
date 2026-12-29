@@ -206,6 +206,30 @@ try {
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
     assert.ok(!all.some(c => c.store.id === 1100 && (c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" || sunCodes.some(x => x.toUpperCase() === c.promocode.code.toUpperCase()))));
   }
+  // Renewal is a new, exact authenticated source review, not a rewrite of
+  // past publication state. All eight reappear with their same IDs and marker.
+  const renewal = Date.parse("2026-12-29T15:38:00+03:00");
+  const renewalEnd = Date.parse("2026-12-29T23:59:59.999+03:00");
+  const allSunCodes = [...sunCodes, "pfnd92428", "pfdc64274", "pfd46400", "pfdn53615"].sort();
+  Date.now = () => renewal - 1;
+  for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
+    assert.ok(!all.some(c => c.store.id === 1100 && allSunCodes.includes(c.promocode.code.toLowerCase())));
+  }
+  for (const now of [renewal, renewalEnd]) {
+    Date.now = () => now;
+    for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
+      const exact = all.filter(c => c.store.id === 1100 && allSunCodes.includes(c.promocode.code.toLowerCase()));
+      assert.deepEqual(exact.map(c => c.promocode.code).sort(), allSunCodes);
+      assert.equal(new Set(exact.map(c => c.id)).size, 8);
+      assert.ok(exact.every(c => c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" &&
+        c.affiliate.ordText.includes("2Ranyo7WVqE") && c.promocode.expires === "2026-12-29T23:59:59.999+03:00"));
+      assert.ok(!all.some(c => c.store.id === 1100 && ["pfnm26688", "pfny28746"].includes(c.promocode.code.toLowerCase())));
+    }
+  }
+  Date.now = () => renewalEnd + 1;
+  for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
+    assert.ok(!all.some(c => c.store.id === 1100 && (c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" || allSunCodes.includes(c.promocode.code.toLowerCase()))));
+  }
   Date.now = () => Date.parse("2027-01-22T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
     assertCurrent(all, latestFood.filter(c => c.promocode.code !== "DVV6"), oldLink);
