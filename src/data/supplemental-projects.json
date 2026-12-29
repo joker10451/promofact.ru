@@ -3761,47 +3761,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 971654,
-            "title": "Скидка 25% от 2200руб",
-            "link": "https://kjuzv.com/g/frn76a72aic7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUexLyxT",
-            "landing_terms": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 15460,
-            "code": "СНЕГ",
-            "is_barcode": false,
-            "image": "",
-            "comment": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 971654,
-            "is_universal": false,
-            "name": "Скидка 25% от 2200руб",
-            "promo_terms": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 971654,
-            "ord_marker": "2bL9aMPo2e49hMef4rrUexLyxT",
-            "ord_custom_text": "",
-            "discount": "25%",
-            "btn_text": null,
-            "link": "https://kjuzv.com/g/frn76a72aic7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUexLyxT"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 968590,
             "title": "Скидка 30% на первый заказ",
             "link": "https://kjuzv.com/g/7ss5lzifwoc7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUYSJpDB",
@@ -3816,7 +3775,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54268",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -3834,6 +3793,47 @@
             "discount": "30%",
             "btn_text": null,
             "link": "https://kjuzv.com/g/7ss5lzifwoc7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUYSJpDB"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 971654,
+            "title": "Скидка 25% от 2200руб",
+            "link": "https://kjuzv.com/g/frn76a72aic7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUexLyxT",
+            "landing_terms": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 15460,
+            "code": "СНЕГ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 971654,
+            "is_universal": false,
+            "name": "Скидка 25% от 2200руб",
+            "promo_terms": "на весь ассортимент Интернет-магазина, за исключением товаров, перечень которых доступен по ссылке: https://www.chitai-gorod.ru/promotions/spisok-isklyucheniy-11046, а также книг из раздела «Скоро в продаже» (https://www.chitai-gorod.ru/catalog/collections/skorovprodage) и раздела «Распродажа» (https://www.chitai-gorod.ru/sales) на сайте Интернет-магазина. Подробные условия указаны на странице - https://www.chitai-gorod.ru/promotions/54841",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 971654,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUexLyxT",
+            "ord_custom_text": "",
+            "discount": "25%",
+            "btn_text": null,
+            "link": "https://kjuzv.com/g/frn76a72aic7dde8999ca804937a48/?i=3&erid=2bL9aMPo2e49hMef4rrUexLyxT"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -36047,6 +36047,480 @@
   },
   {
     "project": {
+      "id": 9131211,
+      "logo": "https://cdn.admitad.com/campaign/images/2025/6/24/131211-d15b390a5d4489c5.svg",
+      "name": "SUNLIGHT  RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "",
+      "site": "https://sunlight.net/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 971956,
+            "title": "Скидка на первый онлайн-заказ: 1 500 руб. от 5 000 руб.",
+            "link": "https://kdbov.com/g/kxlzcrn5wuc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1Lydz",
+            "landing_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "СНЕЖИНКА",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "date": "29.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 971956,
+            "is_universal": false,
+            "name": "Скидка на первый онлайн-заказ: 1 500 руб. от 5 000 руб.",
+            "promo_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 971956,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUf1Lydz",
+            "ord_custom_text": "",
+            "discount": "1 500 ₽",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/kxlzcrn5wuc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1Lydz"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 971957,
+            "title": "Скидка на первый онлайн-заказ: 5 000 руб. от 30 000 руб.",
+            "link": "https://kdbov.com/g/ydylyomphkc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS3",
+            "landing_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "СНЕГОПАД",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "date": "29.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 971957,
+            "is_universal": false,
+            "name": "Скидка на первый онлайн-заказ: 5 000 руб. от 30 000 руб.",
+            "promo_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 971957,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUf1MJS3",
+            "ord_custom_text": "",
+            "discount": "5 000 ₽",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/ydylyomphkc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS3"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 971958,
+            "title": "Скидка для всех пользователей, на первый и повторный онлайн-заказ: 1 500 руб. от 15 000 руб.",
+            "link": "https://kdbov.com/g/d875lwsjxwc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS4",
+            "landing_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "ВРЕМЯЧУДЕС",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "date": "29.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 971958,
+            "is_universal": false,
+            "name": "Скидка для всех пользователей, на первый и повторный онлайн-заказ: 1 500 руб. от 15 000 руб.",
+            "promo_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 971958,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUf1MJS4",
+            "ord_custom_text": "",
+            "discount": "1 500 ₽",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/d875lwsjxwc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS4"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 971959,
+            "title": "Скидка для всех пользователей, на первый и повторный онлайн-заказ: 8 000 руб. от 80 000 руб.",
+            "link": "https://kdbov.com/g/zdhsmhdjybc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS5",
+            "landing_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "ПОДАРОКЗИМЫ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "date": "29.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 971959,
+            "is_universal": false,
+            "name": "Скидка для всех пользователей, на первый и повторный онлайн-заказ: 8 000 руб. от 80 000 руб.",
+            "promo_terms": "Суммируются с промокодами первого уровня. Действуют на всё, кроме хитов. Действуют только при условии полного выкупа заказа. Порог 5 000\\15 000\\30 000\\80 000 рублей считается от суммы уже после применения основного промокода. Частичный возврат запрещен.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 971959,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUf1MJS5",
+            "ord_custom_text": "",
+            "discount": "8 000 ₽",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/zdhsmhdjybc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUf1MJS5"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 973233,
+            "title": "Скидка на первый онлайн-заказ: 2 000 руб. от 12 000 руб.",
+            "link": "https://kdbov.com/g/pfsdohh29nc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUmPwXe9",
+            "landing_terms": "Действует на все, кроме: хитов и сертификатов"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "admitadnewyear",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Действует на все, кроме: хитов и сертификатов",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 973233,
+            "is_universal": false,
+            "name": "Скидка на первый онлайн-заказ: 2 000 руб. от 12 000 руб.",
+            "promo_terms": "Действует на все, кроме: хитов и сертификатов",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 973233,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUmPwXe9",
+            "ord_custom_text": "",
+            "discount": "2 000 ₽",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/pfsdohh29nc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUmPwXe9"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 973302,
+            "title": "До -75% на Бренды Италии",
+            "link": "https://kdbov.com/g/6e4hr018xvc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUmPxrxZ",
+            "landing_terms": "⚙️ Механика: \r\nНа весь ассортимент украшений Брендов Италии (https://sunlight.net/catalog/?collection=14457) предоставляются дополнительные скидки до 75%, которые складываются из скидок по промокоду ПРАЗДНИК и бонусов. Не действует на хит-цену. Суммируется с бонусами. Не суммируется с другими про 1-го и 2-го уровней."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "ПРАЗДНИК",
+            "is_barcode": false,
+            "image": "",
+            "comment": "⚙️ Механика: \r\nНа весь ассортимент украшений Брендов Италии (https://sunlight.net/catalog/?collection=14457) предоставляются дополнительные скидки до 75%, которые складываются из скидок по промокоду ПРАЗДНИК и бонусов. Не действует на хит-цену. Суммируется с бонусами. Не суммируется с другими про 1-го и 2-го уровней.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 973302,
+            "is_universal": false,
+            "name": "До -75% на Бренды Италии",
+            "promo_terms": "⚙️ Механика: \r\nНа весь ассортимент украшений Брендов Италии (https://sunlight.net/catalog/?collection=14457) предоставляются дополнительные скидки до 75%, которые складываются из скидок по промокоду ПРАЗДНИК и бонусов. Не действует на хит-цену. Суммируется с бонусами. Не суммируется с другими про 1-го и 2-го уровней.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 973302,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUmPxrxZ",
+            "ord_custom_text": "",
+            "discount": "75%",
+            "btn_text": null,
+            "link": "https://kdbov.com/g/6e4hr018xvc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUmPxrxZ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 970137,
+            "title": "1=2 на часы TAMER",
+            "link": "https://kdbov.com/g/ezkegnqb8rc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUeoTPbR",
+            "landing_terms": "⚙️Механика: \r\nПри покупке двух часов бренда TAMER одни из них по наименьшей стоимости — бесплатно, действует при полном выкупе заказа. В акции не участвуют товары \"Хит-цена\". Суммируется с бонусами и промокодами 2-го уровня. Не суммируется другими скидками, акциями и промокодами 1-го уровня. Частичный выкуп и частичный возврат запрещены. Скидка действует от цены до применения кода ОТКРЫТИЕ."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 131211,
+            "code": "ДВА",
+            "is_barcode": false,
+            "image": "",
+            "comment": "⚙️Механика: \r\nПри покупке двух часов бренда TAMER одни из них по наименьшей стоимости — бесплатно, действует при полном выкупе заказа. В акции не участвуют товары \"Хит-цена\". Суммируется с бонусами и промокодами 2-го уровня. Не суммируется другими скидками, акциями и промокодами 1-го уровня. Частичный выкуп и частичный возврат запрещены. Скидка действует от цены до применения кода ОТКРЫТИЕ.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 970137,
+            "is_universal": false,
+            "name": "1=2 на часы TAMER",
+            "promo_terms": "⚙️Механика: \r\nПри покупке двух часов бренда TAMER одни из них по наименьшей стоимости — бесплатно, действует при полном выкупе заказа. В акции не участвуют товары \"Хит-цена\". Суммируется с бонусами и промокодами 2-го уровня. Не суммируется другими скидками, акциями и промокодами 1-го уровня. Частичный выкуп и частичный возврат запрещены. Скидка действует от цены до применения кода ОТКРЫТИЕ.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 970137,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUeoTPbR",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://kdbov.com/g/ezkegnqb8rc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUeoTPbR"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 930303,
+            "title": "Серебро 925 пробы от 190 ₽",
+            "link": "https://kdbov.com/g/uqsm6wxihgc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrTkc6LfP",
+            "landing_terms": "Серебряные цепи 925 пробы от 190 р/г — эталон качества и универсального дизайна. Действует на товары со страницы: https://sunlight.net/catalog/?collection=13727",
+            "date_end": "31.12.2026",
+            "erid": "2bL9aMPo2e49hMef4rrTkc6LfP"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 9131211,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Серебряные цепи 925 пробы от 190 р/г — эталон качества и универсального дизайна. Действует на товары со страницы: https://sunlight.net/catalog/?collection=13727",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 930303,
+            "is_universal": true,
+            "name": "Серебро 925 пробы от 190 ₽",
+            "promo_terms": "Серебряные цепи 925 пробы от 190 р/г — эталон качества и универсального дизайна. Действует на товары со страницы: https://sunlight.net/catalog/?collection=13727",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 930303,
+            "ord_marker": "2bL9aMPo2e49hMef4rrTkc6LfP",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://kdbov.com/g/uqsm6wxihgc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrTkc6LfP"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 938387,
+            "title": "Золотые обручальные кольца от 8 490 ₽/г",
+            "link": "https://kdbov.com/g/ap8ptofh4ac7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrU67HETz",
+            "landing_terms": "Страница с товарами - https://sunlight.net/catalog/wedding-rings.html",
+            "date_end": "31.12.2026",
+            "erid": "2bL9aMPo2e49hMef4rrU67HETz"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 9131211,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Страница с товарами - https://sunlight.net/catalog/wedding-rings.html",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 938387,
+            "is_universal": true,
+            "name": "Золотые обручальные кольца от 8 490 ₽/г",
+            "promo_terms": "Страница с товарами - https://sunlight.net/catalog/wedding-rings.html",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 938387,
+            "ord_marker": "2bL9aMPo2e49hMef4rrU67HETz",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://kdbov.com/g/ap8ptofh4ac7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrU67HETz"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 939552,
+            "title": "Золото 585 пробы от 8 490 ₽/г",
+            "link": "https://kdbov.com/g/up4tora9nsc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrU6BkXw7",
+            "landing_terms": "Страница с товарами - https://sunlight.net/catalog/?collection=13810",
+            "date_end": "31.12.2026",
+            "erid": "2bL9aMPo2e49hMef4rrU6BkXw7"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 9131211,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Страница с товарами - https://sunlight.net/catalog/?collection=13810",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 939552,
+            "is_universal": true,
+            "name": "Золото 585 пробы от 8 490 ₽/г",
+            "promo_terms": "Страница с товарами - https://sunlight.net/catalog/?collection=13810",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 939552,
+            "ord_marker": "2bL9aMPo2e49hMef4rrU6BkXw7",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://kdbov.com/g/up4tora9nsc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrU6BkXw7"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 970135,
+            "title": "Забирайте больше (Академия Бриллиантов)",
+            "link": "https://kdbov.com/g/6oq3l7gkgxc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUeoTPbP",
+            "landing_terms": "⚙️ Механика:\r\nНа выделенный ассортимент украшений бренда Академия Бриллиантов действуют прямые скидки: -50%, -60% и -70%. Акция суммируется с бонусами и промокодами 1-го уровня, за исключением акции «Выгода до –1 000 000 ₽» по коду ХОЧУ. Не суммируется с промо 2-го уровня.",
+            "date_end": "31.12.2026",
+            "erid": "2bL9aMPo2e49hMef4rrUeoTPbP"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 9131211,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "⚙️ Механика:\r\nНа выделенный ассортимент украшений бренда Академия Бриллиантов действуют прямые скидки: -50%, -60% и -70%. Акция суммируется с бонусами и промокодами 1-го уровня, за исключением акции «Выгода до –1 000 000 ₽» по коду ХОЧУ. Не суммируется с промо 2-го уровня.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 970135,
+            "is_universal": true,
+            "name": "Забирайте больше (Академия Бриллиантов)",
+            "promo_terms": "⚙️ Механика:\r\nНа выделенный ассортимент украшений бренда Академия Бриллиантов действуют прямые скидки: -50%, -60% и -70%. Акция суммируется с бонусами и промокодами 1-го уровня, за исключением акции «Выгода до –1 000 000 ₽» по коду ХОЧУ. Не суммируется с промо 2-го уровня.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 970135,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUeoTPbP",
+            "ord_custom_text": "",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://kdbov.com/g/6oq3l7gkgxc7dde8999c7e3887fff8/?i=3&erid=2bL9aMPo2e49hMef4rrUeoTPbP"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 8000699,
       "logo": "https://static.advcake.ru/upload/logos/nadporu/f7e0ad9ccfc1d61fdac204e30d1e2ddc.png",
       "name": "nadpo.ru",
@@ -38960,9 +39434,9 @@
         "links_for_subscribers": [
           {
             "id": 890864,
-            "title": "Скидка до 2000 руб. на заказ от 3000 руб.",
+            "title": "Скидка до 2000 ₽ на заказ от 3000 ₽",
             "link": "https://go.2038.pro/4f750f23d52ced01?erid=LdtCKAajp&m=34",
-            "landing_terms": "Промокод дает скидку 500 рублей при покупке от 3000, 1100 рублей при покупке от 6000 рублей, скидку 2000 рублей при покупке от 10000 рублей. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne."
+            "landing_terms": "Промокод дает скидку 500 ₽ при покупке от 3000 ₽, 1100 ₽ при покупке от 6000 ₽, скидку 2000 ₽ при покупке от 10000 ₽. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne."
           }
         ],
         "landing": [],
@@ -38972,15 +39446,15 @@
             "code": "SOK2026",
             "is_barcode": false,
             "image": "",
-            "comment": "Промокод дает скидку 500 рублей при покупке от 3000, 1100 рублей при покупке от 6000 рублей, скидку 2000 рублей при покупке от 10000 рублей. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne.",
-            "date": "31.12.2026",
+            "comment": "Промокод дает скидку 500 ₽ при покупке от 3000 ₽, 1100 ₽ при покупке от 6000 ₽, скидку 2000 ₽ при покупке от 10000 ₽. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne.",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
             "bonus_id": 890864,
             "is_universal": false,
-            "name": "Скидка до 2000 руб. на заказ от 3000 руб.",
-            "promo_terms": "Промокод дает скидку 500 рублей при покупке от 3000, 1100 рублей при покупке от 6000 рублей, скидку 2000 рублей при покупке от 10000 рублей. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne.",
+            "name": "Скидка до 2000 ₽ на заказ от 3000 ₽",
+            "promo_terms": "Промокод дает скидку 500 ₽ при покупке от 3000 ₽, 1100 ₽ при покупке от 6000 ₽, скидку 2000 ₽ при покупке от 10000 ₽. Распространяется на бренды Gezatone, Beauty Style, Kativa, Meoli, Happy Anne.",
             "region_promo": [
               "RU"
             ],
@@ -39001,10 +39475,10 @@
         "links_for_subscribers": [
           {
             "id": 122642,
-            "title": "​Скидка до 2000 рублей (а)",
+            "title": "​Скидка до 2000 ₽ (а)",
             "link": "https://go.2038.pro/4f750f23d52ced01?erid=LdtCKAajp&m=33",
             "landing_terms": "При покупке на сумму 3 000 ₽ скидка 500 ₽, 6 000 ₽ скидка 1100 ₽, 10 000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne. Лояльность начисление.",
-            "date_end": "31.12.2026",
+            "date_end": "31.12.2027",
             "erid": "LdtCKAajp",
             "ord_custom_text": "Реклама. ООО МИТРИДАТ, ИНН 7727696979, erid: LdtCKAajp"
           }
@@ -39017,13 +39491,13 @@
             "is_barcode": false,
             "image": "",
             "comment": "При покупке на сумму 3 000 ₽ скидка 500 ₽, 6 000 ₽ скидка 1100 ₽, 10 000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne. Лояльность начисление.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
             "bonus_id": 122642,
             "is_universal": true,
-            "name": "​Скидка до 2000 рублей (а)",
+            "name": "​Скидка до 2000 ₽ (а)",
             "promo_terms": "При покупке на сумму 3 000 ₽ скидка 500 ₽, 6 000 ₽ скидка 1100 ₽, 10 000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne. Лояльность начисление.",
             "region_promo": [
               "RU"
@@ -48318,6 +48792,47 @@
       {
         "links_for_subscribers": [
           {
+            "id": 177181,
+            "title": "Скидка 500 ₽ при покупке от 20 000 ₽",
+            "link": "https://go.2038.pro/f8cd0cb2d51c2c91?erid=LdtCKZT1N&m=34",
+            "landing_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.​​ Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 744,
+            "code": "ДББОСС",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.​​ Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
+            "date": "12.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 177181,
+            "is_universal": false,
+            "name": "Скидка 500 ₽ при покупке от 20 000 ₽",
+            "promo_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.​​ Для всех клиентов. Действует без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "LdtCKZT1N",
+            "ord_custom_text": "Реклама. Беляков Роман Владимирович, ИНН 645393378676, erid: LdtCKZT1N",
+            "discount": 500,
+            "btn_text": null,
+            "link": "https://go.2038.pro/f8cd0cb2d51c2c91?erid=LdtCKZT1N&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 79856,
             "title": "Скидка 5 000 ₽ журнальный столик",
             "link": "https://go.2038.pro/38536cec971a33f1?erid=2VfnxxeSwMF&m=33",
@@ -56341,326 +56856,6 @@
   },
   {
     "project": {
-      "id": 8000961,
-      "logo": "https://static.advcake.ru/upload/logos/apokdporu/8d6307d7b788a1073c76365f5dcf81d9.png",
-      "name": "apokdpo.ru",
-      "category_name": "Образование",
-      "product_info": "Учебный центр АПОК (Академия Профессионального Образования Кадров) — лицензированная организация дополнительного профессионального образования, работающая по всей России. АПОК — это команда опытных методистов и менеджеров, готовых в любое время помочь нашим клиентам получить новую специальность и расширить свои знания. Наш учебный центр специализируется на профессиональной переподготовке и повышении квалификации на базе высшего и среднего образования. Более 1800 обучающих программ с возможностью индивидуальной разработки программы под нужды физических лиц и бизнеса.",
-      "site": "https://apokdpo.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 90660,
-            "title": "Скидка 10% на обучение",
-            "link": "https://go.2038.pro/818c17bb2c6d26a1?erid=2VfnxvJrmHS&m=34",
-            "landing_terms": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 961,
-            "code": "advcake",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 90660,
-            "is_universal": false,
-            "name": "Скидка 10% на обучение",
-            "promo_terms": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxvJrmHS",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvJrmHS",
-            "discount": 10,
-            "btn_text": null,
-            "link": "https://go.2038.pro/818c17bb2c6d26a1?erid=2VfnxvJrmHS&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179847,
-            "title": "2=3 или скидка 15%",
-            "link": "https://go.2038.pro/b3aa0100cb2e11c1?erid=2VfnxxV7SF2&m=33",
-            "landing_terms": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxxV7SF2",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxV7SF2"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179847,
-            "is_universal": true,
-            "name": "2=3 или скидка 15%",
-            "promo_terms": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179847,
-            "ord_marker": "2VfnxxV7SF2",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxV7SF2",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/b3aa0100cb2e11c1?erid=2VfnxxV7SF2&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179848,
-            "title": "10% скидка за повторную покупку",
-            "link": "https://go.2038.pro/e55cb4e9595c2f71?erid=2VfnxxY5Qoi&m=33",
-            "landing_terms": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxxY5Qoi",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxY5Qoi"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179848,
-            "is_universal": true,
-            "name": "10% скидка за повторную покупку",
-            "promo_terms": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179848,
-            "ord_marker": "2VfnxxY5Qoi",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxY5Qoi",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/e55cb4e9595c2f71?erid=2VfnxxY5Qoi&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179849,
-            "title": "Бесплатное обучение или выгода от -70%",
-            "link": "https://go.2038.pro/019642a35683d5f1?erid=2Vfnxxb3PNQ&m=33",
-            "landing_terms": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
-            "date_end": "31.12.2026",
-            "erid": "2Vfnxxb3PNQ",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxxb3PNQ"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179849,
-            "is_universal": true,
-            "name": "Бесплатное обучение или выгода от -70%",
-            "promo_terms": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179849,
-            "ord_marker": "2Vfnxxb3PNQ",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxxb3PNQ",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/019642a35683d5f1?erid=2Vfnxxb3PNQ&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179850,
-            "title": "«Ученая семья» до -40% скидка на обучение",
-            "link": "https://go.2038.pro/058aed16b52e8bc1?erid=2VfnxvYSiJk&m=33",
-            "landing_terms": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxvYSiJk",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvYSiJk"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179850,
-            "is_universal": true,
-            "name": "«Ученая семья» до -40% скидка на обучение",
-            "promo_terms": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179850,
-            "ord_marker": "2VfnxvYSiJk",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvYSiJk",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/058aed16b52e8bc1?erid=2VfnxvYSiJk&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179851,
-            "title": "Учимся вместе",
-            "link": "https://go.2038.pro/b4beea1366d2af61?erid=2VfnxvrEZgt&m=33",
-            "landing_terms": "Закажи обучение на 3 и более человек и получи скидку до 15%",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxvrEZgt",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvrEZgt"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Закажи обучение на 3 и более человек и получи скидку до 15%",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179851,
-            "is_universal": true,
-            "name": "Учимся вместе",
-            "promo_terms": "Закажи обучение на 3 и более человек и получи скидку до 15%",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179851,
-            "ord_marker": "2VfnxvrEZgt",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvrEZgt",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/b4beea1366d2af61?erid=2VfnxvrEZgt&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 179852,
-            "title": "10% скидка льготным категориям граждан",
-            "link": "https://go.2038.pro/0742870d1fe3a871?erid=2Vfnxw2cUfJ&m=33",
-            "landing_terms": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
-            "date_end": "31.12.2026",
-            "erid": "2Vfnxw2cUfJ",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxw2cUfJ"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000961,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 179852,
-            "is_universal": true,
-            "name": "10% скидка льготным категориям граждан",
-            "promo_terms": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 179852,
-            "ord_marker": "2Vfnxw2cUfJ",
-            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxw2cUfJ",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/0742870d1fe3a871?erid=2Vfnxw2cUfJ&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000962,
       "logo": "https://static.advcake.ru/upload/logos/ecodporu/3b519a56ea2289748efd85621a588f76.png",
       "name": "ecodpo.ru",
@@ -59880,6 +60075,50 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 86614,
+            "title": "50% скидки на 12 месяцев Литрес Подписки",
+            "link": "https://www.litres.ru/?utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxyNkZrY&advcake_method=6&m=33",
+            "landing_terms": "50% скидки на 12 месяцев Литрес Подписки . После активации промокода вы сможете оформить Литрес Подписку тарифа «Большая коллекция» на 12 месяцев всего за половину стоимости. Промокод нужно использовать в течение трёх дней после активации, иначе он сгорит. При оформлении потребуется привязать банковскую карту. Стоимость со скидкой составит 2 694 ₽. Скидка считается от полной стоимости Подписки на 12 месяцев в размере 5 388 ₽. Отменить подписку можно в любой момент через личный кабинет. Промокод доступен только тем, у кого сейчас нет активной Литрес Подписки, и активировать его можно лишь один раз.",
+            "date_end": "28.02.2027",
+            "erid": "2VfnxyNkZrY",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxyNkZrY"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000957,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "50% скидки на 12 месяцев Литрес Подписки . После активации промокода вы сможете оформить Литрес Подписку тарифа «Большая коллекция» на 12 месяцев всего за половину стоимости. Промокод нужно использовать в течение трёх дней после активации, иначе он сгорит. При оформлении потребуется привязать банковскую карту. Стоимость со скидкой составит 2 694 ₽. Скидка считается от полной стоимости Подписки на 12 месяцев в размере 5 388 ₽. Отменить подписку можно в любой момент через личный кабинет. Промокод доступен только тем, у кого сейчас нет активной Литрес Подписки, и активировать его можно лишь один раз.",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 86614,
+            "is_universal": true,
+            "name": "50% скидки на 12 месяцев Литрес Подписки",
+            "promo_terms": "50% скидки на 12 месяцев Литрес Подписки . После активации промокода вы сможете оформить Литрес Подписку тарифа «Большая коллекция» на 12 месяцев всего за половину стоимости. Промокод нужно использовать в течение трёх дней после активации, иначе он сгорит. При оформлении потребуется привязать банковскую карту. Стоимость со скидкой составит 2 694 ₽. Скидка считается от полной стоимости Подписки на 12 месяцев в размере 5 388 ₽. Отменить подписку можно в любой момент через личный кабинет. Промокод доступен только тем, у кого сейчас нет активной Литрес Подписки, и активировать его можно лишь один раз.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 86614,
+            "ord_marker": "2VfnxyNkZrY",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxyNkZrY",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://www.litres.ru/?utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxyNkZrY&advcake_method=6&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
       }
     ]
   },
@@ -60874,6 +61113,734 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/7719a8c7f1efe9c1?erid=2VfnxvmkrwG&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8001111,
+      "logo": "https://static.advcake.ru/upload/logos/mnogomebelicom/7873f70202ef103ac1a946caaa9c2008.jpg",
+      "name": "mnogomebeli.com",
+      "category_name": "Всё для дома",
+      "product_info": "Много Мебели — один из лидеров на рынке магазинов мягкой мебели в России.\nПроизводство и продажа без посредников, а это значит, цены от производителя и огромный выбор мебели! Доставка по всей РФ, рассрочка без переплат, большой ассортимент, акции и скидки.",
+      "site": "https://mnogomebeli.com",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 177148,
+            "title": "Скидка 500 ₽ при покупке от 20 000 ₽",
+            "link": "https://go.2038.pro/4e102b863cbb1351?erid=2VfnxvfrKPP&m=34",
+            "landing_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб. Для всех клиентов. Действует без ограничений на количество покупок. Не суммируется с рассрочкой. Не действует на товары по специальным ценам: диваны Босс Маркет, Лофт, Уют, Элит Про, Ванкувер; кровати Белла, Норд, Ронда, Уна, Фрея, Лофт Мини; матрасы Слипи. На остальные товары промокод действует."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1111,
+            "code": "ММАДВ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб. Для всех клиентов. Действует без ограничений на количество покупок. Не суммируется с рассрочкой. Не действует на товары по специальным ценам: диваны Босс Маркет, Лофт, Уют, Элит Про, Ванкувер; кровати Белла, Норд, Ронда, Уна, Фрея, Лофт Мини; матрасы Слипи. На остальные товары промокод действует.",
+            "date": "12.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 177148,
+            "is_universal": false,
+            "name": "Скидка 500 ₽ при покупке от 20 000 ₽",
+            "promo_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб. Для всех клиентов. Действует без ограничений на количество покупок. Не суммируется с рассрочкой. Не действует на товары по специальным ценам: диваны Босс Маркет, Лофт, Уют, Элит Про, Ванкувер; кровати Белла, Норд, Ронда, Уна, Фрея, Лофт Мини; матрасы Слипи. На остальные товары промокод действует.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxvfrKPP",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxvfrKPP",
+            "discount": 500,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4e102b863cbb1351?erid=2VfnxvfrKPP&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 234001,
+            "title": "Распродажа в Много Мебели",
+            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33",
+            "landing_terms": "Распродажа в Много Мебели",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxcmYNv",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Распродажа в Много Мебели",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 234001,
+            "is_universal": true,
+            "name": "Распродажа в Много Мебели",
+            "promo_terms": "Распродажа в Много Мебели",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 234001,
+            "ord_marker": "2VfnxxcmYNv",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 25950,
+            "title": "Скидка 3000 ₽ на ТВ тумбу",
+            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33",
+            "landing_terms": "Для всех пользователей. Без ограничений на количество покупок",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxyFThYp",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Для всех пользователей. Без ограничений на количество покупок",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 25950,
+            "is_universal": true,
+            "name": "Скидка 3000 ₽ на ТВ тумбу",
+            "promo_terms": "Для всех пользователей. Без ограничений на количество покупок",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 25950,
+            "ord_marker": "2VfnxyFThYp",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54836,
+            "title": "Скидка 10 000 ₽ на матрас Босс Смарт",
+            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxZp9JM",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54836,
+            "is_universal": true,
+            "name": "Скидка 10 000 ₽ на матрас Босс Смарт",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54836,
+            "ord_marker": "2VfnxxZp9JM",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54837,
+            "title": "Скидка на матрасы 180×200",
+            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33",
+            "landing_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxwbUx5B",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54837,
+            "is_universal": true,
+            "name": "Скидка на матрасы 180×200",
+            "promo_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54837,
+            "ord_marker": "2VfnxwbUx5B",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54838,
+            "title": "Скидка на матрасы 160×200",
+            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxxEEBKF",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54838,
+            "is_universal": true,
+            "name": "Скидка на матрасы 160×200",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54838,
+            "ord_marker": "2VfnxxEEBKF",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54839,
+            "title": "Скидка на матрасы 140×200",
+            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33",
+            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "date_end": "15.01.2027",
+            "erid": "2VfnxyTiP8H",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54839,
+            "is_universal": true,
+            "name": "Скидка на матрасы 140×200",
+            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54839,
+            "ord_marker": "2VfnxyTiP8H",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 79829,
+            "title": "Скидка 5000 ₽",
+            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33",
+            "landing_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "date_end": "15.01.2027",
+            "erid": "2Vfnxw5fCnR",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001111,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "date": "15.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 79829,
+            "is_universal": true,
+            "name": "Скидка 5000 ₽",
+            "promo_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 79829,
+            "ord_marker": "2Vfnxw5fCnR",
+            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8000961,
+      "logo": "https://static.advcake.ru/upload/logos/apokdporu/8d6307d7b788a1073c76365f5dcf81d9.png",
+      "name": "apokdpo.ru",
+      "category_name": "Образование",
+      "product_info": "Учебный центр АПОК (Академия Профессионального Образования Кадров) — лицензированная организация дополнительного профессионального образования, работающая по всей России. АПОК — это команда опытных методистов и менеджеров, готовых в любое время помочь нашим клиентам получить новую специальность и расширить свои знания. Наш учебный центр специализируется на профессиональной переподготовке и повышении квалификации на базе высшего и среднего образования. Более 1800 обучающих программ с возможностью индивидуальной разработки программы под нужды физических лиц и бизнеса.",
+      "site": "https://apokdpo.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 178135,
+            "title": "Скидка 10% на обучение",
+            "link": "https://go.2038.pro/654ec0bffa6c1b21?erid=2VfnxwfZnUp&m=34",
+            "landing_terms": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 961,
+            "code": "advcake",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 178135,
+            "is_universal": false,
+            "name": "Скидка 10% на обучение",
+            "promo_terms": "Промокод на скидку 10%, не суммируется с другими акциями. Чтобы применить промокод, нужно назвать его менеджеру",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxwfZnUp",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxwfZnUp",
+            "discount": 10,
+            "btn_text": null,
+            "link": "https://go.2038.pro/654ec0bffa6c1b21?erid=2VfnxwfZnUp&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179847,
+            "title": "2=3 или скидка 15%",
+            "link": "https://go.2038.pro/b3aa0100cb2e11c1?erid=2VfnxxV7SF2&m=33",
+            "landing_terms": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxxV7SF2",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxV7SF2"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179847,
+            "is_universal": true,
+            "name": "2=3 или скидка 15%",
+            "promo_terms": "Закажи профессиональную подготовку и повышение квалификации и получи скидку до 15%Подробнее об акции - https://apokdpo.ru/akcii-i-skidki/skidka-dva-ravno...",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179847,
+            "ord_marker": "2VfnxxV7SF2",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxV7SF2",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b3aa0100cb2e11c1?erid=2VfnxxV7SF2&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179848,
+            "title": "10% скидка за повторную покупку",
+            "link": "https://go.2038.pro/e55cb4e9595c2f71?erid=2VfnxxY5Qoi&m=33",
+            "landing_terms": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxxY5Qoi",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxY5Qoi"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179848,
+            "is_universal": true,
+            "name": "10% скидка за повторную покупку",
+            "promo_terms": "Слушателям, которые завершили обучение не более трех месяцев назад, образовательная организация «АПОК» предоставляет скидку в размере 10% на любое направление профессиональной переподготовки или курса повышения квалификации. Для получения скидки, просто свяжитесь со своим менеджером и сообщите, что это ваше повторное обращение.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179848,
+            "ord_marker": "2VfnxxY5Qoi",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxxY5Qoi",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/e55cb4e9595c2f71?erid=2VfnxxY5Qoi&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179849,
+            "title": "Бесплатное обучение или выгода от -70%",
+            "link": "https://go.2038.pro/019642a35683d5f1?erid=2Vfnxxb3PNQ&m=33",
+            "landing_terms": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
+            "date_end": "31.12.2026",
+            "erid": "2Vfnxxb3PNQ",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxxb3PNQ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179849,
+            "is_universal": true,
+            "name": "Бесплатное обучение или выгода от -70%",
+            "promo_terms": "Образовательный центр «АПОК» предоставляет возможность пройти профессиональную переподготовку в дистанционном формате бесплатно или с большой скидкой! Поступите на профпереподготовку с друзьями или коллегами группой от 7 человек и получите скидку от 70% на свой курс.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179849,
+            "ord_marker": "2Vfnxxb3PNQ",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxxb3PNQ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/019642a35683d5f1?erid=2Vfnxxb3PNQ&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179850,
+            "title": "«Ученая семья» до -40% скидка на обучение",
+            "link": "https://go.2038.pro/058aed16b52e8bc1?erid=2VfnxvYSiJk&m=33",
+            "landing_terms": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxvYSiJk",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvYSiJk"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179850,
+            "is_universal": true,
+            "name": "«Ученая семья» до -40% скидка на обучение",
+            "promo_terms": "Учиться вместе — выгодно! При обучении двух и более человек из одной семьи* скидка второму (третьему) составляет 40%.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179850,
+            "ord_marker": "2VfnxvYSiJk",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvYSiJk",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/058aed16b52e8bc1?erid=2VfnxvYSiJk&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179851,
+            "title": "Учимся вместе",
+            "link": "https://go.2038.pro/b4beea1366d2af61?erid=2VfnxvrEZgt&m=33",
+            "landing_terms": "Закажи обучение на 3 и более человек и получи скидку до 15%",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxvrEZgt",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvrEZgt"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Закажи обучение на 3 и более человек и получи скидку до 15%",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179851,
+            "is_universal": true,
+            "name": "Учимся вместе",
+            "promo_terms": "Закажи обучение на 3 и более человек и получи скидку до 15%",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179851,
+            "ord_marker": "2VfnxvrEZgt",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2VfnxvrEZgt",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b4beea1366d2af61?erid=2VfnxvrEZgt&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 179852,
+            "title": "10% скидка льготным категориям граждан",
+            "link": "https://go.2038.pro/0742870d1fe3a871?erid=2Vfnxw2cUfJ&m=33",
+            "landing_terms": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
+            "date_end": "31.12.2027",
+            "erid": "2Vfnxw2cUfJ",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxw2cUfJ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 179852,
+            "is_universal": true,
+            "name": "10% скидка льготным категориям граждан",
+            "promo_terms": "Скидка 10% предоставляется следующим категориям граждан: Ветеранам ВОВ Инвалидам I группы Героям СССР и Героям России Инвалидам II группы (независимо от степени ограничения трудоспособности) Ликвидаторам последствий аварии на Чернобыльской АЭС или на ПО \"Маяк\" Ветеранам и участникам боевых действий Членам многодетных семей Почетным донорам Гражданам, подвергшимся радиации вследствие катастрофы на Чернобыльской АЭС, и лица, приравненные к ним. *Для получения скидки слушателям требуется предоставить документ, подтверждающий принадлежность к льготной категории.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 179852,
+            "ord_marker": "2Vfnxw2cUfJ",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxw2cUfJ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/0742870d1fe3a871?erid=2Vfnxw2cUfJ&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 86617,
+            "title": "Cкидки до 40% на все курсы",
+            "link": "https://go.2038.pro/6ce83ce37c0e4901?erid=2Vfnxx5o7En&m=33",
+            "landing_terms": "Скидки до 40%.Не суммируется с другими акциями. Действует на все курсы учебного центра. Чтобы зафиксировать персональное предложение, необходимо оставить заявку.",
+            "date_end": "28.02.2027",
+            "erid": "2Vfnxx5o7En",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxx5o7En"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000961,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидки до 40%.Не суммируется с другими акциями. Действует на все курсы учебного центра. Чтобы зафиксировать персональное предложение, необходимо оставить заявку.",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 86617,
+            "is_universal": true,
+            "name": "Cкидки до 40% на все курсы",
+            "promo_terms": "Скидки до 40%.Не суммируется с другими акциями. Действует на все курсы учебного центра. Чтобы зафиксировать персональное предложение, необходимо оставить заявку.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 86617,
+            "ord_marker": "2Vfnxx5o7En",
+            "ord_custom_text": "Реклама. ООО АКАДЕМИЯ ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ КАДРОВ, ИНН 7203521298, erid: 2Vfnxx5o7En",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/6ce83ce37c0e4901?erid=2Vfnxx5o7En&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -63703,329 +64670,6 @@
   },
   {
     "project": {
-      "id": 8001111,
-      "logo": "https://static.advcake.ru/upload/logos/mnogomebelicom/7873f70202ef103ac1a946caaa9c2008.jpg",
-      "name": "mnogomebeli.com",
-      "category_name": "Всё для дома",
-      "product_info": "Много Мебели — один из лидеров на рынке магазинов мягкой мебели в России.\nПроизводство и продажа без посредников, а это значит, цены от производителя и огромный выбор мебели! Доставка по всей РФ, рассрочка без переплат, большой ассортимент, акции и скидки.",
-      "site": "https://mnogomebeli.com",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 234001,
-            "title": "Распродажа в Много Мебели",
-            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33",
-            "landing_terms": "Распродажа в Много Мебели",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxcmYNv",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Распродажа в Много Мебели",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 234001,
-            "is_universal": true,
-            "name": "Распродажа в Много Мебели",
-            "promo_terms": "Распродажа в Много Мебели",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 234001,
-            "ord_marker": "2VfnxxcmYNv",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxcmYNv",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/fde7909e692a0e01?erid=2VfnxxcmYNv&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 25950,
-            "title": "Скидка 3000 ₽ на ТВ тумбу",
-            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33",
-            "landing_terms": "Для всех пользователей. Без ограничений на количество покупок",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxyFThYp",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Для всех пользователей. Без ограничений на количество покупок",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 25950,
-            "is_universal": true,
-            "name": "Скидка 3000 ₽ на ТВ тумбу",
-            "promo_terms": "Для всех пользователей. Без ограничений на количество покупок",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 25950,
-            "ord_marker": "2VfnxyFThYp",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyFThYp",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/fae5196a7c3788c1?erid=2VfnxyFThYp&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54836,
-            "title": "Скидка 10 000 ₽ на матрас Босс Смарт",
-            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxZp9JM",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54836,
-            "is_universal": true,
-            "name": "Скидка 10 000 ₽ на матрас Босс Смарт",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54836,
-            "ord_marker": "2VfnxxZp9JM",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxZp9JM",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/5c027aa2c5c57fc1?erid=2VfnxxZp9JM&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54837,
-            "title": "Скидка на матрасы 180×200",
-            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33",
-            "landing_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxwbUx5B",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54837,
-            "is_universal": true,
-            "name": "Скидка на матрасы 180×200",
-            "promo_terms": "При покупке кровати, матраса и двух тумб Босс Классик скидка 20 000 ₽ на комплект с матрасом Босс Смарт или 15 000 ₽ на комплект с матрасом Босс Дрим.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54837,
-            "ord_marker": "2VfnxwbUx5B",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxwbUx5B",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/21a645517d7779b1?erid=2VfnxwbUx5B&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54838,
-            "title": "Скидка на матрасы 160×200",
-            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxxEEBKF",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54838,
-            "is_universal": true,
-            "name": "Скидка на матрасы 160×200",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54838,
-            "ord_marker": "2VfnxxEEBKF",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxxEEBKF",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/86c949abf423b631?erid=2VfnxxEEBKF&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54839,
-            "title": "Скидка на матрасы 140×200",
-            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33",
-            "landing_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "date_end": "15.01.2027",
-            "erid": "2VfnxyTiP8H",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54839,
-            "is_universal": true,
-            "name": "Скидка на матрасы 140×200",
-            "promo_terms": "Скидка 10 000 ₽ на матрас Босс Смарт при покупке кровати вместе с матрасом или 20 000 ₽ при покупке кровати, матраса и двух тумб Босс Классик.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54839,
-            "ord_marker": "2VfnxyTiP8H",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2VfnxyTiP8H",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4560bafc0f58ad81?erid=2VfnxyTiP8H&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 79829,
-            "title": "Скидка 5000 ₽",
-            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33",
-            "landing_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "date_end": "15.01.2027",
-            "erid": "2Vfnxw5fCnR",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001111,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "date": "15.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 79829,
-            "is_universal": true,
-            "name": "Скидка 5000 ₽",
-            "promo_terms": "Скидка 5000 ₽ при покупке набора шкаф + комод + тв тумба",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 79829,
-            "ord_marker": "2Vfnxw5fCnR",
-            "ord_custom_text": "Реклама. МНОГО МЕБЕЛИ, ИНН 6432016023, erid: 2Vfnxw5fCnR",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4ea0475ce9776231?erid=2Vfnxw5fCnR&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8001090,
       "logo": "https://static.advcake.ru/upload/logos/ipsosisayru/635cbeae0800efe8854e84b681bdbb20.png",
       "name": "mycomcon.ru",
@@ -64776,11 +65420,11 @@
           {
             "id": 238806,
             "title": "Скидка 21% на первый заказ в приложении",
-            "link": "https://go.2038.pro/f62da5748c5d5c21?erid=2Vfnxw31jcC&m=33",
+            "link": "https://go.2038.pro/f62da5748c5d5c21?erid=2VfnxxYMqCS&m=33",
             "landing_terms": "Скидка 21% на первый заказ в приложении. Только для новых пользователей. Действует на 1 покупку. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic и т.д. Без ограничения скидки.",
             "date_end": "31.01.2027",
-            "erid": "2Vfnxw31jcC",
-            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2Vfnxw31jcC"
+            "erid": "2VfnxxYMqCS",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS"
           }
         ],
         "landing": [],
@@ -64804,11 +65448,11 @@
             ],
             "repeat_order": null,
             "post_id": 238806,
-            "ord_marker": "2Vfnxw31jcC",
-            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2Vfnxw31jcC",
+            "ord_marker": "2VfnxxYMqCS",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS",
             "discount": null,
             "btn_text": null,
-            "link": "https://go.2038.pro/f62da5748c5d5c21?erid=2Vfnxw31jcC&m=33"
+            "link": "https://go.2038.pro/f62da5748c5d5c21?erid=2VfnxxYMqCS&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -64820,11 +65464,11 @@
           {
             "id": 238807,
             "title": "Скидка 16% на заказ на сайте и в приложении",
-            "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2Vfnxw5dkcj&m=33",
+            "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2VfnxxZqpUn&m=33",
             "landing_terms": "Скидка 16% на заказ на сайте и в приложении. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic и т.д. Без ограничения скидки.",
             "date_end": "31.01.2027",
-            "erid": "2Vfnxw5dkcj",
-            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2Vfnxw5dkcj"
+            "erid": "2VfnxxZqpUn",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn"
           }
         ],
         "landing": [],
@@ -64848,11 +65492,11 @@
             ],
             "repeat_order": null,
             "post_id": 238807,
-            "ord_marker": "2Vfnxw5dkcj",
-            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2Vfnxw5dkcj",
+            "ord_marker": "2VfnxxZqpUn",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn",
             "discount": null,
             "btn_text": null,
-            "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2Vfnxw5dkcj&m=33"
+            "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2VfnxxZqpUn&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -68858,7 +69502,7 @@
             "title": "Дополнительная гарантия при покупке шин Cordiant",
             "link": "https://go.2038.pro/9eae4008cbab29f1?erid=2VfnxxPdM81&m=33",
             "landing_terms": "Дополнительная гарантия при покупке шин Cordiant Для всех пользователей. Действует на 2 покупки Суммируется с другими акциями 1. Купите комплект* шин бренда CORDIANT 2. Зарегистрируйте** чек на сайте в течение 30 дней с момента покупки 3. После проверки чека получите по e-mail уникальный номер электронного гарантийного талона 4. При возникновении гарантийного случая верните шину*** и получите скидку до 100% на покупку новых шин бренда CORDIANT 5. Программа действует 1 календарный год с даты покупки и не распространяется на шины первичной комплектации автомобиля и шинную продукцию, приобретённую на любых маркетплейсах * Комплект шин состоит из 4 шт. одного типоразмера, одного бренда и модели. ** Участник может зарегистрировать не более 2-х чеков на одно физическое лицо *** Шина принимается к возврату при сохранности боковых участков шины (с обеих сторон) в таком виде, чтобы можно было без сомнений идентифицировать бренд, модель и типоразмер шины.",
-            "date_end": "31.12.2026",
+            "date_end": "31.01.2027",
             "erid": "2VfnxxPdM81",
             "ord_custom_text": "Реклама. ООО БАСТЕТ-АВТО, ИНН 4205256554, erid: 2VfnxxPdM81"
           }
@@ -68871,7 +69515,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Дополнительная гарантия при покупке шин Cordiant Для всех пользователей. Действует на 2 покупки Суммируется с другими акциями 1. Купите комплект* шин бренда CORDIANT 2. Зарегистрируйте** чек на сайте в течение 30 дней с момента покупки 3. После проверки чека получите по e-mail уникальный номер электронного гарантийного талона 4. При возникновении гарантийного случая верните шину*** и получите скидку до 100% на покупку новых шин бренда CORDIANT 5. Программа действует 1 календарный год с даты покупки и не распространяется на шины первичной комплектации автомобиля и шинную продукцию, приобретённую на любых маркетплейсах * Комплект шин состоит из 4 шт. одного типоразмера, одного бренда и модели. ** Участник может зарегистрировать не более 2-х чеков на одно физическое лицо *** Шина принимается к возврату при сохранности боковых участков шины (с обеих сторон) в таком виде, чтобы можно было без сомнений идентифицировать бренд, модель и типоразмер шины.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -68902,7 +69546,7 @@
             "title": "Яндекс Сплит",
             "link": "https://go.2038.pro/d1886eeb4a8c2671?erid=2VfnxwJqyaV&m=33",
             "landing_terms": "При оформлении заказа можно оформить Яндекс Сплит на 2 месяца без комиссии или на 4/6 месяцев с комиссией.Сумма заказа от 1000 ₽ до 150 000 ₽.",
-            "date_end": "31.12.2026",
+            "date_end": "31.01.2027",
             "erid": "2VfnxwJqyaV",
             "ord_custom_text": "Реклама. ООО БАСТЕТ-АВТО, ИНН 4205256554, erid: 2VfnxwJqyaV"
           }
@@ -68915,7 +69559,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "При оформлении заказа можно оформить Яндекс Сплит на 2 месяца без комиссии или на 4/6 месяцев с комиссией.Сумма заказа от 1000 ₽ до 150 000 ₽.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
