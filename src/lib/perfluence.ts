@@ -15,6 +15,7 @@ import { getReviewedDec24Attribution, isReviewedDec24Attribution, supersededByDe
 import { getReviewedDec25SitePlacements, isReviewedDec25SitePlacement, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
 import { DEC26_REVIEW_START, dec26SiteOffers, exactDec26Offer, supersededByDec26Offer } from "@/lib/perfluenceDec26Reconciliation";
 import { reviewedSamokatDec28Offers, exactSamokatDec28Offer, supersededBySamokatDec28 } from "@/lib/samokatDec28Renewal";
+import { reviewedDec30WebsiteOffers, exactDec30WebsiteOffer, supersededByDec30WebsiteOffer, applyDec30WebsiteMetadata } from "@/lib/perfluenceDec30Website";
 import { getReviewedPublishedRecovery, isReviewedPublishedRecovery, supersededByPublishedRecovery } from "@/lib/perfluenceDec25PublishedRecovery";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
@@ -564,6 +565,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
       c.affiliate.landingLink === r.affiliate.landingLink && c.affiliate.ordMarker === r.affiliate.ordMarker &&
       c.affiliate.ordText === r.affiliate.ordText && !c.extraLinks.length;
   }
+  if (supersededByDec30WebsiteOffer(c)) return exactDec30WebsiteOffer(c);
   if (supersededBySamokatDec28(c)) return exactSamokatDec28Offer(c);
   if (supersededByDec26Offer(c)) return exactDec26Offer(c);
   if (supersededByPublishedRecovery(c)) return isReviewedPublishedRecovery(c);
@@ -801,6 +803,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
+  if (supersededByDec30WebsiteOffer(c) && !exactDec30WebsiteOffer(c)) return false;
   if (isPastReviewedSberPregnancyTracking(c) || isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
@@ -897,9 +900,10 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
   const isPregnancyRow = (c: Coupon) => c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361" &&
     c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE";
   const pregnancy = Date.now() >= DEC26_REVIEW_START ? getReviewedDec22SitePlacements().filter(isPregnancyRow) : [];
-  const reviewed = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(raw), ...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
+  const reviewed = [...reviewedDec30WebsiteOffers(), ...[...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(raw), ...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(c => !supersededByDec30WebsiteOffer(c))].map(c => applyDec30WebsiteMetadata(c)).filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
   const existing = raw
     .filter(c => !(Date.now() >= DEC26_REVIEW_START && isPregnancyRow(c)))
+    .filter(coupon => !supersededByDec30WebsiteOffer(coupon))
     .filter(coupon => !supersededBySamokatDec28(coupon))
     .filter(coupon => !supersededByDec26Offer(coupon))
     .filter(coupon => !supersededByPublishedRecovery(coupon))
@@ -909,6 +913,7 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .filter(isPublicWebsiteVkusVillOffer)
     .map(withPoizonSelectionTerms)
     .flatMap(coupon => reviewedDec23WebsiteCoupon(coupon))
+    .map(coupon => applyDec30WebsiteMetadata(coupon))
     .filter((coupon) => isCouponActive(coupon.promocode.expires))
     .filter(isPublicPerfluenceWidgetCoupon)
     .filter(isApprovedPublicCouponPlacement)
@@ -1226,10 +1231,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
-  const reviewedDec24Placements = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
-  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c)).filter(c => !supersededByDec26Offer(c));
+  const reviewedDec24Placements = [...reviewedDec30WebsiteOffers(), ...[...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()].filter(c => !supersededByDec30WebsiteOffer(c))];
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c)).filter(c => !supersededByDec26Offer(c)).filter(c => !supersededByDec30WebsiteOffer(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !supersededBySamokatDec28(coupon) && !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededByDec30WebsiteOffer(coupon) && !supersededBySamokatDec28(coupon) && !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
@@ -1252,7 +1257,7 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   // de-duplication against the widget's fresh placement of the same offer and then be removed,
   // leaving nothing.
   for (const source of sources) {
-    source.coupons = source.coupons.filter((coupon) =>
+    source.coupons = source.coupons.map(c => applyDec30WebsiteMetadata(c)).filter((coupon) =>
       !isQuarantinedCatalogCoupon(coupon) &&
       !isDec19ShortSiteCoupon(coupon) &&
       coupon.promocode.group !== "admitad" &&

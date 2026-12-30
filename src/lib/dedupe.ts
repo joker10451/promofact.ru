@@ -282,6 +282,12 @@ function sameConditionChannelKey(c: Coupon): string | null {
       ["ENCER8XKX", "ENCEKY55M"].includes(normalizeCode(c.promocode.code)) &&
       c.affiliate.link === "https://poizon.prfl.me/sites/m58lru?erid=2RanykwDmFA" &&
       c.affiliate.ordMarker === "2RanykwDmFA") return null;
+  // Signed website post #17666255 contains two real Geltek codes with one
+  // benefit. Preserve both exact codes; the normal exact-code key remains.
+  if (c.store.id === 4338 && c.store.slug === "geltek" &&
+      ["WOW-L6DH", "WOW-YVVL"].includes(normalizeCode(c.promocode.code)) &&
+      c.affiliate.link === "https://geltek.prfl.me/sites/g0pa97?erid=2RanymehkQt" &&
+      c.affiliate.ordMarker === "2RanymehkQt") return null;
   const bonus = (c.promocode?.bonusName || "").trim().toLowerCase().replace(/\s+/g, " ");
   if (!bonus) return null;
   const firstOnly = c.promocode?.isFirstOrderOnly ? "1" : "0";
