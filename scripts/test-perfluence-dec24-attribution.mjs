@@ -155,6 +155,34 @@ const savedEnv = process.env.NODE_ENV;
 try {
   process.env.NODE_ENV = "production";
   Date.now = () => t;
+  // The mutable snapshot now also contains the SUNLIGHT placement published
+  // on Dec29 at approximately 18:52 MSK (post 17658115), after the historical
+  // Dec24–29 review. In this isolated historical scenario, omit only those
+  // exact future source rows from the in-memory JSON module. The bundled
+  // production file, source/expiry assertions and shared policy stay intact.
+  const {default: historicalFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+  const laterSunlightStart=Date.parse("2026-12-29T18:52:00+03:00");
+  assert.ok(Date.now()<laterSunlightStart);
+  const laterSunlightRows=new Set([
+    "17413:pfnd92428","17413:pfnd82854",
+    "15523:pfdc64274","15523:pfdc53396",
+    "17415:pfd46400","17415:pfd18869",
+    "17412:pfdn87833","17412:pfdn53615",
+  ]);
+  for(const item of historicalFeed.data) {
+    if(item.project?.id!==1100) continue;
+    item.groups=(item.groups??[]).flatMap(group=>{
+      const link=group.links_for_subscribers?.[0]?.link;
+      if(!link) return [group];
+      const url=new URL(link);
+      if(url.origin!=="https://sunlight.prfl.me"||url.pathname!=="/sites/pb18wl") return [group];
+      const promos=group.promocodes??[];
+      const remaining=promos.filter(raw=>!(raw.post_id===17658115&&
+        laterSunlightRows.has(raw.bonus_id+":"+raw.code)&&raw.ord_marker==="2RanymoyAhJ"));
+      if(remaining.length===promos.length) return [group];
+      return remaining.length ? [{...group,promocodes:remaining}] : [];
+    });
+  }
   const { getCoupons, getPerfluenceCoupons, getPerfluenceAuditCoupons } = await import("../src/lib/perfluence.ts");
   const { toCatalogCoupon } = await import("../src/lib/catalogCoupon.ts");
   const { GET: catalogApi } = await import("../src/app/api/catalog/route.ts");

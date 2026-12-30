@@ -44,6 +44,30 @@ assert.equal(supersededByDec26Offer({...elem,affiliate:{...elem.affiliate,link:"
 // independent of the wall clock on local machines or CI.
 Date.now=()=>start+60_000;
 process.env.E2E_FIXTURES="true";
+// The mutable bundled snapshot now includes the Dec28 15:10 MSK KASSIR
+// renewal (post 17655006). Model the Dec26 review against its own historical
+// input, not a future publisher placement. This modifies only the in-memory
+// JSON module of this isolated test process; production data remains intact.
+// Current renewal and its exact IDs are covered by test-kassir-dec28-renewal.
+const {default: historicalFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+const laterKassirStart=Date.parse("2026-12-28T15:10:00+03:00");
+const laterKassirBonuses=new Map([[9724,"NSP529"],[17790,"NPP1580"]]);
+assert.ok(Date.now()<laterKassirStart);
+for(const item of historicalFeed.data) {
+  if(item.project?.id!==2533) continue;
+  item.groups=(item.groups??[]).flatMap(group=>{
+    const link=group.links_for_subscribers?.[0]?.link;
+    if(!link) return [group];
+    const url=new URL(link);
+    if(url.origin!=="https://kssr.prfl.me"||url.pathname!=="/sites/36bg6q") return [group];
+    const promos=group.promocodes??[];
+    const remaining=promos.filter(raw=>!(raw.post_id===17655006&&
+      laterKassirBonuses.get(raw.bonus_id)===raw.code&&raw.ord_marker==="2RanynuCjxG"));
+    if(remaining.length===promos.length) return [group];
+    // This exact future placement contained only its two renewal promos.
+    return remaining.length ? [{...group,promocodes:remaining}] : [];
+  });
+}
 const {getCombinedCoupons,getPerfluenceCoupons}=await import("../src/lib/perfluence.ts");
 for (const [surface,load] of [["catalog",getCombinedCoupons],["widget",getPerfluenceCoupons]]) {
   const catalog=await load();
