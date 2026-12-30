@@ -25,7 +25,11 @@ const placement = (store: Coupon["store"], post: number, url: string, marker: st
 });
 // The three tracking deadlines were DATE-only in the dashboard. Fail closed
 // at 00:00 MSK on that date (last allowed instant is the preceding day).
-// SUNLIGHT coupon expiry, in contrast, was confirmed through 25 Dec 23:59.
+// SUNLIGHT has a separately confirmed nominal coupon cutoff. Do not retain
+// the site placement beyond that cutoff even though tracking continues.
+// Perfluence notice 118919 and published site post #17626751 (reviewed 26 Dec)
+// confirm the same four selected codes through 28 Dec 2026 23:59 Moscow.
+const sunCouponEnd = "2026-12-28";
 const foodSite = placement(food, 17629172, "https://foodbandru.prfl.me/sites/77rpnv", "2Ranym4eiB6",
   "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-21");
 // Authenticated #17637023 published 24 Dec 21:31:23 MSK; results tracking
@@ -36,7 +40,7 @@ const foodRotationStart = Date.parse("2026-12-24T21:31:23+03:00");
 const foodLatestSite = placement(food, 17637023, "https://foodbandru.prfl.me/sites/tp4cml", "2RanyoJ292t",
   "Реклама: ООО «Онлайн Технологии», ИНН 7743486432", "2027-01-22");
 const sunSite = placement(sun, 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE",
-  'Реклама. ООО "Солнечный Свет", ИНН 7731316845.', "2026-12-25");
+  'Реклама. ООО "Солнечный Свет", ИНН 7731316845.', sunCouponEnd);
 const vkusLegal = "Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru.";
 const vkusSite = placement(vkus, 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", vkusLegal, "2027-01-16");
 const vkusOldSite = placement(vkus, 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", vkusLegal, "2027-01-02");
@@ -75,7 +79,7 @@ for (const [i, code, title, first, min] of [
   [2, "pfdc53396", "Скидка 1 500 ₽ от 15 000 ₽", false, 15000],
   [3, "pfd18869", "Скидка 8 000 ₽ от 80 000 ₽", false, 80000],
   [4, "pfdn87833", "Скидка 1 500 ₽ от 5 000 ₽", true, 5000],
-] as const) add(sunSite, i, code, title, (first ? "Для новых пользователей. " : "Для всех пользователей. ") + sunTerms, "2026-12-25", first, min);
+] as const) add(sunSite, i, code, title, (first ? "Для новых пользователей. " : "Для всех пользователей. ") + sunTerms, sunCouponEnd, first, min);
 
 add(vkusSite, 1, "VSTCLCZ", "Скидка 600 ₽ на первую покупку от 3 000 ₽", "На первую покупку.", jan31, true, 3000);
 add(vkusSite, 2, "VSYGG5G", "Скидка 250 ₽ на первую покупку от 1 250 ₽", "На первую покупку.", jan31, true, 1250);

@@ -95,7 +95,7 @@ async function run() {
     fs.mkdirSync(afterScreenshotsDir, { recursive: true });
 
     let passedTests = 0;
-    const totalTests = 16;
+    const totalTests = 18;
 
     // --- СЦЕНАРИЙ 1: Найти магазин через поиск (раскладка, транслит) ---
     console.log("\n[Тест 1] Сценарий: Найти магазин через поиск (опечатка раскладки, транслит, клавиатура)");
@@ -1642,6 +1642,133 @@ async function run() {
       await context.close();
       passedTests++;
     }
+
+    // SCENARIO 17: real hydrated card, terms modal, table and coupon detail
+    // must format the permanent date-only FARFOR fixture as Moscow Dec 31.
+    // The modal opens only after React hydrates, avoiding an SSR-only false pass.
+    // No partner links or copy buttons are activated by this scenario.
+    console.log("\n[Test 17] Coupon deadline parity across Moscow and New York");
+    for (const timezoneId of ["Europe/Moscow", "America/New_York"]) {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId });
+      try {
+        const page = await context.newPage();
+        // Keep all external navigation blocked: this is a display-only regression.
+        await page.route(/https?:\/\//, async (route) =>
+          new URL(route.request().url()).origin === BASE_URL ? route.continue() : route.abort());
+        const response = await page.goto(BASE_URL + "/store/farfor", { waitUntil: "domcontentloaded" });
+        assert.equal(response?.status(), 200);
+        const card = page.locator("#coupon-99233301");
+        await card.waitFor({ state: "visible", timeout: 10000 });
+        const terms = card.getByRole("button", { name: "Условия акции", exact: true });
+        const modal = page.locator('div[role="dialog"][aria-modal="true"]').filter({ hasText: "Действует:" });
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await terms.click();
+          try { await modal.waitFor({ state: "visible", timeout: 2500 }); break; }
+          catch { await page.waitForTimeout(500); }
+        }
+        await modal.waitFor({ state: "visible", timeout: 5000 });
+        const cardCopy = await card.innerText();
+        const modalCopy = await modal.innerText();
+        assert.match(cardCopy, /до 31 декабря/, `${timezoneId}: card`);
+        assert.match(modalCopy, /Действует:\s*до 31 декабря/, `${timezoneId}: hydrated modal`);
+        assert.doesNotMatch(cardCopy + modalCopy, /до 30 декабря/, timezoneId);
+        await modal.getByRole("button", { name: "Закрыть", exact: true }).click();
+        const row = page.locator('section[aria-label^="Сводная таблица"] tbody tr').filter({ hasText: "FA••••T1" });
+        assert.equal(await row.count(), 1);
+        assert.match(await row.locator("td").nth(4).innerText(), /^до 31 дек\.?$/, `${timezoneId}: summary table`);
+        const detail = await page.goto(BASE_URL + "/store/farfor/FARFORTEST1", { waitUntil: "domcontentloaded" });
+        assert.equal(detail?.status(), 200);
+        assert.match(await page.getByText("Действует до 31.12.2028.", {exact:true}).innerText(), /31\.12\.2028/);
+        // Structured dates remain the source's date-only value, not a local day.
+        const structured = await page.locator('script[type="application/ld+json"]').allTextContents();
+        assert.ok(structured.some((entry) => JSON.parse(entry).validThrough === "2028-12-31"), "Source cutoff unchanged");
+      } finally {
+        await context.close();
+      }
+    }
+    passedTests++;
+
+    // SCENARIO 18: exact homepage coupon anchors, real document navigation,
+    // desktop/touch, history and normal modifier-click semantics.
+    console.log("\n[Test 18] Native homepage quick-offer navigation");
+    const quickSelector = 'section[aria-labelledby="home-offers-heading"] a[href^="/store/"][href*="#coupon-"]';
+    const discovery = await browser.newContext();
+    let quickHrefs;
+    try {
+      const page = await discovery.newPage();
+      await page.goto(BASE_URL + "/", { waitUntil: "domcontentloaded" });
+      quickHrefs = await page.locator(quickSelector).evaluateAll(links => links.map(link => link.getAttribute("href")));
+      assert(quickHrefs.length > 0 && quickHrefs.length <= 4, "Expected real compact homepage offers");
+      assert.equal(new Set(quickHrefs).size, quickHrefs.length);
+    } finally {
+      await discovery.close();
+    }
+
+    async function assertQuickTarget(page, href, sourceErid) {
+      const url = new URL(href, BASE_URL);
+      await page.waitForURL(url.href, { timeout: 15000 });
+      const id = url.hash.slice(1);
+      const target = page.locator("#" + id);
+      assert.equal(await target.count(), 1, "Exact coupon anchor " + href);
+      await target.waitFor({ state: "visible", timeout: 10000 });
+      await page.waitForFunction(id => {
+        const node = document.getElementById(id);
+        const box = node?.getBoundingClientRect();
+        return box && box.height > 0 && box.bottom > 0 && box.top < innerHeight;
+      }, id, { timeout: 10000 });
+      if (sourceErid) assert((await target.innerText()).includes(sourceErid), "Ad attribution kept for " + href);
+    }
+
+    for (let i = 0; i < quickHrefs.length; i++) {
+      const href = quickHrefs[i];
+      assert.match(href, /^\/store\/[a-z0-9-]+#coupon-\d+$/i);
+      const touch = i % 2 === 1;
+      const context = await browser.newContext({
+        viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        hasTouch: touch, isMobile: touch,
+      });
+      try {
+        await context.route(/https?:\/\//, route =>
+          new URL(route.request().url()).origin === BASE_URL ? route.continue() : route.abort());
+        const page = await context.newPage();
+        await page.goto(BASE_URL + "/", { waitUntil: "domcontentloaded" });
+        const link = page.locator(quickSelector).and(page.locator('a[href="' + href + '"]'));
+        assert.equal(await link.count(), 1);
+        await link.scrollIntoViewIfNeeded();
+        // Let ordinary hydration and viewport prefetch run; SSR-only links
+        // would otherwise mask a regression back to Next Link.
+        await page.waitForTimeout(700);
+        const source = await link.locator("xpath=ancestor::article").innerText();
+        const sourceErid = source.match(/erid\s*[:：]\s*([a-z0-9]+)/i)?.[1];
+        const documentRequest = page.waitForRequest(request =>
+          request.isNavigationRequest() && request.resourceType() === "document" &&
+          new URL(request.url()).pathname === new URL(href, BASE_URL).pathname,
+          { timeout: 15000 });
+        await Promise.all([documentRequest, touch ? link.tap() : link.click()]);
+        await assertQuickTarget(page, href, sourceErid);
+        await page.goBack({ waitUntil: "domcontentloaded" });
+        assert.equal(new URL(page.url()).pathname, "/");
+        await link.waitFor({ state: "visible" });
+        await page.goForward({ waitUntil: "domcontentloaded" });
+        await assertQuickTarget(page, href, sourceErid);
+        // A modified desktop click must open a new tab, not hijack the current one.
+        if (i === 0) {
+          await page.goBack({ waitUntil: "domcontentloaded" });
+          const newTab = context.waitForEvent("page", { timeout: 15000 });
+          await link.click({ modifiers: [process.platform === "darwin" ? "Meta" : "Control"] });
+          const popup = await newTab;
+          try {
+            await assertQuickTarget(popup, href, sourceErid);
+            assert.equal(new URL(page.url()).pathname, "/");
+          } finally {
+            await popup.close();
+          }
+        }
+      } finally {
+        await context.close();
+      }
+    }
+    passedTests++;
 
     await browser.close();
 

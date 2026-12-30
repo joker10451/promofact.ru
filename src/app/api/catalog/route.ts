@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import { toCatalogCoupon } from "@/lib/catalogCoupon";
+import { buildCatalogSnapshot } from "@/lib/catalogSnapshot";
 import { getCoupons } from "@/lib/perfluence";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const coupons = await getCoupons();
+  const coupons = (await getCoupons()).map(toCatalogCoupon);
   return NextResponse.json(
     {
-      coupons: coupons.map(toCatalogCoupon),
+      coupons,
+      snapshot: buildCatalogSnapshot(coupons),
     },
     {
       headers: {

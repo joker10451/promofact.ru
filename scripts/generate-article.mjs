@@ -18,11 +18,14 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { register } from "node:module";
+import { pathToFileURL } from "node:url";
 import { requestJson } from "./http-client.mjs";
 import { parseExpiryMs } from "./hybrid-post-sources.mjs";
 
 const ROOT = process.cwd();
 const GENERATED_PATH = path.join(ROOT, "src", "data", "generated-articles.json");
+const EARNINGS_RANK_PATH = path.join(ROOT, "src", "data", "earnings-rank.json");
 const PAMPADU_PATH = path.join(ROOT, "src", "data", "pampadu-offers.json");
 const FEED_PATH = path.join(ROOT, "src", "data", "perfluence-feed.json");
 const ARTICLES_TS_PATH = path.join(ROOT, "src", "lib", "articles.ts");
@@ -74,20 +77,21 @@ function getEnv(name, fileEnv) {
   return (process.env[name] || fileEnv[name] || "").trim();
 }
 
-function loadStableStores() {
+async function loadStableStores() {
   const stores = [];
   const bySlug = new Map();
-  if (!fs.existsSync(STABLE_STORES_PATH)) return { stores, bySlug };
-  const text = fs.readFileSync(STABLE_STORES_PATH, "utf8");
-  const re =
-    /"([a-z0-9-]+)":\s*\{\s*[\s\S]*?id:\s*(-?\d+),[\s\S]*?slug:\s*"([a-z0-9-]+)",[\s\S]*?name:\s*"([^"]+)",[\s\S]*?category:\s*"([^"]+)",[\s\S]*?categorySlug:\s*"([a-z0-9-]+)"/g;
-  for (const m of text.matchAll(re)) {
+  try {
+    register("./scripts/ts-loader.mjs", pathToFileURL("./"));
+  } catch {}
+  const { STABLE_STORES } = await import("../src/lib/stableStores.ts");
+  for (const s of Object.values(STABLE_STORES || {})) {
+    if (!s || !s.slug || !s.name) continue;
     const store = {
-      id: Number.parseInt(m[2], 10),
-      slug: m[3],
-      name: m[4],
-      category: m[5],
-      categorySlug: m[6],
+      id: Number(s.id),
+      slug: String(s.slug),
+      name: String(s.name),
+      category: String(s.category || ""),
+      categorySlug: String(s.categorySlug || ""),
     };
     stores.push(store);
     bySlug.set(store.slug, store);
@@ -271,36 +275,51 @@ function pickTopicBrief({ slot, storeOffers, pampaduOffers, existingSlugs, exist
   const titleJoined = existingTitles.join(" ").toLowerCase();
 
   if (slot === "retail") {
+    let earnedRank = new Map();
+    if (fs.existsSync(EARNINGS_RANK_PATH)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(EARNINGS_RANK_PATH, "utf8"));
+        if (Array.isArray(parsed?.projects)) {
+          earnedRank = new Map(parsed.projects.map((id, i) => [Number(id), i]));
+        }
+      } catch {}
+    }
+    const lowRoiIds = new Set([3611, 266, 2657, 3641, 3161]);
     const candidates = [...storeOffers.values()]
       .filter((s) => {
         if (s.categorySlug === "finansy" || (s.categorySlug === "servisy-i-podpiski" && /bank|sber|t-bank|alfa|zenit|otp/.test(s.slug))) return false;
         const candidateSlug = `promokody-${s.slug}`;
         if (existingSlugs.has(candidateSlug)) return false;
-        // Проверяем, нет ли уже отдельного обзорного гайда про этот бренд
-        const shortName = s.name.toLowerCase().replace(/доставка|онлайн/g, "").trim();
+        const shortName = s.name.toLowerCase().replace(/доставка|онлайн|рестораны|на ozon|на wb|\|wb/g, "").trim();
         if (
-          [...existingSlugs].some((sl) => sl.startsWith("promokody-") && sl.includes(s.slug)) ||
-          (shortName.length >= 4 && existingTitles.some((t) => t.toLowerCase().startsWith(`промокоды ${shortName}`)))
+          [...existingSlugs].some((sl) => sl.includes(s.slug)) ||
+          (shortName.length >= 4 && existingTitles.some((t) => t.toLowerCase().includes(shortName)))
         ) {
           return false;
         }
         return true;
       })
-      .sort((a, b) => (b.promos.length * 100 + (b.activeBloggers || 0) / 100) - (a.promos.length * 100 + (a.activeBloggers || 0) / 100));
+      .sort((a, b) => {
+        const aRank = earnedRank.has(Number(a.id)) ? earnedRank.get(Number(a.id)) : (lowRoiIds.has(Number(a.id)) ? 9999 : 500);
+        const bRank = earnedRank.has(Number(b.id)) ? earnedRank.get(Number(b.id)) : (lowRoiIds.has(Number(b.id)) ? 9999 : 500);
+        if (aRank !== bRank) return aRank - bRank;
+        return (b.promos.length * 100 + (b.activeBloggers || 0) / 100) - (a.promos.length * 100 + (a.activeBloggers || 0) / 100);
+      });
 
-    const chosen = candidates[0] || [...storeOffers.values()][0];
+    const chosen = candidates[0];
     if (!chosen) {
-      throw new Error("Нет активных ритейл-магазинов в Perfluence для генерации обзора");
+      throw new Error("Нет неохваченных активных ритейл-магазинов в Perfluence для генерации обзора");
     }
 
     const monthPrep = formatMonthPrepRu(mskYmd);
+    const guideYear = String(mskYmd || "2027").slice(0, 4);
     const compatiblePeers = [...storeOffers.values()]
       .filter((p) => p.slug !== chosen.slug && p.categorySlug === chosen.categorySlug && isCompatibleWithSelected([chosen.slug], p.slug))
       .slice(0, 2);
 
     return {
       slot: "retail",
-      suggestedSlug: `promokody-${chosen.slug}-gayd-2026`,
+      suggestedSlug: `promokody-${chosen.slug}-gayd-${guideYear}`,
       primaryStoreSlug: chosen.slug,
       targetStores: [chosen.slug],
       ctaDefault: { text: `Все промокоды ${chosen.name} →`, href: `/store/${chosen.slug}` },
@@ -710,7 +729,7 @@ async function main() {
   const mskDate = new Date(nowMs + 3 * 3600 * 1000);
   const mskYmd = mskDate.toISOString().slice(0, 10);
 
-  const storesMeta = loadStableStores();
+  const storesMeta = await loadStableStores();
   const validStoreSlugs = new Set(storesMeta.stores.map((s) => s.slug));
   const validCategorySlugs = loadCategorySlugs();
   const validCollectionSlugs = loadCollectionSlugs();

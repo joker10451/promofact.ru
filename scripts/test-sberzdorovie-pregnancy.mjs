@@ -3,7 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { PROMO_BANNERS, getActivePromoBanners } from "../src/lib/promoBanners.ts";
-import { getAllStores, isApprovedPublicCouponPlacement } from "../src/lib/perfluence.ts";
+import { getAllStores, isApprovedPublicCouponPlacement, isPublishableWidgetOffer, parsePayload } from "../src/lib/perfluence.ts";
+import { DENTAL_REVIEW_BY, DENTAL_SITE_AFFILIATE, isDentalPlacementLive, isReviewedDentalSitePlacement, isQuarantinedDentalSitePlacement } from "../src/lib/perfluenceDec16SitePlacements.ts";
 import { SBER_ANALIZY_OCT29_OFFERS, isApprovedOct29SberAnalizyPlacement } from "../src/lib/perfluenceSberAnalizyOct29.ts";
 import { withoutForbiddenSberAnalizyCreditCardCoPromotion } from "../src/lib/publisherPlacementRules.ts";
 import { getCouponAudience } from "../src/lib/storeCouponAudience.ts";
@@ -101,13 +102,41 @@ if (pregnancyShown) {
   assert.ok(approvedPregnancyLinks[pregnancyShown.affiliate.ordMarker], "Only exact reviewed renewed placements allowed");
   assert.equal(pregnancyShown.affiliate.link, approvedPregnancyLinks[pregnancyShown.affiliate.ordMarker]);
 }
+// Code-free post 17595103 was reviewed only until 23 December. The dedicated
+// article and widget/catalog must use the same deadline, not invent expiry.
+const dental = {
+  id: 17595103, store: { id: 2451, slug: "sberzdorovie" },
+  promocode: { id: 17595103, code: "", expires: null },
+  affiliate: { ...DENTAL_SITE_AFFILIATE, landingLink: "https://docdoc.ru/stomatologia/chistka" },
+};
+const cutoff = Date.parse(DENTAL_REVIEW_BY);
+assert.ok(isReviewedDentalSitePlacement(dental));
+assert.equal(isQuarantinedDentalSitePlacement(dental, cutoff), false);
+assert.equal(isQuarantinedDentalSitePlacement(dental, cutoff + 1), true);
+for (const other of [
+  { ...dental, id: 17595104 },
+  { ...dental, store: { ...dental.store, id: 2452 } },
+  { ...dental, promocode: { ...dental.promocode, code: "TEST" } },
+  { ...dental, affiliate: { ...dental.affiliate, ordMarker: "OTHER" } },
+  { ...dental, affiliate: { ...dental.affiliate, link: "https://sberanalizy.prfl.me/sites/other?erid=2RanynaPkyi" } },
+]) assert.equal(isQuarantinedDentalSitePlacement(other, cutoff + 1), false);
+const sourceDental = parsePayload(fs.readFileSync("src/data/perfluence-feed.json", "utf8")).find(c => c.id === 17595103);
+if (sourceDental && isReviewedDentalSitePlacement(sourceDental) && !isDentalPlacementLive()) {
+  assert.equal(isPublishableWidgetOffer(sourceDental), false);
+  assert.equal(isApprovedPublicCouponPlacement(sourceDental), false);
+}
 const knownSberCodes = new Set(["PERE7A4E5", "PERPREGT259702", "PERPREGA309361", "SHD56E28", "SH40NOV0I6VB", "SH403216B6"]);
 for (const coupon of sberStore.coupons) {
-  assert.ok(knownSberCodes.has(coupon.promocode.code), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
+  const reviewedConsultation = coupon.promocode.code === "SH500perf-sale434" && coupon.store.id === 2451 &&
+    coupon.id === 17597329 * 100000 + 14533 && coupon.affiliate.link === "https://docdoc.prfl.me/sites/9nubve?erid=2RanynhJ95v" &&
+    coupon.affiliate.ordMarker === "2RanynhJ95v" && coupon.promocode.expires === "2027-01-14T23:59:59.999+03:00" &&
+    coupon.promocode.isFirstOrderOnly && /ПРОТИВОПОКАЗАНИЯ/.test(coupon.affiliate.ordText);
+  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation ||
+    (isReviewedDentalSitePlacement(coupon) && isDentalPlacementLive()), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
   assert.match(coupon.affiliate.ordText, /erid:\s*[A-Za-z0-9]+/i,
     `Medical ad ${coupon.promocode.code} must carry an erid disclosure`);
 }
-const expectedSberCodes = shownSberCodes; // later checks: the SEO text mentions every live code
+const expectedSberCodes = shownSberCodes.filter(Boolean); // later checks: the SEO text mentions every live code
 const approved = new Map(SBER_ANALIZY_OCT29_OFFERS.map(c => [c.promocode.code, c]));
 assert.ok(approved.size >= 3, "At least the three reviewed SberHealth placements stay approved");
 const pregnancyCoupon = approved.get("PERPREGA309361");
@@ -150,7 +179,7 @@ for (const [code, audience] of Object.entries(expectedAudience)) {
     assert.equal(getCouponAudience(present.promocode), expected);
   }
 }
-assert.equal(sberStore.coupons.filter(c => getCouponAudience(c.promocode) === "first-order").length, 0);
+assert.deepEqual(sberStore.coupons.filter(c => getCouponAudience(c.promocode) === "first-order").map(c => c.promocode.code), shownSberCodes.includes("SH500perf-sale434") ? ["SH500perf-sale434"] : []);
 const article = buildStoreArticle({
   name: sberStore.name,
   category: sberStore.category,

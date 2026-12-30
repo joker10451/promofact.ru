@@ -3,6 +3,8 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import type { Affiliate, Coupon, Store } from "@/lib/types";
+import { KASSIR_DEC28_REVIEW_FROM, KASSIR_DEC28_EXPIRES, KASSIR_DEC28_PLACEMENTS } from "@/lib/kassirDec28Renewal";
+import { getCouponAudience } from "@/lib/storeCouponAudience";
 
 const from = Date.parse("2026-12-16T00:00:00+03:00");
 const expires = "2026-12-31T23:59:59+03:00";
@@ -49,6 +51,51 @@ const KASSIR_REPEAT_SITE = siteAffiliate(
   "https://kssr.prfl.me/sites/svofmw", "2Ranykj8R3S",
   'Реклама. ООО "Кассир.Ру-Национальный Билетный Оператор", ИНН 7841075409.',
 );
+
+// The site publication #17595106 was re-reviewed on 26 Dec. Its advertised
+// tracking period closes before the nominal coupon expiry (31 Jan).
+// Never rebuild the older shop-only December fallbacks after the new review;
+// only consume the exact rows already approved in the merged catalog.
+export const KASSIR_DEC26_REVIEW_FROM = Date.parse("2026-12-26T17:33:00+03:00");
+export const KASSIR_DEC26_EXPIRES = "2027-01-14T23:59:59.999+03:00";
+const KASSIR_DEC26_SOURCE = "https://kssr.prfl.me/sites/jc8ldt?erid=2Ranynrhd5W";
+const KASSIR_DEC26_BONUSES = {
+  NPP1580: { id: 17595106 * 100000 + 17790, audience: "first-order" },
+  NSP529: { id: 17595106 * 100000 + 9724, audience: "repeat-order" },
+} as const;
+
+export function isKassirDec26ReviewedOffer(c: Coupon, now = Date.now()): boolean {
+  const code = c.promocode.code as keyof typeof KASSIR_DEC26_BONUSES;
+  const reviewed = KASSIR_DEC26_BONUSES[code];
+  const renewal = now >= KASSIR_DEC28_REVIEW_FROM && reviewed ? KASSIR_DEC28_PLACEMENTS[code] : null;
+  const id = renewal?.id ?? reviewed?.id;
+  const source = renewal ? renewal.link + "?erid=" + renewal.erid : KASSIR_DEC26_SOURCE;
+  const marker = renewal?.erid ?? "2Ranynrhd5W";
+  const expiry = renewal ? KASSIR_DEC28_EXPIRES : KASSIR_DEC26_EXPIRES;
+  return Number.isFinite(now) && now >= KASSIR_DEC26_REVIEW_FROM &&
+    Boolean(reviewed) && c.store.slug === "kassir-ru" && c.store.id === KASSIR_REPEAT_PROJECT &&
+    c.id === id && c.promocode.id === id &&
+    c.promocode.expires === expiry && isCouponActive(c.promocode.expires, now) &&
+    getCouponAudience(c.promocode) === reviewed.audience &&
+    c.affiliate.link === source && c.affiliate.landingLink === source &&
+    c.affiliate.ordMarker === marker && c.affiliate.ordText.includes("7841075409") &&
+    isPublicPerfluenceWidgetCoupon(c) && !carriesOverduePlacement(c) && !isExhaustedCode(c) &&
+    !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id);
+}
+
+function withKassirDec26ReviewedOffers<T extends Store & { coupons: Coupon[] }>(store: T, now: number): T {
+  const isFeeCode = (c: Coupon) => c.store.id === KASSIR_REPEAT_PROJECT &&
+    c.store.slug === "kassir-ru" &&
+    ["NPP1580", "NSP529"].includes(c.promocode.code.trim().toUpperCase());
+  const seen = new Set<string>();
+  const coupons = store.coupons.filter(c => {
+    if (!isFeeCode(c)) return true;
+    if (!isKassirDec26ReviewedOffer(c, now) || seen.has(c.promocode.code)) return false;
+    seen.add(c.promocode.code);
+    return true;
+  });
+  return coupons.length === store.coupons.length ? store : { ...store, coupons };
+}
 
 // Website post 17567789 is published, but the widget currently emits NSP529
 // only with the Telegram placement. Never copy those Telegram attributes.
@@ -97,6 +144,9 @@ function withReviewedKassirRepeatSitePlacement<T extends Store & { coupons: Coup
 // These freshly issued placements run on the two standalone store pages.
 // Prefer the confirmed site record for this exact code until its published expiry.
 export function withDec16SitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  if (store.slug === "kassir-ru" && now >= KASSIR_DEC26_REVIEW_FROM) {
+    return withKassirDec26ReviewedOffers(store, now);
+  }
   store = withReviewedKassirRepeatSitePlacement(store, now);
   const p = placements[store.slug as keyof typeof placements];
   if (!p || now < from || !isCouponActive(expires, now) || isPausedPublisherStore(store.slug) || isPausedPublisherProject(p.project)) return store;
@@ -209,4 +259,17 @@ export function isDentalPlacementLive(now = Date.now()): boolean {
     perfluencePlacementChannel(DENTAL_SITE_AFFILIATE.link) === "website" &&
     isPublicPerfluenceWidgetCoupon({ affiliate: DENTAL_SITE_AFFILIATE }) &&
     !carriesOverduePlacement({ affiliate: DENTAL_SITE_AFFILIATE });
+}
+
+// The code-free dental advert has no partner expiry. Its already-reviewed
+// website placement must obey the same internal deadline as its article.
+export function isReviewedDentalSitePlacement(c: Coupon): boolean {
+  return c.store.id === 2451 && c.store.slug === "sberzdorovie" &&
+    c.id === 17595103 && c.promocode.id === 17595103 && c.promocode.code.trim() === "" &&
+    c.affiliate.link === DENTAL_SITE_AFFILIATE.link &&
+    c.affiliate.ordMarker === DENTAL_SITE_AFFILIATE.ordMarker;
+}
+
+export function isQuarantinedDentalSitePlacement(c: Coupon, now = Date.now()): boolean {
+  return isReviewedDentalSitePlacement(c) && !isDentalPlacementLive(now);
 }

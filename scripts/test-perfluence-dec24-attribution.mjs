@@ -80,7 +80,15 @@ assert.equal(byCode.DVJ352.promocode.expires, "2027-01-21T23:59:59.999+03:00");
 assert.equal(byCode.DVV6.promocode.expires, "2027-01-10T23:59:59.999+03:00");
 assert.equal(byCode["30V8RX3X"].promocode.expires, "2027-01-02T23:59:59.999+03:00");
 assert.equal(byCode.VSTCLCZ.promocode.expires, "2027-01-16T23:59:59.999+03:00");
-assert.equal(byCode.pfdc53396.promocode.expires, "2026-12-25T23:59:59.999+03:00");
+for (const [code,min,first] of [["pfnd82854",30000,true],["pfdc53396",15000,false],["pfd18869",80000,false],["pfdn87833",5000,true]]) {
+  const promo = byCode[code].promocode;
+  assert.equal(promo.expires, "2026-12-28T23:59:59.999+03:00");
+  assert.equal(promo.minimumOrder.value,min);
+  assert.equal(promo.isFirstOrderOnly,first);
+  assert.equal(promo.isUniversal,!first);
+  assert.match(promo.terms,/Хит-цена/);
+  assert.match(promo.terms,/подарочные карты/);
+}
 for (const [base, code] of [[byCode.VSTCLCZ,"50VBJY4H"],[byCode.VSTCLCZ,"35VEM5EY"]]) {
   const held = {...base,promocode:{...base.promocode,code}};
   assert.equal(supersedes(held,t),false);
@@ -147,6 +155,34 @@ const savedEnv = process.env.NODE_ENV;
 try {
   process.env.NODE_ENV = "production";
   Date.now = () => t;
+  // The mutable snapshot now also contains the SUNLIGHT placement published
+  // on Dec29 at approximately 18:52 MSK (post 17658115), after the historical
+  // Dec24–29 review. In this isolated historical scenario, omit only those
+  // exact future source rows from the in-memory JSON module. The bundled
+  // production file, source/expiry assertions and shared policy stay intact.
+  const {default: historicalFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+  const laterSunlightStart=Date.parse("2026-12-29T18:52:00+03:00");
+  assert.ok(Date.now()<laterSunlightStart);
+  const laterSunlightRows=new Set([
+    "17413:pfnd92428","17413:pfnd82854",
+    "15523:pfdc64274","15523:pfdc53396",
+    "17415:pfd46400","17415:pfd18869",
+    "17412:pfdn87833","17412:pfdn53615",
+  ]);
+  for(const item of historicalFeed.data) {
+    if(item.project?.id!==1100) continue;
+    item.groups=(item.groups??[]).flatMap(group=>{
+      const link=group.links_for_subscribers?.[0]?.link;
+      if(!link) return [group];
+      const url=new URL(link);
+      if(url.origin!=="https://sunlight.prfl.me"||url.pathname!=="/sites/pb18wl") return [group];
+      const promos=group.promocodes??[];
+      const remaining=promos.filter(raw=>!(raw.post_id===17658115&&
+        laterSunlightRows.has(raw.bonus_id+":"+raw.code)&&raw.ord_marker==="2RanymoyAhJ"));
+      if(remaining.length===promos.length) return [group];
+      return remaining.length ? [{...group,promocodes:remaining}] : [];
+    });
+  }
   const { getCoupons, getPerfluenceCoupons, getPerfluenceAuditCoupons } = await import("../src/lib/perfluence.ts");
   const { toCatalogCoupon } = await import("../src/lib/catalogCoupon.ts");
   const { GET: catalogApi } = await import("../src/app/api/catalog/route.ts");
@@ -180,9 +216,23 @@ try {
   for (const c of await getCoupons()) if (latestFood.some(x => x.id === c.id)) {
     assert.equal(toCatalogCoupon(c).affiliate.link, latestLink);
   }
-  Date.now = () => Date.parse("2026-12-26T00:00:00+03:00");
+  // Renewal is visible immediately after the previous (25 Dec) cutoff and
+  // through the last millisecond on 28 Dec; four additional exact codes are
+  // approved from the separate 26 Dec review, not before.
+  const sunRows = list.filter(c => c.store.id === 1100);
+  const sunCodes = sunRows.map(c => c.promocode.code).sort();
+  for (const timestamp of ["2026-12-26T00:00:00+03:00", "2026-12-28T23:59:59.999+03:00"]) {
+    Date.now = () => Date.parse(timestamp);
+    const expected = Date.now() >= Date.parse("2026-12-26T17:33:00+03:00")
+      ? [...sunCodes, "pfnd92428", "pfdc64274", "pfd46400", "pfdn53615"].sort() : sunCodes;
+    for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
+      assertCurrent(all, sunRows, oldLink);
+      assert.deepEqual(all.filter(c => c.store.id === 1100 && c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE").map(c => c.promocode.code).sort(),expected);
+    }
+  }
+  Date.now = () => Date.parse("2026-12-29T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
-    assert.ok(!all.some(c => c.store.id === 1100 && list.some(x => x.store.id === 1100 && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
+    assert.ok(!all.some(c => c.store.id === 1100 && (c.affiliate.link === "https://sunlight.prfl.me/sites/0r45r7?erid=2Ranyo7WVqE" || sunCodes.some(x => x.toUpperCase() === c.promocode.code.toUpperCase()))));
   }
   Date.now = () => Date.parse("2027-01-22T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
@@ -191,7 +241,10 @@ try {
   }
   Date.now = () => Date.parse("2027-01-23T00:00:00+03:00");
   for (const all of [await getCoupons(), await getPerfluenceCoupons(), await freshApi()]) {
-    assert.ok(!all.some(c => list.some(x => x.store.id === c.store.id && x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase())));
+    // These audited placements expire; a separately issued future website
+    // placement can legitimately reuse the code with its own tracking.
+    assert.ok(!all.some(c => [...list, ...latestFood].some(x => x.store.id === c.store.id &&
+      x.promocode.code.toUpperCase() === c.promocode.code.toUpperCase() && x.affiliate.link === c.affiliate.link)));
     assert.ok(!all.some(isConflictedFood));
   }
 } finally {

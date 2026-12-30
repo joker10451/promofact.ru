@@ -6,7 +6,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Keep faceted/search URLs blocked, but allow actual rendering assets:
+        // Next's optimizer and generated share images use query parameters.
+        allow: [
+          "/",
+          "/_next/static/",
+          "/_next/image?",
+          "/opengraph-image?",
+          "/sovety/*/opengraph-image?",
+        ],
         disallow: [
           "/admin/",
           "/admin",

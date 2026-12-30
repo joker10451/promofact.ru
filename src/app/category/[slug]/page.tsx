@@ -219,7 +219,6 @@ export default async function CategoryPage({
         <JsonLd data={breadcrumb} />
         <JsonLd data={collectionJsonLd} />
         <JsonLd data={faqJsonLd} />
-        <JsonLd data={listing} />
 
         <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
           <Breadcrumbs
@@ -264,6 +263,7 @@ export default async function CategoryPage({
                     <Link
                       key={store.slug}
                       href={`/store/${store.slug}`}
+                      prefetch={false}
                       className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-2xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-2xs hover:border-ink hover:shadow-xs transition-all group"
                     >
                       <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-line/60 bg-paper p-0.5">

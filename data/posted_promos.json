@@ -11,6 +11,86 @@
   ],
   "history": [
     {
+      "id": 1798365001925,
+      "sourceType": "perfluence",
+      "code": "378171574978",
+      "store": "Okko",
+      "storeSlug": "okko",
+      "storeId": 2418,
+      "messageId": 201,
+      "postUrl": "https://t.me/smart_zakupka/201",
+      "expires": "31.01.2027",
+      "erid": "2RanykNspqA",
+      "date": "2026-12-27T09:50:01.925Z"
+    },
+    {
+      "id": 1798364998854,
+      "sourceType": "perfluence",
+      "code": "PF-ZAGAR2O-VL9AA, PF-ALL2O27-CP3PS, PF-CHUDO27-ASVQH, SHARJAH26",
+      "store": "Яндекс Путешествия",
+      "storeSlug": "yandeks-puteshestviya",
+      "storeId": 1135,
+      "messageId": 200,
+      "postUrl": "https://t.me/smart_zakupka/200",
+      "expires": "27.12.2026",
+      "erid": "2RanykrXMzk",
+      "date": "2026-12-27T09:49:58.854Z",
+      "deleted": true,
+      "deletedAt": "2026-12-28T23:28:18.187Z"
+    },
+    {
+      "id": 1798364995826,
+      "sourceType": "perfluence",
+      "code": "wp7qfrfy",
+      "store": "RUTUBE",
+      "storeSlug": "rutube",
+      "storeId": 3758,
+      "messageId": 199,
+      "postUrl": "https://t.me/smart_zakupka/199",
+      "expires": "28.12.2026",
+      "erid": "2RanykuVLZS",
+      "date": "2026-12-27T09:49:55.826Z",
+      "deleted": true,
+      "deletedAt": "2026-12-28T23:28:18.694Z"
+    },
+    {
+      "id": 1798309218720,
+      "sourceType": "digest",
+      "code": "digest-new-year-2027",
+      "store": "Новогодний гид 2027: подарки, праздничный стол и поездки со ",
+      "storeSlug": "digest-new-year-2027",
+      "messageId": 197,
+      "postUrl": "https://t.me/smart_zakupka/197",
+      "expires": null,
+      "date": "2026-12-26T18:20:18.720Z"
+    },
+    {
+      "id": 1798294437037,
+      "sourceType": "perfluence",
+      "code": "mxd162",
+      "store": "Яндекс Цветы",
+      "storeSlug": "yandeks-tsvety",
+      "storeId": 3750,
+      "messageId": 196,
+      "postUrl": "https://t.me/smart_zakupka/196",
+      "expires": "27.12.2026",
+      "date": "2026-12-26T14:13:57.037Z"
+    },
+    {
+      "id": 1798210154663,
+      "sourceType": "perfluence",
+      "code": "CEBC3E25C0C5",
+      "store": "SOKOLOV на Ozon",
+      "storeSlug": "sokolov-na-ozon",
+      "storeId": 4106,
+      "messageId": 195,
+      "postUrl": "https://t.me/smart_zakupka/195",
+      "expires": "26.12.2026",
+      "date": "2026-12-25T14:49:14.663Z",
+      "deleted": true,
+      "deletedAt": "2026-12-27T18:32:24.669Z"
+    },
+    {
       "id": 1798123889784,
       "sourceType": "perfluence",
       "code": "VSTCLCZ",
@@ -451,7 +531,9 @@
       "messageId": 135,
       "postUrl": "https://t.me/smart_zakupka/135",
       "expires": null,
-      "date": "2026-11-26T18:41:35.425Z"
+      "date": "2026-11-26T18:41:35.425Z",
+      "deleted": true,
+      "deletedAt": "2026-12-27T18:32:26.115Z"
     },
     {
       "id": 1795634479602,
@@ -711,6 +793,15 @@
       "messageId": 91,
       "deleted": true,
       "deletedAt": "2026-11-28T17:13:01.810Z"
+    },
+    {
+      "code": "JHD_H13J3H1, DSA_23FFF22",
+      "store": "Flor2u",
+      "storeSlug": "flor2u",
+      "postUrl": "https://t.me/smart_zakupka/198",
+      "date": "2026-12-27T08:56:20.587Z",
+      "messageId": 198,
+      "erid": "2RanykxTK88"
     }
   ]
 }

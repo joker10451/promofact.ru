@@ -14,10 +14,13 @@ const SESSION_ALERT_COOLDOWN_MS = 12 * 60 * 60 * 1000;
 function revalidateCatalogPages() {
   invalidatePerfluenceRuntimeCache();
   try {
-    revalidateTag("perfluence-catalog", "max");
+    // External catalog change: do not let the next visitor read stale tagged data.
+    revalidateTag("perfluence-catalog", { expire: 0 });
   } catch {}
   try {
     revalidatePath("/", "layout");
+    revalidatePath("/catalog");
+    revalidatePath("/api/catalog");
     revalidatePath("/promokody");
     revalidatePath("/store/[slug]", "page");
     revalidatePath("/category/[slug]", "page");

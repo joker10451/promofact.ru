@@ -165,15 +165,45 @@ try {
   assert.equal(afterFoodRotation.length, 1);
   assert.equal(afterFoodRotation[0].affiliate.ordMarker, "2RanyoJ292t");
   assert.equal((await (await POST(request())).json()).revalidated, false);
+  // Dec25 reviewed offers enter independently of identical widget input.
+  const dec25Start = Date.parse("2026-12-25T14:01:00+03:00");
+  Date.now = () => dec25Start - 1;
+  await POST(request());
+  assert.equal((await (await POST(request())).json()).revalidated, false);
+  assert.ok(!(await getCoupons()).some(c => c.promocode.code === "PF-SHASHLYK2O-T64QZ"));
+  const dec25Digest = readLiveWidgetSnapshot().digest;
+  Date.now = () => dec25Start;
+  const dec25Added = await (await POST(request())).json();
+  assert.equal(dec25Added.changed, false);
+  assert.equal(dec25Added.revalidated, true);
+  assert.equal(readLiveWidgetSnapshot().digest, dec25Digest);
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "PF-SHASHLYK2O-T64QZ" && c.affiliate.ordMarker === "2RanymjP94g"));
+  assert.ok((await getCoupons()).some(c => c.promocode.code === "25DFKI3VCN" && c.affiliate.ordMarker === "2RanynStnxL"));
+  assert.equal((await (await POST(request())).json()).revalidated, false);
   const sunUntil = Date.parse(getReviewedDec24Attribution(Date.parse("2026-12-24T18:00:00+03:00"))
     .find(c => c.promocode.code === "pfnd82854").promocode.expires);
-  assert.equal(sunUntil, Date.parse("2026-12-25T23:59:59.999+03:00"));
+  assert.equal(sunUntil, Date.parse("2026-12-28T23:59:59.999+03:00"));
+  const sunCodes = ["pfnd82854", "pfdc53396", "pfd18869", "pfdn87833"].sort();
+  const sunPlacementCodes = (rows) => rows.filter(c => c.store.id === 1100 && c.affiliate.ordMarker === "2Ranyo7WVqE").map(c => c.promocode.code).sort();
+  Date.now = () => Date.parse("2026-12-26T00:00:00+03:00");
+  const previousCutoff = await (await POST(request())).json();
+  assert.equal(previousCutoff.changed, false);
+  assert.equal(readLiveWidgetSnapshot().digest, dec25Digest);
+  const renewed = await getCoupons();
+  assert.deepEqual(sunPlacementCodes(renewed), sunCodes, "No coupon loss at old cutoff");
+  assert.ok(!renewed.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN"].includes(c.promocode.code)));
+  assert.ok(renewed.some(c => c.promocode.code === "mxd162"));
+  const dec26Review=Date.parse("2026-12-26T17:33:00+03:00");
+  Date.now=()=>dec26Review-1; await POST(request());
+  Date.now=()=>dec26Review; const newlyReviewed=await (await POST(request())).json();
+  assert.equal(newlyReviewed.changed,false); assert.equal(newlyReviewed.revalidated,true);
+  assert.equal((await (await POST(request())).json()).revalidated,false);
   Date.now = () => sunUntil;
   assert.equal((await (await POST(request())).json()).revalidated, true);
   const sunDigest = readLiveWidgetSnapshot().digest;
   const sunCustomBefore = JSON.stringify(getCustomCoupons(Date.now()).map(c => [c.id, c.promocode.expires]).sort());
   const sunBefore = await getCoupons();
-  assert.ok(sunBefore.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.deepEqual(sunPlacementCodes(sunBefore), [...sunCodes,"pfnd92428","pfdc64274","pfd46400","pfdn53615"].sort(), "Eight exact approved codes valid immediately before expiry");
   assert.ok(sunBefore.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
   Date.now = () => sunUntil + 1;
@@ -184,7 +214,10 @@ try {
   assert.equal(readLiveWidgetSnapshot().digest, sunDigest);
   assert.equal(sunAfter.revalidated, true, "Reviewed attribution expiry invalidates once independently of raw widget");
   const sunAfterCatalog = await getCoupons();
-  assert.ok(!sunAfterCatalog.some(c => c.promocode.code === "pfnd82854" && c.affiliate.ordMarker === "2Ranyo7WVqE"));
+  assert.deepEqual(sunPlacementCodes(sunAfterCatalog), [], "No stale SUNLIGHT code survives the actual new cutoff");
+  // The other flash offers retain their independent, earlier deadline.
+  assert.ok(!sunAfterCatalog.some(c => ["PF-SHASHLYK2O-T64QZ","25DFKI3VCN","mxd162"].includes(c.promocode.code)));
+
   assert.ok(sunAfterCatalog.some(c => c.promocode.code === "DVJ352" && c.affiliate.ordMarker === "2RanyoJ292t"));
   assert.equal((await (await POST(request())).json()).revalidated, false);
 
@@ -232,6 +265,47 @@ try {
   assert.equal(avitoAfter.revalidated, true);
   assert.equal((await getCoupons()).some(c => c.id === 17626795), false);
   assert.equal((await (await POST(request())).json()).revalidated, false);
+
+
+  // Published recoveries are independent of raw rows. On an unchanged live
+  // widget without the Avito landing, activate all four and stop at their
+  // verified cutoffs; stale TG copies cannot resurface or replace the site link.
+  const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");
+  const recoveryFixture = JSON.parse(fixture("SYNTHETIC_LIVE_UNCHANGED", "2027-01-10T23:59:59+03:00"));
+  const staleFish = "2RanykKurGU";
+  recoveryFixture.data.push({ project: { id: 1977, name: "Важная Рыба" }, groups: [{
+    promocodes: ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].map((code,i)=>({ id: 1977001+i, code,
+      name: "Устаревший бонус", date:"2027-01-31T23:59:59+03:00", ord_marker:staleFish,
+      ord_custom_text:"Реклама. erid: "+staleFish })),
+    landing: [{ link:"https://vipfish1.prfl.me/smart_zakupka/ny6255?erid="+staleFish }],
+  }] });
+  body = JSON.stringify(recoveryFixture);
+  Date.now = () => recoveryStart-1;
+  assert.equal((await POST(request())).status,200);
+  const recoveryIds=new Set([17626795,17540776001,17540776002,17540776003]);
+  assert.ok(!(await getCoupons()).some(c=>recoveryIds.has(c.id)));
+  const recoveryDigest=readLiveWidgetSnapshot().digest;
+  Date.now = () => recoveryStart;
+  const activated=await (await POST(request())).json();
+  assert.equal(activated.changed,false);assert.equal(activated.revalidated,true);
+  const { getPerfluenceCoupons } = await import("../src/lib/perfluence.ts");
+  for(const list of [await getCoupons(),await getPerfluenceCoupons()]) {
+    assert.equal(list.filter(c=>recoveryIds.has(c.id)).length,4);
+    assert.ok(!list.some(c=>c.store.id===1977 && ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].includes(c.promocode.code) && c.affiliate.link.includes("/smart_zakupka/")));
+  }
+  assert.equal((await (await POST(request())).json()).revalidated,false);
+  Date.now=()=>Date.parse("2026-12-29T23:59:59.999+03:00")+1;
+  assert.equal((await (await POST(request())).json()).revalidated,true);
+  assert.ok(!(await getCoupons()).some(c=>c.id===17626795));
+  Date.now=()=>Date.parse("2026-12-31T23:59:59.999+03:00")+1;
+  const recoveredExpired=await (await POST(request())).json();
+  assert.equal(recoveredExpired.changed,false);assert.equal(recoveredExpired.revalidated,true);
+  for(const list of [await getCoupons(),await getPerfluenceCoupons()]){
+    assert.ok(!list.some(c=>recoveryIds.has(c.id)));
+    assert.ok(!list.some(c=>c.store.id===1977 && ["SPTB1068","УГОРЬ549","ТЕМПУРА291"].includes(c.promocode.code)));
+  }
+  assert.equal(readLiveWidgetSnapshot().digest,recoveryDigest);
+  assert.equal((await (await POST(request())).json()).revalidated,false);
 
 } finally {
   Date.now = originalNow;

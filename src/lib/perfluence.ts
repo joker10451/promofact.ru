@@ -1,6 +1,7 @@
 import { applyReviewedCatalogMetadata, isQuarantinedCatalogCoupon } from "@/lib/reviewedCatalogCorrections";
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache as cacheForRender } from "react";
 import { translit } from "@/lib/translit";
 import { proxiedLogo } from "@/lib/logoProxy";
 import { normalizeStore } from "@/lib/storeNormalizer";
@@ -11,6 +12,10 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getReviewedDec21OzonPlacements, sameDec21OzonPlacementCoupon } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements, sameDec22SiteCoupon } from "@/lib/perfluenceDec22SitePlacements";
 import { getReviewedDec24Attribution, isReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
+import { getReviewedDec25SitePlacements, isReviewedDec25SitePlacement, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
+import { DEC26_REVIEW_START, dec26SiteOffers, exactDec26Offer, supersededByDec26Offer } from "@/lib/perfluenceDec26Reconciliation";
+import { reviewedSamokatDec28Offers, exactSamokatDec28Offer, supersededBySamokatDec28 } from "@/lib/samokatDec28Renewal";
+import { getReviewedPublishedRecovery, isReviewedPublishedRecovery, supersededByPublishedRecovery } from "@/lib/perfluenceDec25PublishedRecovery";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { STABLE_STORES } from "@/lib/stableStores";
@@ -18,7 +23,7 @@ import { isApprovedOct16PublisherOffer } from "@/lib/perfluenceOct16Offers";
 import { isApprovedOct18WebsitePlacement } from "@/lib/perfluenceOct18Scheduled";
 import { isWebsiteChannelAllowed, isGetBloggerPartnerLink, isPampaduPartnerLink, isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, isVerifiedExternalFeedCoupon } from "@/lib/perfluenceAffiliateSafety";
 import { isRegulatedAdvertiser, meetsMandatoryDisclaimers } from "@/lib/regulatedAds";
-import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacements";
+import { carriesOverduePlacement, isExhaustedCode, isPastReviewedSberPregnancyTracking } from "@/lib/overduePlacements";
 import { isApprovedOct24Repost } from "@/lib/perfluenceRepeatsOct24";
 import { isApprovedOct26WebsitePlacement } from "@/lib/perfluenceOct26Website";
 import { isApprovedOct28PublisherPlacement } from "@/lib/perfluenceOct28Website";
@@ -31,6 +36,7 @@ import pampaduOffersData from "@/data/pampadu-offers.json";
 import syncMeta from "@/data/sync-meta.json";
 import earningsRank from "@/data/earnings-rank.json";
 import { readLiveWidgetSnapshot } from "@/lib/perfluenceLiveSnapshot";
+import { isQuarantinedDentalSitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { isDec19ShortSiteCoupon } from "@/lib/perfluenceDec19SitePlacements";
 
 const WIDGET_URL = process.env.PERFLUENCE_WIDGET_URL ?? "";
@@ -379,6 +385,21 @@ export function parsePayload(payloadJson: string): Coupon[] {
           str(p.name || p.comment).trim(),
         ) &&
         !explicitFirstOrder;
+      // Perfluence confirmed this exact website placement (post 17522207).
+      // Its repeat_order=false contradicts both the universal flag and the explicit
+      // unlimited-order terms. Bind the exception to the confirmed source and copy;
+      // a different placement or changed eligibility must follow the normal rules.
+      const sberDevicesAllOrdersTitle = "скидка 10% на каждый заказ сбердевайсов на wildberries";
+      const isConfirmedSberDevicesAllOrders =
+        projectId === 3716 && num(p.project_id) === 3716 && postId === 17522207 &&
+        str(p.code).trim().toUpperCase() === "PFNWB1" &&
+        ordMarker === "2Ranykdr56C" &&
+        affiliate.link === "https://sberdevaysy1.prfl.me/sites/tv7vmk?erid=2Ranykdr56C" &&
+        bool(p.is_universal) && !explicitFirstOrder &&
+        stripHtml(p.name).toLowerCase() === sberDevicesAllOrdersTitle &&
+        stripHtml(p.comment).toLowerCase() === sberDevicesAllOrdersTitle &&
+        stripHtml(p.promo_terms || p.terms).toLowerCase() ===
+          "скидка суммируется с акциями; действует на тв, боксы и умный дом; действует на любое количество заказов.";
       const isConfirmedNetologyAll = projectId === 4247 && /^65NETOHUFFLE$/i.test(str(p.code).trim()) && /для всех пользователей/iu.test(combinedText);
       // For these website offers the explicit terms override coarse widget flags.
       const globusCode = projectId === 1123 ? str(p.code).trim().toLowerCase() : "";
@@ -390,7 +411,7 @@ export function parsePayload(payloadJson: string): Coupon[] {
         customerTypeLabel = "Первый или один повторный заказ";
       } else if (globusYaroslavl && /один\s+любой\s+заказ/iu.test(combinedText)) {
         customerTypeLabel = "Один заказ, для всех пользователей";
-      } else if (isConfirmedNetologyAll) {
+      } else if (isConfirmedNetologyAll || isConfirmedSberDevicesAllOrders) {
         customerTypeLabel = "Для всех пользователей";
       } else if (isConfirmedPoizonRepeatOffer) {
         customerTypeLabel = "На повторный заказ";
@@ -521,8 +542,8 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 // The SberHealth consultation placement is in the widget but not reviewed
 // for this catalog. Keep it available in diagnostics, not on public surfaces.
 function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
-  return c.store.slug === "sberzdorovie" &&
-    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434";
+  return isQuarantinedDentalSitePlacement(c) || (c.store.slug === "sberzdorovie" &&
+    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434" && !exactDec26Offer(c));
 }
 
 /**
@@ -531,8 +552,22 @@ function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
  * apply it, so blocked records remain available for health monitoring.
  */
 export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
-  if (isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
+  if (isPastReviewedSberPregnancyTracking(c) || isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
+  if (Date.now() >= DEC26_REVIEW_START && c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361" &&
+      (c.id === 2026122209 || c.affiliate.ordMarker === "2Ranym67gwE" || c.affiliate.link.startsWith("https://sberanalizy.prfl.me/sites/n15pye?"))) {
+    // The audited fixture and historical publications stay quarantined. Only
+    // the exact re-reviewed public Dec22 row passes, through its tracking end.
+    const r = getReviewedDec22SitePlacements().find(x => x.id === 2026122209 && x.promocode.code === "PERPREGA309361");
+    return !!r && c.id === r.id && c.store.id === r.store.id &&
+      JSON.stringify(c.promocode) === JSON.stringify(r.promocode) && c.affiliate.link === r.affiliate.link &&
+      c.affiliate.landingLink === r.affiliate.landingLink && c.affiliate.ordMarker === r.affiliate.ordMarker &&
+      c.affiliate.ordText === r.affiliate.ordText && !c.extraLinks.length;
+  }
+  if (supersededBySamokatDec28(c)) return exactSamokatDec28Offer(c);
+  if (supersededByDec26Offer(c)) return exactDec26Offer(c);
+  if (supersededByPublishedRecovery(c)) return isReviewedPublishedRecovery(c);
+  if (supersededByDec25SitePlacement(c)) return isReviewedDec25SitePlacement(c);
   if (supersededByDec24Attribution(c)) return isReviewedDec24Attribution(c);
   if (!isApprovedOct24Repost(c)) return false;
   if (!isApprovedOct26WebsitePlacement(c)) return false;
@@ -766,7 +801,7 @@ export function isApprovedPublicCouponPlacement(c: Coupon): boolean {
 const WIDGET_BLOCKED_STORES = new Set(["winlab", "flor2u", "flor2u-ru", "amwine-ru", "ast-wine"]);
 
 export function isPublishableWidgetOffer(c: Coupon): boolean {
-  if (isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
+  if (isPastReviewedSberPregnancyTracking(c) || isQuarantinedSberHealthPlacement(c) || isQuarantinedCatalogCoupon(c)) return false;
   if (!isWebsiteChannelAllowed(c)) return false;
   if (c.store.slug === "premier" && !c.affiliate.link.includes("/sites/")) {
     return false;
@@ -858,8 +893,17 @@ function isPublicWebsiteVkusVillOffer(coupon: Coupon): boolean {
  * independently audited website placements that replace their stale widget
  * counterparts. Raw source diagnostics remain getPerfluenceAuditCoupons(). */
 export async function getPerfluenceCoupons(): Promise<Coupon[]> {
-  const reviewed = getReviewedDec24Attribution().filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
-  const existing = (await getPerfluenceAuditCoupons())
+  const raw = await getPerfluenceAuditCoupons();
+  const isPregnancyRow = (c: Coupon) => c.store.slug === "sberzdorovie" && c.promocode.code.toUpperCase() === "PERPREGA309361" &&
+    c.affiliate.link === "https://sberanalizy.prfl.me/sites/n15pye?erid=2Ranym67gwE";
+  const pregnancy = Date.now() >= DEC26_REVIEW_START ? getReviewedDec22SitePlacements().filter(isPregnancyRow) : [];
+  const reviewed = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(raw), ...getReviewedDec25SitePlacements(), ...getReviewedDec24Attribution()].filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement);
+  const existing = raw
+    .filter(c => !(Date.now() >= DEC26_REVIEW_START && isPregnancyRow(c)))
+    .filter(coupon => !supersededBySamokatDec28(coupon))
+    .filter(coupon => !supersededByDec26Offer(coupon))
+    .filter(coupon => !supersededByPublishedRecovery(coupon))
+    .filter(coupon => !supersededByDec25SitePlacement(coupon))
     .filter(coupon => !supersededByDec24Attribution(coupon))
     .filter((coupon) => !isDec19ShortSiteCoupon(coupon))
     .filter(isPublicWebsiteVkusVillOffer)
@@ -871,7 +915,8 @@ export async function getPerfluenceCoupons(): Promise<Coupon[]> {
     .map(applyReviewedCatalogMetadata)
     .filter((coupon) => !isPausedWebsitePerfluenceOffer(coupon))
     .map(withoutPerfluenceAuditMetadata);
-  return [...reviewed, ...existing];
+  // These exact Dec22 curated rows already pass the same campaign checks as the merged catalog.
+  return [...pregnancy.filter(isPublishableWidgetOffer).filter(isApprovedPublicCouponPlacement), ...reviewed, ...existing];
 }
 
 function parseBundledExternalCoupons(): Coupon[] {
@@ -1181,10 +1226,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   const freshCustomCoupons = (await import("@/lib/customCoupons")).getCustomCoupons();
   const { SAMOKAT_LINK } = await import("@/lib/customCoupons");
   const reviewedOzonPlacements = getReviewedDec21OzonPlacements();
-  const reviewedDec24Placements = [...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
-  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c));
+  const reviewedDec24Placements = [...reviewedSamokatDec28Offers(), ...dec26SiteOffers(), ...getReviewedPublishedRecovery(baseBuckets.find(b => b.source === "perfluence")?.coupons), ...getReviewedDec25SitePlacements(), ...getReviewedDec24SitePlacements(), ...getReviewedDec24Attribution()];
+  const reviewedDec22Placements = getReviewedDec22SitePlacements().filter(c => !supersededByDec24SitePlacement(c)).filter(c => !supersededByDec24Attribution(c)).filter(c => !supersededByDec25SitePlacement(c)).filter(c => !supersededByDec26Offer(c));
   const withoutSupersededOzonPlacements = (coupons: Coupon[]) =>
-    coupons.filter((coupon) => !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
+    coupons.filter((coupon) => !supersededBySamokatDec28(coupon) && !supersededByDec26Offer(coupon) && !supersededByPublishedRecovery(coupon) && !supersededByDec25SitePlacement(coupon) && !supersededByReviewedPoizonSelection(coupon) && !supersededByDec24Attribution(coupon) && !supersededByDec24SitePlacement(coupon) && !reviewedOzonPlacements.some((reviewed) =>
       sameDec21OzonPlacementCoupon(reviewed, coupon)
     ) && !reviewedDec22Placements.some(reviewed => sameDec22SiteCoupon(reviewed, coupon)));
   const sources: import("@/lib/dedupe").SourceBucket[] = [
@@ -1297,7 +1342,10 @@ export async function getCombinedCoupons(): Promise<Coupon[]> {
   });
 }
 
-const getCachedMergedCoupons = getCombinedCoupons;
+// React cache deduplicates the same merge for a single server render (page,
+// header, footer, metadata). It is not a process-wide or Next Data Cache:
+// API handlers and later requests still apply live expiry/placement checks.
+const getCachedMergedCoupons = cacheForRender(getCombinedCoupons);
 
 function withErid(ordText: string, ordMarker: string): string {
   const marker = ordMarker.trim();

@@ -48,14 +48,17 @@ export function containsPerfluenceSource(content) {
  * For an actual coupon object, trust explicit source labels with consistent
  * affiliate URLs, or the existing external XML/CPA source id+ERID convention.
  * Missing, mixed and unverifiable source attribution is NOT other-network proof.
- * @param {{store?: {id?: number|string}, promocode?: {group?: string|null}, affiliate?: {link?: string, landingLink?: string, sourceLink?: string, ordMarker?: string, ordText?: string}}} coupon
+ * @param {{store?: {id?: number|string}, promocode?: {group?: string|null,code?: string|null,bonusName?: string|null,terms?: string|null,region?: string|null}, affiliate?: {link?: string, landingLink?: string, sourceLink?: string, ordMarker?: string, ordText?: string}}} coupon
  * @returns {"perfluence"|"other-network"|"unknown"}
  */
 export function couponSocialSource(coupon) {
   const aff = coupon.affiliate || {};
   const urls = [aff.link, aff.landingLink, aff.sourceLink].filter(Boolean);
   const group = normalize(coupon.promocode?.group);
-  if (group === "perfluence" || containsPerfluenceSource(urls.join(" "))) return "perfluence";
+  if (group === "perfluence" || containsPerfluenceSource(JSON.stringify({
+    urls, code: coupon.promocode?.code, bonusName: coupon.promocode?.bonusName,
+    terms: coupon.promocode?.terms, region: coupon.promocode?.region,
+  }))) return "perfluence";
   if (!aff.link || !aff.landingLink) return "unknown";
   try {
     const links = urls.map(value => new URL(String(value)));
@@ -92,7 +95,12 @@ export function isSocialPublicationRestricted(evidence, nowMs = Date.now()) {
 /** @param {Parameters<typeof couponSocialSource>[0] & {store?: {id?: number|string,slug?: string,name?: string}}} coupon @param {number} [nowMs] */
 export function isSocialCouponRestricted(coupon, nowMs = Date.now()) {
   return isSocialPublicationRestricted({
-    store: coupon.store, source: couponSocialSource(coupon), content: JSON.stringify(coupon.affiliate || {}),
+    store: coupon.store, source: couponSocialSource(coupon),
+    content: JSON.stringify({
+      affiliate: coupon.affiliate || {}, name: coupon.store?.name,
+      code: coupon.promocode?.code, bonusName: coupon.promocode?.bonusName,
+      terms: coupon.promocode?.terms, region: coupon.promocode?.region,
+    }),
   }, nowMs);
 }
 

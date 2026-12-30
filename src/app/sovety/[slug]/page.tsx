@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import TrackedAffiliateLink from "@/components/TrackedAffiliateLink";
 import CouponTicket from "@/components/CouponTicket";
+import SunlightGuideOffers from "@/components/SunlightGuideOffers";
 import NewsletterBox from "@/components/NewsletterBox";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import YandexAdBlock from "@/components/YandexAdBlock";
@@ -21,6 +22,10 @@ import { findNonHeadingParagraphIndex, pickInlineArticlePromo } from "@/lib/arti
 import { withoutForbiddenCoPromotions } from "@/lib/publisherPlacementRules";
 import { getKassirFeeGuideOffers, isKassirFeeGuideCode } from "@/lib/kassirArticleOffers";
 import { reviewedArticleCouponScope } from "@/lib/reviewedArticleCouponScope";
+import { SUNLIGHT_GUIDE_SLUG } from "@/lib/sunlightGuideOffers";
+import {
+  articlePublicationDate, formatArticlePublicationDate, articleReadingMinutes, articleSections,
+} from "@/lib/articlePresentation";
 import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
 
 export const revalidate = false;
@@ -38,6 +43,7 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article) return {};
   const url = `${SITE_URL}/sovety/${slug}`;
+  const published = articlePublicationDate(article.published);
   return {
     title: article.title,
     description: article.description,
@@ -47,6 +53,7 @@ export async function generateMetadata({
       description: article.description,
       url,
       type: "article",
+      ...(published ? { publishedTime: published } : {}),
       locale: "ru_RU",
       siteName: SITE_NAME,
       ...(article.image ? {
@@ -95,8 +102,9 @@ export default async function ArticlePage({
   const isPerekrestokPauseGuide = slug === "promokody-perekrestok-dostavka";
   const isPyaterochkaDeliveryGuide = slug === "kak-vygodno-zakazyvat-v-pyaterochke";
   const isPlatiDecemberGuide = slug === "promokody-plati-po-miru-dekabr-2026";
+  const isSunlightGuide = slug === SUNLIGHT_GUIDE_SLUG;
   const platiGuideOfferIds = new Set([17527860001, 17527862001]);
-  const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide
+  const articleCouponPool = isPerekrestokPauseGuide || isPyaterochkaDeliveryGuide || isSunlightGuide
     ? []
     : isKassirDecemberGuide
       ? allCoupons.filter((coupon) => coupon.store.slug === "kassir-ru")
@@ -147,6 +155,8 @@ export default async function ArticlePage({
   );
 
   const relevantCoupons = (() => {
+    // SUNLIGHT uses only live catalog cards, never frozen SSR or unrelated hits.
+    if (isSunlightGuide) return [];
     const isSingleStoreGuide = isKassirDecemberGuide || relatedStoreOrder.length === 1;
     const targetMax = isFinanceArticle || relatedStoreOrder.length >= 4 ? 4 : 3;
 
@@ -232,15 +242,21 @@ export default async function ArticlePage({
     .slice(0, 3);
 
   const url = `${SITE_URL}/sovety/${slug}`;
+  const published = articlePublicationDate(article.published);
+  const readingMinutes = articleReadingMinutes([
+    article.description, ...article.body, ...(article.faq?.flatMap(({ q, a }) => [q, a]) ?? []),
+  ]);
+  const sections = articleSections(article.body);
+  const sectionByIndex = new Map(sections.map((section) => [section.index, section]));
   const articleJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    datePublished: article.published || "2026-10-01",
-    dateModified: article.published || "2026-10-23",
+    // Publish only recorded dates. No synthetic first-published/updated timestamps.
+    ...(published ? { datePublished: published } : {}),
     ...(article.image ? { image: new URL(article.image, SITE_URL).toString() } : { image: `${SITE_URL}/sovety/${slug}/opengraph-image` }),
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/about` },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -297,12 +313,15 @@ export default async function ArticlePage({
           />
 
           <article className="mt-6 rounded-xl border border-line bg-white p-6 sm:p-10">
-            <div className="flex items-center gap-2 text-[11px] font-bold text-ink/40 mb-3">
-              <span className="uppercase tracking-wider">Гайд по экономии</span>
-              <span>•</span>
-              <span>3–4 мин чтения</span>
-              <span>•</span>
-              <span className="text-mint-dark"><Icon name="check" size={11} className="inline" /> Актуально</span>
+            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ink/70">
+              <Link href="/about" className="font-semibold underline underline-offset-2 hover:text-red">
+                Редакция «{SITE_NAME}»
+              </Link>
+              {published && (
+                <span>Опубликовано: <time dateTime={published}>{formatArticlePublicationDate(published)}</time></span>
+              )}
+              <span>Примерно {readingMinutes} мин чтения</span>
+              <span>Условия могут меняться</span>
             </div>
 
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight text-ink">
@@ -350,12 +369,28 @@ export default async function ArticlePage({
               />
             )}
 
+            {sections.length >= 3 && (
+              <nav aria-label="Оглавление статьи" className="mt-6 rounded-xl border border-line bg-paper/30 p-4 sm:p-5">
+                <p className="font-display text-sm font-bold text-ink">Оглавление</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink/80">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`} className="inline-block py-1 underline decoration-ink/30 underline-offset-4 hover:text-red">
+                        {section.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink/80">
               {article.body.map((p, i) => (
                 <Fragment key={i}>
                   {p.startsWith("## ") ? (
                     <h2
-                      className="!mt-8 font-display text-xl sm:text-2xl font-extrabold text-ink"
+                      id={sectionByIndex.get(i)?.id}
+                      className="!mt-8 scroll-mt-32 font-display text-xl sm:text-2xl font-extrabold text-ink"
                     >
                       {p.slice(3)}
                     </h2>
@@ -396,6 +431,8 @@ export default async function ArticlePage({
                 </Fragment>
               ))}
             </div>
+
+            {isSunlightGuide && <SunlightGuideOffers />}
 
             {article.ctaButton && (
               <div className="mt-8 border-y border-line py-5 sm:flex sm:items-center sm:justify-between gap-4">

@@ -37,11 +37,11 @@ export default function HomeOffersPreview({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link href="/collections/akcii-bez-promokoda"
+          <Link href="/collections/akcii-bez-promokoda" prefetch={false}
             className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-bold text-ink/80 transition-colors hover:border-ink hover:text-ink">
             Акции без кода <span aria-hidden="true">→</span>
           </Link>
-          <Link href="/catalog#catalog"
+          <Link href="/catalog#catalog" prefetch={false}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-2.5 text-sm font-extrabold text-ink transition-colors hover:border-red hover:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
             Все купоны <span aria-hidden="true">→</span>
           </Link>
@@ -74,7 +74,9 @@ export default function HomeOffersPreview({
                 {coupon.promocode.customerTypeLabel?.trim() || (coupon.promocode.isFirstOrderOnly ? "Для первого заказа" : "Условия и ограничения — на странице предложения")}
               </p>
               <div className="mt-auto pt-4">
-                <Link href={`/store/${coupon.store.slug}#coupon-${coupon.id}`} prefetch={false}
+                {/* Native same-origin navigation reuses cached store HTML and skips
+                    extra RSC prefetch/navigation variants for this compact CTA. */}
+                <a href={`/store/${coupon.store.slug}#coupon-${coupon.id}`}
                   onClick={(event) => {
                     if (!isCouponActive(coupon.promocode.expires)) {
                       event.preventDefault();
@@ -85,7 +87,7 @@ export default function HomeOffersPreview({
                   }}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ink px-2 py-2.5 text-center text-xs font-extrabold text-white transition-colors group-hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:text-sm">
                   Смотреть промокод <span className="ml-2" aria-hidden="true">→</span>
-                </Link>
+                </a>
                 <p className="mt-3 min-h-[2.5rem] break-words text-[11px] leading-relaxed text-ink/50">
                   {coupon.affiliate.ordText || "\u00A0"}
                 </p>

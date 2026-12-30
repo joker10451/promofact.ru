@@ -192,7 +192,8 @@ export async function activateProjectForChannel(projectId, accountId = "3074542"
         const action = new URL(l, "https://dash.perfluence.net");
         return action.origin === "https://dash.perfluence.net" &&
           action.searchParams.getAll("accountId").length === 1 && action.searchParams.get("accountId") === String(accountId) &&
-          action.searchParams.getAll("projectId").length === 1 && action.searchParams.get("projectId") === String(projectId);
+          action.searchParams.getAll("projectId").length === 1 && action.searchParams.get("projectId") === String(projectId) &&
+          (String(accountId) !== "3066585" || (!action.searchParams.has("project_id") && !action.searchParams.has("id")));
       });
 
     if (createLinks.length === 0) {

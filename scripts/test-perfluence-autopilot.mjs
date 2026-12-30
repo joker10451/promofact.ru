@@ -43,6 +43,33 @@ assert.deepEqual(parsed.repeatHrefs, [
   "/blogger/posts/create-publication?projectId=3611&landing_id=12890&accountId=3074542",
 ]);
 
+// Telegram mutations must identify the same scanned project. Site parser is
+// unchanged (the existing site fixture intentionally contains distinct IDs).
+const mismatchedTgTile = `
+  <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka
+    <a href="/blogger/project/request?id=3716&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/project/request?id=4264&amp;project_id=5067&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/project/request?id=4264&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/posts/create-publication?projectId=3716&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;projectId=5067&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;project_id=5067&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=5067&amp;landing_id=203&amp;accountId=3066585">Повторить публикацию</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=204&amp;accountId=3066585">Повторить публикацию</a>
+  </div>`;
+const boundTgActions=parseAccountTileActions(mismatchedTgTile,TELEGRAM_ACCOUNT_ID,4264);
+assert.equal(boundTgActions.requestHref,"/blogger/project/request?id=4264&account_id=3066585");
+assert.deepEqual(boundTgActions.newLandingHrefs,["/blogger/posts/create-publication?projectId=4264&landing_id=202&accountId=3066585"]);
+assert.deepEqual(boundTgActions.repeatHrefs,["/blogger/posts/create-publication?projectId=4264&landing_id=204&accountId=3066585"]);
+const unboundTgActions=parseAccountTileActions(mismatchedTgTile,TELEGRAM_ACCOUNT_ID);
+assert.equal(unboundTgActions.requestHref,null);
+assert.deepEqual(unboundTgActions.newLandingHrefs,[]);
+assert.deepEqual(unboundTgActions.repeatHrefs,[]);
+assert.equal(parseAccountTileActions('<a href="/blogger/project/request?project_id=4264&account_id=3066585">Подать заявку</a>',TELEGRAM_ACCOUNT_ID,4264).requestHref,
+  "/blogger/project/request?project_id=4264&account_id=3066585");
+
+
 // 1b. extractTileSlice keeps inner pb-tile-*-copy / -ord / -promocode buttons inside account slice
 const nestedButtonsHtml = `
   <div id="pb-tile-3066585">
@@ -261,7 +288,9 @@ try {
     if (u.includes("/project/4264/accounts")) {
       return new Response(
         `<title>Проект "Пятёрочка"</title>
-         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Повторить публикацию</a></div>`,
+         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka
+          <a href="/blogger/posts/create-publication?projectId=3716&amp;landing_id=999&amp;accountId=3066585">Повторить публикацию</a>
+          <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Повторить публикацию</a></div>`,
         { status: 200 },
       );
     }
@@ -282,6 +311,7 @@ try {
     excludeTelegramProjectIds: [2548],
   });
   assert.equal(tgActivated.some((h) => h.includes("projectId=2548")), false, "Recently posted project 2548 must stay excluded");
+  assert.equal(tgActivated.some((h) => h.includes("projectId=3716")), false, "Wrong-project Telegram mutation never reaches the provider");
   assert.equal(tgActivated.some((h) => h.includes("projectId=4264") && h.includes(`accountId=${TELEGRAM_ACCOUNT_ID}`)), true, "Eligible live retail project 4264 must repeat-activate for @smart_zakupka");
 } finally {
   globalThis.fetch = origFetchAutopilot;

@@ -246,6 +246,7 @@ export function extractTileSlice(html: string, accountId: string): string | null
 export function parseAccountTileActions(
   tileHtml: string,
   accountId: string,
+  expectedProjectId?: number,
 ): {
   approved: boolean;
   hasActiveUrl: boolean;
@@ -261,6 +262,18 @@ export function parseAccountTileActions(
   const newLandingHrefs: string[] = [];
   const repeatHrefs: string[] = [];
 
+  // The account tile must not authorize a different project's mutation URL.
+  // The request fixture uses id=; create-publication uses projectId=. Reject
+  // duplicate/conflicting aliases and unbound Telegram mutations, preserving
+  // the existing separately verified website path.
+  const exactTelegramProject = (action: URL, acceptedKeys: string[]) => {
+    if (accountId !== TELEGRAM_ACCOUNT_ID) return true;
+    if (!Number.isSafeInteger(expectedProjectId) || Number(expectedProjectId) <= 0) return false;
+    const refs = ["id", "project_id", "projectId"].flatMap(key =>
+      action.searchParams.getAll(key).map(value => ({ key, value })));
+    return refs.length === 1 && acceptedKeys.includes(refs[0].key) && refs[0].value === String(expectedProjectId);
+  };
+
   for (const m of clean.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const href = m[1].trim();
     const label = m[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -270,9 +283,9 @@ export function parseAccountTileActions(
     } catch { continue; }
     if (action.origin !== "https://dash.perfluence.net" || action.username || action.password) continue;
     if (action.pathname === "/blogger/project/request" && action.searchParams.getAll("account_id").length === 1 &&
-        action.searchParams.get("account_id") === accountId && /Подать заявку/i.test(label)) {
+        action.searchParams.get("account_id") === accountId && exactTelegramProject(action, ["id", "project_id"]) && /Подать заявку/i.test(label)) {
       requestHref = href;
-    } else if (action.pathname === "/blogger/posts/create-publication" && action.searchParams.getAll("accountId").length === 1 && action.searchParams.get("accountId") === accountId) {
+    } else if (action.pathname === "/blogger/posts/create-publication" && action.searchParams.getAll("accountId").length === 1 && action.searchParams.get("accountId") === accountId && exactTelegramProject(action, ["projectId"])) {
       if (/Повторить/i.test(label)) {
         repeatHrefs.push(href);
       } else if (/Получить\s*(?:промокод|ссылку|код)/i.test(label)) {
@@ -733,7 +746,7 @@ export async function runPerfluenceAutopilotCycle(options: AutopilotOptions = {}
       const tile = extractTileSlice(accRes.html, accountId);
       if (!tile) continue;
 
-      const parsed = parseAccountTileActions(tile, accountId);
+      const parsed = parseAccountTileActions(tile, accountId, projectId);
 
       // A) Auto-apply in "Доступные"
       if (

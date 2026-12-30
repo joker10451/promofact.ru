@@ -66,6 +66,7 @@ export default async function OtherStores({
             {category && (
               <Link
                 href={`/category/${category}`}
+                prefetch={false}
                 className="inline-flex items-center gap-1 text-xs font-bold text-red hover:underline shrink-0"
               >
                 <span>Все промокоды категории</span>
@@ -81,6 +82,7 @@ export default async function OtherStores({
                 <Link
                   key={store.slug}
                   href={`/store/${store.slug}`}
+                  prefetch={false}
                   className="group -ml-px -mt-px flex items-center justify-between gap-3 border border-line bg-white p-3.5 sm:p-4 transition-colors hover:bg-paper"
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -147,6 +149,7 @@ export default async function OtherStores({
                 <Link
                   key={store.slug}
                   href={`/store/${store.slug}`}
+                  prefetch={false}
                   className="group -ml-px -mt-px flex items-center justify-between gap-3 border border-line bg-white p-3.5 sm:p-4 transition-colors hover:bg-paper"
                 >
                   <div className="flex items-center gap-3 min-w-0">

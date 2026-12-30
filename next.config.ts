@@ -521,9 +521,26 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // 3. API и админка — строго dynamic, без кэширования
+      // 3. API и админка — строго dynamic, без кэширования (кроме публичного /api/catalog)
       {
-        source: "/api/:path*",
+        source: "/api/catalog",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
+          },
+          {
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=300, stale-while-revalidate=600",
+          },
+          {
+            key: "Cloudflare-CDN-Cache-Control",
+            value: "public, s-maxage=300, stale-while-revalidate=600",
+          },
+        ],
+      },
+      {
+        source: "/api/((?!catalog$).*)",
         headers: [
           {
             key: "Cache-Control",

@@ -44,7 +44,11 @@ function loadEnv() {
 
 loadEnv();
 
-const TOKEN = process.env.SALEADS_API_TOKEN || "MWGsbY61i1pGZQQgSku1HPe58RTdg1wZyUBCV4Mo58kY7PGextvwiXWIWpPO0FdW";
+function requireSaleadsToken() {
+  const token = process.env.SALEADS_API_TOKEN?.trim();
+  if (!token) throw new Error("SALEADS_API_TOKEN is required");
+  return token;
+}
 const STAND_UUID = "0f94a390-98cd-11f1-8ca9-2f558d76c573";
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHANNEL_ID = process.env.TELEGRAM_CHANNEL_ID || "@smart_zakupka";
@@ -93,7 +97,7 @@ async function fetchSaleadsOffers({ categoryId, search } = {}) {
   if (categoryId) url += `&offer_category_id=${categoryId}`;
   
   const res = await fetchWithRetry(url, {
-    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json" },
+    headers: { Authorization: `Bearer ${requireSaleadsToken()}`, Accept: "application/json" },
   });
   if (!res.ok) throw new Error(`Saleads API error: ${res.status}`);
   const json = await res.json();
@@ -111,7 +115,7 @@ async function getAffiliateLink(offerUuid) {
   const res = await fetchWithRetry("https://saleads.pro/api/v1/connector/get-or-create", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: `Bearer ${requireSaleadsToken()}`,
       Accept: "application/json",
       "Content-Type": "application/json",
     },
@@ -215,6 +219,8 @@ function syncOfferToWebsite(cleanName, offer, affiliate, dryRun = false) {
  * Отправка сообщения в Telegram
  */
 async function sendToTelegram(text, replyMarkup) {
+  const { isSocialPublicationRestricted, PERFLUENCE_SOCIAL_BLOCK_REASON } = await import("../src/lib/telegramPublicationPolicy.mjs");
+  if (isSocialPublicationRestricted({ source: "other-network", content: [text, JSON.stringify(replyMarkup)].join(" ") })) throw new Error(PERFLUENCE_SOCIAL_BLOCK_REASON);
   if (!BOT_TOKEN) throw new Error("TELEGRAM_BOT_TOKEN не задан");
   const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: "POST",
@@ -354,4 +360,7 @@ const isDry = process.argv.includes("--dry-run");
 const searchArg = process.argv.find((a) => a.startsWith("--search="))?.split("=")[1];
 const catArg = process.argv.find((a) => a.startsWith("--category="))?.split("=")[1];
 
-runAutopilot({ dryRun: isDry, search: searchArg, categoryId: catArg }).catch(console.error);
+runAutopilot({ dryRun: isDry, search: searchArg, categoryId: catArg }).catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

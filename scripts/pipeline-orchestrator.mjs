@@ -244,7 +244,7 @@ export async function sendTelegramPost(text, buttons = [], imageUrl = null, extr
   return res.json || { ok: false, description: res.text };
 }
 
-function findRecentTgPostUrl({
+export function findRecentTgPostUrl({
   projectId,
   projectName,
   historyEntries,
@@ -257,6 +257,12 @@ function findRecentTgPostUrl({
   const targetSlug = resolveStoreSlug(projectId, projectName);
   const channelSlug = String(channelId || "@smart_zakupka").replace(/^@/, "");
   const combined = [...(historyEntries || []), ...[...(tgEntries || [])].reverse()];
+  const deletedMessageIds = new Set(
+    combined
+      .filter((item) => item?.deleted)
+      .map((item) => Number(item.messageId ?? item.message_id))
+      .filter((id) => Number.isFinite(id) && id > 0),
+  );
 
   for (const item of combined) {
     if (!item || item.deleted) continue;
@@ -264,6 +270,7 @@ function findRecentTgPostUrl({
 
     const msgId = Number(item.messageId ?? item.message_id);
     if (!Number.isFinite(msgId) || msgId <= 0) continue;
+    if (deletedMessageIds.has(msgId)) continue;
 
     const ts = Date.parse(item.date || "");
     if (!Number.isFinite(ts) || nowMs - ts < 0 || nowMs - ts > MAX_AGE_MS) continue;
@@ -601,7 +608,9 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
 
   // ФАЗА 3: Загрузка готовых офферов из виджета Perfluence (с резервом из локального фида при таймауте)
   let items = [];
-  if (wantPerfluence && !perfluenceSocialClosed()) {
+  // The widget feed is read-only and also powers the independent VK fallback.
+  // Only Telegram activation/selection/sending is closed, not this read.
+  if (wantPerfluence) {
     console.log("\n[Фаза 3] Анализ активных офферов из Perfluence API...");
     try {
       if (WIDGET_URL) {
@@ -707,21 +716,21 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
   // 1. Никогда не повторять промокоды (уже отфильтровано в recentCodes)
   // 2. Жесткий запрет на выход магазина из последних 10 постов
   // 3. Ротация категорий и брендов
-  const HIGH_PRIORITY_BRANDS = [
-    "Start.ru",
-    "Яндекс Лавка",
-    "ВкусВилл Доставка",
-    "Додо пицца Юг",
-    "Перекрёсток Доставка",
-    "Яндекс Цветы",
-    "Отелло",
-    "Ситидрайв",
-    "FARFOR",
-    "Ив Роше",
-    "Librederm",
-    "Netprint",
-    "СберПрайм"
-  ];
+  // Приоритеты из единого рейтинга выручки src/data/earnings-rank.json
+  // (без хардкода устаревших/приостановленных брендов)
+  let earnedRankMap = new Map();
+  try {
+    const rankPath = path.join(process.cwd(), "src", "data", "earnings-rank.json");
+    if (fs.existsSync(rankPath)) {
+      const rankJson = JSON.parse(fs.readFileSync(rankPath, "utf8"));
+      if (Array.isArray(rankJson?.projects)) {
+        earnedRankMap = new Map(rankJson.projects.map((id, idx) => [Number(id), idx]));
+      }
+    }
+  } catch {}
+  // Магазины с высокой частотой постов (13–31) и 0 ₽ выручки в дашборде Perfluence:
+  // понижаем в обычной ротации (не блокируя горячие флеш-акции и уже запланированные посты).
+  const LOW_ROI_PROJECT_IDS = new Set([3611, 266, 2657, 3641, 3161]);
 
   // [Фаза 3.1] Мониторинг флеш-акций (активация уже выполнена на Фазе 2 при takeOffers)
   let flashDeals = [];
@@ -843,9 +852,26 @@ export async function runPipeline(options = { dryRun: false, takeOffers: true, m
       score += 150;
     }
 
-    // Бонус проектам с повышенными ставками / высокой конверсией
-    if (HIGH_PRIORITY_BRANDS.some(b => c.storeName.includes(b))) {
-      score += 40;
+    // Бонус лидерам реальной выручки из src/data/earnings-rank.json
+    const earnedIdx = earnedRankMap.get(Number(c.storeId));
+    if (earnedIdx !== undefined) {
+      if (earnedIdx < 8) score += 120;
+      else score += 70;
+    } else if (
+      LOW_ROI_PROJECT_IDS.has(Number(c.storeId)) &&
+      !flashDeal &&
+      !scheduledTgProjectIds.has(Number(c.storeId))
+    ) {
+      score -= 80;
+    }
+
+    // Приоритет кодам на повторный заказ и для всех (именно ради них люди остаются в канале)
+    if (c.repeatOrder) {
+      score += 100;
+    } else if (c.isUniversal && !c.firstOrderOnly) {
+      score += 60;
+    } else if (c.firstOrderOnly && !flashDeal) {
+      score -= 40;
     }
 
     // Бонус за скидку в рублях или высокий процент

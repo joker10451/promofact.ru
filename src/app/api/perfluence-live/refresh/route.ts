@@ -8,9 +8,13 @@ import { isCouponActive } from "@/lib/couponExpiry";
 import { getCustomCoupons } from "@/lib/customCoupons";
 import { getReviewedDec21OzonPlacements } from "@/lib/perfluenceDec21OzonPlacements";
 import { getReviewedDec22SitePlacements } from "@/lib/perfluenceDec22SitePlacements";
+import { getReviewedPublishedRecovery, supersededByPublishedRecovery } from "@/lib/perfluenceDec25PublishedRecovery";
 import { reviewedDec23WebsiteCoupon } from "@/lib/perfluenceDec23AvitoSunlight";
 import { getReviewedDec24SitePlacements, supersededByDec24SitePlacement } from "@/lib/perfluenceDec24SitePlacements";
 import { getReviewedDec24Attribution, supersededByDec24Attribution } from "@/lib/perfluenceDec24Attribution";
+import { dec26SiteOffers, supersededByDec26Offer } from "@/lib/perfluenceDec26Reconciliation";
+import { reviewedSamokatDec28Offers } from "@/lib/samokatDec28Renewal";
+import { getReviewedDec25SitePlacements, supersededByDec25SitePlacement } from "@/lib/perfluenceDec25SitePlacements";
 import { MAX_LIVE_WIDGET_BYTES, normalizeWidgetPayload, readLiveWidgetSnapshot,
   saveLiveWidgetSnapshot, widgetDigest } from "@/lib/perfluenceLiveSnapshot";
 
@@ -46,10 +50,14 @@ async function refresh(): Promise<RefreshResult> {
   // preserving the same Dec24 precedence as the public catalog merger.
   const reviewedActive = [
     ...getReviewedDec21OzonPlacements(now),
-    ...getReviewedDec22SitePlacements(now).filter(c => !supersededByDec24SitePlacement(c, now) && !supersededByDec24Attribution(c, now)),
+    ...getReviewedDec22SitePlacements(now).filter(c => !supersededByDec26Offer(c, now) && !supersededByDec24SitePlacement(c, now) && !supersededByDec24Attribution(c, now) && !supersededByDec25SitePlacement(c, now)),
     ...getReviewedDec24SitePlacements(now),
     ...getReviewedDec24Attribution(now),
-    ...active.flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
+    ...getReviewedDec25SitePlacements(now),
+    ...dec26SiteOffers(now),
+    ...reviewedSamokatDec28Offers(now),
+    ...getReviewedPublishedRecovery(verified, now),
+    ...active.filter(c => !supersededByPublishedRecovery(c, now) && !supersededByDec26Offer(c, now)).flatMap(c => reviewedDec23WebsiteCoupon(c, now).filter(reviewed => reviewed !== c)),
   ];
   // Even an unchanged payload can have newly expired offers. Do not trigger
   // a full cache invalidation every minute when nothing actually changed.
@@ -65,6 +73,8 @@ async function refresh(): Promise<RefreshResult> {
     // Next 16 immediate expiration for an external update, not SWR "max".
     revalidateTag("perfluence-catalog", { expire: 0 });
     revalidatePath("/", "layout");
+    revalidatePath("/catalog");
+    revalidatePath("/api/catalog");
     revalidatePath("/sitemap.xml");
     lastInvalidatedSignature = signature;
   }

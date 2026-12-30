@@ -1,3 +1,5 @@
+import { expiryTimestamp } from "./couponExpiry";
+
 export function daysLeft(iso: string | null): number {
   if (!iso) return Infinity;
   const d = new Date(iso);
@@ -5,11 +7,23 @@ export function daysLeft(iso: string | null): number {
   return Math.ceil((d.getTime() - Date.now()) / 86_400_000);
 }
 
-export function formatExpires(iso: string): string {
-  return new Date(iso).toLocaleDateString("ru-RU", {
+/** Format the same Moscow deadline used by coupon eligibility, independently
+ * of the viewer's time zone. Date-only values stay dates, not invented times. */
+export function formatExpires(
+  iso: string | null | undefined,
+  options: Pick<Intl.DateTimeFormatOptions, "month" | "year"> = {},
+): string | null {
+  const cutoff = expiryTimestamp(iso);
+  if (!Number.isFinite(cutoff)) return null;
+  const hasTime = iso?.trim().includes("T") === true;
+  const formatted = new Intl.DateTimeFormat("ru-RU", {
     day: "numeric",
     month: "long",
-  });
+    ...options,
+    ...(hasTime ? { hour: "2-digit", minute: "2-digit" } : {}),
+    timeZone: "Europe/Moscow",
+  }).format(cutoff);
+  return hasTime ? `${formatted} МСК` : formatted;
 }
 
 /**

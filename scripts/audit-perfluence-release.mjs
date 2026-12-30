@@ -24,8 +24,8 @@ const { isCouponActive } = await import("../src/lib/couponExpiry.ts");
 const { carriesOverduePlacement, isExhaustedCode } = await import("../src/lib/overduePlacements.ts");
 
 // Independently enumerate the only authenticated website-post additions to
-// this public fallback snapshot (publisher account 3074542, review 24 Dec).
-// Do NOT derive the expected rows from getReviewedDec24Attribution(): an
+// this public fallback snapshot (publisher account 3074542, 24–25 Dec).
+// Do NOT derive expected rows from a production reviewed-placement helper: an
 // unexpected synthetic identity must fail the full parity check below.
 // Date-only tracking deadline uses the preceding day's last instant, not
 // the end of the unspecified deadline day. SUNLIGHT expiry is exact.
@@ -39,12 +39,52 @@ const reviewedGroups = [
       [["DVJ352", "2027-01-22"], ["DVV6", "2027-01-10"], ["DVD351", "2027-01-22"], ["DVF351", "2027-01-22"],
         ["DVG350", "2027-01-22"], ["DVA351", "2027-01-22"], ["DVB351", "2027-01-22"], ["DVS350", "2027-01-22"]]],
   [1100, "sunlight-ru", 17626751, "https://sunlight.prfl.me/sites/0r45r7", "2Ranyo7WVqE", "7731316845",
-    [["pfnd82854", "2026-12-25"], ["pfdc53396", "2026-12-25"], ["pfd18869", "2026-12-25"], ["pfdn87833", "2026-12-25"]]],
+    [["pfnd82854", "2026-12-28"], ["pfdc53396", "2026-12-28"], ["pfd18869", "2026-12-28"], ["pfdn87833", "2026-12-28"]]],
   [1341, "vkusvill-dostavka", 17606769, "https://vksvl.prfl.me/sites/v1ru4d", "2Ranyo4Q812", "1217700253671",
     [["VSTCLCZ", "2027-01-16"], ["VSYGG5G", "2027-01-16"], ["VSDJR76", "2027-01-16"]]],
   [1341, "vkusvill-dostavka", 17536324, "https://vksvl.prfl.me/sites/2q5xu9", "2RanyoADg4k", "1217700253671",
     [["30V8RX3X", "2027-01-02"]]],
 ];
+// Four new authenticated site placements scheduled on 25 Dec; no tracking
+// date shown, so the independently verified nominal cutoffs govern all six.
+const reviewedDec25Start = Date.parse("2026-12-25T14:01:00+03:00");
+const reviewedDec25Groups = [
+  [1135, "yandeks-puteshestviya", 17640213, "https://travelyandex.prfl.me/sites/jnxxoa", "2RanymjP94g", "7704340327",
+    [["PF-SHASHLYK2O-T64QZ", "2026-12-25"]]],
+  [3750, "yandeks-tsvety", 17640218, "https://yaflowers.prfl.me/sites/yheddd", "2Ranymum436", "9705114405",
+    [["mxd162", "2026-12-27"]]],
+  [4579, "fmart", 17640222, "https://fmart-flowers.prfl.me/sites/jw2iec", "2Ranyn1h1AU", "1237700524060",
+    [["FMPE10000cbak", "2026-12-27"], ["FMPE25mjwz9", "2026-12-31"]]],
+  [2548, "m-kosmetik", 17640225, "https://mgntksm1.prfl.me/sites/2ykolz", "2RanynStnxL", "2310031475",
+    [["25DFKI3VCN", "2026-12-25"], ["Гирлянда", "2026-12-29"]]],
+];
+const reviewedDec26Start = Date.parse("2026-12-26T14:30:00+03:00");
+if (now >= reviewedDec26Start) reviewedDec25Groups.push(
+  [1135, "yandeks-puteshestviya", 17645277, "https://travelyandex.prfl.me/sites/mkixbj", "2Ranynhdy7A", "7704340327",
+    [["PF-ZAGAR2O-VL9AA", "2026-12-27"]]]
+);
+if (now >= reviewedDec25Start) reviewedGroups.push(...reviewedDec25Groups);
+// Independently exclude known exact source copies from raw widget parity:
+// identical canonical rows must not count twice, and a conflicting marker on
+// the same known path is not a new legitimate placement. Separate website
+// paths or other project codes remain in the full ordinary parity check.
+function isKnownDec25SourceCopy(c) {
+  if (now < reviewedDec25Start) return false;
+  const group = reviewedDec25Groups.find(([project,slug,,,,,codes]) =>
+    c.store.id === project && c.store.slug === slug &&
+    codes.some(([code]) => code.toUpperCase() === c.promocode.code.trim().toUpperCase()));
+  if (!group) return false;
+  try {
+    const actual = new URL(c.affiliate.link);
+    const known = new URL(group[3]);
+    const partner = actual.protocol === "https:" && !actual.username && !actual.password &&
+      !actual.port && (actual.hostname === "prfl.me" || actual.hostname.endsWith(".prfl.me"));
+    if (!partner) return false;
+    const channel = decodeURIComponent(actual.pathname).split("/").filter(Boolean)[0]?.toLowerCase();
+    return channel === "smart_zakupka" ||
+      (actual.origin === known.origin && actual.pathname === known.pathname);
+  } catch { return false; }
+}
 const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, marker, organization, codes]) => codes.map(([code, date], idx) => {
   const link = url + "?erid=" + marker;
   return { id: post * 1000 + idx + 1, store: { id: project, slug },
@@ -52,7 +92,81 @@ const reviewedExpected = reviewedGroups.flatMap(([project, slug, post, url, mark
     affiliate: { link, landingLink: link, ordMarker: marker, ordText: "Реклама. " + organization + " erid: " + marker },
     organization };
 }));
-assert.equal(reviewedExpected.length, 16);
+assert.equal(reviewedExpected.length, now >= reviewedDec26Start ? 23 : now >= reviewedDec25Start ? 22 : 16);
+// Four previously Published site placements recovered on 25 Dec after the
+// Telegram queue cleanup; Avito has a genuine no-code landing with its original post ID.
+const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");
+const recoveredRows = [
+  [17626795,3161,"avito-puteshestviya","", "2026-12-29", "https://avito.prfl.me/sites/sh1ilg", "2RanynQ1BRW", 'ООО "КЕХ еКоммерц", ИНН 7710668349, ОГРН 5077746422859'],
+  [17540776001,1977,"vazhnaya-ryba","SPTB1068", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776002,1977,"vazhnaya-ryba","УГОРЬ549", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776003,1977,"vazhnaya-ryba","ТЕМПУРА291", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+];
+if (now >= recoveryStart) reviewedExpected.push(...recoveredRows.map(([id, project, slug, code, date, path, marker, organization]) => {
+  const link=path+"?erid="+marker;
+  return { id, store:{ id:project,slug }, promocode:{ code,expires:date+"T23:59:59.999+03:00" },
+    affiliate:{ link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker }, organization };
+}));
+function isKnownRecoveryCopy(c) {
+  if (now < recoveryStart) return false;
+  const row = recoveredRows.find(([id, project, slug, code]) => c.store.id===project && c.store.slug===slug &&
+    c.promocode.code.trim().toUpperCase()===code && (project!==3161 || c.id===id));
+  if (!row) return false;
+  try {
+    const actual=new URL(c.affiliate.link), known=new URL(row[5]);
+    if (actual.protocol!=="https:" || actual.username || actual.password || actual.port || actual.origin!==known.origin) return false;
+    return actual.pathname===known.pathname || (row[1]===1977 && decodeURIComponent(actual.pathname).split("/").filter(Boolean)[0]?.toLowerCase()==="smart_zakupka");
+  } catch { return false; }
+}
+// Independent, enumerated evidence for the 26 Dec cross-source reconciliation.
+const reconcileStart = Date.parse("2026-12-26T17:33:00+03:00");
+const kassirRenewed = now >= Date.parse("2026-12-28T15:10:00+03:00");
+const reconcileGroups = [
+  kassirRenewed
+    ? [2533,"kassir-ru",17655006,"https://kssr.prfl.me/sites/36bg6q","2RanynuCjxG","7841075409",[[9724,"NSP529","2027-01-26"],[17790,"NPP1580","2027-01-26"]]]
+    : [2533,"kassir-ru",17595106,"https://kssr.prfl.me/sites/jc8ldt","2Ranynrhd5W","7841075409",[[9724,"NSP529","2027-01-14"],[17790,"NPP1580","2027-01-14"]]],
+  [2233,"yandex-plus",17536346,"https://yaplus45.prfl.me/sites/iureo3","2RanykQ7M7S","7736207543",[[17109,"7WLYFFLU9K","2027-01-02"]]],
+  [223201,"yandex-knigi",17536349,"https://yabooks45.prfl.me/sites/f6lrik","2RanykT5Kg8","7736207543",[[17110,"76P8XXT9AP","2027-01-02"]]],
+  [1100,"sunlight-ru",17626751,"https://sunlight.prfl.me/sites/0r45r7","2Ranyo7WVqE","7731316845",[[17413,"pfnd92428","2026-12-28"],[15523,"pfdc64274","2026-12-28"],[17415,"pfd46400","2026-12-28"],[17412,"pfdn53615","2026-12-28"]]],
+  [3611,"megamarket",17575270,"https://megamarket1.prfl.me/sites/iheob7","2RanykRe2n8","1167746803180",[[17744,"LAPKI20","2026-12-31"]]],
+  [4176,"poizon",17625713,"https://poizon.prfl.me/sites/d5p6i7","2Ranymxi1vk","9909735626",[[15107,"PERFD8O7X","2027-01-30"]]],
+  [4338,"geltek",17530369,"https://geltek.prfl.me/sites/mykw8n","2RanynaSRvC","7729523682",[[17067,"WOW-L6DH","2026-12-31"]]],
+  [1102,"elementaree",17594968,"https://elementaree.prfl.me/sites/lby4i0","2RanynSxp8C","7724417578",[[10029,"leam99","2027-01-14"],[15067,"NY27_CB3","2026-12-30"]]],
+  [2451,"sberzdorovie",17597329,"https://docdoc.prfl.me/sites/9nubve","2RanynhJ95v","9710011437",[[14533,"SH500perf-sale434","2027-01-14"]]],
+  [4447,"carte-blanche",17643077,"https://carteblanche.prfl.me/sites/irgurs","2Ranym7ZL9i","7743238687",[[16114,"YC3CDA841698","2026-12-26"]]],
+  [3468,"sberzdorovie",0,"https://sberanalizy.prfl.me/sites/n15pye","2Ranym67gwE","1197746310618",[[2026122209,"PERPREGA309361","2027-01-20"]]],
+];
+if (now >= reconcileStart) for (const [id,slug,post,url,marker,organization,rows] of reconcileGroups) {
+  const link=url+"?erid="+marker;
+  for (const [bonus,code,date] of rows) reviewedExpected.push({
+    id:post*100000+bonus,store:{id,slug},promocode:{code,expires:date+"T23:59:59.999+03:00"},
+    affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization
+  });
+}
+if (kassirRenewed) for (const [id,code,url,marker,expires] of [
+  [17655008,"SHP108","https://kassir.prfl.me/sites/85jr4y","2RanynyehoJ","2027-01-04T17:59:59.999+03:00"],
+  [17655010,"LPP101","https://kassiroz.prfl.me/sites/7e4sjp","2Ranyo2cgMz","2027-01-08T17:59:59.999+03:00"],
+]) {
+  const link=url+"?erid="+marker, organization="7841075409";
+  reviewedExpected.push({id,store:{id:2533,slug:"kassir-ru"},promocode:{code,expires},
+    affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization});
+}
+// Samokat #17654997: exact four observed website identities, independently
+// pinned here so the public fallback cannot silently add/change a promotion.
+const samokatStart = Date.parse("2026-12-28T00:00:00+03:00");
+const samokatIds = [
+  [1765499717621, "DCK6SBHHB"], [1765499717772, "DQDQESU"],
+  [1765499717895, "DCHWQ4JXW"], [1765499717894, "DCJFGLRJ4"],
+];
+if (now >= samokatStart) for (const [id, code] of samokatIds) {
+  const link = "https://samokat1.prfl.me/sites/32z13u?erid=2RanyoMtBYY", organization = "7811657720";
+  reviewedExpected.push({ id, store: { id: 305, slug: "samokat" }, promocode: { code, expires: "2026-12-31T23:59:59.999+03:00" },
+    affiliate: { link, landingLink: link, ordMarker: "2RanyoMtBYY", ordText: 'Реклама. ООО "Умный Ритейл", ИНН 7811657720. erid: 2RanyoMtBYY' }, organization });
+}
+function isKnownSamokatRenewalCopy(c) {
+  return now >= samokatStart && c.store.slug === "samokat" &&
+    samokatIds.some(([, code]) => code === c.promocode.code.trim().toUpperCase());
+}
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
@@ -72,7 +186,7 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
-  .filter((c) => !isDec19GrantOnly(c));
+  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c) && !isKnownSamokatRenewalCopy(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&

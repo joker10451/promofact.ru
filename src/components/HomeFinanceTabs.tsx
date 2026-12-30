@@ -74,6 +74,7 @@ export default function HomeFinanceTabs({
                 </span>
                 <Link
                   href={`/store/${card.storeSlug}`}
+                  prefetch={false}
                   className="mt-2 flex min-w-0 items-center gap-2.5 group"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line/70 bg-white p-1.5">

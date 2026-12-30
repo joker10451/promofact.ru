@@ -255,9 +255,12 @@ assert.ok(ticket.includes("Название всегда получает шир
 assert.ok(ticket.includes("break-all font-mono text-xs") &&
   ticket.includes("aria-label={`Скопировать промокод ${promocode.code}`}"),
   "Long codes must wrap and remain keyboard-copyable");
+const expiryFormatter = fs.readFileSync("src/lib/format.ts", "utf8");
 assert.ok(ticket.includes('text-[11px] leading-relaxed text-ink/65') &&
-  ticket.includes('timeZone: "Europe/Moscow"'),
-  "ERID disclosure must remain readable, precise cut-off should show Moscow time");
+  ticket.includes('formatExpires(promocode.expires)') &&
+  expiryFormatter.includes('expiryTimestamp(iso)') &&
+  expiryFormatter.includes('timeZone: "Europe/Moscow"'),
+  "ERID disclosure must remain readable, precise cut-off should show the same Moscow time as eligibility");
 assert.ok(browser.includes("filteredCoupons.length === 4") &&
   browser.includes("sm:grid-cols-2 xl:grid-cols-3") &&
   browser.includes("grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:gap-5"),

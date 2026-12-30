@@ -1,11 +1,19 @@
 "use client";
 
 import Icon from "@/components/Icon";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
+import type { StoreSuggestion } from "@/lib/searchIndex";
 
-type Msg =
-  | { from: "bot" | "user"; text: string; link?: string; cta?: string }
-  | { from: "bot"; text: string; link: string; cta: string };
+type StoreLink = { name: string; slug: string; category: string };
+
+type Msg = {
+  from: "bot" | "user";
+  text: string;
+  link?: string;
+  cta?: string;
+  stores?: StoreLink[];
+};
 
 type Item = { keys: string[]; answer: string; link?: string; cta?: string };
 
@@ -13,242 +21,180 @@ const KB: Item[] = [
   {
     keys: ["не работает", "не сработал", "не применяется", "ошибка", "почему нет"],
     answer:
-      "Чаще всего промокод не срабатывает из-за условий: истёк срок, действует только для новых клиентов, требует минимальной суммы заказа или не суммируется с распродажей. Все ограничения указаны в карточке купона. Прочитайте их перед переходом в магазин.",
+      "Чаще всего код не применяется из-за условий: истёк срок, действует только на первый заказ, нужна минимальная сумма или код не суммируется с распродажей. Все ограничения указаны в карточке купона.",
+    link: "/guide",
+    cta: "Как применять промокоды",
   },
   {
-    keys: ["как применить", "как использовать", "куда вставлять", "вставить код", "где вводить"],
+    keys: ["как применить", "как использовать", "куда вставлять", "вставить код", "где вводить", "скопировать", "копирование"],
     answer:
-      'Скопируйте код кнопкой «Копировать» на странице магазина, перейдите в магазин по нашей ссылке и вставьте код в поле «Промокод» на этапе оплаты. Скидка применится сразу, обычно её видно до подтверждения заказа.',
+      "Нажмите «Копировать» рядом с кодом на странице магазина, перейдите в магазин по ссылке и вставьте код в поле «Промокод» при оформлении. Скидка обычно видна до оплаты.",
+    link: "/guide",
+    cta: "Пошаговая инструкция",
   },
   {
-    keys: ["скопировать", "копирование", "скопируй"],
+    keys: ["где искать", "где взять", "откуда", "где найти", "магазин", "список"],
     answer:
-      "Рядом с каждым кодом есть кнопка «Копировать». Нажмите её — код попадёт в буфер обмена. Потом вставьте его в магазине (Ctrl+V или правой кнопкой мыши).",
+      "Все действующие магазины и акции собраны в каталоге. Можно открыть полный список или написать название магазина прямо здесь — найду живую страницу.",
+    link: "/promokody",
+    cta: "Открыть все магазины",
   },
   {
-    keys: ["где искать", "где взять", "откуда", "где найти"],
+    keys: ["сколько стоит", "платно", "цена", "бесплатн", "деньги"],
     answer:
-      "Актуальные купоны мы собираем на страницах магазинов и обновляем каждый день. Заходите в раздел «Магазины» или ищите свой магазин через поиск на главной. Истёкшие коды убираем сразу.",
-    link: "/store",
-    cta: "Открыть магазины",
+      "Все промокоды на ПромоФакте бесплатны. Сервис получает комиссию от партнёрских сетей за заказы по ссылкам, на размер вашей скидки это не влияет.",
   },
   {
-    keys: ["сколько стоит", "платно", "цена", "деньги"],
+    keys: ["подписка", "уведомлени", "рассылка", "телеграм", "канал"],
     answer:
-      "Все промокоды на ПромоФакт бесплатны. Мы зарабатываем на партнёрских ссылках: если вы закажете что-то по нашей ссылке, магазин заплатит нам комиссию. На размер вашей скидки это не влияет.",
+      "Свежие акции публикуем в Telegram-канале @smart_zakupka. Сайт обновляется автоматически, истёкшие предложения убираются.",
   },
   {
-    keys: ["кэшбэк", "возврат", "вернут"],
+    keys: ["категор", "раздел", "тем"],
     answer:
-      "Кэшбэк зависит от банка и магазина. Подборку по банкам ищите в статье «Кэшбэк банков 2026», а по продуктам — в «Кэшбэк на продукты». Это отдельная выгода, которую можно сложить с промокодом.",
-  },
-  {
-    keys: ["магазин", "магазины", "список"],
-    answer:
-      "Все активные магазины с купонами — в разделе «Магазины» внизу сайта или в футере. Сейчас это РИВ ГОШ, Отелло, Пятёрочка, Тануки, Start.ru, Carte Blanche, Ёбидоёби, Ив Роше и другие.",
-    link: "/store",
-    cta: "Открыть магазины",
-  },
-  {
-    keys: ["подписка", "уведомлени", "рассылка"],
-    answer:
-      "Подпишитесь на наш ТГ-канал @smart_zakupka — там свежие купоны каждый день. А на сайте заходите раз в несколько дней: истёкшие коды мы убираем сразу.",
-  },
-  {
-    keys: ["категор", "тем", "раздел"],
-    answer:
-      "Купоны разбиты по категориям: доставка продуктов, косметика, путешествия, маркетплейсы, кино, ювелирные изделия и др. Откройте «Категории» в футере и выберите свою.",
+      "Акции разбиты по категориям: доставка еды, косметика, дом, путешествия, маркетплейсы, кино и другие.",
     link: "/category",
     cta: "Открыть категории",
   },
   {
     keys: ["совет", "стать", "читать", "эконом"],
     answer:
-      "У нас есть раздел «Советы по экономии» (35 статей): как тратить меньше на продукты, косметику, связь, ЖКХ и не только. Откройте раздел «Советы» в футере.",
+      "В разделе «Советы» публикуем разборы, как платить меньше за продукты, доставки, поездки и подписки.",
     link: "/sovety",
     cta: "Читать советы",
   },
   {
-    keys: ["ив роше", "iv roche", "iv-roshe", "парфюм", "аромат", "духи"],
+    keys: ["первый заказ", "новичк", "первая покупк"],
     answer:
-      "У Ив Роше (iv-roshe) сейчас акции на свежие ароматы и косметику. Промокоды YRVM290 (минус 25% от 4000₽) и YRNM290 (минус 30% от 5000₽) суммируются с акциями.",
-    link: "/store/iv-roshe",
-    cta: "Открыть Ив Роше",
+      "Собрали отдельные акции, которые дают повышенную скидку на первый заказ.",
+    link: "/collections/first-order",
+    cta: "Скидки на первый заказ",
   },
   {
-    keys: ["рив гош", "riv", "косметик"],
+    keys: ["доставк", "еда", "продукт", "ресторан", "курьер"],
     answer:
-      "РИВ ГОШ даёт скидку 10% от 6000₽ на первый и повторные заказы (код PFQ8W3XMT). Суммируется с акциями магазина.",
-    link: "/store/riv-gosh",
-    cta: "Открыть РИВ ГОШ",
+      "Актуальные промокоды на доставку готовой еды и продуктов собраны в отдельной подборке.",
+    link: "/collections/food-delivery",
+    cta: "Доставка еды и продуктов",
   },
   {
-    keys: ["тануки", "tanuki"],
+    keys: ["аптек", "лекарств", "таблет", "витамин", "здоров"],
     answer:
-      "Тануки (TanukiFamily): скидка 20% от 1090₽ на первый заказ (20AV1474) и 15% от 1490₽ на повторные (15AV1474). Есть акция «ролл Чеддер в подарок».",
-    link: "/store/tanukifamily",
-    cta: "Открыть Тануки",
-  },
-  {
-    keys: ["отелло", "otello"],
-    answer:
-      "Отелло: скидка 7% на повторное бронирование (до 4000₽, код JAR2-YR4A) и 15% на подборку (до 1500₽, код HOCHU-D8AP).",
-    link: "/store/otello",
-    cta: "Открыть Отелло",
-  },
-  {
-    keys: ["пятёрочк", "pyaterochka", "пятерочк", "доставка продукт"],
-    answer:
-      "Пятёрочка Доставка: промокод a5w5yh74pr5 — скидка 55% на первый заказ от 700₽ (максимум 600₽). Не суммируется с акциями.",
-    link: "/store/pyaterochka",
-    cta: "Открыть Пятёрочку",
-  },
-  {
-    keys: ["карте бланш", "carte blanche", "gala", "ювелир", "украшен"],
-    answer:
-      "Carte Blanche || Gala: скидка 10% на бренды Carte Blanche, GALA, Киндерсон на каждый заказ на Ozon (код SZHM93427848).",
-    link: "/store/carte-blanche-gala",
-    cta: "Открыть Carte Blanche",
-  },
-  {
-    keys: ["start", "старт.ру", "кино", "подписк"],
-    answer:
-      "Start.ru: 30 дней доступа за 0₽ для новых пользователей (код pf5m0tdcgqx). Онлайн-кинотеатры и сервисы со скидкой — в статье «Подписки со скидкой».",
-    link: "/store/start-ru",
-    cta: "Открыть Start.ru",
-  },
-  {
-    keys: ["ёбидоёби", "ебидоёби", "ebidoebi", "маркетплейс", "wb", "ozon", "озон", "вайлдберриз", "wildberries"],
-    answer:
-      "Ёбидоёби: скидка 20% от 1800₽ на первый заказ для блогеров (код BL7516PF). А на маркетплейсах Ozon и Wildberries купоны ищите в разделе «Маркетплейсы».",
-    link: "/store/ebidoebi",
-    cta: "Открыть Ёбидоёби",
-  },
-  {
-    keys: ["цвет", "yandex", "яндекс цвет", "букет"],
-    answer:
-      "Яндекс.Цветы: доставка букетов с купонами. Все акции на странице магазина в разделе «Магазины».",
-    link: "/store/yandeks-tsvety",
-    cta: "Открыть Яндекс.Цветы",
-  },
-  {
-    keys: ["одежд", "обув", "одеться", "шмот"],
-    answer:
-      "Скидки на одежду и обувь ловите в сезоны: зимние вещи дешевеют в марте-апреле, летние — в сентябре. Разбор — в статье «Скидки на одежду и обувь».",
-    link: "/category/odezhda-i-obuv",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["аптек", "лекарств", "таблет", "болезн"],
-    answer:
-      "Экономить на лекарствах реально: дженерики вместо бренда, сравнение цен в приложениях, программы лояльности. Разбор — в статье «Как экономить на лекарствах».",
+      "Скидки в аптеках и сервисах здоровья собраны в подборке «Аптеки и здоровье».",
     link: "/collections/apteki-i-zdorove",
-    cta: "Читать статью",
+    cta: "Аптеки и здоровье",
   },
   {
-    keys: ["дет", "ребёнок", "ребенок", "школ", "детск"],
-    answer:
-      "Детские товары со скидкой ищите у маркетплейсов и в сезонные распродажи. Подборка — в статье «Детские товары со скидкой».",
+    keys: ["одежд", "обув", "шмот"],
+    answer: "Промокоды на одежду и обувь смотрите в профильной категории каталога.",
+    link: "/category/odezhda-i-obuv",
+    cta: "Одежда и обувь",
+  },
+  {
+    keys: ["дет", "ребенок", "школ", "детск"],
+    answer: "Актуальные предложения на детские товары и школы собраны в разделе каталога.",
     link: "/category/detskie-tovary",
-    cta: "Читать статью",
+    cta: "Детские товары",
   },
   {
-    keys: ["книг", "учеб", "литератур", "читать книг"],
-    answer:
-      "Скидки на книги и обучение бывают у издательств, на маркетплейсах и в подписках на чтение. Разбор — в статье «Скидки на книги и обучение».",
+    keys: ["книг", "учеб", "курс", "образован"],
+    answer: "Скидки на курсы, книги и обучение смотрите в категории «Онлайн-образование».",
     link: "/category/onlayn-obrazovanie",
-    cta: "Читать статью",
+    cta: "Онлайн-образование",
   },
   {
-    keys: ["путешеств", "билет", "отпуск", "тур", "поездк"],
-    answer:
-      "Экономить на путешествиях реально: раннее бронирование, купоны на билеты, каршеринг. Разбор — в статьях «Как экономить на путешествиях» и «Экономия на путешествиях: авто-туры».",
+    keys: ["путешеств", "билет", "отпуск", "тур", "поездк", "отел"],
+    answer: "Советы по экономии на билетах и жилье собраны в разборе про путешествия.",
     link: "/sovety/ekonomim-na-puteshestviyah-i-biletah",
-    cta: "Читать статью",
+    cta: "Читать разбор",
   },
   {
-    keys: ["связ", "тариф", "телефон сотов", "сим"],
-    answer:
-      "Счёт за связь режут семейные тарифы, отказ от лишних услуг и eSIM. Разбор — в статье «Как экономить на связи».",
+    keys: ["связ", "тариф", "сим"],
+    answer: "Скидки и акции операторов связи смотрите в разделе «Связь и интернет».",
     link: "/category/svyaz-i-internet",
-    cta: "Читать статью",
+    cta: "Связь и интернет",
   },
   {
     keys: ["мебель", "дом", "ремонт", "интерьер"],
-    answer:
-      "Скидки на мебель и товары для дома ловите в сезоны распродаж и на витринных образцах. Разбор — в статье «Скидки на мебель и товары для дома».",
+    answer: "Акции на мебель и товары для дома собраны в разделе «Всё для дома».",
     link: "/category/vse-dlya-doma",
-    cta: "Читать статью",
+    cta: "Всё для дома",
+  },
+  {
+    keys: ["техник", "электроник", "телефон", "ноутбук"],
+    answer: "Промокоды на технику и гаджеты ищите в категории «Электроника и техника».",
+    link: "/category/elektronika-i-tehnika",
+    cta: "Электроника и техника",
+  },
+  {
+    keys: ["черн", "распродаж", "black friday"],
+    answer: "Подробности про крупные распродажи и проверку реальных скидок собраны в материале.",
+    link: "/sovety/chernaya-pyatnica-2026",
+    cta: "Читать разбор",
   },
   {
     keys: ["возврат", "вернуть", "обмен"],
     answer:
-      "При возврате товара промокод обычно не сгорает, но скидка пересчитывается на фактически оплаченную сумму. Детали — в статье «Возврат товара и скидка».",
-    link: "/sovety/chto-takoe-promokod",
-    cta: "Читать статью",
+      "При возврате товара сумма обычно пересчитывается по фактически оплаченной цене со скидкой. Точные правила зависят от конкретного магазина и указаны в его оферте.",
   },
   {
-    keys: ["чёрн", "распродаж", "black friday", "скидки когда"],
+    keys: ["жкх", "коммуналк"],
     answer:
-      "Главные распродажи: Чёрная пятница (ноябрь), Новый год, летние и зимние сезоны. Как не переплатить — в статье «Как не переплатить на распродажах».",
-    link: "/sovety/chernaya-pyatnica-2026",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["доставк", "курьер", "самовывоз"],
-    answer:
-      "Скидки на доставку еды и продуктов — у Пятёрочки (55%), в ресторанах и на маркетплейсах. Советы — в статьях «Как экономить на доставке еды» и «Как экономить на продуктах».",
-    link: "/sovety/kak-ekonomit-na-produktah",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["сертификат", "подарок"],
-    answer:
-      "Подарочные сертификаты можно купить дешевле номинала на маркетплейсах сертификатов. Разбор — в статье «Скидки на подарочные сертификаты».",
-    link: "/category/raznoe",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["льгот", "государств", "бесплатн", "пособ"],
-    answer:
-      "Бесплатные услуги и льготы от государства (медицина, ЖКХ, налоговый вычет) — в статье «Бесплатные услуги и льготы». Часто это ваши права, о которых не все знают.",
-    link: "/sovety/kak-ekonomit-v-internete",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["жкх", "коммуналк", "квартир"],
-    answer:
-      "Экономить на ЖКХ реально на 15-30%: счётчики, ночной тариф, льготы. Детали — в статье «Как экономить на ЖКХ».",
-    link: "/sovety/kak-ekonomit-na-produktah",
-    cta: "Читать статью",
-  },
-  {
-    keys: ["техник", "электроник", "телефон", "ноутбук"],
-    answer:
-      "Промокоды на технику ищите у крупных ритейлеров и на маркетплейсах. Где искать — в разделе каталога «Электроника и техника».",
-    link: "/category/elektronika-i-tehnika",
-    cta: "Читать статью",
+      "Промокодов на коммунальные платежи обычно не бывает: там лучше работают счётчики, ночной тариф, кэшбэк банка и официальные льготы.",
+    link: "/sovety",
+    cta: "Все советы",
   },
 ];
 
 const FALLBACK: Item = {
   keys: [],
   answer:
-    "Не совсем понял вопрос. Уточните: вас интересует, как применить промокод, где его найти или почему он не сработал? Или напишите нам в ТГ @smart_zakupka — там подскажем быстрее.",
+    "Не нашёл точного совпадения. Напишите название магазина (например, «Яндекс Еда», «Отелло», «Netprint») или откройте полный каталог.",
+  link: "/promokody",
+  cta: "Открыть все магазины",
 };
 
-function pickBest(text: string): Item | typeof FALLBACK {
-  const lower = text.toLowerCase();
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/ё/g, "е").trim();
+}
+
+function findMatchingStores(query: string, stores: StoreSuggestion[]): StoreLink[] {
+  const q = normalize(query);
+  if (q.length < 2 || stores.length === 0) return [];
+  const words = q.split(/\s+/).filter((w) => w.length >= 2);
+  const scored: Array<{ store: StoreLink; score: number }> = [];
+
+  for (const s of stores) {
+    const name = normalize(s.name);
+    const slug = normalize(s.slug);
+    const cat = normalize(s.category || "");
+    let score = 0;
+
+    if (name === q || slug === q) score += 100;
+    else if (name.includes(q) || slug.includes(q)) score += 60;
+    else if (cat.includes(q)) score += 20;
+    else if (words.length > 0) {
+      const nameHits = words.filter((w) => name.includes(w) || slug.includes(w)).length;
+      if (nameHits > 0) score += nameHits * 25;
+      else if (words.every((w) => cat.includes(w))) score += 15;
+    }
+
+    if (score > 0) scored.push({ store: { name: s.name, slug: s.slug, category: s.category }, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.store.name.localeCompare(b.store.name, "ru"));
+  return scored.slice(0, 4).map((x) => x.store);
+}
+
+function pickFaq(text: string): Item | null {
+  const lower = normalize(text);
   let best: { item: Item; score: number } | null = null;
   for (const item of KB) {
-    const hits = item.keys.filter((k) => lower.includes(k)).length;
+    const hits = item.keys.filter((k) => lower.includes(normalize(k))).length;
     if (hits === 0) continue;
-    // магазины и конкретные бренды важнее общих фраз
-    const isStore = !!item.link && item.link.startsWith("/store/");
-    const score = hits * 10 + (isStore ? 5 : 0);
-    if (!best || score > best.score) best = { item, score };
+    if (!best || hits > best.score) best = { item, score: hits };
   }
-  return best ? best.item : FALLBACK;
+  return best ? best.item : null;
 }
 
 export default function ChatHelper() {
@@ -256,17 +202,40 @@ export default function ChatHelper() {
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       from: "bot",
-      text: "Привет! Я помощник ПромоФакт. Спросите про магазин (Тануки, РИВ ГОШ, Пятёрочка), как применить промокод или где искать скидки.",
+      text: "Привет! Напишите название магазина (например, Яндекс Еда, Отелло, Тануки) или вопрос про промокоды — найду актуальную страницу.",
     },
   ]);
   const [input, setInput] = useState("");
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
+  const storesRef = useRef<StoreSuggestion[] | null>(null);
+  const loadingPromiseRef = useRef<Promise<StoreSuggestion[]> | null>(null);
+
+  async function ensureStoresLoaded(): Promise<StoreSuggestion[]> {
+    if (storesRef.current) return storesRef.current;
+    if (!loadingPromiseRef.current) {
+      loadingPromiseRef.current = fetch("/api/search/stores")
+        .then((r) => (r.ok ? r.json() : { stores: [] }))
+        .then((d: { stores?: StoreSuggestion[] }) => {
+          const list = Array.isArray(d.stores) ? d.stores : [];
+          storesRef.current = list;
+          return list;
+        })
+        .catch(() => [])
+        .finally(() => {
+          loadingPromiseRef.current = null;
+        });
+    }
+    return loadingPromiseRef.current;
+  }
+
+  useEffect(() => {
+    if (open) void ensureStoresLoaded();
+  }, [open]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // 1. Отслеживание визуального вьюпорта (виртуальной клавиатуры на смартфонах)
     const handleResize = () => {
       if (window.visualViewport) {
         const isShrunk = window.visualViewport.height < window.innerHeight * 0.75;
@@ -274,11 +243,9 @@ export default function ChatHelper() {
       }
     };
 
-    // 2. Отслеживание фокуса на полях ввода страницы (поиск, внешние формы)
     const handleFocusIn = (e: FocusEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
-        // Если фокус не внутри самого помощника
         if (!target.closest("[data-chat-helper]")) {
           setIsKeyboardOpen(true);
         }
@@ -294,7 +261,6 @@ export default function ChatHelper() {
       }, 100);
     };
 
-    // 3. Автоматическое скрытие при скролле вниз, чтобы гарантированно не перекрывать CTA карточек
     let lastScrollY = window.scrollY;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -311,16 +277,22 @@ export default function ChatHelper() {
     window.addEventListener("focusout", handleFocusOut);
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // An input may receive focus before React hydration attaches focusin.
-    // Recover its current state so the mobile helper cannot obscure a CTA.
     const focused = document.activeElement as HTMLElement | null;
     let initialFocusFrame: number | undefined;
-    if (focused && (focused.tagName === "INPUT" || focused.tagName === "TEXTAREA") &&
-        !focused.closest("[data-chat-helper]")) {
+    if (
+      focused &&
+      (focused.tagName === "INPUT" || focused.tagName === "TEXTAREA") &&
+      !focused.closest("[data-chat-helper]")
+    ) {
       initialFocusFrame = requestAnimationFrame(() => {
         const active = document.activeElement as HTMLElement | null;
-        if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA") &&
-            !active.closest("[data-chat-helper]")) setIsKeyboardOpen(true);
+        if (
+          active &&
+          (active.tagName === "INPUT" || active.tagName === "TEXTAREA") &&
+          !active.closest("[data-chat-helper]")
+        ) {
+          setIsKeyboardOpen(true);
+        }
       });
     }
 
@@ -333,21 +305,40 @@ export default function ChatHelper() {
     };
   }, []);
 
-  function send(text?: string) {
+  async function send(text?: string) {
     const value = (text ?? input).trim();
     if (!value) return;
-    const item = pickBest(value);
+    setInput("");
+    setMsgs((m) => [...m, { from: "user", text: value }]);
+
+    const faq = pickFaq(value);
+    const stores = await ensureStoresLoaded();
+    const matchedStores = findMatchingStores(value, stores);
+
+    if (matchedStores.length > 0 && (!faq || normalize(value).split(/\s+/).length <= 3)) {
+      const botMsg: Msg = {
+        from: "bot",
+        text:
+          matchedStores.length === 1
+            ? `Нашёл страницу «${matchedStores[0].name}». Актуальные промокоды, сроки и условия — по кнопке ниже.`
+            : `Нашёл ${matchedStores.length} подходящих магазина. Актуальные коды и условия — на их страницах:`,
+        stores: matchedStores,
+      };
+      setMsgs((m) => [...m, botMsg]);
+      return;
+    }
+
+    const chosen = faq ?? FALLBACK;
     const botMsg: Msg = {
       from: "bot",
-      text: item.answer,
-      ...(item.link ? { link: item.link } : {}),
-      ...(item.cta ? { cta: item.cta } : {}),
+      text: chosen.answer,
+      ...(chosen.link ? { link: chosen.link } : {}),
+      ...(chosen.cta ? { cta: chosen.cta } : {}),
+      ...(matchedStores.length > 0 ? { stores: matchedStores } : {}),
     };
-    setMsgs((m) => [...m, { from: "user", text: value }, botMsg]);
-    setInput("");
+    setMsgs((m) => [...m, botMsg]);
   }
 
-  // На смартфонах при открытой клавиатуре скрываем плавающую кнопку
   const shouldHideTrigger = isKeyboardOpen && !open;
 
   return (
@@ -364,7 +355,6 @@ export default function ChatHelper() {
         } right-0 bottom-[68px] rounded-l-2xl py-2 px-2.5 md:bottom-4 md:right-4 md:h-11 md:gap-2 md:rounded-full md:px-4 md:py-0 hover:scale-105 active:scale-95`}
       >
         {open ? <Icon name="close" size={18} /> : <Icon name="bulb" size={18} />}
-        {/* Подпись на десктопе: безымянный красный круг читался как непонятная реклама. */}
         {!open && <span className="hidden text-sm font-bold md:inline">Помощь</span>}
       </button>
 
@@ -386,7 +376,7 @@ export default function ChatHelper() {
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto p-3">
             {msgs.map((m, i) => (
-              <div key={i} className="space-y-1">
+              <div key={i} className="space-y-1.5">
                 <div
                   className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
                     m.from === "bot" ? "bg-paper text-ink" : "ml-auto bg-red/10 text-ink"
@@ -394,13 +384,34 @@ export default function ChatHelper() {
                 >
                   {m.text}
                 </div>
-                {"link" in m && m.link && (
-                  <a
+                {m.stores && m.stores.length > 0 && (
+                  <div className="space-y-1">
+                    {m.stores.map((s) => (
+                      <Link
+                        key={s.slug}
+                        href={`/store/${s.slug}`}
+                        prefetch={false}
+                        onClick={() => setOpen(false)}
+                        className="block max-w-[85%] rounded-xl border border-mint/40 bg-mint/10 px-3 py-2 text-xs font-bold text-ink hover:bg-mint/20"
+                      >
+                        {s.name}
+                        {s.category ? (
+                          <span className="ml-1 font-normal text-ink/60">· {s.category}</span>
+                        ) : null}{" "}
+                        →
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                {m.link && (
+                  <Link
                     href={m.link}
+                    prefetch={false}
+                    onClick={() => setOpen(false)}
                     className="block max-w-[85%] rounded-xl border border-mint/40 bg-mint/10 px-3 py-2 text-center text-xs font-bold text-ink hover:bg-mint/20"
                   >
                     {m.cta ?? "Перейти"} →
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}
@@ -409,16 +420,16 @@ export default function ChatHelper() {
             {[
               "Как применить промокод",
               "Где магазины",
-              "Пятёрочка",
-              "Тануки",
-              "РИВ ГОШ",
+              "Доставка еды",
+              "Яндекс Еда",
+              "Отелло",
             ].map((q) => (
               <button
                 key={q}
                 onClick={() => {
-                  send(q);
+                  void send(q);
                 }}
-                className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs text-ink/70 transition-colors hover:border-red hover:text-red"
+                className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs text-ink/70 transition-colors hover:border-red hover:text-red cursor-pointer"
               >
                 {q}
               </button>
@@ -428,14 +439,15 @@ export default function ChatHelper() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && send()}
-              placeholder="Ваш вопрос…"
+              onKeyDown={(e) => e.key === "Enter" && void send()}
+              placeholder="Магазин или вопрос…"
               className="flex-1 rounded-full border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-red"
             />
             <button
               onClick={() => {
-                send();
+                void send();
               }}
+              aria-label="Отправить вопрос"
               className="rounded-full bg-red px-4 py-2 text-sm font-bold text-white cursor-pointer"
             >
               <Icon name="send" size={15} />
@@ -447,7 +459,7 @@ export default function ChatHelper() {
             rel="noopener nofollow"
             className="block bg-mint/10 px-4 py-2 text-center text-xs font-semibold text-ink/70 hover:text-ink"
           >
-            Или напишите в ТГ @smart_zakupka
+            Канал ПромоФакт в ТГ (@smart_zakupka)
           </a>
         </div>
       )}

@@ -134,7 +134,9 @@
     "codes": [
       "SZHM954C1C25"
     ],
-    "url": "https://promofact.ru/store/carte-blanche-gala"
+    "url": "https://promofact.ru/store/carte-blanche-gala",
+    "deleted": true,
+    "deletedAt": "2026-11-26T18:39:43.672Z"
   },
   {
     "messageId": 135,
@@ -211,7 +213,9 @@
     "codes": [
       "jbv859"
     ],
-    "url": "https://promofact.ru/store/yandeks-tsvety"
+    "url": "https://promofact.ru/store/yandeks-tsvety",
+    "deleted": true,
+    "deletedAt": "2026-11-29T22:15:41.564Z"
   },
   {
     "messageId": 141,
@@ -507,7 +511,9 @@
     "codes": [
       "EXE1C2LR"
     ],
-    "url": "https://promofact.ru/store/cozy-home"
+    "url": "https://promofact.ru/store/cozy-home",
+    "deleted": true,
+    "deletedAt": "2026-12-12T00:28:14.334Z"
   },
   {
     "messageId": 171,
@@ -520,7 +526,9 @@
     "codes": [
       "GHG34CF1"
     ],
-    "url": "https://promofact.ru/store/unison-na-wb"
+    "url": "https://promofact.ru/store/unison-na-wb",
+    "deleted": true,
+    "deletedAt": "2026-12-13T05:19:34.838Z"
   },
   {
     "messageId": 172,
@@ -545,7 +553,9 @@
     "codes": [
       "ZF6437F13313"
     ],
-    "url": "https://promofact.ru/store/carte-blanche-gala"
+    "url": "https://promofact.ru/store/carte-blanche-gala",
+    "deleted": true,
+    "deletedAt": "2026-12-16T21:52:10.439Z"
   },
   {
     "messageId": 180,
@@ -633,7 +643,9 @@
     "codes": [
       "PF-PIKNIKI5-TDQ5NT"
     ],
-    "url": "https://promofact.ru/store/yandeks-puteshestviya"
+    "url": "https://promofact.ru/store/yandeks-puteshestviya",
+    "deleted": true,
+    "deletedAt": "2026-12-21T16:51:26.589Z"
   },
   {
     "messageId": 187,
@@ -682,7 +694,9 @@
     "codes": [
       "Z8E973CBE854"
     ],
-    "url": "https://promofact.ru/store/cozy-home"
+    "url": "https://promofact.ru/store/cozy-home",
+    "deleted": true,
+    "deletedAt": "2026-12-23T14:52:23.981Z"
   },
   {
     "messageId": 191,
@@ -709,5 +723,83 @@
       "VSTCLCZ"
     ],
     "url": "https://promofact.ru/store/vkusvill-dostavka"
+  },
+  {
+    "messageId": 195,
+    "store": "sokolov-na-ozon",
+    "storeName": "SOKOLOV на Ozon",
+    "storeId": 4106,
+    "date": "2026-12-25T14:49:14.663Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "CEBC3E25C0C5"
+    ],
+    "url": "https://promofact.ru/store/sokolov-na-ozon"
+  },
+  {
+    "messageId": 196,
+    "store": "yandeks-tsvety",
+    "storeName": "Яндекс Цветы",
+    "storeId": 3750,
+    "date": "2026-12-26T14:13:57.038Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "mxd162"
+    ],
+    "url": "https://promofact.ru/store/yandeks-tsvety"
+  },
+  {
+    "messageId": 197,
+    "store": "digest-new-year-2027",
+    "storeName": "Новогодний гид 2027: подарки, праздничный стол и поездки со ",
+    "date": "2026-12-26T18:20:18.720Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "digest",
+    "codes": [],
+    "url": "https://promofact.ru/collections/novyy-god-2027"
+  },
+  {
+    "messageId": 199,
+    "store": "rutube",
+    "storeName": "RUTUBE",
+    "storeId": 3758,
+    "date": "2026-12-27T09:49:55.826Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "wp7qfrfy"
+    ],
+    "url": "https://rutube50.prfl.me/smart_zakupka/dlsn58?erid=2RanykuVLZS"
+  },
+  {
+    "messageId": 200,
+    "store": "yandeks-puteshestviya",
+    "storeName": "Яндекс Путешествия",
+    "storeId": 1135,
+    "date": "2026-12-27T09:49:58.854Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "PF-ZAGAR2O-VL9AA",
+      "PF-ALL2O27-CP3PS",
+      "PF-CHUDO27-ASVQH",
+      "SHARJAH26"
+    ],
+    "url": "https://travelyandex.prfl.me/smart_zakupka/k8dur5?erid=2RanykrXMzk"
+  },
+  {
+    "messageId": 201,
+    "store": "okko",
+    "storeName": "Okko",
+    "storeId": 2418,
+    "date": "2026-12-27T09:50:01.925Z",
+    "channel": "@smart_zakupka",
+    "sourceType": "perfluence",
+    "codes": [
+      "378171574978"
+    ],
+    "url": "https://okko1.prfl.me/smart_zakupka/z26s2z?erid=2RanykNspqA"
   }
 ]

@@ -43,20 +43,21 @@ async function main() {
       ]
     };
 
-    if (perfluenceSocialClosed()) return;
-    const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: channelId,
-        text: tgText,
-        parse_mode: 'HTML',
-        reply_markup: tgKeyboard,
-        disable_web_page_preview: false
-      })
-    });
-    const tgData = await tgRes.json();
-    console.log('Telegram Result:', JSON.stringify(tgData));
+    if (!perfluenceSocialClosed()) {
+      const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: channelId,
+          text: tgText,
+          parse_mode: 'HTML',
+          reply_markup: tgKeyboard,
+          disable_web_page_preview: false
+        })
+      });
+      const tgData = await tgRes.json();
+      console.log('Telegram Result:', JSON.stringify(tgData));
+    }
   }
 
   // --- 2. ПУБЛИКАЦИЯ В ВК ---

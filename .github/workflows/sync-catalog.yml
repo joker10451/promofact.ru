@@ -62,6 +62,7 @@ jobs:
           fi
 
       - name: Import Adv.Cake & GetBlogger feeds (optional)
+        id: supp_sync
         env:
           ADVCAKE_FEED_URL: ${{ secrets.ADVCAKE_FEED_URL }}
           GETBLOGGER_FEED_URL: ${{ secrets.GETBLOGGER_FEED_URL }}
@@ -71,6 +72,11 @@ jobs:
           fi
           if [ -n "$GETBLOGGER_FEED_URL" ]; then
             node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"
+          fi
+          if git diff --quiet -- src/data/supplemental-projects.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       # 2b-bis. Авто-паузы и авто-продление сайт-размещений promofact.ru
@@ -189,18 +195,19 @@ jobs:
 
       # 11. Автоматический коммит и пуш в main при наличии подтвержденных изменений каталога
       - name: Commit and push changes directly to main
-        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
+        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.supp_sync.outputs.changed == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/perfluence-feed.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
+          git add src/data/perfluence-feed.json src/data/supplemental-projects.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
           git commit -m "chore(catalog): регулярное автообновление каталога партнерских предложений"
+          git pull --rebase origin main
           git push origin main
 
       # Пуш от github-actions[bot] (GITHUB_TOKEN) не запускает workflow по push, поэтому
       # «Deploy to VPS» сам не стартует и новый фид не доезжал до сайта. Запускаем деплой явно.
       - name: Deploy the new feed to the VPS
-        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
+        if: success() && (steps.check_changes.outputs.has_changes == 'true' || steps.supp_sync.outputs.changed == 'true' || steps.earnings.outputs.changed == 'true' || steps.overdue_sync.outputs.changed == 'true' || steps.state_sync.outputs.changed == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-vps.yml --ref main -f feed_sync=true
