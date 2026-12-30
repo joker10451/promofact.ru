@@ -3050,6 +3050,47 @@
       {
         "links_for_subscribers": [
           {
+            "id": 967624,
+            "title": "-15% на весь каталог кроме акционных товаров",
+            "link": "https://twnfz.com/g/fwsfym8pxgc7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUYLMXER",
+            "landing_terms": "-15% на весь каталог кроме акционных товаров"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112757,
+            "code": "ADM1111",
+            "is_barcode": false,
+            "image": "",
+            "comment": "-15% на весь каталог кроме акционных товаров",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 967624,
+            "is_universal": false,
+            "name": "-15% на весь каталог кроме акционных товаров",
+            "promo_terms": "-15% на весь каталог кроме акционных товаров",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 967624,
+            "ord_marker": "2bL9aMPo2e49hMef4rrUYLMXER",
+            "ord_custom_text": "",
+            "discount": "15%",
+            "btn_text": null,
+            "link": "https://twnfz.com/g/fwsfym8pxgc7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUYLMXER"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 967625,
             "title": "15% на весь каталог кроме акционных товаров",
             "link": "https://twnfz.com/g/cscqj8fmd0c7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUYLMXES",
@@ -3123,47 +3164,6 @@
             "discount": "15%",
             "btn_text": null,
             "link": "https://twnfz.com/g/gp1uoo8qtuc7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUmPwXid"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 967624,
-            "title": "-15% на весь каталог кроме акционных товаров",
-            "link": "https://twnfz.com/g/fwsfym8pxgc7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUYLMXER",
-            "landing_terms": "-15% на весь каталог кроме акционных товаров"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 112757,
-            "code": "ADM1111",
-            "is_barcode": false,
-            "image": "",
-            "comment": "-15% на весь каталог кроме акционных товаров",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 967624,
-            "is_universal": false,
-            "name": "-15% на весь каталог кроме акционных товаров",
-            "promo_terms": "-15% на весь каталог кроме акционных товаров",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 967624,
-            "ord_marker": "2bL9aMPo2e49hMef4rrUYLMXER",
-            "ord_custom_text": "",
-            "discount": "15%",
-            "btn_text": null,
-            "link": "https://twnfz.com/g/fwsfym8pxgc7dde8999c52b759f19e/?i=3&erid=2bL9aMPo2e49hMef4rrUYLMXER"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -18123,6 +18123,129 @@
       {
         "links_for_subscribers": [
           {
+            "id": 975714,
+            "title": "12% от 5290, но не более 1000р,",
+            "link": "https://dorinebeaumont.com/g/ca6y0awj7cc7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdgHEWX",
+            "landing_terms": "кроме исключений Новый клиент но не более 1000р, кроме исключений Новый клиент"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 19328,
+            "code": "adm127",
+            "is_barcode": false,
+            "image": "",
+            "comment": "кроме исключений Новый клиент но не более 1000р, кроме исключений Новый клиент",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 975714,
+            "is_universal": false,
+            "name": "12% от 5290, но не более 1000р,",
+            "promo_terms": "кроме исключений Новый клиент но не более 1000р, кроме исключений Новый клиент",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 975714,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdgHEWX",
+            "ord_custom_text": "",
+            "discount": "12%",
+            "btn_text": null,
+            "link": "https://dorinebeaumont.com/g/ca6y0awj7cc7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdgHEWX"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 975756,
+            "title": "Скидка 8% на 1 заказ от 6670 руб.",
+            "link": "https://dorinebeaumont.com/g/uqbd37m9yyc7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdgHEpD",
+            "landing_terms": "кроме исключений. Все клиенты"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 19328,
+            "code": "adm827next",
+            "is_barcode": false,
+            "image": "",
+            "comment": "кроме исключений. Все клиенты",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 975756,
+            "is_universal": false,
+            "name": "Скидка 8% на 1 заказ от 6670 руб.",
+            "promo_terms": "кроме исключений. Все клиенты",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 975756,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdgHEpD",
+            "ord_custom_text": "",
+            "discount": "8%",
+            "btn_text": null,
+            "link": "https://dorinebeaumont.com/g/uqbd37m9yyc7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdgHEpD"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 975798,
+            "title": "20% от 8590р на Хиты продаж",
+            "link": "https://dorinebeaumont.com/g/bue9a0q574c7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdhiCJj",
+            "landing_terms": "20% от 8590р на Хиты продаж"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 19328,
+            "code": "adm2027next",
+            "is_barcode": false,
+            "image": "",
+            "comment": "20% от 8590р на Хиты продаж",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 975798,
+            "is_universal": false,
+            "name": "20% от 8590р на Хиты продаж",
+            "promo_terms": "20% от 8590р на Хиты продаж",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 975798,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdhiCJj",
+            "ord_custom_text": "",
+            "discount": "20%",
+            "btn_text": null,
+            "link": "https://dorinebeaumont.com/g/bue9a0q574c7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrxdhiCJj"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 974015,
             "title": "Admitad/скидка 1000р от 11970",
             "link": "https://dorinebeaumont.com/g/noiifgyxhuc7dde8999c4ac2eebc76/?i=3&erid=2bL9aMPo2e49hMef4rrUmSwWZd",
@@ -18665,7 +18788,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "На весь ассортимент кроме других акционных и распродажных товаров\r\nБез минимального чека\r\nНе действует на покупку сертификатов",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -26705,7 +26828,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "(кроме курсов по подготовке к итоговому сочинению/собеседованию) только для новых пользователей.",
-            "date": "12.01.2027",
+            "date": "30.04.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -38112,7 +38235,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 8% на заказ. Не распространяется на товары брендов Arte Lamp, Divinare, Sonex, Odeon, Lumion, Novotech, Citilux, Lussole, Omnilux, Aployt, Reccagni Angelo, Eurosvet, Elektrostandard, Werkel, Bogates, TK Lighting, Maytoni, Freya, Voltega, Crystal Lux. Не суммируется с другими акциями на сайте. Промокод можно ввести только при переходе по ссылке площадки на которой он размещен.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -40207,191 +40330,6 @@
   },
   {
     "project": {
-      "id": 8000878,
-      "logo": "https://static.advcake.ru/upload/logos/litnetcom/918b908b9148a51d6c021d4176a982a0.jpg",
-      "name": "litnet.com",
-      "category_name": "Книги",
-      "product_info": "«Литнет» — популярный литературный портал. В нашей электронной библиотеке можно как читать книги онлайн, так и скачать книги бесплатно, а также купить книги популярных жанров. У нас есть мобильная версия сайта, благодаря чему удобно читать книги онлайн с телефона или планшета.",
-      "site": "https://litnet.com",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 890931,
-            "title": "Скидка 20% на заказ",
-            "link": "https://go.2038.pro/5ccfb02bf23832f1?erid=2VfnxwLXUdn&m=34",
-            "landing_terms": "Скидка 20% на покупку одной книги на сайте для нового пользователя."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 878,
-            "code": "B-0Y0W62D",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 20% на покупку одной книги на сайте для нового пользователя.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 890931,
-            "is_universal": false,
-            "name": "Скидка 20% на заказ",
-            "promo_terms": "Скидка 20% на покупку одной книги на сайте для нового пользователя.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxwLXUdn",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwLXUdn",
-            "discount": 10,
-            "btn_text": null,
-            "link": "https://go.2038.pro/5ccfb02bf23832f1?erid=2VfnxwLXUdn&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 18167,
-            "title": "Скидка 20% на первую покупку книги на сайте.",
-            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=34",
-            "landing_terms": "Скидка 20% на первую покупку книги на сайте."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 878,
-            "code": "B-U93SW35",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 20% на первую покупку книги на сайте.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 18167,
-            "is_universal": false,
-            "name": "Скидка 20% на первую покупку книги на сайте.",
-            "promo_terms": "Скидка 20% на первую покупку книги на сайте.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxwZyH9r",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r",
-            "discount": 20,
-            "btn_text": null,
-            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 151472,
-            "title": "Скидка 25% на 2 книги на 2 первых заказа (а)",
-            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=33",
-            "landing_terms": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwZyH9r",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000878,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 151472,
-            "is_universal": true,
-            "name": "Скидка 25% на 2 книги на 2 первых заказа (а)",
-            "promo_terms": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 151472,
-            "ord_marker": "2VfnxwZyH9r",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 233125,
-            "title": "Скидки сегодняшнего дня!",
-            "link": "https://go.2038.pro/a68b117a899a1ca1?erid=2VfnxyJgUft&m=33",
-            "landing_terms": "Скидки сегодняшнего дня!",
-            "date_end": "31.12.2027",
-            "erid": "2VfnxyJgUft",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxyJgUft"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000878,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидки сегодняшнего дня!",
-            "date": "31.12.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 233125,
-            "is_universal": true,
-            "name": "Скидки сегодняшнего дня!",
-            "promo_terms": "Скидки сегодняшнего дня!",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 233125,
-            "ord_marker": "2VfnxyJgUft",
-            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxyJgUft",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/a68b117a899a1ca1?erid=2VfnxyJgUft&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000750,
       "logo": "https://static.advcake.ru/upload/logos/pentaschoolru/a777821a65b19a9a34759cb0dfc1c2ee.png",
       "name": "pentaschool.ru",
@@ -40983,396 +40921,6 @@
   },
   {
     "project": {
-      "id": 8001073,
-      "logo": "",
-      "name": "happylook.ru",
-      "category_name": "Аптека и здоровье",
-      "product_info": "«Счастливый взгляд» – это федеральная сеть оптик, занимаем ~30% рынка Москвы и Санкт-Петербурга. Наши салоны находятся более чем в 50-ти городах России. У нас есть интернет-магазин с огромным ассортиментом оправ, солнцезащитных очков и контактных линз известных брендов и собственных торговых марок.\nМы работаем для того, чтобы ваш взгляд всегда был счастливым, а глаза – здоровыми!",
-      "site": "https://happylook.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 800221,
-            "title": "Скидка 5% на контактные линзы",
-            "link": "https://go.2038.pro/40ad60cc94c8d631?erid=2VfnxvjG6Xj&m=34",
-            "landing_terms": "Скидка 5% на контактные линзы в интернет-магазине для всех. Не суммируется с действующими акциями и спецценами. Скидка не действует на: -ACUVUE® OASYS MAX 1-Day (30 шт.) -ACUVUE® OASYS MAX 1-Day MULTIFOCAL (30 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® (6 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® for Astigmatism (6 шт.) -ACUVUE® OASYS MULTIFOCAL (6 шт.)"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "хэппилук26",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 5% на контактные линзы в интернет-магазине для всех. Не суммируется с действующими акциями и спецценами. Скидка не действует на: -ACUVUE® OASYS MAX 1-Day (30 шт.) -ACUVUE® OASYS MAX 1-Day MULTIFOCAL (30 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® (6 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® for Astigmatism (6 шт.) -ACUVUE® OASYS MULTIFOCAL (6 шт.)",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 800221,
-            "is_universal": false,
-            "name": "Скидка 5% на контактные линзы",
-            "promo_terms": "Скидка 5% на контактные линзы в интернет-магазине для всех. Не суммируется с действующими акциями и спецценами. Скидка не действует на: -ACUVUE® OASYS MAX 1-Day (30 шт.) -ACUVUE® OASYS MAX 1-Day MULTIFOCAL (30 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® (6 шт.) -ACUVUE® OASYS with HYDRACLEAR PLUS® for Astigmatism (6 шт.) -ACUVUE® OASYS MULTIFOCAL (6 шт.)",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxvjG6Xj",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvjG6Xj",
-            "discount": 5,
-            "btn_text": null,
-            "link": "https://go.2038.pro/40ad60cc94c8d631?erid=2VfnxvjG6Xj&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 117749,
-            "title": "Скидка 10% на заказ",
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
-            "landing_terms": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "BONUS",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 117749,
-            "is_universal": false,
-            "name": "Скидка 10% на заказ",
-            "promo_terms": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2Vfnxwb3E4G",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
-            "discount": 10,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 122368,
-            "title": "Скидка до 750 ₽ на заказ",
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
-            "landing_terms": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "advcake26",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 122368,
-            "is_universal": false,
-            "name": "Скидка до 750 ₽ на заказ",
-            "promo_terms": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2Vfnxwb3E4G",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 122369,
-            "title": "Скидка 35% на заказ",
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
-            "landing_terms": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "оправы26",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 122369,
-            "is_universal": false,
-            "name": "Скидка 35% на заказ",
-            "promo_terms": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2Vfnxwb3E4G",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
-            "discount": 35,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 180153,
-            "title": "Скидка 300 ₽ на заказ от 3 000 ₽",
-            "link": "https://go.2038.pro/3939dd9ea2815471?erid=2VfnxxBRbQA&m=34",
-            "landing_terms": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "ЛЫЖНЯ",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "date": "31.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 180153,
-            "is_universal": false,
-            "name": "Скидка 300 ₽ на заказ от 3 000 ₽",
-            "promo_terms": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxxBRbQA",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxxBRbQA",
-            "discount": 300,
-            "btn_text": null,
-            "link": "https://go.2038.pro/3939dd9ea2815471?erid=2VfnxxBRbQA&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 180154,
-            "title": "Скидка 500 ₽ на заказ от 5 000 ₽",
-            "link": "https://go.2038.pro/ff6f37cc92c856a1?erid=2VfnxvX4jZg&m=34",
-            "landing_terms": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "МОРОЗ",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "date": "31.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 180154,
-            "is_universal": false,
-            "name": "Скидка 500 ₽ на заказ от 5 000 ₽",
-            "promo_terms": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxvX4jZg",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvX4jZg",
-            "discount": 500,
-            "btn_text": null,
-            "link": "https://go.2038.pro/ff6f37cc92c856a1?erid=2VfnxvX4jZg&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 180155,
-            "title": "Скидка 7% на заказ",
-            "link": "https://go.2038.pro/e854c93d817ba361?erid=2VfnxwHYN22&m=34",
-            "landing_terms": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 1073,
-            "code": "СТУЖА",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "date": "31.01.2027",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 180155,
-            "is_universal": false,
-            "name": "Скидка 7% на заказ",
-            "promo_terms": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxwHYN22",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwHYN22",
-            "discount": 7,
-            "btn_text": null,
-            "link": "https://go.2038.pro/e854c93d817ba361?erid=2VfnxwHYN22&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 87115,
-            "title": " Бесплатная проверка зрения",
-            "link": "https://go.2038.pro/55814b2f392ef681?erid=2VfnxwoVZUd&m=33",
-            "landing_terms": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwoVZUd",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwoVZUd"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001073,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 87115,
-            "is_universal": true,
-            "name": " Бесплатная проверка зрения",
-            "promo_terms": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 87115,
-            "ord_marker": "2VfnxwoVZUd",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwoVZUd",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/55814b2f392ef681?erid=2VfnxwoVZUd&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 87117,
-            "title": "1000 бонусов за подписку на рассылку",
-            "link": "https://go.2038.pro/9c68481520a213c1?erid=2VfnxvSwEND&m=33",
-            "landing_terms": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxvSwEND",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvSwEND"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001073,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 87117,
-            "is_universal": true,
-            "name": "1000 бонусов за подписку на рассылку",
-            "promo_terms": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 87117,
-            "ord_marker": "2VfnxvSwEND",
-            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvSwEND",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/9c68481520a213c1?erid=2VfnxvSwEND&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000964,
       "logo": "https://static.advcake.ru/upload/logos/fitomarketru/a60123cbfb16666c81ca6153fc7b8062.jpg",
       "name": "fitomarket.ru",
@@ -41501,6 +41049,88 @@
             "discount": 15,
             "btn_text": null,
             "link": "https://go.2038.pro/69215ea2efa05611?erid=2Vfnxwgx8P7&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 182815,
+            "title": "Скидка 400р на все заказы от 4000 руб.",
+            "link": "https://go.2038.pro/3a67896355546911?erid=2VfnxyPBiYE&m=34",
+            "landing_terms": "Скидка 400 ₽ по промокоду при заказе от 4000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 964,
+            "code": "НГ400",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 400 ₽ по промокоду при заказе от 4000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке.",
+            "date": "13.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 182815,
+            "is_universal": false,
+            "name": "Скидка 400р на все заказы от 4000 руб.",
+            "promo_terms": "Скидка 400 ₽ по промокоду при заказе от 4000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxyPBiYE",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyPBiYE",
+            "discount": 400,
+            "btn_text": null,
+            "link": "https://go.2038.pro/3a67896355546911?erid=2VfnxyPBiYE&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 182816,
+            "title": "Скидка 300р на все заказы от 3000 руб",
+            "link": "https://go.2038.pro/9300c12fff51d071?erid=2VfnxyS9h6v&m=34",
+            "landing_terms": "Скидка 300 ₽ по промокоду НГ300 при заказе от 3000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 964,
+            "code": "НГ300",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 300 ₽ по промокоду НГ300 при заказе от 3000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке.",
+            "date": "13.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 182816,
+            "is_universal": false,
+            "name": "Скидка 300р на все заказы от 3000 руб",
+            "promo_terms": "Скидка 300 ₽ по промокоду НГ300 при заказе от 3000 руб. Промокод действует в период с 28.12.2026 по 13.01.2027. Скидка по промокоду суммируется с действующими скидками на товары на сайте и в приложении Fitomarket.ru. Действует от суммы заказа с учётом баллов и всех скидок. В одном заказе можно применить один промокод, при этом количество заказов, совершенных одним клиентом с промокодом не ограничено. Допустимо участие в акциях «Подарок за покупку» и списание бонусных баллов. Период Акции может быть изменен Организатором Акции в одностороннем порядке.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxyS9h6v",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyS9h6v",
+            "discount": 300,
+            "btn_text": null,
+            "link": "https://go.2038.pro/9300c12fff51d071?erid=2VfnxyS9h6v&m=34"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -41765,6 +41395,226 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/b5de2189b800cf21?erid=2VfnxxiFJAy&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108597,
+            "title": "Подборка эксперта Фитомаркета",
+            "link": "https://go.2038.pro/7592dd850c7c7dc1?erid=2VfnxxfgQ8W&m=33",
+            "landing_terms": "Зимой световой день становится короче, и соблюдать привычный режим сна бывает сложнее. Нехватка естественного света может влиять на выработку мелатонина и работу внутренних биологических часов. Из-за этого меняется время засыпания и пробуждения, а днём чаще хочется спать. Марина Иванова, эксперт Фитомаркет, делится рекомендациями, которые помогут поддержать качество сна в холодное время года.",
+            "date_end": "10.01.2027",
+            "erid": "2VfnxxfgQ8W",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxfgQ8W"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000964,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Зимой световой день становится короче, и соблюдать привычный режим сна бывает сложнее. Нехватка естественного света может влиять на выработку мелатонина и работу внутренних биологических часов. Из-за этого меняется время засыпания и пробуждения, а днём чаще хочется спать. Марина Иванова, эксперт Фитомаркет, делится рекомендациями, которые помогут поддержать качество сна в холодное время года.",
+            "date": "10.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108597,
+            "is_universal": true,
+            "name": "Подборка эксперта Фитомаркета",
+            "promo_terms": "Зимой световой день становится короче, и соблюдать привычный режим сна бывает сложнее. Нехватка естественного света может влиять на выработку мелатонина и работу внутренних биологических часов. Из-за этого меняется время засыпания и пробуждения, а днём чаще хочется спать. Марина Иванова, эксперт Фитомаркет, делится рекомендациями, которые помогут поддержать качество сна в холодное время года.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108597,
+            "ord_marker": "2VfnxxfgQ8W",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxfgQ8W",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/7592dd850c7c7dc1?erid=2VfnxxfgQ8W&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108599,
+            "title": "Выбор клиентов 2026",
+            "link": "https://go.2038.pro/fc8006fdf643abd1?erid=2VfnxwVVe8W&m=33",
+            "landing_terms": "Собрали главные хиты Фитомаркет 2026 с товарами, которые особенно нравятся клиентам и их покупают чаще всего. Больше 200 товаров в разных категориях со скидками. Успейте купить себе и близким лучшее.",
+            "date_end": "24.01.2027",
+            "erid": "2VfnxwVVe8W",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxwVVe8W"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000964,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Собрали главные хиты Фитомаркет 2026 с товарами, которые особенно нравятся клиентам и их покупают чаще всего. Больше 200 товаров в разных категориях со скидками. Успейте купить себе и близким лучшее.",
+            "date": "24.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108599,
+            "is_universal": true,
+            "name": "Выбор клиентов 2026",
+            "promo_terms": "Собрали главные хиты Фитомаркет 2026 с товарами, которые особенно нравятся клиентам и их покупают чаще всего. Больше 200 товаров в разных категориях со скидками. Успейте купить себе и близким лучшее.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108599,
+            "ord_marker": "2VfnxwVVe8W",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxwVVe8W",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fc8006fdf643abd1?erid=2VfnxwVVe8W&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108622,
+            "title": "Подарок от Round Lab",
+            "link": "https://go.2038.pro/7adf776e7145de51?erid=2VfnxyJm6cv&m=33",
+            "landing_terms": "Дарим питательный тонер с соей Soybean Nourishing Toner 300 мл в подарок при покупке продуктов Round Lab от 4000 ₽ (после вычета всех скидок и бонусных баллов) с 28.12.2026 по 31.01.2027. Подарок добавится в заказ автоматически, максимальное количество подарков в одном заказе 1 шт. Акция распространяется на неограниченное количество заказов, совершенных одним клиентом. Акция может завершиться раньше по решению Организатора Акции.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxyJm6cv",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyJm6cv"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000964,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Дарим питательный тонер с соей Soybean Nourishing Toner 300 мл в подарок при покупке продуктов Round Lab от 4000 ₽ (после вычета всех скидок и бонусных баллов) с 28.12.2026 по 31.01.2027. Подарок добавится в заказ автоматически, максимальное количество подарков в одном заказе 1 шт. Акция распространяется на неограниченное количество заказов, совершенных одним клиентом. Акция может завершиться раньше по решению Организатора Акции.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108622,
+            "is_universal": true,
+            "name": "Подарок от Round Lab",
+            "promo_terms": "Дарим питательный тонер с соей Soybean Nourishing Toner 300 мл в подарок при покупке продуктов Round Lab от 4000 ₽ (после вычета всех скидок и бонусных баллов) с 28.12.2026 по 31.01.2027. Подарок добавится в заказ автоматически, максимальное количество подарков в одном заказе 1 шт. Акция распространяется на неограниченное количество заказов, совершенных одним клиентом. Акция может завершиться раньше по решению Организатора Акции.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108622,
+            "ord_marker": "2VfnxyJm6cv",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyJm6cv",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/7adf776e7145de51?erid=2VfnxyJm6cv&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108623,
+            "title": "Уход за кожей с ПДРН",
+            "link": "https://go.2038.pro/9184ef436ee37a31?erid=2VfnxyLF5uG&m=33",
+            "landing_terms": "Собрали косметику, в которой PDRN сочетается с: Пептидами — для повышения упругости и эластичности кожи. Гиалуроновой кислотой — для интенсивного увлажнения и удержания влаги. Ретинолом — для обновления кожи, выравнивания тона и рельефа, сокращения видимости морщин.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxyLF5uG",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyLF5uG"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000964,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Собрали косметику, в которой PDRN сочетается с: Пептидами — для повышения упругости и эластичности кожи. Гиалуроновой кислотой — для интенсивного увлажнения и удержания влаги. Ретинолом — для обновления кожи, выравнивания тона и рельефа, сокращения видимости морщин.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108623,
+            "is_universal": true,
+            "name": "Уход за кожей с ПДРН",
+            "promo_terms": "Собрали косметику, в которой PDRN сочетается с: Пептидами — для повышения упругости и эластичности кожи. Гиалуроновой кислотой — для интенсивного увлажнения и удержания влаги. Ретинолом — для обновления кожи, выравнивания тона и рельефа, сокращения видимости морщин.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108623,
+            "ord_marker": "2VfnxyLF5uG",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxyLF5uG",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/9184ef436ee37a31?erid=2VfnxyLF5uG&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108624,
+            "title": "Скидка на шейкеры Maxler",
+            "link": "https://go.2038.pro/d6b7f83e6ae35d11?erid=2VfnxxBYKBc&m=33",
+            "landing_terms": "Скидка 20% на шейкеры бренда MAXLER действует до 31.01.2027. Предложение действительно пока товары есть в наличии. Акция может завершиться раньше по решению Организатора Акции.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxxBYKBc",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxBYKBc"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000964,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% на шейкеры бренда MAXLER действует до 31.01.2027. Предложение действительно пока товары есть в наличии. Акция может завершиться раньше по решению Организатора Акции.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108624,
+            "is_universal": true,
+            "name": "Скидка на шейкеры Maxler",
+            "promo_terms": "Скидка 20% на шейкеры бренда MAXLER действует до 31.01.2027. Предложение действительно пока товары есть в наличии. Акция может завершиться раньше по решению Организатора Акции.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108624,
+            "ord_marker": "2VfnxxBYKBc",
+            "ord_custom_text": "Реклама. ООО ФИТОМАРКЕТ, ИНН 7703424951, erid: 2VfnxxBYKBc",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/d6b7f83e6ae35d11?erid=2VfnxxBYKBc&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -42196,7 +42046,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 10% на весь заказ от 2500р",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -42808,6 +42658,150 @@
   },
   {
     "project": {
+      "id": 8000878,
+      "logo": "https://static.advcake.ru/upload/logos/litnetcom/918b908b9148a51d6c021d4176a982a0.jpg",
+      "name": "litnet.com",
+      "category_name": "Книги",
+      "product_info": "«Литнет» — популярный литературный портал. В нашей электронной библиотеке можно как читать книги онлайн, так и скачать книги бесплатно, а также купить книги популярных жанров. У нас есть мобильная версия сайта, благодаря чему удобно читать книги онлайн с телефона или планшета.",
+      "site": "https://litnet.com",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 18167,
+            "title": "Скидка 20% на первую покупку книги на сайте.",
+            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=34",
+            "landing_terms": "Скидка 20% на первую покупку книги на сайте для новых пользователей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 878,
+            "code": "B-U93SW35",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% на первую покупку книги на сайте для новых пользователей",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 18167,
+            "is_universal": false,
+            "name": "Скидка 20% на первую покупку книги на сайте.",
+            "promo_terms": "Скидка 20% на первую покупку книги на сайте для новых пользователей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxwZyH9r",
+            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r",
+            "discount": 20,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 151472,
+            "title": "Скидка 25% на 2 книги на 2 первых заказа (а)",
+            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=33",
+            "landing_terms": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxwZyH9r",
+            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000878,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 151472,
+            "is_universal": true,
+            "name": "Скидка 25% на 2 книги на 2 первых заказа (а)",
+            "promo_terms": "Скидка 25% на 2 книги на 2 первых заказа Для новых пользователей, по нему на 1 пользователь может приобрести 2 книги со скидкой",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 151472,
+            "ord_marker": "2VfnxwZyH9r",
+            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxwZyH9r",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b7d5d16479b02161?erid=2VfnxwZyH9r&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 233125,
+            "title": "Скидки сегодняшнего дня!",
+            "link": "https://go.2038.pro/a68b117a899a1ca1?erid=2VfnxyJgUft&m=33",
+            "landing_terms": "Скидки сегодняшнего дня!",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxyJgUft",
+            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxyJgUft"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000878,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидки сегодняшнего дня!",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 233125,
+            "is_universal": true,
+            "name": "Скидки сегодняшнего дня!",
+            "promo_terms": "Скидки сегодняшнего дня!",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 233125,
+            "ord_marker": "2VfnxyJgUft",
+            "ord_custom_text": "Реклама. ООО ЛИТНЕТ, ИНН 9704145094, erid: 2VfnxyJgUft",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/a68b117a899a1ca1?erid=2VfnxyJgUft&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 8000447,
       "logo": "https://static.advcake.ru/upload/logos/maedru/47904ec8bc3f0ea771dc496fefa43cff.png",
       "name": "maed.ru",
@@ -42836,7 +42830,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 5% от стоимости курсов по промокоду.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -46350,6 +46344,47 @@
       {
         "links_for_subscribers": [
           {
+            "id": 182136,
+            "title": "Скидка до 50% на заказ",
+            "link": "https://go.2038.pro/dd6dfd58070299a1?erid=2Vfnxx9uFu8&m=34",
+            "landing_terms": "Скидка до 50% по промокоду Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1050,
+            "code": "АУТЛЕТ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 50% по промокоду Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы.",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 182136,
+            "is_universal": false,
+            "name": "Скидка до 50% на заказ",
+            "promo_terms": "Скидка до 50% по промокоду Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2Vfnxx9uFu8",
+            "ord_custom_text": "Реклама. ООО ГРУППРАЙС, ИНН 6950044991, erid: 2Vfnxx9uFu8",
+            "discount": 50,
+            "btn_text": null,
+            "link": "https://go.2038.pro/dd6dfd58070299a1?erid=2Vfnxx9uFu8&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 23036,
             "title": "Учебный сезон 26/27! Скидка до 70%",
             "link": "https://go.2038.pro/872aa023fa91c6a1?erid=2VfnxvoGume&m=33",
@@ -47424,7 +47459,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Промокод дает 5% скидку на следующие профессии и курсы: Универсальный художник трёхмерной графики Геймдизайнер Концепт-художник Unreal Engine-разработчик 3D-художник по персонажам 3D-Художник Инди-разработчик Моушен-дизайнер Разработчик игр на Unity Тестировщик мобильных игр 3D-аниматор Разработка игр на языке програ­ммирования С++ Старт в трехмерном моделировании (Blender 3D) Скидка суммируется со всеми скидками на сайте. Количество активаций на одного пользователя - неограниченное.",
-            "date": "31.12.2026",
+            "date": "28.02.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -47468,7 +47503,7 @@
           {
             "id": 821848,
             "title": "Скидка 10% на заказ",
-            "link": "https://go.2038.pro/8269a885c02320b1?erid=LdtCKWmGj&m=34",
+            "link": "https://go.2038.pro/07edcd724a5c3291?erid=2Vfnxy2DoBU&m=34",
             "landing_terms": "Скидка 10% на все по промокоду. Не суммируется с другими акциями. Не суммируется с другими промокодами. Не работает на товары со скидкой."
           }
         ],
@@ -47493,11 +47528,11 @@
             ],
             "repeat_order": null,
             "post_id": 0,
-            "ord_marker": "LdtCKWmGj",
-            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: LdtCKWmGj",
+            "ord_marker": "2Vfnxy2DoBU",
+            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2Vfnxy2DoBU",
             "discount": 10,
             "btn_text": null,
-            "link": "https://go.2038.pro/8269a885c02320b1?erid=LdtCKWmGj&m=34"
+            "link": "https://go.2038.pro/07edcd724a5c3291?erid=2Vfnxy2DoBU&m=34"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -47549,10 +47584,10 @@
         "links_for_subscribers": [
           {
             "id": 57392,
-            "title": "Бесплатная доставка от 2990 рублей",
+            "title": "Бесплатная доставка от 4990 рублей",
             "link": "https://go.2038.pro/581181e26304ff21?erid=2VfnxwK7r5e&m=33",
-            "landing_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
-            "date_end": "31.12.2026",
+            "landing_terms": "Бесплатная доставка при покупке от 4990 руб.",
+            "date_end": "31.12.2027",
             "erid": "2VfnxwK7r5e",
             "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwK7r5e"
           }
@@ -47564,15 +47599,15 @@
             "code": "",
             "is_barcode": false,
             "image": "",
-            "comment": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
-            "date": "31.12.2026",
+            "comment": "Бесплатная доставка при покупке от 4990 руб.",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
             "bonus_id": 57392,
             "is_universal": true,
-            "name": "Бесплатная доставка от 2990 рублей",
-            "promo_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
+            "name": "Бесплатная доставка от 4990 рублей",
+            "promo_terms": "Бесплатная доставка при покупке от 4990 руб.",
             "region_promo": [
               "RU"
             ],
@@ -51081,7 +51116,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 15% на новую покупку. Не действует на продление следующих услуг: регистрация доменов, хостинг , аренда серверов, сайт без программирования. Не суммируются с другими скидками. Работает правило максимальной скидки.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -51938,7 +51973,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Товары из рекламы. Дополнительная скидка 30% по промокоду TOP30 на подборку товаров. Промокод действует 1 раз для одного клиента",
-            "date": "31.12.2026",
+            "date": "30.07.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -53372,7 +53407,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 5% на любой курс. Суммируется с другими акциями на сайте.",
-            "date": "31.12.2026",
+            "date": "28.02.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -53484,7 +53519,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 15% на технику без скидки. Не суммируется с другими акциями.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -54304,8 +54339,8 @@
             "id": 891413,
             "title": "Система реферальных бонусов",
             "link": "https://go.2038.pro/34a7733a6effd451?erid=2VfnxyY62q9&m=33",
-            "landing_terms": "Авторизуйтесь на сайте Уточните свой реферальный номер в личном кабинете Используйте ссылку на наш ресурс из личного кабинета или ваш номер в конце любой ссылки с igroray.ru Получайте бонусные рубли на счет с каждой покупки, оформленной после перехода по вашей ссылке1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
-            "date_end": "31.12.2026",
+            "landing_terms": "Авторизуйтесь на сайте Получайте бонусные рубли на счет с каждой покупки 1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
+            "date_end": "31.12.2027",
             "erid": "2VfnxyY62q9",
             "ord_custom_text": "Реклама. ИП Миронов Артём Валерьевич, ИНН 772162499292, erid: 2VfnxyY62q9"
           }
@@ -54317,15 +54352,15 @@
             "code": "",
             "is_barcode": false,
             "image": "",
-            "comment": "Авторизуйтесь на сайте Уточните свой реферальный номер в личном кабинете Используйте ссылку на наш ресурс из личного кабинета или ваш номер в конце любой ссылки с igroray.ru Получайте бонусные рубли на счет с каждой покупки, оформленной после перехода по вашей ссылке1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
-            "date": "31.12.2026",
+            "comment": "Авторизуйтесь на сайте Получайте бонусные рубли на счет с каждой покупки 1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
             "bonus_id": 891413,
             "is_universal": true,
             "name": "Система реферальных бонусов",
-            "promo_terms": "Авторизуйтесь на сайте Уточните свой реферальный номер в личном кабинете Используйте ссылку на наш ресурс из личного кабинета или ваш номер в конце любой ссылки с igroray.ru Получайте бонусные рубли на счет с каждой покупки, оформленной после перехода по вашей ссылке1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
+            "promo_terms": "Авторизуйтесь на сайте Получайте бонусные рубли на счет с каждой покупки 1 бонус = 1 рубль Бонусными рублями можно оплачивать до 30% от суммы заказа.",
             "region_promo": [
               "RU"
             ],
@@ -54424,6 +54459,50 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/1b929581273922e1?erid=2Vfnxx8ajDm&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108535,
+            "title": "Скидка до 30%",
+            "link": "https://go.2038.pro/137cc871e83aa671?erid=2VfnxvuDWii&m=33",
+            "landing_terms": "Скидка до 30% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxvuDWii",
+            "ord_custom_text": "Реклама. ИП Миронов Артём Валерьевич, ИНН 772162499292, erid: 2VfnxvuDWii"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000727,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 30% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108535,
+            "is_universal": true,
+            "name": "Скидка до 30%",
+            "promo_terms": "Скидка до 30% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108535,
+            "ord_marker": "2VfnxvuDWii",
+            "ord_custom_text": "Реклама. ИП Миронов Артём Валерьевич, ИНН 772162499292, erid: 2VfnxvuDWii",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/137cc871e83aa671?erid=2VfnxvuDWii&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -55995,7 +56074,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 5% на первый заказ от 1500р Только для новых пользователей. Действует на 1 покупку. Не суммируется с другими акциями. Действует на все товары.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -56026,7 +56105,7 @@
             "title": "Скидка 5%",
             "link": "https://go.2038.pro/95d0af5488e833e1?erid=2Vfnxxgxm6B&m=33",
             "landing_terms": "Скидка 5% рублей при покупке от 1500рублей. Только для новых пользователей. Не суммируется с другими акциями.",
-            "date_end": "31.12.2026",
+            "date_end": "31.01.2027",
             "erid": "2Vfnxxgxm6B",
             "ord_custom_text": "Реклама. АПТЕКА-А.В.Е, ИНН 7705947629, erid: 2Vfnxxgxm6B"
           }
@@ -56039,7 +56118,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 5% рублей при покупке от 1500рублей. Только для новых пользователей. Не суммируется с другими акциями.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -56315,7 +56394,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 5% на первый заказ при покупке от 1500 рублей. Только для новых пользователей. Действует на 1 покупку. Не суммируется с другими акциями. Действует на все товары.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -56356,7 +56435,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Размер скидки по промокоду: 5% на первый заказ, 7% на второй заказ, 10% на третий заказ при покупке от 1000 рублей. Только для новых пользователей. Действует на 3 покупки. Не суммируется с другими акциями. Действует на все товары.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -56919,6 +56998,94 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108626,
+            "title": "Скидка до 60%",
+            "link": "https://go.2038.pro/1efec63dee883b11?erid=2VfnxwR736n&m=33",
+            "landing_terms": "Скидка до 60% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует только на товары с акционной страницы.",
+            "date_end": "04.01.2027",
+            "erid": "2VfnxwR736n",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxwR736n"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000069,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 60% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует только на товары с акционной страницы.",
+            "date": "04.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108626,
+            "is_universal": true,
+            "name": "Скидка до 60%",
+            "promo_terms": "Скидка до 60% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует только на товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108626,
+            "ord_marker": "2VfnxwR736n",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxwR736n",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/1efec63dee883b11?erid=2VfnxwR736n&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108627,
+            "title": "Скидка до 74%",
+            "link": "https://go.2038.pro/f110131803487151?erid=2VfnxxD4zKQ&m=33",
+            "landing_terms": "Скидка до 74%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxxD4zKQ",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxxD4zKQ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000069,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 74%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108627,
+            "is_universal": true,
+            "name": "Скидка до 74%",
+            "promo_terms": "Скидка до 74%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108627,
+            "ord_marker": "2VfnxxD4zKQ",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxxD4zKQ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/f110131803487151?erid=2VfnxxD4zKQ&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
       }
     ]
   },
@@ -57224,6 +57391,396 @@
   },
   {
     "project": {
+      "id": 8001073,
+      "logo": "",
+      "name": "happylook.ru",
+      "category_name": "Аптека и здоровье",
+      "product_info": "«Счастливый взгляд» – это федеральная сеть оптик, занимаем ~30% рынка Москвы и Санкт-Петербурга. Наши салоны находятся более чем в 50-ти городах России. У нас есть интернет-магазин с огромным ассортиментом оправ, солнцезащитных очков и контактных линз известных брендов и собственных торговых марок.\nМы работаем для того, чтобы ваш взгляд всегда был счастливым, а глаза – здоровыми!",
+      "site": "https://happylook.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 117749,
+            "title": "Скидка 10% на заказ",
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
+            "landing_terms": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "BONUS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 117749,
+            "is_universal": false,
+            "name": "Скидка 10% на заказ",
+            "promo_terms": "Дарим скидку по 5% при покупке от 2х упаковок линз и 10% при покупке от 3х упаковок линз промокоду. Предложение действует в интернет-магазине.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2Vfnxwb3E4G",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
+            "discount": 10,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 122368,
+            "title": "Скидка до 750 ₽ на заказ",
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
+            "landing_terms": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "advcake26",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 122368,
+            "is_universal": false,
+            "name": "Скидка до 750 ₽ на заказ",
+            "promo_terms": "Дарим скидку 300 ₽ при покупке контактных линз, капель и растворов на сумму от 3500 ₽ и 750 ₽ при покупке от 5000 ₽ по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2Vfnxwb3E4G",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 122369,
+            "title": "Скидка 35% на заказ",
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
+            "landing_terms": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "оправы26",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 122369,
+            "is_universal": false,
+            "name": "Скидка 35% на заказ",
+            "promo_terms": "Дарим скидку 35% на оправы по промокоду. Предложение действует в интернет-магазине. Для всех покупателей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2Vfnxwb3E4G",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
+            "discount": 35,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 180153,
+            "title": "Скидка 300 ₽ на заказ от 3 000 ₽",
+            "link": "https://go.2038.pro/3939dd9ea2815471?erid=2VfnxxBRbQA&m=34",
+            "landing_terms": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "ЛЫЖНЯ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 180153,
+            "is_universal": false,
+            "name": "Скидка 300 ₽ на заказ от 3 000 ₽",
+            "promo_terms": "Скидка 300 ₽ от 3 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxxBRbQA",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxxBRbQA",
+            "discount": 300,
+            "btn_text": null,
+            "link": "https://go.2038.pro/3939dd9ea2815471?erid=2VfnxxBRbQA&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 180154,
+            "title": "Скидка 500 ₽ на заказ от 5 000 ₽",
+            "link": "https://go.2038.pro/ff6f37cc92c856a1?erid=2VfnxvX4jZg&m=34",
+            "landing_terms": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "МОРОЗ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 180154,
+            "is_universal": false,
+            "name": "Скидка 500 ₽ на заказ от 5 000 ₽",
+            "promo_terms": "Скидка 500 ₽ от 5 000 ₽ по промокоду. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxvX4jZg",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvX4jZg",
+            "discount": 500,
+            "btn_text": null,
+            "link": "https://go.2038.pro/ff6f37cc92c856a1?erid=2VfnxvX4jZg&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 180155,
+            "title": "Скидка 7% на заказ",
+            "link": "https://go.2038.pro/e854c93d817ba361?erid=2VfnxwHYN22&m=34",
+            "landing_terms": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "СТУЖА",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 180155,
+            "is_universal": false,
+            "name": "Скидка 7% на заказ",
+            "promo_terms": "Скидка 7% по промокоду. Без ограничений по сумме чека. Скидка на весь ассортимент интернет-магазина happylook.ru. Не суммируется с другими акциями и спецпредложениями. Для всех пользователей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxwHYN22",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwHYN22",
+            "discount": 7,
+            "btn_text": null,
+            "link": "https://go.2038.pro/e854c93d817ba361?erid=2VfnxwHYN22&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 182138,
+            "title": "Скидка 5% на заказ",
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34",
+            "landing_terms": "Скидка 5% на весь ассортимент интернет-магазина happylook.ru без ограничения суммы чека. Не суммируется с действующими акциями и спецпредложениями. Для всех пользователей."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 1073,
+            "code": "ЕЛЬ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5% на весь ассортимент интернет-магазина happylook.ru без ограничения суммы чека. Не суммируется с действующими акциями и спецпредложениями. Для всех пользователей.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 182138,
+            "is_universal": false,
+            "name": "Скидка 5% на заказ",
+            "promo_terms": "Скидка 5% на весь ассортимент интернет-магазина happylook.ru без ограничения суммы чека. Не суммируется с действующими акциями и спецпредложениями. Для всех пользователей.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2Vfnxwb3E4G",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2Vfnxwb3E4G",
+            "discount": 5,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4a5cdefd397ec471?erid=2Vfnxwb3E4G&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 87115,
+            "title": " Бесплатная проверка зрения",
+            "link": "https://go.2038.pro/55814b2f392ef681?erid=2VfnxwoVZUd&m=33",
+            "landing_terms": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxwoVZUd",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwoVZUd"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001073,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 87115,
+            "is_universal": true,
+            "name": " Бесплатная проверка зрения",
+            "promo_terms": "Бесплатная проверка зрения с подбором очков или контактных линз (18+) включает: • Сбор анамнеза и исследование на авторефрактометре. • Проверка вдаль и вблизи, выявление астигматизма и нарушений бинокулярного зрения. • Измерение межзрачкового расстояния. • Осмотр переднего отрезка глаза. • Рекомендации по типу очковых или контактных линз.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 87115,
+            "ord_marker": "2VfnxwoVZUd",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxwoVZUd",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/55814b2f392ef681?erid=2VfnxwoVZUd&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 87117,
+            "title": "1000 бонусов за подписку на рассылку",
+            "link": "https://go.2038.pro/9c68481520a213c1?erid=2VfnxvSwEND&m=33",
+            "landing_terms": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxvSwEND",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvSwEND"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001073,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 87117,
+            "is_universal": true,
+            "name": "1000 бонусов за подписку на рассылку",
+            "promo_terms": "В нашей рассылке только самые большие скидки и секретные акции! Бонусами можно оплатить часть суммы покупки: - 20% на корригирующие линзы для очков, оправы, солнцезащитные очки, аксессуары. - 10% на мягкие контактные линзы, растворы и капли. Бонусами нельзя оплатить услуги врача, мастера и покупку подарочных карт.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 87117,
+            "ord_marker": "2VfnxvSwEND",
+            "ord_custom_text": "Реклама. ООО ВЕРИТАС ВЬЮ, ИНН 7810396402, erid: 2VfnxvSwEND",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/9c68481520a213c1?erid=2VfnxvSwEND&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 8000418,
       "logo": "https://static.advcake.ru/upload/logos/sektaschoolru/21ac1e7796c252c2f427aeadd8c580bf.png",
       "name": "sektaschool.ru",
@@ -57248,11 +57805,11 @@
         "promocodes": [
           {
             "project_id": 418,
-            "code": "SALE202610",
+            "code": "SALE202710",
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 10% на новый курс #sekta для всех клиентов — комплексные, фокусные, сезонные и профильные программы, с куратором или самостоятельно. Можно оплатить сразу весь курс или любое количество недель. Промокод можно использовать 1 раз.",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -57691,7 +58248,7 @@
             "title": "Скидка 60% на обучение в Академии «Синергия»",
             "link": "https://go.2038.pro/ffeec65c5322c451?erid=2VfnxvjFrJM&m=33",
             "landing_terms": "Скидка 60% на все программы дополнительного профессионального образования Академии «Синергия»",
-            "date_end": "31.12.2026",
+            "date_end": "31.12.2027",
             "erid": "2VfnxvjFrJM",
             "ord_custom_text": "Реклама. АНО АНО ВЫСШЕГО ОБРАЗОВАНИЯ МОСКОВСКИЙ УНИВЕРСИТЕТ СИНЕРГИЯ, ИНН 9702078886, erid: 2VfnxvjFrJM"
           }
@@ -57704,7 +58261,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 60% на все программы дополнительного профессионального образования Академии «Синергия»",
-            "date": "31.12.2026",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -58822,7 +59379,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Скидка 10% по промокоду. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на сертификаты и предзаказ. Без ограничения скидки.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -58972,6 +59529,94 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/b794525ebae9a311?erid=2VfnxxWa7eu&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108537,
+            "title": "Зимняя распродажа! Скидка до 55%",
+            "link": "https://go.2038.pro/f42422a4b62781c1?erid=2VfnxxQkp8E&m=33",
+            "landing_terms": "Скидка до 55% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxxQkp8E",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxxQkp8E"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000117,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 55% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108537,
+            "is_universal": true,
+            "name": "Зимняя распродажа! Скидка до 55%",
+            "promo_terms": "Скидка до 55% Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108537,
+            "ord_marker": "2VfnxxQkp8E",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxxQkp8E",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/f42422a4b62781c1?erid=2VfnxxQkp8E&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108560,
+            "title": "Скидка до 77%",
+            "link": "https://go.2038.pro/0cc9ef099cfea221?erid=2VfnxwG6Pn6&m=33",
+            "landing_terms": "Скидка до 77%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует на все товары с акционной страницы.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxwG6Pn6",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxwG6Pn6"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000117,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 77%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует на все товары с акционной страницы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108560,
+            "is_universal": true,
+            "name": "Скидка до 77%",
+            "promo_terms": "Скидка до 77%. Скидка уже включена в стоимость товара и не требует выполнения дополнительных условий. Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями и промокодами. Действует на все товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108560,
+            "ord_marker": "2VfnxwG6Pn6",
+            "ord_custom_text": "Реклама. ООО АРИСТОС РИТЕЙЛ, ИНН 7727741036, erid: 2VfnxwG6Pn6",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/0cc9ef099cfea221?erid=2VfnxwG6Pn6&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -59454,6 +60099,88 @@
             "discount": 30,
             "btn_text": null,
             "link": "https://www.litres.ru/landing/lazarev27/?obj=landing&objNm=lazarev27&promocode=lazarev%C2%A0&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxtsfEV&advcake_method=6&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 183069,
+            "title": "Скидка 20% на одну покупку книг",
+            "link": "https://www.litres.ru/landing/nkevfed/?obj=landing&objNm=nkevfed&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxB7Td8&advcake_method=6&m=34",
+            "landing_terms": "Скидка 20% на одну покупку книг. Акция действует до 31 января 2027 года. В течение 3 дней после активации промокода вы получите скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 957,
+            "code": "R1WNY",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% на одну покупку книг. Акция действует до 31 января 2027 года. В течение 3 дней после активации промокода вы получите скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 183069,
+            "is_universal": false,
+            "name": "Скидка 20% на одну покупку книг",
+            "promo_terms": "Скидка 20% на одну покупку книг. Акция действует до 31 января 2027 года. В течение 3 дней после активации промокода вы получите скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxxB7Td8",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxB7Td8",
+            "discount": 20,
+            "btn_text": null,
+            "link": "https://www.litres.ru/landing/nkevfed/?obj=landing&objNm=nkevfed&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxB7Td8&advcake_method=6&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 183070,
+            "title": "1 книга из подборки в подарок и скидка 20% на одну покупку книг",
+            "link": "https://www.litres.ru/landing/flswi/?obj=landing&objNm=flswi&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxUuK1G&advcake_method=6&m=34",
+            "landing_terms": "Акция действует до 31 января 2027 года. В течение 5 дней после активации промокода вам можно будет получить одну книгу в подарок и скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 957,
+            "code": "LFSDE",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Акция действует до 31 января 2027 года. В течение 5 дней после активации промокода вам можно будет получить одну книгу в подарок и скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 183070,
+            "is_universal": false,
+            "name": "1 книга из подборки в подарок и скидка 20% на одну покупку книг",
+            "promo_terms": "Акция действует до 31 января 2027 года. В течение 5 дней после активации промокода вам можно будет получить одну книгу в подарок и скидку на одну покупку (можно набрать в корзину сколько угодно книг). Промокод действует не на весь каталог Литрес, есть исключения.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxxUuK1G",
+            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxUuK1G",
+            "discount": 20,
+            "btn_text": null,
+            "link": "https://www.litres.ru/landing/flswi/?obj=landing&objNm=flswi&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxUuK1G&advcake_method=6&m=34"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -62527,6 +63254,370 @@
   },
   {
     "project": {
+      "id": 8000584,
+      "logo": "https://static.advcake.ru/upload/logos/edprodpocom/b751fe2b263bf8996ed4c252fe77351e.png",
+      "name": "edprodpo.com",
+      "category_name": "Образование",
+      "product_info": "Академия EDPRO - лицензированная онлайн-академия дополнительного профессионального образования, партнер Первого МГМУ им.И.М.Сеченова, резидент Сколково. EDPRO - место, где любой может обучиться профессии мечты, получить официальный диплом о дополнительном образовании и повысить свою экспертность.Онлан-обучение, сильные лекторы, международные сертификаты, баллы НМО для врачей и всевозможные варианты рассрочек делают продукты EDPRO одними из лучших и доступных в edtech-рынке!УТП - по ссылке",
+      "site": "https://edprodpo.com/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 182137,
+            "title": "Скидка 5% на заказ",
+            "link": "https://go.2038.pro/4c819cce04c55c31?erid=2VfnxvynCCN&m=34",
+            "landing_terms": "Скидка 5% на покупку любого курса Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями на сайте. Действует на все курсы."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 584,
+            "code": "sale2027",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5% на покупку любого курса Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями на сайте. Действует на все курсы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 182137,
+            "is_universal": false,
+            "name": "Скидка 5% на заказ",
+            "promo_terms": "Скидка 5% на покупку любого курса Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями на сайте. Действует на все курсы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxvynCCN",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvynCCN",
+            "discount": 5,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4c819cce04c55c31?erid=2VfnxvynCCN&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 209515,
+            "title": "Бесплатный эфир: Как интерес к нутрициологии сделать профессией",
+            "link": "https://go.2038.pro/501a8004a234e7a1?erid=2Vfnxxqyzf2&m=33",
+            "landing_terms": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
+            "date_end": "31.12.2026",
+            "erid": "2Vfnxxqyzf2",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxxqyzf2"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 209515,
+            "is_universal": true,
+            "name": "Бесплатный эфир: Как интерес к нутрициологии сделать профессией",
+            "promo_terms": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 209515,
+            "ord_marker": "2Vfnxxqyzf2",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxxqyzf2",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/501a8004a234e7a1?erid=2Vfnxxqyzf2&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 209516,
+            "title": "Бесплатный открытый вебинар: Как стать востребованным коучем с аккредитацией в 147 странах мира",
+            "link": "https://go.2038.pro/6bcfe8a8610a9481?erid=2Vfnxy5KtC8&m=33",
+            "landing_terms": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
+            "date_end": "31.12.2026",
+            "erid": "2Vfnxy5KtC8",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxy5KtC8"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 209516,
+            "is_universal": true,
+            "name": "Бесплатный открытый вебинар: Как стать востребованным коучем с аккредитацией в 147 странах мира",
+            "promo_terms": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 209516,
+            "ord_marker": "2Vfnxy5KtC8",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxy5KtC8",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/6bcfe8a8610a9481?erid=2Vfnxy5KtC8&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 209517,
+            "title": "Бесплатная онлайн-конференция: Здоровье всей семьи",
+            "link": "https://go.2038.pro/e3e38b514587c2e1?erid=2VfnxvKDZEp&m=33",
+            "landing_terms": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxvKDZEp",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvKDZEp"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 209517,
+            "is_universal": true,
+            "name": "Бесплатная онлайн-конференция: Здоровье всей семьи",
+            "promo_terms": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 209517,
+            "ord_marker": "2VfnxvKDZEp",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvKDZEp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/e3e38b514587c2e1?erid=2VfnxvKDZEp&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 209518,
+            "title": "Бесплатный вебинар: Как стать сексологом?",
+            "link": "https://go.2038.pro/fb53cdfa2be62c21?erid=2VfnxvmuLK2&m=33",
+            "landing_terms": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxvmuLK2",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvmuLK2"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 209518,
+            "is_universal": true,
+            "name": "Бесплатный вебинар: Как стать сексологом?",
+            "promo_terms": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 209518,
+            "ord_marker": "2VfnxvmuLK2",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvmuLK2",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/fb53cdfa2be62c21?erid=2VfnxvmuLK2&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 209520,
+            "title": "Бесплатный вебинар Сергея Вялова: Желчь и ферменты.",
+            "link": "https://go.2038.pro/8351b34efe62c711?erid=2VfnxwPV35J&m=33",
+            "landing_terms": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxwPV35J",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwPV35J"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 209520,
+            "is_universal": true,
+            "name": "Бесплатный вебинар Сергея Вялова: Желчь и ферменты.",
+            "promo_terms": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 209520,
+            "ord_marker": "2VfnxwPV35J",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwPV35J",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/8351b34efe62c711?erid=2VfnxwPV35J&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 866906,
+            "title": "Бесплатная онлайн-конференция: Старт в психологии",
+            "link": "https://go.2038.pro/0c087c448ef15df1?erid=2VfnxwD3myJ&m=33",
+            "landing_terms": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxwD3myJ",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwD3myJ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 866906,
+            "is_universal": true,
+            "name": "Бесплатная онлайн-конференция: Старт в психологии",
+            "promo_terms": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 866906,
+            "ord_marker": "2VfnxwD3myJ",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwD3myJ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/0c087c448ef15df1?erid=2VfnxwD3myJ&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 54776,
+            "title": "Скидка 10% на все курсы",
+            "link": "https://go.2038.pro/9209d10550dd38e1?erid=LdtCKV66K&m=33",
+            "landing_terms": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
+            "date_end": "31.12.2026",
+            "erid": "LdtCKV66K",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: LdtCKV66K"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000584,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54776,
+            "is_universal": true,
+            "name": "Скидка 10% на все курсы",
+            "promo_terms": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54776,
+            "ord_marker": "LdtCKV66K",
+            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: LdtCKV66K",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/9209d10550dd38e1?erid=LdtCKV66K&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 8000665,
       "logo": "https://static.advcake.ru/upload/logos/profiru/1d7f42ef9262ad7649b6872afe6db701.png",
       "name": "profi.ru",
@@ -63408,329 +64499,6 @@
   },
   {
     "project": {
-      "id": 8000584,
-      "logo": "https://static.advcake.ru/upload/logos/edprodpocom/b751fe2b263bf8996ed4c252fe77351e.png",
-      "name": "edprodpo.com",
-      "category_name": "Образование",
-      "product_info": "Академия EDPRO - лицензированная онлайн-академия дополнительного профессионального образования, партнер Первого МГМУ им.И.М.Сеченова, резидент Сколково. EDPRO - место, где любой может обучиться профессии мечты, получить официальный диплом о дополнительном образовании и повысить свою экспертность.Онлан-обучение, сильные лекторы, международные сертификаты, баллы НМО для врачей и всевозможные варианты рассрочек делают продукты EDPRO одними из лучших и доступных в edtech-рынке!УТП - по ссылке",
-      "site": "https://edprodpo.com/",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 209515,
-            "title": "Бесплатный эфир: Как интерес к нутрициологии сделать профессией",
-            "link": "https://go.2038.pro/501a8004a234e7a1?erid=2Vfnxxqyzf2&m=33",
-            "landing_terms": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
-            "date_end": "31.12.2026",
-            "erid": "2Vfnxxqyzf2",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxxqyzf2"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 209515,
-            "is_universal": true,
-            "name": "Бесплатный эфир: Как интерес к нутрициологии сделать профессией",
-            "promo_terms": "Вы узнаете, что нужно сделать, чтобы стать востребованным нутрициологом с нуля и выйти на стабильный доход от 100 000 руб. в месяц за первые 3 месяца работы.Бронируйте бесплатное место и получите Гайд «Карьерный гид начинающего нутрициолога» в подарок* *Вы получите сразу после регистрации",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 209515,
-            "ord_marker": "2Vfnxxqyzf2",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxxqyzf2",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/501a8004a234e7a1?erid=2Vfnxxqyzf2&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 209516,
-            "title": "Бесплатный открытый вебинар: Как стать востребованным коучем с аккредитацией в 147 странах мира",
-            "link": "https://go.2038.pro/6bcfe8a8610a9481?erid=2Vfnxy5KtC8&m=33",
-            "landing_terms": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
-            "date_end": "31.12.2026",
-            "erid": "2Vfnxy5KtC8",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxy5KtC8"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 209516,
-            "is_universal": true,
-            "name": "Бесплатный открытый вебинар: Как стать востребованным коучем с аккредитацией в 147 странах мира",
-            "promo_terms": "Узнаете, кто такие коучи и почему они зарабатывают до 150 тысяч рублей за сессию Получите пошаговый план старта в профессии коуча Поймете, где брать первых клиентов и сколько можно зарабатывать Бонусы для участников вебинара: Пошаговый план старта в новой профессии коуча и Карьерный гид для начинающих в коучинге",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 209516,
-            "ord_marker": "2Vfnxy5KtC8",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2Vfnxy5KtC8",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/6bcfe8a8610a9481?erid=2Vfnxy5KtC8&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 209517,
-            "title": "Бесплатная онлайн-конференция: Здоровье всей семьи",
-            "link": "https://go.2038.pro/e3e38b514587c2e1?erid=2VfnxvKDZEp&m=33",
-            "landing_terms": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxvKDZEp",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvKDZEp"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 209517,
-            "is_universal": true,
-            "name": "Бесплатная онлайн-конференция: Здоровье всей семьи",
-            "promo_terms": "Получите эффективные инструменты профилактики и лечения заболеваний от ведущих нутрициологов и врачей, а после регистрации получите гайд «25 нутрицевтиков для всей семьи» в подарок!",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 209517,
-            "ord_marker": "2VfnxvKDZEp",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvKDZEp",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/e3e38b514587c2e1?erid=2VfnxvKDZEp&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 209518,
-            "title": "Бесплатный вебинар: Как стать сексологом?",
-            "link": "https://go.2038.pro/fb53cdfa2be62c21?erid=2VfnxvmuLK2&m=33",
-            "landing_terms": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxvmuLK2",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvmuLK2"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 209518,
-            "is_universal": true,
-            "name": "Бесплатный вебинар: Как стать сексологом?",
-            "promo_terms": "Освойте новую профессию и станьте экспертом в сексологии; Обретите уверенность и познайте свою сексуальность; Узнайте, почему сексология — идеальная профессия для женщины;",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 209518,
-            "ord_marker": "2VfnxvmuLK2",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxvmuLK2",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/fb53cdfa2be62c21?erid=2VfnxvmuLK2&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 209520,
-            "title": "Бесплатный вебинар Сергея Вялова: Желчь и ферменты.",
-            "link": "https://go.2038.pro/8351b34efe62c711?erid=2VfnxwPV35J&m=33",
-            "landing_terms": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwPV35J",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwPV35J"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 209520,
-            "is_universal": true,
-            "name": "Бесплатный вебинар Сергея Вялова: Желчь и ферменты.",
-            "promo_terms": "За 2 часа вы узнаете нужно ли гнать желчь и сколько ферментов понадобится для того, чтобы пищеварение работало правильно. Подарок сразу после регистрации - Гайд по диагностике и восстановлению желчеоттока.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 209520,
-            "ord_marker": "2VfnxwPV35J",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwPV35J",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/8351b34efe62c711?erid=2VfnxwPV35J&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 866906,
-            "title": "Бесплатная онлайн-конференция: Старт в психологии",
-            "link": "https://go.2038.pro/0c087c448ef15df1?erid=2VfnxwD3myJ&m=33",
-            "landing_terms": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwD3myJ",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwD3myJ"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 866906,
-            "is_universal": true,
-            "name": "Бесплатная онлайн-конференция: Старт в психологии",
-            "promo_terms": "Онлайн-конференция для тех, кто хочет глубже разобраться в психологии и узнать, как стать профессионалом в этой областиСпециальный гость - Лабковский Михаил",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 866906,
-            "ord_marker": "2VfnxwD3myJ",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: 2VfnxwD3myJ",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/0c087c448ef15df1?erid=2VfnxwD3myJ&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 54776,
-            "title": "Скидка 10% на все курсы",
-            "link": "https://go.2038.pro/9209d10550dd38e1?erid=LdtCKV66K&m=33",
-            "landing_terms": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
-            "date_end": "31.12.2026",
-            "erid": "LdtCKV66K",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: LdtCKV66K"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000584,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 54776,
-            "is_universal": true,
-            "name": "Скидка 10% на все курсы",
-            "promo_terms": "Скидка 10% на все курсыДля всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на все курсы.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 54776,
-            "ord_marker": "LdtCKV66K",
-            "ord_custom_text": "Реклама. ООО МЕЖДУНАРОДНАЯ АКАДЕМИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ, ИНН 7734432085, erid: LdtCKV66K",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/9209d10550dd38e1?erid=LdtCKV66K&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000446,
       "logo": "https://static.advcake.ru/upload/logos/ecolespbru/30b0334d853312ae8e4efd3df5838142.svg",
       "name": "ecolespb.ru",
@@ -64134,6 +64902,50 @@
         "has_widget_subscribers_promo": false,
         "widget_subscribers_codes_count": 0,
         "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108563,
+            "title": "До 8 000 рублей в подарок за открытие брокерского счёта в Альфа-Банке!",
+            "link": "https://go.2038.pro/a242e41b6b88a3b1?erid=2VfnxxbCRPt&m=33",
+            "landing_terms": "Откройте брокерский счёт в Альфа-Банке до 14.01.2027, пополните его, совершите сделку и получите денежный подарок до 8 000 рублей. Размер подарка зависит от суммы чистого притока активов на брокерский счёт: От 1 000 до 9 999 рублей — подарок 1 000 рублей. От 10 000 до 99 999 рублей — подарок 3 000 рублей. От 100 000 рублей — подарок 8 000 рублей. Для получения подарка необходимо: Получить предложение и подтвердить участие в акции, нажав кнопку «Хочу получить» на специальной странице акции. Открыть новый брокерский счёт в Альфа-Банке. Обеспечить чистый приток активов на сумму от 1 000 рублей и совершить сделку в период активного участия в акции. Сохранить активы на брокерском счёте до 28.02.2027. Важно: отток активов за весь период пассивного участия, а также в каждый календарный день этого периода не должен превышать 20% от суммы чистого притока. При нарушении данного условия подарок не начисляется. Для получения подарка соответствующего уровня контрольная сумма активов на брокерском счёте на 28.02.2027 должна быть не ниже минимального порога этого уровня. В противном случае размер подарка будет пересчитан в соответствии с фактической контрольной суммой активов. Денежный подарок будет начислен до 15.03.2027. В акции могут принять участие клиенты, впервые заключившие с Альфа-Банком генеральное соглашение для открытия брокерского счёта, а также клиенты, открывшие новый брокерский счёт, у которых в течение последних 24 месяцев отсутствовали брокерские счета в Альфа-Банке.",
+            "date_end": "14.01.2027",
+            "erid": "2VfnxxbCRPt",
+            "ord_custom_text": "Реклама. АЛЬФА-БАНК, ИНН 7728168971, erid: 2VfnxxbCRPt"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000753,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Откройте брокерский счёт в Альфа-Банке до 14.01.2027, пополните его, совершите сделку и получите денежный подарок до 8 000 рублей. Размер подарка зависит от суммы чистого притока активов на брокерский счёт: От 1 000 до 9 999 рублей — подарок 1 000 рублей. От 10 000 до 99 999 рублей — подарок 3 000 рублей. От 100 000 рублей — подарок 8 000 рублей. Для получения подарка необходимо: Получить предложение и подтвердить участие в акции, нажав кнопку «Хочу получить» на специальной странице акции. Открыть новый брокерский счёт в Альфа-Банке. Обеспечить чистый приток активов на сумму от 1 000 рублей и совершить сделку в период активного участия в акции. Сохранить активы на брокерском счёте до 28.02.2027. Важно: отток активов за весь период пассивного участия, а также в каждый календарный день этого периода не должен превышать 20% от суммы чистого притока. При нарушении данного условия подарок не начисляется. Для получения подарка соответствующего уровня контрольная сумма активов на брокерском счёте на 28.02.2027 должна быть не ниже минимального порога этого уровня. В противном случае размер подарка будет пересчитан в соответствии с фактической контрольной суммой активов. Денежный подарок будет начислен до 15.03.2027. В акции могут принять участие клиенты, впервые заключившие с Альфа-Банком генеральное соглашение для открытия брокерского счёта, а также клиенты, открывшие новый брокерский счёт, у которых в течение последних 24 месяцев отсутствовали брокерские счета в Альфа-Банке.",
+            "date": "14.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108563,
+            "is_universal": true,
+            "name": "До 8 000 рублей в подарок за открытие брокерского счёта в Альфа-Банке!",
+            "promo_terms": "Откройте брокерский счёт в Альфа-Банке до 14.01.2027, пополните его, совершите сделку и получите денежный подарок до 8 000 рублей. Размер подарка зависит от суммы чистого притока активов на брокерский счёт: От 1 000 до 9 999 рублей — подарок 1 000 рублей. От 10 000 до 99 999 рублей — подарок 3 000 рублей. От 100 000 рублей — подарок 8 000 рублей. Для получения подарка необходимо: Получить предложение и подтвердить участие в акции, нажав кнопку «Хочу получить» на специальной странице акции. Открыть новый брокерский счёт в Альфа-Банке. Обеспечить чистый приток активов на сумму от 1 000 рублей и совершить сделку в период активного участия в акции. Сохранить активы на брокерском счёте до 28.02.2027. Важно: отток активов за весь период пассивного участия, а также в каждый календарный день этого периода не должен превышать 20% от суммы чистого притока. При нарушении данного условия подарок не начисляется. Для получения подарка соответствующего уровня контрольная сумма активов на брокерском счёте на 28.02.2027 должна быть не ниже минимального порога этого уровня. В противном случае размер подарка будет пересчитан в соответствии с фактической контрольной суммой активов. Денежный подарок будет начислен до 15.03.2027. В акции могут принять участие клиенты, впервые заключившие с Альфа-Банком генеральное соглашение для открытия брокерского счёта, а также клиенты, открывшие новый брокерский счёт, у которых в течение последних 24 месяцев отсутствовали брокерские счета в Альфа-Банке.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108563,
+            "ord_marker": "2VfnxxbCRPt",
+            "ord_custom_text": "Реклама. АЛЬФА-БАНК, ИНН 7728168971, erid: 2VfnxxbCRPt",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/a242e41b6b88a3b1?erid=2VfnxxbCRPt&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
       }
     ]
   },
@@ -64491,6 +65303,50 @@
       {
         "links_for_subscribers": [
           {
+            "id": 54777,
+            "title": "Выгода до 20% на Gorenje",
+            "link": "https://go.2038.pro/2c2d8cd692b4c731?erid=2VfnxyS2dzM&m=33",
+            "landing_terms": "На линейку Gorenje G800 действует специальное предложение — выгода 20% при покупке комплекта из духового шкафа и варочной поверхности.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxyS2dzM",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxyS2dzM"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000956,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "На линейку Gorenje G800 действует специальное предложение — выгода 20% при покупке комплекта из духового шкафа и варочной поверхности.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 54777,
+            "is_universal": true,
+            "name": "Выгода до 20% на Gorenje",
+            "promo_terms": "На линейку Gorenje G800 действует специальное предложение — выгода 20% при покупке комплекта из духового шкафа и варочной поверхности.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 54777,
+            "ord_marker": "2VfnxyS2dzM",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxyS2dzM",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/2c2d8cd692b4c731?erid=2VfnxyS2dzM&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 83609,
             "title": "Новогодний кэшбек 10% от покупок!",
             "link": "https://go.2038.pro/ad9b49ffb4a7bfd1?erid=2VfnxwSapCu&m=33",
@@ -64526,6 +65382,182 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/ad9b49ffb4a7bfd1?erid=2VfnxwSapCu&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 107852,
+            "title": "Скидка 20% на технику Hier",
+            "link": "https://go.2038.pro/4e315f279bb53081?erid=2VfnxvTrKSn&m=33",
+            "landing_terms": "При покупке от 2ух единиц техники Haier из списка скидка 20%",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxvTrKSn",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxvTrKSn"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000956,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке от 2ух единиц техники Haier из списка скидка 20%",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 107852,
+            "is_universal": true,
+            "name": "Скидка 20% на технику Hier",
+            "promo_terms": "При покупке от 2ух единиц техники Haier из списка скидка 20%",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 107852,
+            "ord_marker": "2VfnxvTrKSn",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxvTrKSn",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/4e315f279bb53081?erid=2VfnxvTrKSn&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 107855,
+            "title": "Скидка до 15% на крупную бытовую технику",
+            "link": "https://go.2038.pro/2b332ff7e9a1fec1?erid=2VfnxwVAqAN&m=33",
+            "landing_terms": "При покупке двух товаров на меньший по стоимости скидка 5%. При покупке трех и более товаров на второй по стоимости скидка 5%, на остальные наименьшие по стоимости – по 10%. При покупке четырех и более товаров на второй по стоимости скидка 5%, на третий по стоимости - 10%, на остальные наименьшие по стоимости – по 15%. Аксессуары в предложении не участвуют.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxwVAqAN",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxwVAqAN"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000956,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке двух товаров на меньший по стоимости скидка 5%. При покупке трех и более товаров на второй по стоимости скидка 5%, на остальные наименьшие по стоимости – по 10%. При покупке четырех и более товаров на второй по стоимости скидка 5%, на третий по стоимости - 10%, на остальные наименьшие по стоимости – по 15%. Аксессуары в предложении не участвуют.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 107855,
+            "is_universal": true,
+            "name": "Скидка до 15% на крупную бытовую технику",
+            "promo_terms": "При покупке двух товаров на меньший по стоимости скидка 5%. При покупке трех и более товаров на второй по стоимости скидка 5%, на остальные наименьшие по стоимости – по 10%. При покупке четырех и более товаров на второй по стоимости скидка 5%, на третий по стоимости - 10%, на остальные наименьшие по стоимости – по 15%. Аксессуары в предложении не участвуют.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 107855,
+            "ord_marker": "2VfnxwVAqAN",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxwVAqAN",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/2b332ff7e9a1fec1?erid=2VfnxwVAqAN&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108530,
+            "title": "Морозильная камера в подарок",
+            "link": "https://go.2038.pro/7e3e59789a430481?erid=2VfnxxBEBBL&m=33",
+            "landing_terms": "При покупке техники Liebherr из выделенного ассортимента морозильная камера Liebherr Fe 1414 в подарок.",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxxBEBBL",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxxBEBBL"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000956,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке техники Liebherr из выделенного ассортимента морозильная камера Liebherr Fe 1414 в подарок.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108530,
+            "is_universal": true,
+            "name": "Морозильная камера в подарок",
+            "promo_terms": "При покупке техники Liebherr из выделенного ассортимента морозильная камера Liebherr Fe 1414 в подарок.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108530,
+            "ord_marker": "2VfnxxBEBBL",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxxBEBBL",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/7e3e59789a430481?erid=2VfnxxBEBBL&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108531,
+            "title": "Скидка 15% на комплект Hisense",
+            "link": "https://go.2038.pro/47ce0f7586070dc1?erid=2VfnxxFgozE&m=33",
+            "landing_terms": "Скидка 15% на комплект из стиральной и сушильной машины Hisense",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxxFgozE",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxxFgozE"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000956,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 15% на комплект из стиральной и сушильной машины Hisense",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108531,
+            "is_universal": true,
+            "name": "Скидка 15% на комплект Hisense",
+            "promo_terms": "Скидка 15% на комплект из стиральной и сушильной машины Hisense",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108531,
+            "ord_marker": "2VfnxxFgozE",
+            "ord_custom_text": "Реклама. ООО ТЕХНОПАРК - ЦЕНТР, ИНН 7715631511, erid: 2VfnxxFgozE",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/47ce0f7586070dc1?erid=2VfnxxFgozE&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -69811,7 +70843,7 @@
             "title": "Новогодняя коллекция",
             "link": "https://go.2038.pro/ee90b28bbd525ab1?erid=2VfnxwTkY2S&m=33",
             "landing_terms": "Новогодняя коллекция для всей семьи! Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на товары с выделенной страницы.",
-            "date_end": "31.12.2026",
+            "date_end": "31.01.2027",
             "erid": "2VfnxwTkY2S",
             "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwTkY2S"
           }
@@ -69824,7 +70856,7 @@
             "is_barcode": false,
             "image": "",
             "comment": "Новогодняя коллекция для всей семьи! Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на товары с выделенной страницы.",
-            "date": "31.12.2026",
+            "date": "31.01.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
@@ -69854,8 +70886,8 @@
             "id": 82774,
             "title": "Скидка до 70%",
             "link": "https://go.2038.pro/5c7adb51336da631?erid=2VfnxwVEXJn&m=33",
-            "landing_terms": "Скидка до 70% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
-            "date_end": "31.12.2026",
+            "landing_terms": "Скидка до 70% на подборку товаров для женщин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date_end": "31.12.2027",
             "erid": "2VfnxwVEXJn",
             "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwVEXJn"
           }
@@ -69867,15 +70899,15 @@
             "code": "",
             "is_barcode": false,
             "image": "",
-            "comment": "Скидка до 70% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
-            "date": "31.12.2026",
+            "comment": "Скидка до 70% на подборку товаров для женщин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date": "31.12.2027",
             "group": "",
             "is_hit": false,
             "is_hiting": false,
             "bonus_id": 82774,
             "is_universal": true,
             "name": "Скидка до 70%",
-            "promo_terms": "Скидка до 70% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "promo_terms": "Скидка до 70% на подборку товаров для женщин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
             "region_promo": [
               "RU"
             ],
@@ -69886,6 +70918,94 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/5c7adb51336da631?erid=2VfnxwVEXJn&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108529,
+            "title": "Скидка до 70% на заказ",
+            "link": "https://go.2038.pro/9eb61ba6f90d2991?erid=2Vfnxx8GCce&m=33",
+            "landing_terms": "Скидка до 70% на подборку товаров для мужчин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с выделенной страницы.",
+            "date_end": "31.12.2027",
+            "erid": "2Vfnxx8GCce",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2Vfnxx8GCce"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000726,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 70% на подборку товаров для мужчин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с выделенной страницы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108529,
+            "is_universal": true,
+            "name": "Скидка до 70% на заказ",
+            "promo_terms": "Скидка до 70% на подборку товаров для мужчин Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с выделенной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108529,
+            "ord_marker": "2Vfnxx8GCce",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2Vfnxx8GCce",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/9eb61ba6f90d2991?erid=2Vfnxx8GCce&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 108532,
+            "title": "Скидка до 70% на товары для дома",
+            "link": "https://go.2038.pro/e1e07180ea856d81?erid=2VfnxxHAoGa&m=33",
+            "landing_terms": "Скидка до 70% на товары для дома Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date_end": "31.12.2027",
+            "erid": "2VfnxxHAoGa",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxxHAoGa"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000726,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 70% на товары для дома Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 108532,
+            "is_universal": true,
+            "name": "Скидка до 70% на товары для дома",
+            "promo_terms": "Скидка до 70% на товары для дома Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 108532,
+            "ord_marker": "2VfnxxHAoGa",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxxHAoGa",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/e1e07180ea856d81?erid=2VfnxxHAoGa&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -70649,6 +71769,65 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/b6a7886ce0eb7031?erid=2VfnxwhQZGA&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8001240,
+      "logo": "https://static.advcake.ru/upload/logos/upravru/b4305b3c9a6b7401759e88dd928a5c3a.jpg",
+      "name": "uprav.ru",
+      "category_name": "Образование",
+      "product_info": "Русская Школа Управления (РШУ, uprav.ru) – бизнес-школа дополнительного профессионального образования для руководителей и специалистов. Работает с 2002 года: более 250 000 выпускников и более 1 300 преподавателей-практиков.\nНа сайте более 300 образовательных программ по 15 направлениям, от управления и стратегии до IT, ВЭД и права: MBA (MBA Лидер, Mini MBA, Micro MBA), профессиональная переподготовка, повышение квалификации и курсы для руководителей.",
+      "site": "https://uprav.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 107846,
+            "title": "Скидка 66% на программу Mini MBA и 7 дней курса с ИИ в подарок",
+            "link": "https://go.2038.pro/b2c0f45c3a9fe7f1?erid=2VfnxvLxcJS&m=33",
+            "landing_terms": "Скидка 66% на покупку программы Mini MBA Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями.Цена по акции: 99 000 ₽ вместо 290 000 ₽",
+            "date_end": "31.01.2027",
+            "erid": "2VfnxvLxcJS",
+            "ord_custom_text": "Реклама. Ассоциация АССОЦИАЦИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ РУССКАЯ ШКОЛА УПРАВЛЕНИЯ, ИНН 7710433499, erid: 2VfnxvLxcJS"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8001240,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 66% на покупку программы Mini MBA Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями.Цена по акции: 99 000 ₽ вместо 290 000 ₽",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 107846,
+            "is_universal": true,
+            "name": "Скидка 66% на программу Mini MBA и 7 дней курса с ИИ в подарок",
+            "promo_terms": "Скидка 66% на покупку программы Mini MBA Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями.Цена по акции: 99 000 ₽ вместо 290 000 ₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 107846,
+            "ord_marker": "2VfnxvLxcJS",
+            "ord_custom_text": "Реклама. Ассоциация АССОЦИАЦИЯ ДОПОЛНИТЕЛЬНОГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ РУССКАЯ ШКОЛА УПРАВЛЕНИЯ, ИНН 7710433499, erid: 2VfnxvLxcJS",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/b2c0f45c3a9fe7f1?erid=2VfnxvLxcJS&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
