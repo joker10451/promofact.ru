@@ -3664,47 +3664,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 891262,
-            "title": "Скидка 500 рублей при заказе от 5000 рублей!",
-            "link": "https://ypetp.com/g/u70xdnin09c7dde8999c72ea885266/?i=3&erid=2bL9aMPo2e49hMef4rqy6U9DGC",
-            "landing_terms": "Промокоды не суммируются с действующими акциями на сайте, но на неакционные чеки могут действовать."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 15735,
-            "code": "BCS-500",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Промокоды не суммируются с действующими акциями на сайте, но на неакционные чеки могут действовать.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 891262,
-            "is_universal": false,
-            "name": "Скидка 500 рублей при заказе от 5000 рублей!",
-            "promo_terms": "Промокоды не суммируются с действующими акциями на сайте, но на неакционные чеки могут действовать.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 891262,
-            "ord_marker": "2bL9aMPo2e49hMef4rqy6U9DGC",
-            "ord_custom_text": "",
-            "discount": "500 ₽",
-            "btn_text": null,
-            "link": "https://ypetp.com/g/u70xdnin09c7dde8999c72ea885266/?i=3&erid=2bL9aMPo2e49hMef4rqy6U9DGC"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 498390,
             "title": "Скидка 5% при оплате заказа online",
             "link": "https://ypetp.com/g/3qa3av44stc7dde8999c72ea885266/?i=3&erid=2bL9aMPo2e49hMef4pfVL3Wjfe",
@@ -14534,49 +14493,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://ficca2021.com/g/d1wls1rjotc7dde8999ceaa1da88f2/?i=3&erid=2bL9aMPo2e49hMef4rrUmRSrms"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 973534,
-            "title": "1+1=3 подарок от GREEN LABEL",
-            "link": "https://ficca2021.com/g/18ktq3xzfwc7dde8999ceaa1da88f2/?i=3&erid=2bL9aMPo2e49hMef4rrUmRSrrB",
-            "landing_terms": "При покупке двух любых средств GREEN LABEL в подарок Гель для мытья посуды и кухонных поверхностей Универсальный",
-            "date_end": "29.12.2026",
-            "erid": "2bL9aMPo2e49hMef4rrUmRSrrB"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 9038600,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "При покупке двух любых средств GREEN LABEL в подарок Гель для мытья посуды и кухонных поверхностей Универсальный",
-            "date": "29.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 973534,
-            "is_universal": true,
-            "name": "1+1=3 подарок от GREEN LABEL",
-            "promo_terms": "При покупке двух любых средств GREEN LABEL в подарок Гель для мытья посуды и кухонных поверхностей Универсальный",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 973534,
-            "ord_marker": "2bL9aMPo2e49hMef4rrUmRSrrB",
-            "ord_custom_text": "",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://ficca2021.com/g/18ktq3xzfwc7dde8999ceaa1da88f2/?i=3&erid=2bL9aMPo2e49hMef4rrUmRSrrB"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -35420,6 +35336,88 @@
       {
         "links_for_subscribers": [
           {
+            "id": 975504,
+            "title": "Сервисный сбор скидка 17%",
+            "link": "https://vxrlm.com/g/6yio9aa3asc7dde8999c9da2065261/?i=3&erid=2bL9aMPo2e49hMef4rrxdgGDzN",
+            "landing_terms": "Сервисный сбор скидка 17%"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 14394,
+            "code": "адмитад",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Сервисный сбор скидка 17%",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 975504,
+            "is_universal": false,
+            "name": "Сервисный сбор скидка 17%",
+            "promo_terms": "Сервисный сбор скидка 17%",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 975504,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdgGDzN",
+            "ord_custom_text": "",
+            "discount": "17%",
+            "btn_text": null,
+            "link": "https://vxrlm.com/g/6yio9aa3asc7dde8999c9da2065261/?i=3&erid=2bL9aMPo2e49hMef4rrxdgGDzN"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 975505,
+            "title": "Скидка 30% для новичков",
+            "link": "https://vxrlm.com/g/q4u0sab5prc7dde8999c9da2065261/?i=3&erid=2bL9aMPo2e49hMef4rrxdgGDzP",
+            "landing_terms": "Скидка 30% для новичков"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 14394,
+            "code": "адмитад30",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 30% для новичков",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 975505,
+            "is_universal": false,
+            "name": "Скидка 30% для новичков",
+            "promo_terms": "Скидка 30% для новичков",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 975505,
+            "ord_marker": "2bL9aMPo2e49hMef4rrxdgGDzP",
+            "ord_custom_text": "",
+            "discount": "30%",
+            "btn_text": null,
+            "link": "https://vxrlm.com/g/q4u0sab5prc7dde8999c9da2065261/?i=3&erid=2bL9aMPo2e49hMef4rrxdgGDzP"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
             "id": 974299,
             "title": "«Спящая Красавица». Ледовое шоу-сказка Евгения Плющенко с балетом Москва: скидка 20% на номинал и се",
             "link": "https://vxrlm.com/g/gl8zkgcv52c7dde8999c9da2065261/?i=3&erid=2bL9aMPo2e49hMef4rrUmVt9W8",
@@ -42170,194 +42168,6 @@
   },
   {
     "project": {
-      "id": 8000394,
-      "logo": "https://static.advcake.ru/upload/logos/williamsoliver/f9fb63634949d1754bc4d0edab81c648.svg",
-      "name": "williams-oliver.ru",
-      "category_name": "Электроника и техника",
-      "product_info": "Williams Oliver - сеть магазинов правильных вещей для кухни, где собрана разнообразная, оригинальная и удобная кухонная посуда для ценителей кулинарного искусства. Выставленные на продажу предметы, собраны со всего мира: посуда из меди и чугуна, японские ножи, тончайший фарфор и изящный хрусталь, инновационные кухонные гаджеты и аксессуары, а также эксклюзивная бытовая техника, декор интерьера, текстиль и необычные подарки",
-      "site": "https://williams-oliver.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 860600,
-            "title": "Скидка 30% на заказ",
-            "link": "https://go.2038.pro/6c4b38d789e72631?erid=LdtCK6vA3&m=34",
-            "landing_terms": "По промокоду скидка 30% от суммы заказа, но не более 2000 рублей. Не действует на товары со скидкой. Не суммируется с другими акциями. Есть ограничения по максимальному размеру скидки на бренды/категории."
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 394,
-            "code": "ADVCAKE",
-            "is_barcode": false,
-            "image": "",
-            "comment": "По промокоду скидка 30% от суммы заказа, но не более 2000 рублей. Не действует на товары со скидкой. Не суммируется с другими акциями. Есть ограничения по максимальному размеру скидки на бренды/категории.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 860600,
-            "is_universal": false,
-            "name": "Скидка 30% на заказ",
-            "promo_terms": "По промокоду скидка 30% от суммы заказа, но не более 2000 рублей. Не действует на товары со скидкой. Не суммируется с другими акциями. Есть ограничения по максимальному размеру скидки на бренды/категории.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "LdtCK6vA3",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: LdtCK6vA3",
-            "discount": 30,
-            "btn_text": null,
-            "link": "https://go.2038.pro/6c4b38d789e72631?erid=LdtCK6vA3&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 210907,
-            "title": "Распродажа",
-            "link": "https://go.2038.pro/7c2d0c63f4217421?erid=2VfnxyWUKn2&m=33",
-            "landing_terms": "Распродажа в Williams Oliver - успей приобрести по выгодной цене",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxyWUKn2",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxyWUKn2"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000394,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Распродажа в Williams Oliver - успей приобрести по выгодной цене",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 210907,
-            "is_universal": true,
-            "name": "Распродажа",
-            "promo_terms": "Распродажа в Williams Oliver - успей приобрести по выгодной цене",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 210907,
-            "ord_marker": "2VfnxyWUKn2",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxyWUKn2",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/7c2d0c63f4217421?erid=2VfnxyWUKn2&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 79707,
-            "title": "Скидки до 50% на коллекцию «Минералы»",
-            "link": "https://go.2038.pro/143a4c77d828e1c1?erid=2VfnxwvwH9w&m=33",
-            "landing_terms": "Скидки до 50% на коллекцию «Минералы» от Portmeirion.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwvwH9w",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxwvwH9w"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000394,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидки до 50% на коллекцию «Минералы» от Portmeirion.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 79707,
-            "is_universal": true,
-            "name": "Скидки до 50% на коллекцию «Минералы»",
-            "promo_terms": "Скидки до 50% на коллекцию «Минералы» от Portmeirion.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 79707,
-            "ord_marker": "2VfnxwvwH9w",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxwvwH9w",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/143a4c77d828e1c1?erid=2VfnxwvwH9w&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 79732,
-            "title": "Подборка товаров для сервировки",
-            "link": "https://go.2038.pro/aa1ab6f0b1500a81?erid=2VfnxyA72AR&m=33",
-            "landing_terms": "Подборка товаров для праздничной сервировки стола.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxyA72AR",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxyA72AR"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000394,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Подборка товаров для праздничной сервировки стола.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 79732,
-            "is_universal": true,
-            "name": "Подборка товаров для сервировки",
-            "promo_terms": "Подборка товаров для праздничной сервировки стола.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 79732,
-            "ord_marker": "2VfnxyA72AR",
-            "ord_custom_text": "Реклама. ООО ПАТРИОТ ГРУПП, ИНН 7730189810, erid: 2VfnxyA72AR",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/aa1ab6f0b1500a81?erid=2VfnxyA72AR&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
       "id": 8000686,
       "logo": "https://static.advcake.ru/upload/logos/lubimchikru/997aff8d53d24a788a44eb07d3d85e5c.jpg",
       "name": "lubimchik.ru",
@@ -42856,50 +42666,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/02e3ad73db7e1fa1?erid=2Vfnxw9kLcs&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 48209,
-            "title": "Скидки 50% на обручальные кольца",
-            "link": "https://go.2038.pro/c7f968e35695e401?erid=2Vfnxx7CpWY&m=33",
-            "landing_terms": "Дополнительная скидка 50% на обручальные кольца! Ассортимент украшений: все обручальные кольца, кроме \"хит-цен\" Условия: не суммируется с другими акциями",
-            "date_end": "30.12.2026",
-            "erid": "2Vfnxx7CpWY",
-            "ord_custom_text": "Реклама. ИП Боков Вадим Анатольевич, ИНН 631800531150, erid: 2Vfnxx7CpWY"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8001011,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Дополнительная скидка 50% на обручальные кольца! Ассортимент украшений: все обручальные кольца, кроме \"хит-цен\" Условия: не суммируется с другими акциями",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 48209,
-            "is_universal": true,
-            "name": "Скидки 50% на обручальные кольца",
-            "promo_terms": "Дополнительная скидка 50% на обручальные кольца! Ассортимент украшений: все обручальные кольца, кроме \"хит-цен\" Условия: не суммируется с другими акциями",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 48209,
-            "ord_marker": "2Vfnxx7CpWY",
-            "ord_custom_text": "Реклама. ИП Боков Вадим Анатольевич, ИНН 631800531150, erid: 2Vfnxx7CpWY",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/c7f968e35695e401?erid=2Vfnxx7CpWY&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -47686,6 +47452,147 @@
   },
   {
     "project": {
+      "id": 8000160,
+      "logo": "https://static.advcake.ru/upload/logos/onona/abe17f15665c801c6a5e022cb1611722.jpg",
+      "name": "onona.ru",
+      "category_name": "Аптека и здоровье",
+      "product_info": "«Он и Она» - сексшоп №1 в России, убедитесь в этом, сделав хотя бы одну покупку в нашем интернет интим магазине эротических товаров. В ассортименте вы увидите только качественные бренды от ведущих мировых производителей товаров для сексуальной жизни. Все товары проверены на безопасность и имеют сертификаты качества, поскольку для нас самым важным является безопасность и здоровье наших клиентов. Собственная служба доставки предоставляет услуги по заказу и доставке товаров. Ценовая политика нацелена на обеспечение покупателей качественными товарами по доступным ценам. Социальная миссия – повышение сексуальной культуры людей. По данным многочисленных опросов до 30% населения могут решить сексуальные проблемы с помощью индустрии здоровья, не прибегая к медицине. Эта статистика подтверждается 40-летним опытом специалистов Западных стран.",
+      "site": "https://onona.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 821848,
+            "title": "Скидка 10% на заказ",
+            "link": "https://go.2038.pro/8269a885c02320b1?erid=LdtCKWmGj&m=34",
+            "landing_terms": "Скидка 10% на все по промокоду. Не суммируется с другими акциями. Не суммируется с другими промокодами. Не работает на товары со скидкой."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 160,
+            "code": "onona10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на все по промокоду. Не суммируется с другими акциями. Не суммируется с другими промокодами. Не работает на товары со скидкой.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 821848,
+            "is_universal": false,
+            "name": "Скидка 10% на заказ",
+            "promo_terms": "Скидка 10% на все по промокоду. Не суммируется с другими акциями. Не суммируется с другими промокодами. Не работает на товары со скидкой.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "LdtCKWmGj",
+            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: LdtCKWmGj",
+            "discount": 10,
+            "btn_text": null,
+            "link": "https://go.2038.pro/8269a885c02320b1?erid=LdtCKWmGj&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 8146,
+            "title": "-15% на первую покупку",
+            "link": "https://go.2038.pro/079a98c810fc8791?erid=2VfnxwA9q2z&m=34",
+            "landing_terms": "Дарим скидку 15% по промокоду для первой покупки. Скидка действует только на ограниченное количество товаров, указанных на данной странице."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 160,
+            "code": "NEW",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Дарим скидку 15% по промокоду для первой покупки. Скидка действует только на ограниченное количество товаров, указанных на данной странице.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 8146,
+            "is_universal": false,
+            "name": "-15% на первую покупку",
+            "promo_terms": "Дарим скидку 15% по промокоду для первой покупки. Скидка действует только на ограниченное количество товаров, указанных на данной странице.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 0,
+            "ord_marker": "2VfnxwA9q2z",
+            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwA9q2z",
+            "discount": 15,
+            "btn_text": null,
+            "link": "https://go.2038.pro/079a98c810fc8791?erid=2VfnxwA9q2z&m=34"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 57392,
+            "title": "Бесплатная доставка от 2990 рублей",
+            "link": "https://go.2038.pro/581181e26304ff21?erid=2VfnxwK7r5e&m=33",
+            "landing_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxwK7r5e",
+            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwK7r5e"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000160,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 57392,
+            "is_universal": true,
+            "name": "Бесплатная доставка от 2990 рублей",
+            "promo_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 57392,
+            "ord_marker": "2VfnxwK7r5e",
+            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwK7r5e",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/581181e26304ff21?erid=2VfnxwK7r5e&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 8000908,
       "logo": "https://static.advcake.ru/upload/logos/emkashopru/5c58dbf9a81a40383b7e1868259a3da8.png",
       "name": "emkashop.ru",
@@ -52348,6 +52255,50 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/c77a268f27c61461?erid=2Vfnxw5d6Le&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 85528,
+            "title": "Дни бесплатной доставки!",
+            "link": "https://go.2038.pro/2bc41875b17c6a61?erid=2Vfnxwo9RCA&m=33",
+            "landing_terms": "Бесплатная доставка всех заказов при оплате заказа на сайте.",
+            "date_end": "31.12.2026",
+            "erid": "2Vfnxwo9RCA",
+            "ord_custom_text": "Реклама. ООО ШОП ТВ, ИНН 7723823400, erid: 2Vfnxwo9RCA"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000607,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Бесплатная доставка всех заказов при оплате заказа на сайте.",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 85528,
+            "is_universal": true,
+            "name": "Дни бесплатной доставки!",
+            "promo_terms": "Бесплатная доставка всех заказов при оплате заказа на сайте.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 85528,
+            "ord_marker": "2Vfnxwo9RCA",
+            "ord_custom_text": "Реклама. ООО ШОП ТВ, ИНН 7723823400, erid: 2Vfnxwo9RCA",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/2bc41875b17c6a61?erid=2Vfnxwo9RCA&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -59776,50 +59727,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 85750,
-            "title": "Успеть до Нового года. 90% на подборку",
-            "link": "https://www.litres.ru/collections/uspet-do-novogo-goda-90-na-podborku/?obj=akcii&objNm=uspetdong2027&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxTxtTY&advcake_method=6&m=33",
-            "landing_terms": "Скидки до 90% на подборку",
-            "date_end": "30.12.2026",
-            "erid": "2VfnxxTxtTY",
-            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxTxtTY"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000957,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидки до 90% на подборку",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 85750,
-            "is_universal": true,
-            "name": "Успеть до Нового года. 90% на подборку",
-            "promo_terms": "Скидки до 90% на подборку",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 85750,
-            "ord_marker": "2VfnxxTxtTY",
-            "ord_custom_text": "Реклама. ООО ЛИТРЕС, ИНН 7719571260, erid: 2VfnxxTxtTY",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://www.litres.ru/collections/uspet-do-novogo-goda-90-na-podborku/?obj=akcii&objNm=uspetdong2027&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2VfnxxTxtTY&advcake_method=6&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 86614,
             "title": "50 % скидки на 12 месяцев Литрес Подписки",
             "link": "https://www.litres.ru/landing/advpodp27/?obj=landing&objNm=advpodp27&utm_source=advcake&utm_medium=cpa&utm_campaign=affiliate&utm_content=78f009cd&advcake_params=&utm_term=&erid=2Vfnxy7uyVG&advcake_method=6&m=33",
@@ -60023,106 +59930,6 @@
             "discount": 15,
             "btn_text": null,
             "link": "https://go.2038.pro/6819d59f890a2e51?erid=LdtCK4uLs&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
-      "id": 8000687,
-      "logo": "https://static.advcake.ru/upload/logos/avidanglerru/2642bf998943dacf06d2a2fcf0ab4462.png",
-      "name": "AvidAngler.ru",
-      "category_name": "Одежда и обувь",
-      "product_info": "Avidangler.ru — крупнейший рыболовный интернет-магазин в России.\nУ нас представлены известные бренды по лучшим ценам, есть скидки и подарки постоянным покупателям.\nОдежда и аксессуары, выпускаемые под брендом AvidAngler, разрабатываются по оригинальным дизайнам и отвечают высоким стандартам качества. Стараясь расширить свой каталог, команда AvidAngler постоянно разрабатывает оригинальные идеи, представляя на рынок действительно качественную продукцию для всех любителей рыбалки и активного отдыха.",
-      "site": "https://avidangler.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 153156,
-            "title": "Скидка 15% на выделенный ассортимент",
-            "link": "https://go.2038.pro/8627d339fc237ac1?erid=2VfnxwyVTeQ&m=34",
-            "landing_terms": "Для брендов CF и Relax скидка действует на отдельные товары. Промокод не действует на подарочные сертификаты, товары, участвующие в акциях и распродажах, а также на бренды Graff, Ryugi, Sasame, Smith, Практик Промокод не суммируется с другими акциями Кешбек не начисляется"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 687,
-            "code": "NY2027",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Для брендов CF и Relax скидка действует на отдельные товары. Промокод не действует на подарочные сертификаты, товары, участвующие в акциях и распродажах, а также на бренды Graff, Ryugi, Sasame, Smith, Практик Промокод не суммируется с другими акциями Кешбек не начисляется",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 153156,
-            "is_universal": false,
-            "name": "Скидка 15% на выделенный ассортимент",
-            "promo_terms": "Для брендов CF и Relax скидка действует на отдельные товары. Промокод не действует на подарочные сертификаты, товары, участвующие в акциях и распродажах, а также на бренды Graff, Ryugi, Sasame, Smith, Практик Промокод не суммируется с другими акциями Кешбек не начисляется",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 0,
-            "ord_marker": "2VfnxwyVTeQ",
-            "ord_custom_text": "Реклама. ООО АВИДАНГЛЕР, ИНН 9701169026, erid: 2VfnxwyVTeQ",
-            "discount": 15,
-            "btn_text": null,
-            "link": "https://go.2038.pro/8627d339fc237ac1?erid=2VfnxwyVTeQ&m=34"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 181173,
-            "title": "Скидки на товары недели",
-            "link": "https://go.2038.pro/1b7248a257dd61c1?erid=2VfnxxHQYsU&m=33",
-            "landing_terms": "Скидки на новинки и хиты продаж",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxxHQYsU",
-            "ord_custom_text": "Реклама. ООО АВИДАНГЛЕР, ИНН 9701169026, erid: 2VfnxxHQYsU"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000687,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Скидки на новинки и хиты продаж",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 181173,
-            "is_universal": true,
-            "name": "Скидки на товары недели",
-            "promo_terms": "Скидки на новинки и хиты продаж",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 181173,
-            "ord_marker": "2VfnxxHQYsU",
-            "ord_custom_text": "Реклама. ООО АВИДАНГЛЕР, ИНН 9701169026, erid: 2VfnxxHQYsU",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/1b7248a257dd61c1?erid=2VfnxxHQYsU&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -60725,50 +60532,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/77db139a4f5b09e1?erid=2VfnxxJXQLV&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 81905,
-            "title": "1+1=3 на все товары для дома",
-            "link": "https://go.2038.pro/4f92f38e164b0421?erid=2VfnxwUAVP3&m=33",
-            "landing_terms": "Посуда, декор, ароматы, хранение, текстиль для ванной и не только — выбирайте всё, что делает дом уютнее. При покупке двух товаров третий — в подарок.",
-            "date_end": "30.12.2026",
-            "erid": "2VfnxwUAVP3",
-            "ord_custom_text": "Реклама. А ТОРГ, ИНН 9726067241, erid: 2VfnxwUAVP3"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000998,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Посуда, декор, ароматы, хранение, текстиль для ванной и не только — выбирайте всё, что делает дом уютнее. При покупке двух товаров третий — в подарок.",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 81905,
-            "is_universal": true,
-            "name": "1+1=3 на все товары для дома",
-            "promo_terms": "Посуда, декор, ароматы, хранение, текстиль для ванной и не только — выбирайте всё, что делает дом уютнее. При покупке двух товаров третий — в подарок.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 81905,
-            "ord_marker": "2VfnxwUAVP3",
-            "ord_custom_text": "Реклама. А ТОРГ, ИНН 9726067241, erid: 2VfnxwUAVP3",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/4f92f38e164b0421?erid=2VfnxwUAVP3&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -62061,50 +61824,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/a8c388357d3b47c1?erid=2VfnxvVgG8V&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
-            "id": 83792,
-            "title": "«Софт-скиллы» в подарок",
-            "link": "https://go.2038.pro/b5bef637620ac5a1?erid=2VfnxxLVQCV&m=33",
-            "landing_terms": "При покупке любого курса до 30.12 — «Софт-скиллы» в подарокДля всех пользователей. Действует на все курсы, кроме: Аналитик данных Инженер машинного обучения Инженер данных с нуля",
-            "date_end": "30.12.2026",
-            "erid": "2VfnxxLVQCV",
-            "ord_custom_text": "Реклама. ООО КАРПОВ КУРСЫ, ИНН 7811764627, erid: 2VfnxxLVQCV"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000811,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "При покупке любого курса до 30.12 — «Софт-скиллы» в подарокДля всех пользователей. Действует на все курсы, кроме: Аналитик данных Инженер машинного обучения Инженер данных с нуля",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 83792,
-            "is_universal": true,
-            "name": "«Софт-скиллы» в подарок",
-            "promo_terms": "При покупке любого курса до 30.12 — «Софт-скиллы» в подарокДля всех пользователей. Действует на все курсы, кроме: Аналитик данных Инженер машинного обучения Инженер данных с нуля",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 83792,
-            "ord_marker": "2VfnxxLVQCV",
-            "ord_custom_text": "Реклама. ООО КАРПОВ КУРСЫ, ИНН 7811764627, erid: 2VfnxxLVQCV",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/b5bef637620ac5a1?erid=2VfnxxLVQCV&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -63424,50 +63143,6 @@
       {
         "links_for_subscribers": [
           {
-            "id": 78024,
-            "title": "Распродажа каждую пятницу",
-            "link": "https://go.2038.pro/3a5b0c5bae6e4741?erid=2VfnxwmyJKF&m=33",
-            "landing_terms": "Каждую пятницу скидка 30% на выделенный ассортимент, не суммируется с другими акциями",
-            "date_end": "30.12.2026",
-            "erid": "2VfnxwmyJKF",
-            "ord_custom_text": "Реклама. ООО РИГЛА-МОСКОВСКАЯ ОБЛАСТЬ, ИНН 5008036897, erid: 2VfnxwmyJKF"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000782,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Каждую пятницу скидка 30% на выделенный ассортимент, не суммируется с другими акциями",
-            "date": "30.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 78024,
-            "is_universal": true,
-            "name": "Распродажа каждую пятницу",
-            "promo_terms": "Каждую пятницу скидка 30% на выделенный ассортимент, не суммируется с другими акциями",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 78024,
-            "ord_marker": "2VfnxwmyJKF",
-            "ord_custom_text": "Реклама. ООО РИГЛА-МОСКОВСКАЯ ОБЛАСТЬ, ИНН 5008036897, erid: 2VfnxwmyJKF",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/3a5b0c5bae6e4741?erid=2VfnxwmyJKF&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      },
-      {
-        "links_for_subscribers": [
-          {
             "id": 81876,
             "title": "Скидки до 30% на Урьяж",
             "link": "https://go.2038.pro/12507f12803155d1?erid=2VfnxyTdSv1&m=33",
@@ -64208,65 +63883,6 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/fa0754075bf2cc51?erid=2VfnxwyePfA&m=33"
-          }
-        ],
-        "has_widget_subscribers_promo": false,
-        "widget_subscribers_codes_count": 0,
-        "widget_subscriber_codes": []
-      }
-    ]
-  },
-  {
-    "project": {
-      "id": 8000160,
-      "logo": "https://static.advcake.ru/upload/logos/onona/abe17f15665c801c6a5e022cb1611722.jpg",
-      "name": "onona.ru",
-      "category_name": "Аптека и здоровье",
-      "product_info": "«Он и Она» - сексшоп №1 в России, убедитесь в этом, сделав хотя бы одну покупку в нашем интернет интим магазине эротических товаров. В ассортименте вы увидите только качественные бренды от ведущих мировых производителей товаров для сексуальной жизни. Все товары проверены на безопасность и имеют сертификаты качества, поскольку для нас самым важным является безопасность и здоровье наших клиентов. Собственная служба доставки предоставляет услуги по заказу и доставке товаров. Ценовая политика нацелена на обеспечение покупателей качественными товарами по доступным ценам. Социальная миссия – повышение сексуальной культуры людей. По данным многочисленных опросов до 30% населения могут решить сексуальные проблемы с помощью индустрии здоровья, не прибегая к медицине. Эта статистика подтверждается 40-летним опытом специалистов Западных стран.",
-      "site": "https://onona.ru",
-      "regions": [
-        "Россия"
-      ]
-    },
-    "groups": [
-      {
-        "links_for_subscribers": [
-          {
-            "id": 57392,
-            "title": "Бесплатная доставка от 2990 рублей",
-            "link": "https://go.2038.pro/581181e26304ff21?erid=2VfnxwK7r5e&m=33",
-            "landing_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
-            "date_end": "31.12.2026",
-            "erid": "2VfnxwK7r5e",
-            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwK7r5e"
-          }
-        ],
-        "landing": [],
-        "promocodes": [
-          {
-            "project_id": 8000160,
-            "code": "",
-            "is_barcode": false,
-            "image": "",
-            "comment": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
-            "date": "31.12.2026",
-            "group": "",
-            "is_hit": false,
-            "is_hiting": false,
-            "bonus_id": 57392,
-            "is_universal": true,
-            "name": "Бесплатная доставка от 2990 рублей",
-            "promo_terms": "Бесплатная доставка по Москве и МО при покупке от 2990 руб.",
-            "region_promo": [
-              "RU"
-            ],
-            "repeat_order": null,
-            "post_id": 57392,
-            "ord_marker": "2VfnxwK7r5e",
-            "ord_custom_text": "Реклама. ИП Зеновка Эдуард Григорьевич, ИНН 772489147059, erid: 2VfnxwK7r5e",
-            "discount": null,
-            "btn_text": null,
-            "link": "https://go.2038.pro/581181e26304ff21?erid=2VfnxwK7r5e&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -65131,6 +64747,65 @@
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/f5df78dadb4678b1?erid=2VfnxxqtECQ&m=33"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 8000687,
+      "logo": "https://static.advcake.ru/upload/logos/avidanglerru/2642bf998943dacf06d2a2fcf0ab4462.png",
+      "name": "AvidAngler.ru",
+      "category_name": "Одежда и обувь",
+      "product_info": "Avidangler.ru — крупнейший рыболовный интернет-магазин в России.\nУ нас представлены известные бренды по лучшим ценам, есть скидки и подарки постоянным покупателям.\nОдежда и аксессуары, выпускаемые под брендом AvidAngler, разрабатываются по оригинальным дизайнам и отвечают высоким стандартам качества. Стараясь расширить свой каталог, команда AvidAngler постоянно разрабатывает оригинальные идеи, представляя на рынок действительно качественную продукцию для всех любителей рыбалки и активного отдыха.",
+      "site": "https://avidangler.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 181173,
+            "title": "Скидки на товары недели",
+            "link": "https://go.2038.pro/1b7248a257dd61c1?erid=2VfnxxHQYsU&m=33",
+            "landing_terms": "Скидки на новинки и хиты продаж",
+            "date_end": "31.12.2026",
+            "erid": "2VfnxxHQYsU",
+            "ord_custom_text": "Реклама. ООО АВИДАНГЛЕР, ИНН 9701169026, erid: 2VfnxxHQYsU"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 8000687,
+            "code": "",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидки на новинки и хиты продаж",
+            "date": "31.12.2026",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 181173,
+            "is_universal": true,
+            "name": "Скидки на товары недели",
+            "promo_terms": "Скидки на новинки и хиты продаж",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 181173,
+            "ord_marker": "2VfnxxHQYsU",
+            "ord_custom_text": "Реклама. ООО АВИДАНГЛЕР, ИНН 9701169026, erid: 2VfnxxHQYsU",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://go.2038.pro/1b7248a257dd61c1?erid=2VfnxxHQYsU&m=33"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -66322,7 +65997,7 @@
             "landing_terms": "Скидка 21% на первый заказ в приложении. Только для новых пользователей. Действует на 1 покупку. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic и т.д. Без ограничения скидки.",
             "date_end": "31.01.2027",
             "erid": "2VfnxxYMqCS",
-            "ord_custom_text": "Реклама. АО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS"
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS"
           }
         ],
         "landing": [],
@@ -66347,7 +66022,7 @@
             "repeat_order": null,
             "post_id": 238806,
             "ord_marker": "2VfnxxYMqCS",
-            "ord_custom_text": "Реклама. АО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxYMqCS",
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/f62da5748c5d5c21?erid=2VfnxxYMqCS&m=33"
@@ -66366,7 +66041,7 @@
             "landing_terms": "Скидка 16% на заказ на сайте и в приложении. Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Не действует на лимитированные коллекции, коллаборации, Iconic и т.д. Без ограничения скидки.",
             "date_end": "31.01.2027",
             "erid": "2VfnxxZqpUn",
-            "ord_custom_text": "Реклама. АО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn"
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn"
           }
         ],
         "landing": [],
@@ -66391,7 +66066,7 @@
             "repeat_order": null,
             "post_id": 238807,
             "ord_marker": "2VfnxxZqpUn",
-            "ord_custom_text": "Реклама. АО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn",
+            "ord_custom_text": "Реклама. ЗАО ЗАРИНА МФГ, ИНН 7838135175, erid: 2VfnxxZqpUn",
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/7e80cdaa0df7aa21?erid=2VfnxxZqpUn&m=33"
@@ -70094,7 +69769,7 @@
             "landing_terms": "Скидка 10% на первый заказ за подписку Только для новых пользователей. Действует на 1 покупку. Не суммируется с другими акциями. Действует на все товары.",
             "date_end": "31.12.2026",
             "erid": "2VfnxwSGYk6",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwSGYk6"
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwSGYk6"
           }
         ],
         "landing": [],
@@ -70119,7 +69794,7 @@
             "repeat_order": null,
             "post_id": 23069,
             "ord_marker": "2VfnxwSGYk6",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwSGYk6",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwSGYk6",
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/dc0b753cb7eb78b1?erid=2VfnxwSGYk6&m=33"
@@ -70138,7 +69813,7 @@
             "landing_terms": "Новогодняя коллекция для всей семьи! Для всех пользователей. Без ограничений на количество покупок. Суммируется с другими акциями. Действует на товары с выделенной страницы.",
             "date_end": "31.12.2026",
             "erid": "2VfnxwTkY2S",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwTkY2S"
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwTkY2S"
           }
         ],
         "landing": [],
@@ -70163,7 +69838,7 @@
             "repeat_order": null,
             "post_id": 82773,
             "ord_marker": "2VfnxwTkY2S",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwTkY2S",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwTkY2S",
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/ee90b28bbd525ab1?erid=2VfnxwTkY2S&m=33"
@@ -70182,7 +69857,7 @@
             "landing_terms": "Скидка до 70% Для всех пользователей. Без ограничений на количество покупок. Не суммируется с другими акциями. Действует на все товары с акционной страницы.",
             "date_end": "31.12.2026",
             "erid": "2VfnxwVEXJn",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwVEXJn"
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwVEXJn"
           }
         ],
         "landing": [],
@@ -70207,7 +69882,7 @@
             "repeat_order": null,
             "post_id": 82774,
             "ord_marker": "2VfnxwVEXJn",
-            "ord_custom_text": "Реклама. АО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwVEXJn",
+            "ord_custom_text": "Реклама. ЗАО СЭЛА МФГ, ИНН 7838135182, erid: 2VfnxwVEXJn",
             "discount": null,
             "btn_text": null,
             "link": "https://go.2038.pro/5c7adb51336da631?erid=2VfnxwVEXJn&m=33"
