@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isSberDevicesTelegramRestricted } from "../src/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, perfluenceSocialClosed } from "../src/lib/telegramPublicationPolicy.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -187,7 +187,7 @@ function formatPost(coupon) {
 }
 
 async function sendTelegramMessage(photoUrl, text, buttons, store) {
-  if (isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
+  if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
   const replyMarkup = {
     inline_keyboard: buttons.map((row) =>
       row.map((btn) => ({ text: btn.text, url: btn.url }))
@@ -214,6 +214,7 @@ async function sendTelegramMessage(photoUrl, text, buttons, store) {
     };
   }
 
+  if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Perfluence Telegram publication restricted" };
   const res = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -222,7 +223,7 @@ async function sendTelegramMessage(photoUrl, text, buttons, store) {
 
   const data = await res.json();
   if (!data.ok && endpoint.includes("sendPhoto")) {
-    if (isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
+    if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted(store)) return { ok: false, description: "Telegram placement prohibited for this store" };
     // Fallback на текстовое сообщение
     const fallbackRes = await fetch(
       `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
@@ -381,7 +382,7 @@ async function main() {
   );
 
   let eligible = coupons.filter((c) => {
-    if (isSberDevicesTelegramRestricted(c.store)) return false;
+    if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted(c.store)) return false;
     if (!c.promocode.code) return false;
     if (isHitOnly && !c.promocode.isHit) return false;
     if (storeFilter && !c.store.slug.includes(storeFilter)) return false;
@@ -402,7 +403,7 @@ async function main() {
   }
 
   for (const coupon of toPost) {
-    if (isSberDevicesTelegramRestricted(coupon.store)) continue;
+    if (perfluenceSocialClosed() || isSberDevicesTelegramRestricted(coupon.store)) continue;
     const { text, buttons } = formatPost(coupon);
     console.log("\n═══════════════════════════════════════════════════════");
     console.log(`Пост для: [${coupon.store.name}] (ID: ${coupon.id})`);

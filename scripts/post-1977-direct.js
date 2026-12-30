@@ -1,5 +1,4 @@
 // Direct post of Perfluence offer 1977 (Важная Рыба) to Telegram
-const BOT_TOKEN = "8895522204:AAEMdP_FMLbDBzHwEjnpDY8rrtIRs-OEn8s";
 const CHANNEL_ID = "@smart_zakupka";
 
 const text = [
@@ -16,7 +15,12 @@ const text = [
 ].join("\n");
 
 async function sendToTelegram() {
+  const { assertSocialCampaignOpen } = await import("../src/lib/telegramPublicationPolicy.mjs");
+  assertSocialCampaignOpen("perfluence");
+  const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!BOT_TOKEN) throw new Error("TELEGRAM_BOT_TOKEN is required");
   console.log(">>> Sending to Telegram channel", CHANNEL_ID);
+  assertSocialCampaignOpen("perfluence");
   const res = await fetch(
     "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage",
     {
@@ -35,4 +39,7 @@ async function sendToTelegram() {
   return data;
 }
 
-sendToTelegram().catch(console.error);
+sendToTelegram().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

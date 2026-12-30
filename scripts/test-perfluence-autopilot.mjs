@@ -22,6 +22,9 @@ const {
 } = await import("../src/lib/overduePlacements.ts");
 const { GET, POST } = await import("../src/app/api/perfluence-live/autopilot/route.ts");
 
+// Historical compatibility cases model pre-global-cutoff behavior; explicit boundary cases override this clock.
+Date.now = () => Date.parse("2026-12-25T13:00:00+03:00");
+
 // 1. Tile HTML parsing for Available request + new landing + repeat publication
 const mixedTile = `
   <div id="pb-tile-3074542" class="card border-success">
@@ -39,6 +42,33 @@ assert.deepEqual(parsed.newLandingHrefs, [
 assert.deepEqual(parsed.repeatHrefs, [
   "/blogger/posts/create-publication?projectId=3611&landing_id=12890&accountId=3074542",
 ]);
+
+// Telegram mutations must identify the same scanned project. Site parser is
+// unchanged (the existing site fixture intentionally contains distinct IDs).
+const mismatchedTgTile = `
+  <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka
+    <a href="/blogger/project/request?id=3716&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/project/request?id=4264&amp;project_id=5067&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/project/request?id=4264&amp;account_id=3066585">Подать заявку</a>
+    <a href="/blogger/posts/create-publication?projectId=3716&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;projectId=5067&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;project_id=5067&amp;landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?landing_id=9&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Получить промокод</a>
+    <a href="/blogger/posts/create-publication?projectId=5067&amp;landing_id=203&amp;accountId=3066585">Повторить публикацию</a>
+    <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=204&amp;accountId=3066585">Повторить публикацию</a>
+  </div>`;
+const boundTgActions=parseAccountTileActions(mismatchedTgTile,TELEGRAM_ACCOUNT_ID,4264);
+assert.equal(boundTgActions.requestHref,"/blogger/project/request?id=4264&account_id=3066585");
+assert.deepEqual(boundTgActions.newLandingHrefs,["/blogger/posts/create-publication?projectId=4264&landing_id=202&accountId=3066585"]);
+assert.deepEqual(boundTgActions.repeatHrefs,["/blogger/posts/create-publication?projectId=4264&landing_id=204&accountId=3066585"]);
+const unboundTgActions=parseAccountTileActions(mismatchedTgTile,TELEGRAM_ACCOUNT_ID);
+assert.equal(unboundTgActions.requestHref,null);
+assert.deepEqual(unboundTgActions.newLandingHrefs,[]);
+assert.deepEqual(unboundTgActions.repeatHrefs,[]);
+assert.equal(parseAccountTileActions('<a href="/blogger/project/request?project_id=4264&account_id=3066585">Подать заявку</a>',TELEGRAM_ACCOUNT_ID,4264).requestHref,
+  "/blogger/project/request?project_id=4264&account_id=3066585");
+
 
 // 1b. extractTileSlice keeps inner pb-tile-*-copy / -ord / -promocode buttons inside account slice
 const nestedButtonsHtml = `
@@ -258,7 +288,9 @@ try {
     if (u.includes("/project/4264/accounts")) {
       return new Response(
         `<title>Проект "Пятёрочка"</title>
-         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Повторить публикацию</a></div>`,
+         <div id="pb-tile-3066585">Аккаунт одобрен smart_zakupka
+          <a href="/blogger/posts/create-publication?projectId=3716&amp;landing_id=999&amp;accountId=3066585">Повторить публикацию</a>
+          <a href="/blogger/posts/create-publication?projectId=4264&amp;landing_id=202&amp;accountId=3066585">Повторить публикацию</a></div>`,
         { status: 200 },
       );
     }
@@ -279,6 +311,7 @@ try {
     excludeTelegramProjectIds: [2548],
   });
   assert.equal(tgActivated.some((h) => h.includes("projectId=2548")), false, "Recently posted project 2548 must stay excluded");
+  assert.equal(tgActivated.some((h) => h.includes("projectId=3716")), false, "Wrong-project Telegram mutation never reaches the provider");
   assert.equal(tgActivated.some((h) => h.includes("projectId=4264") && h.includes(`accountId=${TELEGRAM_ACCOUNT_ID}`)), true, "Eligible live retail project 4264 must repeat-activate for @smart_zakupka");
 } finally {
   globalThis.fetch = origFetchAutopilot;
@@ -679,3 +712,39 @@ try {
 }
 
 console.log("PASS: Perfluence autopilot parsing, safety denylist, API auth, Yii2 validation, Netprint pause, TG cap, #post-screen_post upload, HTTP screenshot upload, modal rejection & idle alert suppression");
+
+// Actual report submission HTTP/PW helpers, never perform a real request.
+const policy = await import('../src/lib/telegramPublicationPolicy.mjs');
+const socialDeadline=Date.parse('2026-12-30T21:00:00Z');
+const siteReport='https://promofact.ru/store/test';
+const tgReport='https://t.me/fixture/123';
+const ytReport='https://youtu.be/fixture';
+const siteHeading='Пост promofact.ru для проекта «Тест»';
+const tgHeading='Пост smart_zakupka для проекта «Тест»';
+assert.equal(policy.reportFormAllowed(siteReport,siteHeading,socialDeadline),true);
+assert.equal(policy.reportFormAllowed(siteReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(siteReport,'',socialDeadline),false);
+assert.equal(policy.reportFormAllowed(tgReport,tgHeading,socialDeadline-1),true);
+assert.equal(policy.reportFormAllowed(tgReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(ytReport,tgHeading,socialDeadline),false);
+assert.equal(policy.reportFormAllowed(ytReport,'Пост Youtube для проекта «СберДевайсы»',Date.parse('2026-12-25T00:00:00+03:00')),false);
+const oldClock=Date.now, oldGlobalFetch=globalThis.fetch;
+const calls=[];
+try {
+  Date.now=()=>socialDeadline;
+  globalThis.fetch=async(url,init)=>{calls.push({url:String(url),method:init?.method||'GET'});return new Response(init?.method==='POST'?'':`<h1>${siteHeading}</h1><input name="_csrf" value="fixture"><input name="Post[post_link]">`,{status:init?.method==='POST'?302:200});};
+  for(const url of [tgReport,ytReport]) {
+    assert.equal((await submitPerfluenceReportHttp('fixture','123',url)).reason,'SOCIAL_PUBLICATION_RESTRICTED');
+    await assert.rejects(submitReportHttp('123',url),/restricted/i);
+    await assert.rejects(submitReportPlaywright('123',url),/restricted/i);
+  }
+  assert.equal(calls.length,0);
+  assert.equal((await submitPerfluenceReportHttp('fixture','123',siteReport)).ok,true);
+  assert.deepEqual(calls.map(c=>c.method),['GET','POST']);
+  calls.length=0;
+  Date.now=()=>socialDeadline-1;
+  globalThis.fetch=async(url,init)=>{calls.push({url:String(url),method:init?.method||'GET'});Date.now=()=>socialDeadline;return new Response(`<h1>${tgHeading}</h1><input name="_csrf" value="fixture"><input name="Post[post_link]">`);};
+  assert.equal((await submitPerfluenceReportHttp('fixture','123',tgReport)).reason,'SOCIAL_PUBLICATION_RESTRICTED');
+  assert.deepEqual(calls.map(c=>c.method),['GET']);
+} finally {Date.now=oldClock;globalThis.fetch=oldGlobalFetch;}
+console.log('Perfluence report deadline: TG/YouTube refusal, verified site submission, final form race PASS');

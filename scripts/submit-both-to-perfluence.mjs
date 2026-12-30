@@ -1,3 +1,4 @@
+import { reportFormAllowed } from "../src/lib/telegramPublicationPolicy.mjs";
 import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -69,6 +70,7 @@ async function main() {
   const samokatSubmitBtn = await page.$('button[type="submit"]:has-text("Внести публикацию"), button[type="submit"]:has-text("Отправить на проверку"), button.btn-success[type="submit"]');
   if (samokatSubmitBtn) {
     console.log('Clicking Samokat submit button...');
+    if (!reportFormAllowed("https://promofact.ru/store/samokat", await page.evaluate(() => document.querySelector("h1")?.textContent?.trim() || ""))) throw new Error("Unverified report platform");
     await samokatSubmitBtn.click();
     await page.waitForTimeout(5000);
     console.log('Current URL after Samokat submit:', page.url());
@@ -115,6 +117,7 @@ async function main() {
   const rosgosSubmitBtn = await page.$('button[type="submit"]:has-text("Внести скриншот"), button[type="submit"]:has-text("Внести публикацию"), button.btn-success[type="submit"]');
   if (rosgosSubmitBtn) {
     console.log('Clicking Rosgosstrakh submit button...');
+    if (!reportFormAllowed("https://promofact.ru/store/rosgosstrakh", await page.evaluate(() => document.querySelector("h1")?.textContent?.trim() || ""))) throw new Error("Unverified report platform");
     await rosgosSubmitBtn.click();
     await page.waitForTimeout(5000);
     console.log('Current URL after Rosgosstrakh submit:', page.url());

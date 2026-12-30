@@ -1,6 +1,5 @@
 const https = require("https");
 
-const botToken = "8895522204:AAEMdP_FMLbDBzHwEjnpDY8rrtIRs-OEn8s";
 const channelId = "@smart_zakupka";
 const adminId = "6141363106";
 
@@ -49,65 +48,76 @@ const payload = JSON.stringify({
   disable_web_page_preview: true,
 });
 
-const req = https.request(
-  {
-    hostname: "api.telegram.org",
-    path: `/bot${botToken}/sendMessage`,
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Content-Length": Buffer.byteLength(payload),
+async function sendToTelegram() {
+  const { assertSocialCampaignOpen } = await import("../src/lib/telegramPublicationPolicy.mjs");
+  assertSocialCampaignOpen("perfluence");
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!botToken) throw new Error("TELEGRAM_BOT_TOKEN is required");
+  const req = https.request(
+    {
+      hostname: "api.telegram.org",
+      path: `/bot${botToken}/sendMessage`,
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(payload),
+      },
     },
-  },
-  (res) => {
-    let body = "";
-    res.on("data", (d) => (body += d));
-    res.on("end", () => {
-      console.log("TG Response:", body);
-      try {
-        const resJson = JSON.parse(body);
-        if (resJson.ok) {
-          const msgId = resJson.result.message_id;
-          console.log("SUCCESS! Post ID:", msgId);
+    (res) => {
+      let body = "";
+      res.on("data", (d) => (body += d));
+      res.on("end", () => {
+        console.log("TG Response:", body);
+        try {
+          const resJson = JSON.parse(body);
+          if (resJson.ok) {
+            const msgId = resJson.result.message_id;
+            console.log("SUCCESS! Post ID:", msgId);
 
-          // Notify admin
-          const adminPayload = JSON.stringify({
-            chat_id: adminId,
-            text: `📢 <b>Опубликован свежий пост Тануки!</b>\n\n🔗 <b>Ссылка для отчета в Perfluence (нажмите, чтобы скопировать):</b>\n<code>https://t.me/smart_zakupka/${msgId}</code>`,
-            parse_mode: "HTML",
-            reply_markup: {
-              inline_keyboard: [
-                [
-                  {
-                    text: "⚡ Сдать отчет в Perfluence (проект 602) →",
-                    url: "https://dash.perfluence.net/my-projects/602",
-                  },
+            // Notify admin
+            const adminPayload = JSON.stringify({
+              chat_id: adminId,
+              text: `📢 <b>Опубликован свежий пост Тануки!</b>\n\n🔗 <b>Ссылка для отчета в Perfluence (нажмите, чтобы скопировать):</b>\n<code>https://t.me/smart_zakupka/${msgId}</code>`,
+              parse_mode: "HTML",
+              reply_markup: {
+                inline_keyboard: [
+                  [
+                    {
+                      text: "⚡ Сдать отчет в Perfluence (проект 602) →",
+                      url: "https://dash.perfluence.net/my-projects/602",
+                    },
+                  ],
                 ],
-              ],
-            },
-          });
-          const adminReq = https.request(
-            {
-              hostname: "api.telegram.org",
-              path: `/bot${botToken}/sendMessage`,
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Content-Length": Buffer.byteLength(adminPayload),
               },
-            },
-            () => {}
-          );
-          adminReq.write(adminPayload);
-          adminReq.end();
+            });
+            const adminReq = https.request(
+              {
+                hostname: "api.telegram.org",
+                path: `/bot${botToken}/sendMessage`,
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Content-Length": Buffer.byteLength(adminPayload),
+                },
+              },
+              () => {}
+            );
+            adminReq.write(adminPayload);
+            adminReq.end();
+          }
+        } catch (e) {
+          console.error("Parse err", e);
         }
-      } catch (e) {
-        console.error("Parse err", e);
-      }
-    });
-  }
-);
+      });
+    }
+  );
 
-req.on("error", (e) => console.error("Req error", e));
-req.write(payload);
-req.end();
+  req.on("error", (e) => console.error("Req error", e));
+  req.write(payload);
+  req.end();
+}
+
+sendToTelegram().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

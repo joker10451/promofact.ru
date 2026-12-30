@@ -1,3 +1,4 @@
+import { perfluenceSocialClosed, SBERDEVICES_TELEGRAM_RESTRICTED_FROM } from "../src/lib/telegramPublicationPolicy.mjs";
 /**
  * scripts/perfluence-take-offers.mjs
  * 
@@ -19,7 +20,15 @@ import path from "node:path";
 const SESSION_FILE = path.join(process.cwd(), "data", "perfluence_session.json");
 const DEBUG_DIR = path.join(process.cwd(), "data", "debug");
 
+// The older picker doesn't carry a project id or exact account identity at
+// its final click. Defer it from the first brand restriction; the typed/
+// account-specific autopilot remains available for verified website and
+// permitted Telegram placements until the global deadline.
+const legacyPickerRestricted = () => Date.now() >= SBERDEVICES_TELEGRAM_RESTRICTED_FROM || perfluenceSocialClosed();
+
 export async function takeNewOffers(options = { maxOffers: 3, headless: true }) {
+  // Legacy auto-picker is explicitly Telegram-oriented; it has no verified account selection.
+  if (legacyPickerRestricted()) return { appliedCount: 0, restricted: true };
   if (!fs.existsSync(SESSION_FILE)) {
     throw new Error(`Файл сессии ${SESSION_FILE} не найден. Запустите: node scripts/perfluence-auth.mjs`);
   }
@@ -103,6 +112,7 @@ export async function takeNewOffers(options = { maxOffers: 3, headless: true }) 
         if (await btn.isVisible()) {
           try {
             console.log(` -> Клик по кнопке подключения оффера #${appliedCount + 1}...`);
+            if (legacyPickerRestricted()) { await browser.close(); return { appliedCount, restricted: true }; }
             await btn.click();
             await page.waitForTimeout(2000);
 
@@ -117,6 +127,7 @@ export async function takeNewOffers(options = { maxOffers: 3, headless: true }) 
             // Ищем кнопку подтверждения в модалке
             const confirmBtn = await page.$('div[role="dialog"] button:has-text("Подтвердить"), div[role="dialog"] button:has-text("Получить"), div[role="dialog"] button:has-text("Отправить")');
             if (confirmBtn && await confirmBtn.isVisible()) {
+              if (legacyPickerRestricted()) { await browser.close(); return { appliedCount, restricted: true }; }
               await confirmBtn.click();
               await page.waitForTimeout(2000);
             }

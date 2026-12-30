@@ -5,7 +5,7 @@ import { isBearerAuthorized } from "@/lib/apiAuth";
 import { selectBestCouponToPost, recordPosting } from "@/lib/postingEngine";
 import { getFlor2uTelegramOffers, getGoldAppleTelegramOffers } from "@/lib/perfluenceOct18Telegram";
 import { deliverOnce } from "@/lib/postingDelivery";
-import { isSberDevicesTelegramRestricted } from "@/lib/telegramPublicationPolicy.mjs";
+import { isSberDevicesTelegramRestricted, isSocialCouponRestricted, perfluenceSocialClosed } from "@/lib/telegramPublicationPolicy.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -35,21 +35,26 @@ async function handlePost(req: NextRequest) {
       return NextResponse.json({ error: "Telegram placement prohibited for this store" }, { status: 403 });
     }
 
-    if (deletePrev && !dryRun && !requestedCode) await deleteTelegramMessage(Number(deletePrev));
+    if (deletePrev && !dryRun && !requestedCode && !perfluenceSocialClosed()) await deleteTelegramMessage(Number(deletePrev));
 
     // This channel placement is approved; promofact.ru is still under review.
     let coupons = storeSlug === "flor2u" ? getFlor2uTelegramOffers() : await getCoupons();
     if (storeSlug === "zolotoe-yabloko") coupons = getGoldAppleTelegramOffers();
-    if (requestedCode && coupons.some(c => c.promocode.code.trim().toUpperCase() === requestedCode.trim().toUpperCase() && isSberDevicesTelegramRestricted(c.store))) {
+    if (requestedCode && coupons.some(c => c.promocode.code.trim().toUpperCase() === requestedCode.trim().toUpperCase() && isSocialCouponRestricted(c))) {
       return NextResponse.json({ error: "Telegram placement prohibited for this code" }, { status: 403 });
     }
-    coupons = coupons.filter(c => !isSberDevicesTelegramRestricted(c.store));
+    coupons = coupons.filter(c => !isSocialCouponRestricted(c));
 
-    if (deletePrev && !dryRun && requestedCode) {
+    if (deletePrev && !dryRun && requestedCode && !perfluenceSocialClosed()) {
       await deleteTelegramMessage(Number(deletePrev));
     }
     if (!coupons || coupons.length === 0) {
       return NextResponse.json({ message: "No active coupons found" }, { status: 404 });
+    }
+
+    // These legacy multi-code templates are known Perfluence advertisements.
+    if (perfluenceSocialClosed() && !requestedCode && ["zolotoe-yabloko", "fmart-by-flowwow", "fmart", "pyaterochka"].includes(storeSlug || "")) {
+      return NextResponse.json({ error: "Perfluence Telegram publication restricted" }, { status: 403 });
     }
 
     // Если запрошен магазин Золотое Яблоко и не указан отдельный одиночный промокод —
@@ -225,7 +230,7 @@ async function handlePost(req: NextRequest) {
     }
 
     const { coupon, reason, stats } = selection;
-    if (isSberDevicesTelegramRestricted(coupon.store)) {
+    if (isSocialCouponRestricted(coupon)) {
       return NextResponse.json({ error: "Telegram placement prohibited for this store" }, { status: 403 });
     }
 
@@ -246,6 +251,11 @@ async function handlePost(req: NextRequest) {
       });
     }
 
+    // Recheck the selected source at the final send; sent-post history deletion
+    // is a separate action, never a side-effect of a prohibited replacement.
+    if (deletePrev && !dryRun && perfluenceSocialClosed() && !isSocialCouponRestricted(coupon)) {
+      await deleteTelegramMessage(Number(deletePrev));
+    }
     const res = await deliverOnce("telegram", coupon, () => sendCouponToTelegram(coupon), r => r.messageId);
 
     if (res.ok) {

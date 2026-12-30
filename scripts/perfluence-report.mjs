@@ -16,6 +16,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { isPerfluenceAccountPublicationRestricted, isPerfluenceReportRestricted, reportFormAllowed, reportFormHeading, socialReportPlatform, PERFLUENCE_SOCIAL_BLOCK_REASON } from "../src/lib/telegramPublicationPolicy.mjs";
+
+function assertReportUrl(postUrl) {
+  if (isPerfluenceReportRestricted(postUrl)) {
+    const err = new Error(PERFLUENCE_SOCIAL_BLOCK_REASON);
+    err.code = "SOCIAL_PUBLICATION_RESTRICTED";
+    throw err;
+  }
+}
+function assertReportForm(postUrl, heading) {
+  if (!reportFormAllowed(postUrl, heading)) {
+    const err = new Error(PERFLUENCE_SOCIAL_BLOCK_REASON);
+    err.code = "SOCIAL_PUBLICATION_RESTRICTED";
+    throw err;
+  }
+}
 
 const SESSION_FILE = path.join(process.cwd(), "data", "perfluence_session.json");
 const TG_ACCOUNT_ID = "3066585"; // @smart_zakupka
@@ -111,10 +127,12 @@ export async function findPostForProject(projectId, accountId = TG_ACCOUNT_ID) {
  * Автоматически нажимает «Повторить публикацию» в Perfluence, создавая новый слот
  */
 export async function createOrRepeatPublication(projectId, accountId = TG_ACCOUNT_ID) {
+  if (isPerfluenceAccountPublicationRestricted(projectId, accountId)) return false;
   const { cookieHeader } = getSessionCookies();
   const url = `https://dash.perfluence.net/blogger/posts/create-publication?return-back=1&projectId=${projectId}&accountId=${accountId}`;
   console.log(`[Report] Запуск «Повторить публикацию» для проекта #${projectId}...`);
   try {
+    if (isPerfluenceAccountPublicationRestricted(projectId, accountId)) return false;
     const res = await fetch(url, {
       headers: {
         "Cookie": cookieHeader,
@@ -163,6 +181,7 @@ export async function uploadScreenshotHttp(
   postUrl,
   options = { headless: true },
 ) {
+  assertReportForm(postUrl, reportFormHeading(formHtml));
   const browserEngine = options._chromium || chromium;
   const browser = await browserEngine.launch({ headless: options.headless ?? true });
   let proofPath;
@@ -183,6 +202,7 @@ export async function uploadScreenshotHttp(
   const formData = new FormData();
   formData.append("img", new Blob([pngBuf], { type: "image/png" }), `proof-${postId}.png`);
 
+  assertReportForm(postUrl, reportFormHeading(formHtml));
   const upRes = await fetch(uploadUrl, {
     method: "POST",
     headers: {
@@ -213,6 +233,7 @@ export async function uploadScreenshotHttp(
  * Быстрая и надежная сдача отчета через HTTP POST API (+ авто-дозагрузка скрина на /upload/image/post_screen)
  */
 export async function submitReportHttp(postId, postUrl, options = { headless: true }) {
+  assertReportUrl(postUrl);
   const { cookieHeader } = getSessionCookies();
   const formUrl = `https://dash.perfluence.net/posts/update/${postId}`;
 
@@ -234,6 +255,8 @@ export async function submitReportHttp(postId, postUrl, options = { headless: tr
   }
 
   const formHtml = await formRes.text();
+  const reportHeading = reportFormHeading(formHtml);
+  assertReportForm(postUrl, reportHeading);
   if (/action="\/(?:site\/)?login"|Вход в личный кабинет/i.test(formHtml) && !formHtml.includes("logout")) {
     throw new Error(`Сессия Perfluence не авторизована при открытии формы #${postId}`);
   }
@@ -258,6 +281,7 @@ export async function submitReportHttp(postId, postUrl, options = { headless: tr
     params.append(`${prefix}[is_ord_marker_approved]`, "1");
     params.append(`${prefix}[status]`, "published");
 
+    assertReportForm(postUrl, reportHeading);
     const submitRes = await fetch(formUrl, {
       method: "POST",
       headers: {
@@ -343,6 +367,7 @@ async function captureProofScreenshot(browser, postId, postUrl) {
  * Запасной Playwright-метод (на случай изменений структуры формы или обязательного скриншота)
  */
 export async function submitReportPlaywright(postId, postUrl, options = { headless: true }) {
+  assertReportUrl(postUrl);
   console.log(`[Report/Browser] Запуск браузерного режима для поста #${postId}...`);
   const browserEngine = options._chromium || chromium;
   const browser = await browserEngine.launch({ headless: options.headless });
@@ -357,6 +382,8 @@ export async function submitReportPlaywright(postId, postUrl, options = { headle
 
     const targetUrl = `https://dash.perfluence.net/posts/update/${postId}`;
     await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 25000 });
+    const reportHeading = await page.evaluate(() => document.querySelector("h1")?.textContent?.trim() || "");
+    assertReportForm(postUrl, reportHeading);
 
     // Заполняем ссылку (учитываем формы и Post[...], и PostForm[...])
     const linkInput = page.locator('#post-post_link, input[name="Post[post_link]"], input[name="PostForm[post_link]"]').first();
@@ -389,6 +416,7 @@ export async function submitReportPlaywright(postId, postUrl, options = { headle
         : page.locator('input[type="file"][name="img"]').last();
 
       const proofPath = await captureProofScreenshot(browser, postId, postUrl);
+      assertReportForm(postUrl, reportHeading);
       await postFileInput.setInputFiles(proofPath);
 
       // Ждём фактического ответа /upload/image/post_screen и заполнения hidden-поля!
@@ -404,6 +432,7 @@ export async function submitReportPlaywright(postId, postUrl, options = { headle
       console.log(`[Report/Browser] Скриншот загружен в ${postHiddenSelector}: ${uploadedKey}`);
     } else if (await page.locator('input[type="file"][name="img"]:visible').count()) {
       const proofPath = await captureProofScreenshot(browser, postId, postUrl);
+      assertReportForm(postUrl, reportHeading);
       await page.locator('input[type="file"][name="img"]:visible').first().setInputFiles(proofPath);
       await page.waitForTimeout(4000);
     }
@@ -430,7 +459,10 @@ export async function submitReportPlaywright(postId, postUrl, options = { headle
 
     await Promise.all([
       page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => null),
-      submitBtn.click(),
+      (async () => {
+        assertReportForm(postUrl, reportHeading);
+        return submitBtn.click();
+      })(),
     ]);
     await page.waitForTimeout(1500);
 
@@ -456,19 +488,22 @@ export async function submitReportPlaywright(postId, postUrl, options = { headle
  * Главная экспортируемая функция
  */
 export async function submitReport(projectIdOrPostId, postUrl, options = { headless: true }) {
+  assertReportUrl(postUrl);
   let postId = null;
 
   // Если передан готовый postId или число больше 100000 (ID публикаций 8-значные)
   if (String(projectIdOrPostId).length >= 7) {
     postId = projectIdOrPostId;
   } else {
+    // This shorthand is explicitly Telegram-only; never use it for a site report.
+    if (isPerfluenceAccountPublicationRestricted(projectIdOrPostId, TG_ACCOUNT_ID) || socialReportPlatform(postUrl) !== "telegram") throw new Error(PERFLUENCE_SOCIAL_BLOCK_REASON);
     console.log(`[Report] Поиск активной публикации для проекта #${projectIdOrPostId}...`);
     let found = await findPostForProject(projectIdOrPostId, TG_ACCOUNT_ID);
 
     // Если пост уже был опубликован или не найден — нажимаем «Повторить публикацию», чтобы открыть новый слот
     if (!found || found.status.includes("Опубликован")) {
       console.log(`[Report] Пост уже опубликован либо не найден. Нажимаем кнопку «Повторить публикацию»...`);
-      await createOrRepeatPublication(projectIdOrPostId, TG_ACCOUNT_ID);
+      if (!await createOrRepeatPublication(projectIdOrPostId, TG_ACCOUNT_ID)) throw new Error("Perfluence publication creation refused");
       const updated = await findPostForProject(projectIdOrPostId, TG_ACCOUNT_ID);
       if (updated) found = updated;
     }
@@ -492,6 +527,8 @@ export async function submitReport(projectIdOrPostId, postUrl, options = { headl
     console.log(`[Report] ✓ Отчет по публикации #${postId} успешно отправлен в Perfluence!`);
     return res;
   } catch (httpErr) {
+    if (httpErr.code === "SOCIAL_PUBLICATION_RESTRICTED") throw httpErr;
+    assertReportUrl(postUrl);
     console.warn(`[Report] HTTP-отправка не удалась (${httpErr.message}). Переход на браузер...`);
     return await submitReportPlaywright(postId, postUrl, options);
   }
