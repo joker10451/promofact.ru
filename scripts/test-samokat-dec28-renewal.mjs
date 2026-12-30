@@ -67,6 +67,97 @@ console.log("Samokat Dec28: 4 exact IDs, approved website tracking, dates, terms
 // Exercise actual public routes with the bundled fallback (old 17587450
 // rows), not just the newly authored constants. No partner link is fetched.
 process.env.E2E_FIXTURES = "true";
+// The post-renewal bundled feed has replaced the two old rows, so a frozen
+// pre-Dec28 clock alone cannot reconstruct the historical publisher input.
+// Exact old raw group from 1dff338db85ef844b68ccfb962f8ba0fa5a13fbb
+// (pre-renewal commit, project 305/post 17587450). Preserve the current four
+// raw rows as negative controls for premature leakage, and supplement only
+// missing archived rows in this test process's in-memory JSON module.
+const archivedSamokatGroup = {
+  "links_for_subscribers": [
+    {
+      "id": 18976175,
+      "title": "Оформить заказ на сайте или в приложении Самокат",
+      "link": "https://samokat1.prfl.me/sites/ugyehj?source=js-widget&source_id=8842",
+      "landing_terms": ""
+    }
+  ],
+  "landing": [],
+  "promocodes": [
+    {
+      "project_id": 305,
+      "code": "DQDQESU",
+      "is_barcode": false,
+      "image": "",
+      "comment": "Скидка 35% на первый заказ от 1 000 ₽",
+      "date": "31.12.2026",
+      "group": "",
+      "is_hit": false,
+      "is_hiting": false,
+      "hit_custom_text": "",
+      "hit_bg_color": null,
+      "hit_color": null,
+      "bonus_id": 17772,
+      "is_universal": false,
+      "name": "Скидка 35% на первый заказ от 1 000 ₽",
+      "promo_terms": "",
+      "region_promo": [
+        "RU"
+      ],
+      "repeat_order": false,
+      "post_id": 17587450,
+      "ord_marker": "2Ranyn1Kq96",
+      "ord_custom_text": "Реклама. ООО \"Умный Ритейл\", ИНН 7811657720.",
+      "discount": 35,
+      "btn_text": null,
+      "show": "https://pawss-api.perfluence.net/source-view?post_id=17587450&widget_id=8842&user_id=861964&source=js-widget"
+    },
+    {
+      "project_id": 305,
+      "code": "DCK6SBHHB",
+      "is_barcode": false,
+      "image": "",
+      "comment": "Скидка 350 ₽ на первый заказ от 1 000 ₽",
+      "date": "31.12.2026",
+      "group": "",
+      "is_hit": false,
+      "is_hiting": false,
+      "hit_custom_text": "",
+      "hit_bg_color": null,
+      "hit_color": null,
+      "bonus_id": 17621,
+      "is_universal": false,
+      "name": "Скидка 350 ₽ на первый заказ от 1 000 ₽",
+      "promo_terms": "",
+      "region_promo": [
+        "RU"
+      ],
+      "repeat_order": false,
+      "post_id": 17587450,
+      "ord_marker": "2Ranyn1Kq96",
+      "ord_custom_text": "Реклама. ООО \"Умный Ритейл\", ИНН 7811657720.",
+      "discount": null,
+      "btn_text": null,
+      "show": "https://pawss-api.perfluence.net/source-view?post_id=17587450&widget_id=8842&user_id=861964&source=js-widget"
+    }
+  ],
+  "has_widget_subscribers_promo": false,
+  "widget_subscribers_codes_count": 0,
+  "widget_subscriber_codes": []
+};
+const {default: historicalFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+const samokatProject=historicalFeed.data.find(item=>item.project?.id===305);
+assert.ok(samokatProject,"Samokat publisher project must exist in the fixture");
+const missingArchivedRows=archivedSamokatGroup.promocodes.filter(archived=>
+  !samokatProject.groups.some(group=>{
+    const link=group.links_for_subscribers?.[0]?.link;
+    if(!link) return false;
+    const url=new URL(link);
+    if(url.origin!=="https://samokat1.prfl.me"||url.pathname!=="/sites/ugyehj") return false;
+    return (group.promocodes??[]).some(raw=>raw.post_id===archived.post_id&&
+      raw.bonus_id===archived.bonus_id&&raw.code===archived.code&&raw.ord_marker===archived.ord_marker);
+  }));
+if(missingArchivedRows.length) samokatProject.groups.push({...archivedSamokatGroup,promocodes:missingArchivedRows});
 const { getCombinedCoupons, getPerfluenceCoupons, getStore, isApprovedPublicCouponPlacement } = await import("../src/lib/perfluence.ts");
 const { GET: catalog } = await import("../src/app/api/catalog/route.ts");
 const { GET: search } = await import("../src/app/api/search/route.ts");

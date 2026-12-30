@@ -167,6 +167,77 @@ function isKnownSamokatRenewalCopy(c) {
   return now >= samokatStart && c.store.slug === "samokat" &&
     samokatIds.some(([, code]) => code === c.promocode.code.trim().toUpperCase());
 }
+// Independently pin every Dec30 reviewed SITE identity. Do not import the
+// production Dec30 helper: this full equality gate must reject any extra,
+// absent, wrong-ID, wrong-ERID or wrong-deadline row.
+const dec30Start = Date.parse("2026-12-30T13:50:04+03:00");
+const dec30Groups = [
+  [602,"tanukifamily","https://tanukifamily.prfl.me/sites/kq8ctc","2RanymuWxGU","7730290633",[
+    [17666153001,"20HR1179","2027-01-11"],[17666153002,"15HR1179","2027-01-31"],
+    [17666153003,"HR1179","2027-01-17"],[17666153004,"KH1371","2026-12-31"]]],
+  [3690,"flowwow","https://fwow.prfl.me/sites/tvfl9z","2Ranyn1SuPr","1207700263198",[[17666158001,"FLldlhm","2026-12-31"]]],
+  [4575,"carely","https://carely.prfl.me/sites/s8gye9","2Ranyn4QsxY","9715397054",[[17666160001,"A08BD5E96F49","2026-12-31"]]],
+  [1483,"citydrive","https://citydrive.prfl.me/sites/mp6yqf","2RanynPe2ma","7704314221",[
+    [1766577417919,"BOOST13","2027-01-31"],[1766577417920,"TURBO13","2027-01-31"],
+    [1766577417921,"ROAD13","2027-01-31"],[1766577417946,"AGAIN18","2027-01-31"]]],
+  [1341,"vkusvill-dostavka","https://vksvl.prfl.me/sites/t1yw24","2RanymyyFbS","1217700253671",[
+    [17666236001,"VSTCLCZ","2027-01-31"],[17666236002,"30V8RX3X","2027-01-31"],
+    [17666236003,"VSYGG5G","2027-01-31"],[17666236004,"VSDJR76","2027-01-31"]]],
+  [4338,"geltek","https://geltek.prfl.me/sites/g0pa97","2RanymehkQt","7729523682",[
+    [17666255001,"WOW-L6DH","2027-01-31"],[17666255002,"WOW-YVVL","2027-01-31"]]],
+  [2271,"ostrovok","https://ostrovok.prfl.me/sites/yeexhe","2RanynEo8Qt","7703389880",[
+    [17666241001,"PFSNOW99","2027-02-28"],[17666241002,"PFL7ALL1","2026-12-31T00:59:00+03:00"]]],
+  [2657,"podruzhka","https://podrygka.prfl.me/sites/vg4vw4","2RanykM63ZN","7709505477",[[17666208001,"2921156763794","2027-01-12"]]],
+  [3807,"librederm","https://librederm2.prfl.me/sites/7dyonu","2RanymuXdEL","5036098060",[[17666261001,"A1743DE22433","2027-01-31"]]],
+];
+const dec30ReviewedExpected = dec30Groups.flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
+  const link=url+"?erid="+marker;
+  return {id,store:{id:project,slug},promocode:{code,expires:date.length===10 ? date+"T23:59:59.999+03:00" : date},
+    affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization};
+}));
+assert.equal(dec30ReviewedExpected.length,20);
+assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20);
+// Old source placements must not revive after the new signed card expires.
+// Identify the source by reviewed project, code and exact old/new paths,
+// independently of the production suppression helper. Separate later site
+// placements with a different path and unrelated advertisers stay in parity.
+const dec30PreviousPaths = [
+  [602,"tanukifamily",["KH1371"],["https://tanukifamily.prfl.me/sites/qhrix2"]],
+  [3690,"flowwow",["FLLDLHM"],["https://fwow.prfl.me/sites/imm0k1"]],
+  [4575,"carely",["A08BD5E96F49"],["https://carely.prfl.me/sites/bv0l2e"]],
+  [1341,"vkusvill-dostavka",["VSTCLCZ","30V8RX3X","VSYGG5G","VSDJR76"],["https://vksvl.prfl.me/sites/ni6chn","https://vksvl.prfl.me/sites/etfzjw","https://vksvl.prfl.me/sites/wly5gq","https://vksvl.prfl.me/sites/v1ru4d","https://vksvl.prfl.me/sites/2q5xu9","https://vksvl.prfl.me/sites/eknq2o"]],
+  [4338,"geltek",["WOW-L6DH","WOW-YVVL"],["https://geltek.prfl.me/sites/mykw8n"]],
+  [2271,"ostrovok",["PFL7ALL1"],["https://ostrovok.prfl.me/sites/y0wiwq","https://ostrovok.prfl.me/sites/qdvk27"]],
+  [3807,"librederm",["A1743DE22433"],["https://librederm2.prfl.me/sites/bb8e2b"]],
+];
+function isKnownDec30SourceCopy(c) {
+  if(now<dec30Start) return false;
+  const code=c.promocode.code.trim().toUpperCase();
+  const exact=(project,slug)=>c.store.id===project&&c.store.slug===slug;
+  try {
+    const url=new URL(c.affiliate.link);
+    if(url.protocol!=="https:"||url.username||url.password||url.port||!(url.hostname==="prfl.me"||url.hostname.endsWith(".prfl.me"))) return false;
+    const path=url.origin+url.pathname;
+    const channel=decodeURIComponent(url.pathname).split("/").filter(Boolean)[0]?.toLowerCase();
+    if(exact(1483,"citydrive")&&["POEHALI92","BACK163"].includes(code)) return true;
+    if(exact(2657,"podruzhka")&&code==="2921060875255"&&path==="https://podrygka.prfl.me/sites/jsodcb") return true;
+    if(exact(1623,"start-ru")&&c.id===17625624&&!code&&path==="https://start.prfl.me/sites/ihw0ul") return true;
+    return dec30Groups.some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
+      dec30PreviousPaths.some(([id,slug,codes,paths])=>exact(id,slug)&&codes.includes(code)&&paths.includes(path));
+  } catch { return false; }
+}
+// Exact metadata-only source cutoffs (the identity stays the same). Evaluate
+// the signed maximum independently from the ordinary raw-feed expiration.
+const dec30MetadataDeadlines = [
+  [3622,"detskaya-sberkarta-sertifikat-na-vybor",17600900,"","https://sberbank1.prfl.me/sites/dul2yh?erid=2RanynSv8MA","7707083893","Оформить детскую СберКарту с сертификатом на 1 000 ₽ и розыгрышем 100 млн бонусов Спасибо","2026-12-31"],
+  [3161,"avito-puteshestviya",17624989,"","https://avito.prfl.me/sites/3hsuor?erid=2RanykW7ge8","7710668349","Забронировать жильё на сайте или в приложении со скидкой 10%","2027-01-10"],
+  [4176,"poizon",1765650817904,"AROMAK2ZRO6","https://poizon.prfl.me/sites/qpnd9j?erid=2Ranymz5dWt","9909735626","Скидка 12,5% (максимум 2 000 ₽) на любой заказ товаров из подборки парфюмерии на сайте и в приложении по промокоду","2027-12-15"],
+];
+function pastDec30MetadataDeadline(c) {
+  return now>=dec30Start&&dec30MetadataDeadlines.some(([project,slug,id,code,link,advertiser,title,date])=>
+    c.store.id===project&&c.store.slug===slug&&c.id===id&&c.promocode.code.trim().toUpperCase()===code&&c.promocode.bonusName===title&&
+    c.affiliate.link===link&&c.affiliate.ordText.includes(advertiser)&&!isCouponActive(date,now));
+}
 const reviewedStart = Date.parse("2026-12-24T00:00:00+03:00");
 
 // Independent release expectation: these two placements are served only
@@ -186,7 +257,8 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct16PublisherOffer)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
-  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c) && !isKnownSamokatRenewalCopy(c));
+  .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c) && !isKnownSamokatRenewalCopy(c))
+  .filter(c=>!isKnownDec30SourceCopy(c)&&!pastDec30MetadataDeadline(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&
@@ -205,7 +277,7 @@ if (!isPerfluenceConfigured()) {
   // Without a live widget URL, the server uses this bundled feed. Check
   // the actual output, not only the gate's implementation.
   const identity = (c) => [c.store.slug, c.promocode.code, c.id, c.affiliate.link].join("|");
-  const expectedActiveReviewed = withoutPausedPublisherOffers(reviewedExpected)
+  const expectedActiveReviewed = withoutPausedPublisherOffers([...reviewedExpected.filter(c=>!isKnownDec30SourceCopy(c)), ...(now>=dec30Start ? dec30ReviewedExpected : [])])
     .filter(c => now >= reviewedStart && isCouponActive(c.promocode.expires, now))
     .filter(c => !carriesOverduePlacement(c) && !isExhaustedCode(c) && !isPausedWebsitePerfluenceOffer(c));
 
