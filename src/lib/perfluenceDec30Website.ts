@@ -61,12 +61,13 @@ const offers: ReviewedOffer[] = [
   { ...tanuki, id: 17666153004, code: "KH1371", title: "Ролл «Калифорния Хот» в подарок при каждом заказе от 1 490 ₽", terms: `Подарок при каждом заказе от 1 490 ₽. ${tanukiRestrictions}`, expires: end("2026-12-31"), audience: "all", minimum: 1490, previousPaths: ["https://tanukifamily.prfl.me/sites/qhrix2"] },
   { id: 17666158001, slug: "flowwow", code: "FLldlhm", title: "Скидка 20% на первый заказ на все категории от 3 000 ₽", terms: "На первый заказ от 3 000 ₽ во всех категориях.", expires: end("2026-12-31"), audience: "first", minimum: 3000, region: "RU", href: "https://fwow.prfl.me/sites/tvfl9z", marker: "2Ranyn1SuPr", legal: 'Реклама. ООО «ФЛАУВАУ", ОГРН 1207700263198, г. Москва', previousPaths: ["https://fwow.prfl.me/sites/imm0k1"] },
   { id: 17666160001, slug: "carely", code: "A08BD5E96F49", title: "Скидка 20% на первый и все повторные заказы Carely на Ozon", terms: null, expires: end("2026-12-31"), audience: "all", region: null, href: "https://carely.prfl.me/sites/s8gye9", marker: "2Ranyn4QsxY", legal: 'Реклама. ООО "КЕАРЛИ ГРУПП", ИНН 9715397054.', previousPaths: ["https://carely.prfl.me/sites/bv0l2e"] },
-  // #17665774: four already live variant IDs. The other four platform
-  // variants have the same personal codes and are not separate site cards.
+  // #17665774: the four source rows explicitly labelled «Сайты_».
+  // The generic variants have distinct codes/commissions and must not
+  // appear on the website under this exact signed site placement.
   { ...citydrive, id: 1766577417919, code: "BOOST13", title: "Скидка 1 500 ₽ на первые 5 поездок (максимум 50% на каждую)", terms: null, audience: "first" },
   { ...citydrive, id: 1766577417920, code: "TURBO13", title: "Скидка 50% на первые 2 поездки, но не более 500 ₽ на каждую", terms: null, audience: "first" },
   { ...citydrive, id: 1766577417921, code: "ROAD13", title: "Скидка 100% на первую поездку, но не более 1 000 ₽", terms: null, audience: "first" },
-  { ...citydrive, id: 1766577417946, code: "AGAIN18", title: "Скидка 500 ₽ на одну повторную поездку, но не более 50% стоимости", terms: "Для пользователей, которые не совершали поездок более 180 дней. Скидка на одну поездку, не более 50% её стоимости.", audience: "repeat", audienceLabel: "Не ездили более 180 дней", region: null },
+  { ...citydrive, id: 1766577417947, code: "MISS18", title: "Скидка 500 ₽ на одну повторную поездку, но не более 50% стоимости", terms: "Для пользователей, которые не совершали поездок более 180 дней. Скидка на одну поездку, не более 50% её стоимости.", audience: "repeat", audienceLabel: "Не ездили более 180 дней", region: null },
   // #17666236 contains only these four existing first-order codes; no
   // 500 ₽ flash code was issued. Existing unrelated VkusVill offers stay.
   { ...vkus, id: 17666236001, code: "VSTCLCZ", title: "Скидка 600 ₽ на первый заказ от 3 000 ₽", terms: "На первый заказ.", minimum: 3000 },
@@ -104,6 +105,12 @@ export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): bool
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START || !reviewedProjects.has(c.store.id) || !isPerfluencePartnerLink(c.affiliate.link)) return false;
   const code = normalized(c), path = sitePath(c.affiliate.link);
   if (exactStore(c, 1483, "citydrive") && ["POEHALI92", "BACK163"].includes(code)) return true; // notice #119285
+  // Signed #17665774 contains four separate generic variants with different
+  // attribution from the website-labelled offers. Retire only that exact
+  // report's source identities, path and ERID; never retire another campaign.
+  if (exactStore(c, 1483, "citydrive") && Math.floor(c.id / 100_000) === 17665774 &&
+      c.affiliate.link === "https://citydrive.prfl.me/sites/mp6yqf?erid=2RanynPe2ma" && c.affiliate.ordMarker === "2RanynPe2ma" &&
+      ["AGAIN18", "EXTRA87", "TRIP87", "RIDE87"].includes(code)) return true;
   if (exactStore(c, 2657, "podruzhka") && code === "2921060875255" && path === "https://podrygka.prfl.me/sites/jsodcb") return true;
   if (exactStore(c, 1623, "start-ru") && c.id === 17625624 && !code && path === "https://start.prfl.me/sites/ihw0ul") return true;
   return offers.some((o, i) => exactStore(c, rows[i].store.id, o.slug) && code === o.code.toUpperCase() &&

@@ -14,6 +14,20 @@ export function refineReviewedCatalogOffer(title: string, terms: string, code: s
     type, discount, condition, fullTerms: terms || title, isNoCode,
     ...(missingCodeClaim ? { missingCodeClaim: true } : {}),
   });
+  // Dec 30: exact signed website terms. The generic parser can otherwise
+  // choose a percentage cap as the main ruble discount, or a ruble cap as
+  // the primary decimal percentage. Keep the actual benefit and limit.
+  if (!isNoCode && store === "Ситидрайв") {
+    if (code === "BOOST13" && t === "Скидка 1 500 ₽ на первые 5 поездок (максимум 50% на каждую)" && !terms)
+      return make("rub", "−1 500 ₽", "на первые 5 поездок (максимум 50% на каждую)");
+    if (code === "MISS18" && t === "Скидка 500 ₽ на одну повторную поездку, но не более 50% стоимости" &&
+        terms === "Для пользователей, которые не совершали поездок более 180 дней. Скидка на одну поездку, не более 50% её стоимости.")
+      return { ...make("rub", "−500 ₽", "на одну повторную поездку, но не более 50% стоимости; если не ездили более 180 дней"), fullTerms: title + ". " + terms };
+  }
+  if (!isNoCode && store === "Poizon" && code === "AROMAK2ZRO6" &&
+      t === "Скидка 12,5% на два заказа товаров из подборки парфюмерии, максимум 2 000 ₽" &&
+      terms === "На сайте и в приложении. Промокод применяется к самому дорогому товару в корзине. Без минимальной суммы заказа. Суммируется со скидками. Не более двух заказов.")
+    return { ...make("percent", "−12,5%", "на два заказа товаров из подборки парфюмерии, максимум 2 000 ₽"), fullTerms: title + ". " + terms };
   if (store === "SOKOLOV Offline" && code === SOKOLOV_OFFLINE.code && t === SOKOLOV_OFFLINE.title && terms === SOKOLOV_OFFLINE.terms)
     return make("gift", "Бесплатная подвеска", SOKOLOV_OFFLINE.condition);
   if (store === "IRNBY" && isNoCode) {

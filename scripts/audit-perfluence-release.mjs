@@ -179,7 +179,7 @@ const dec30Groups = [
   [4575,"carely","https://carely.prfl.me/sites/s8gye9","2Ranyn4QsxY","9715397054",[[17666160001,"A08BD5E96F49","2026-12-31"]]],
   [1483,"citydrive","https://citydrive.prfl.me/sites/mp6yqf","2RanynPe2ma","7704314221",[
     [1766577417919,"BOOST13","2027-01-31"],[1766577417920,"TURBO13","2027-01-31"],
-    [1766577417921,"ROAD13","2027-01-31"],[1766577417946,"AGAIN18","2027-01-31"]]],
+    [1766577417921,"ROAD13","2027-01-31"],[1766577417947,"MISS18","2027-01-31"]]],
   [1341,"vkusvill-dostavka","https://vksvl.prfl.me/sites/t1yw24","2RanymyyFbS","1217700253671",[
     [17666236001,"VSTCLCZ","2027-01-31"],[17666236002,"30V8RX3X","2027-01-31"],
     [17666236003,"VSYGG5G","2027-01-31"],[17666236004,"VSDJR76","2027-01-31"]]],
@@ -220,6 +220,10 @@ function isKnownDec30SourceCopy(c) {
     const path=url.origin+url.pathname;
     const channel=decodeURIComponent(url.pathname).split("/").filter(Boolean)[0]?.toLowerCase();
     if(exact(1483,"citydrive")&&["POEHALI92","BACK163"].includes(code)) return true;
+    // Independently identify only the generic variants of signed #17665774.
+    if(exact(1483,"citydrive")&&Math.floor(c.id/100000)===17665774&&
+      c.affiliate.link==="https://citydrive.prfl.me/sites/mp6yqf?erid=2RanynPe2ma"&&c.affiliate.ordMarker==="2RanynPe2ma"&&
+      ["AGAIN18","EXTRA87","TRIP87","RIDE87"].includes(code)) return true;
     if(exact(2657,"podruzhka")&&code==="2921060875255"&&path==="https://podrygka.prfl.me/sites/jsodcb") return true;
     if(exact(1623,"start-ru")&&c.id===17625624&&!code&&path==="https://start.prfl.me/sites/ihw0ul") return true;
     return dec30Groups.some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||

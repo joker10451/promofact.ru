@@ -3,13 +3,15 @@ import { DEC30_REVIEW_START, reviewedDec30WebsiteOffers, exactDec30WebsiteOffer,
 import { isPublicPerfluenceWidgetCoupon } from "../src/lib/perfluenceAffiliateSafety.ts";
 import { isCouponActive, expiryTimestamp } from "../src/lib/couponExpiry.ts";
 import { dedupeCoupons } from "../src/lib/dedupe.ts";
+import { refineOffer } from "../src/lib/offerRefiner.ts";
+import { refineReviewedCatalogOffer } from "../src/lib/reviewedCatalogCorrections.ts";
 const start = DEC30_REVIEW_START;
 const rows = reviewedDec30WebsiteOffers(start);
 const expected = new Map([
   ["20HR1179", ["tanukifamily", "kq8ctc", "2RanymuWxGU", "2027-01-11"]], ["15HR1179", ["tanukifamily", "kq8ctc", "2RanymuWxGU", "2027-01-31"]], ["HR1179", ["tanukifamily", "kq8ctc", "2RanymuWxGU", "2027-01-17"]],
   ["KH1371", ["tanukifamily", "kq8ctc", "2RanymuWxGU", "2026-12-31"]],
   ["FLldlhm", ["flowwow", "tvfl9z", "2Ranyn1SuPr", "2026-12-31"]], ["A08BD5E96F49", ["carely", "s8gye9", "2Ranyn4QsxY", "2026-12-31"]],
-  ...["BOOST13", "TURBO13", "ROAD13", "AGAIN18"].map(code => [code,["citydrive", "mp6yqf", "2RanynPe2ma", "2027-01-31"]]),
+  ...["BOOST13", "TURBO13", "ROAD13", "MISS18"].map(code => [code,["citydrive", "mp6yqf", "2RanynPe2ma", "2027-01-31"]]),
   ...["VSTCLCZ", "30V8RX3X", "VSYGG5G", "VSDJR76"].map(code => [code,["vkusvill-dostavka","t1yw24","2RanymyyFbS","2027-01-31"]]),
   ...["WOW-L6DH", "WOW-YVVL"].map(code => [code,["geltek", "g0pa97", "2RanymehkQt", "2027-01-31"]]),
   ["PFSNOW99", ["ostrovok", "yeexhe", "2RanynEo8Qt", "2027-02-28"]], ["PFL7ALL1", ["ostrovok", "yeexhe", "2RanynEo8Qt", "2026-12-31"]],
@@ -41,7 +43,30 @@ assert.equal(select("20HR1179").promocode.isFirstOrderOnly,true);
 assert.match(select("HR1179").promocode.terms,/не суммируются/);
 assert.deepEqual(select("VSTCLCZ").promocode.minimumOrder,{value:3000,currency:"RUB"});
 assert.deepEqual(select("30V8RX3X").promocode.minimumOrder,{value:1500,currency:"RUB"});
-assert.match(select("AGAIN18").promocode.terms,/более 180 дней.*50%/);
+assert.equal(select("MISS18").id,1766577417947);
+assert.match(select("MISS18").promocode.terms,/более 180 дней.*50%/);
+const genericCodes=["AGAIN18","EXTRA87","TRIP87","RIDE87"];
+// Mutate the known signed generic witness solely for negative/positive guard
+// testing; production does not fabricate source IDs for TRIP87/RIDE87.
+for(const code of genericCodes){
+  const base=select("MISS18"),id=code==="EXTRA87"?1766577417925:1766577417946;
+  const raw={...base,id,promocode:{...base.promocode,id,code}};
+  assert.ok(supersededByDec30WebsiteOffer(raw,start),code);
+  assert.ok(!supersededByDec30WebsiteOffer({...raw,id:1766577317946,promocode:{...raw.promocode,id:1766577317946}},start),"different report untouched");
+  assert.ok(!supersededByDec30WebsiteOffer({...raw,affiliate:{...raw.affiliate,link:"https://citydrive.prfl.me/sites/other?erid=2RanynPe2ma"}},start),"different path untouched");
+  assert.ok(!supersededByDec30WebsiteOffer({...raw,affiliate:{...raw.affiliate,ordMarker:"2Ranyother"}},start),"different marker untouched");
+  assert.ok(!supersededByDec30WebsiteOffer({...raw,store:{...raw.store,id:7000000}},start),"different project untouched");
+}
+function assertDisplay(c, type, discount, condition){
+  const {bonusName,terms,code,isFirstOrderOnly}=c.promocode,store=c.store.name;
+  const offer=refineOffer(bonusName,terms||"",code,store,isFirstOrderOnly);
+  assert.deepEqual(offer,{type,discount,condition,fullTerms:terms?bonusName+". "+terms:bonusName,isNoCode:false},code);
+  for(const [t,tr,co,st] of [[bonusName+" changed",terms||"",code,store],[bonusName,(terms||"")+" changed",code,store],[bonusName,terms||"",code+"X",store],[bonusName,terms||"",code,"other store"]])
+    assert.equal(refineReviewedCatalogOffer(t,tr,co,st,false),null,"exact reviewed display scope only "+code);
+}
+assertDisplay(select("BOOST13"),"rub","−1 500 ₽","на первые 5 поездок (максимум 50% на каждую)");
+assertDisplay(select("MISS18"),"rub","−500 ₽","на одну повторную поездку, но не более 50% стоимости; если не ездили более 180 дней");
+for(const code of ["TURBO13","ROAD13"]){const c=select(code);assert.equal(refineReviewedCatalogOffer(c.promocode.bonusName,c.promocode.terms||"",code,c.store.name,false),null,"existing non-target presentation unchanged");}
 assert.equal(select("PFL7ALL1").promocode.expires,"2026-12-31T00:59:00+03:00");
 assert.match(select("PFSNOW99").promocode.terms,/с 1 января 2027/);
 assert.equal(select("2921156763794").promocode.isBarcode,true);
@@ -74,11 +99,14 @@ try {
       assert.equal(matches[0].promocode.expires,select(code).promocode.expires);
     }
     assert.ok(!current.some(c=>c.store.slug==="citydrive"&&["POEHALI92","BACK163"].includes(c.promocode.code)));
+    assert.ok(!current.some(c=>c.store.slug==="citydrive"&&Math.floor(c.id/100000)===17665774&&c.affiliate.link==="https://citydrive.prfl.me/sites/mp6yqf?erid=2RanynPe2ma"&&genericCodes.includes(c.promocode.code)));
+    assert.deepEqual(current.filter(c=>c.store.slug==="citydrive"&&c.affiliate.link==="https://citydrive.prfl.me/sites/mp6yqf?erid=2RanynPe2ma").map(c=>c.promocode.code).sort(),["BOOST13","MISS18","ROAD13","TURBO13"]);
     assert.ok(!current.some(c=>c.store.slug==="podruzhka"&&c.promocode.code==="2921060875255"&&c.affiliate.link.includes("/sites/jsodcb")));
     assert.ok(!current.some(c=>c.store.slug==="start-ru"&&c.id===17625624));
     assert.ok(current.some(c=>c.store.slug==="start-ru"&&c.promocode.code==="pf38bxpf773r"));
     const sber=current.find(c=>c.store.id===3622&&c.id===17600900);assert.equal(sber?.promocode.expires,"2026-12-31T23:59:59.999+03:00");
     const poizon=current.find(c=>c.id===1765650817904);assert.match(poizon?.promocode.bonusName,/на два заказа/);assert.match(poizon?.promocode.terms,/Не более двух/);
+    assertDisplay(poizon,"percent","−12,5%","на два заказа товаров из подборки парфюмерии, максимум 2 000 ₽");
     assert.equal(current.filter(c=>c.store.slug==="vkusvill-dostavka"&&c.affiliate.link.includes("/sites/t1yw24")).length,4);
     if(surface==="combined") {
       const earlier={...sber,promocode:{...sber.promocode,expires:"2026-12-30T23:59:00+03:00"}};
