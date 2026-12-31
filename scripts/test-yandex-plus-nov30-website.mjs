@@ -37,7 +37,13 @@ try {
   const catalog = await getCoupons();
   const current = catalog.filter((coupon) => coupon.store.slug === "yandex-plus" && coupon.promocode.code === offer.promocode.code);
   assert.equal(current.length, 1);
-  assert.equal(current[0].affiliate.link, link);
+  const overdueNow = JSON.parse(fs.readFileSync("src/data/dynamic-overdue-erids.json", "utf8")).erids.includes(erid);
+  if (overdueNow) {
+    assert.equal(current[0].affiliate.link, "https://yaplus45.prfl.me/sites/iureo3?erid=2RanykQ7M7S", "Current overdue flag must not revive the historical placement");
+    assert.equal(current[0].affiliate.ordMarker, "2RanykQ7M7S");
+  } else {
+    assert.equal(current[0].affiliate.link, link);
+  }
   assert.equal(isCouponActive("2026-11-29T23:59:59+03:00", Date.now()), false,
     "An annual offer expired 29 November must remain hidden on 30 November");
   assert.equal(getCustomCoupons(Date.now()).some((coupon) => coupon.id === 2233202612041), false,

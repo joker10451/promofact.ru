@@ -54,6 +54,13 @@ const expected = new Map([
   ["SHP108", "2RanynVj3DN"], ["LPP101", "2RanynSi3KJ"],
   ["PERPREGA309361", "2Ranym67gwE"], ["SHD56E28", "2Ranym4dhet"], ["", "2RanyoF1UK6"],
 ]);
+// The Dec 31 sync marks this exact historical Yandex Travel placement overdue.
+// A historical clock must never bypass the currently authoritative overdue list.
+const overdueNow = JSON.parse(readFileSync(new URL("../src/data/dynamic-overdue-erids.json", import.meta.url), "utf8")).erids;
+if (overdueNow.includes("2RanynDFjCG")) {
+  assert.ok(!reviewed.some(c => c.promocode.code === "PF-PREMIUMPRO2O27-DIUH3" && c.affiliate.ordMarker === "2RanynDFjCG"));
+  expected.delete("PF-PREMIUMPRO2O27-DIUH3");
+}
 assert.equal(reviewed.length, expected.size);
 for (const c of reviewed) {
   assert.equal(c.affiliate.ordMarker, expected.get(c.promocode.code));

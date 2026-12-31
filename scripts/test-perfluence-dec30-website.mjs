@@ -124,7 +124,10 @@ try {
       const avito=current.find(c=>c.store.id===3161&&c.id===17624989);assert.match(avito?.promocode.bonusName,/3 000 ₽/);assert.equal(avito?.promocode.expires,"2027-01-10T23:59:59.999+03:00");
       assert.ok(current.some(c=>c.store.slug==="citydrive"&&c.promocode.code==="SAVE1480"));assert.ok(current.some(c=>c.store.slug==="citydrive"&&c.promocode.code==="1500DRIVE202"));
       assert.ok(current.some(c=>c.store.slug==="tanukifamily"&&c.promocode.code==="KH1371"));
-      assert.ok(current.some(c=>c.store.slug==="librederm"&&c.promocode.code==="A558ECE1C433"&&c.promocode.expires.slice(0,10)==="2026-12-30"));
+      const independentFlash = c => c.store.slug==="librederm" && c.promocode.code==="A558ECE1C433" && c.promocode.expires.slice(0,10)==="2026-12-30";
+      // The Dec31 feed removed the naturally expired flash. The review must
+      // preserve its presence/absence across the historical boundary, not revive it.
+      assert.equal(current.some(independentFlash), old.some(independentFlash), "Independent Librederm flash unchanged");
     }
     if(surface==="combined"){
       const unrelated=x=>x.filter(c=>!touched.has(c.store.slug)).sort((a,b)=>a.id-b.id);
