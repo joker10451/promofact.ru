@@ -61,6 +61,9 @@ jobs:
             echo "ℹ️ ADMITAD_XML_FEED_URL не задан; используется текущий supplemental-projects.json"
           fi
 
+      - name: CPA importer date-boundary regression
+        run: node scripts/test-cpa-feed-import.mjs
+
       - name: Import Adv.Cake & GetBlogger feeds (optional)
         id: supp_sync
         env:

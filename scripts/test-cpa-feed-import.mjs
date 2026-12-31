@@ -148,3 +148,45 @@ assert.equal(advV2Parsed[0].links.length, 1, "Duplicate promotion pr21111 must b
 assert.equal(advV2Parsed[0].links[0].erid, "2VfnxxGIFT1");
 
 console.log("PASS: Adv.Cake & GetBlogger CPA feed parser (JSON/XML, repeat_order, ERID, expiry)");
+
+// New Year's Eve auto-sync #181 prompted reproduction of this date-only boundary issue.
+// Cover both coded/promotions paths and inclusive Moscow start/end boundaries.
+const batch = [{
+  id: "pcBoundary", offer_id: 699, offer_name: "Test Store", active: true, status: "active",
+  name: "BOUNDARY", short_name: "Скидка за заказ",
+  referral_link: "https://example.invalid/code?erid=2VfnxxBOUND1",
+  ad_marking: "Реклама. Тест, erid: 2VfnxxBOUND1",
+}];
+const boundaryPromo = {
+  id: "prBoundary", offer_id: 699, offer_name: "Test Store", active: true, status: "active",
+  title: "Подарок к заказу", promocodes: [],
+  landings: [{ link: "https://example.invalid/promotion?erid=2VfnxxBOUND2" }],
+  ad_marking: "Реклама. Тест, erid: 2VfnxxBOUND2",
+};
+function boundaryRows(dateFields, now) {
+  const parsed = parseCpaFeed(JSON.stringify(batch.map(c => ({ ...c, ...dateFields }))), {
+    source: "advcake", nowMs: Date.parse(now), promotions: [{ ...boundaryPromo, ...dateFields }],
+  });
+  return parsed.flatMap(c => [...c.promocodes.map(p => p.date), ...c.links.map(l => l.date_end)]);
+}
+for (const date of ["2026-12-31", "31.12.2026"]) {
+  const fields = { date_start: date, date_end: date };
+  assert.deepEqual(boundaryRows(fields, "2026-12-30T20:59:59.999Z"), [], `${date}: not active before midnight Moscow`);
+  assert.deepEqual(boundaryRows(fields, "2026-12-30T21:00:00.000Z"), ["31.12.2026", "31.12.2026"], `${date}: active from midnight Moscow`);
+  assert.deepEqual(boundaryRows(fields, "2026-12-31T07:52:22.175Z"), ["31.12.2026", "31.12.2026"], `${date}: retained at actual import timestamp`);
+  assert.deepEqual(boundaryRows(fields, "2026-12-31T07:58:10.267Z"), ["31.12.2026", "31.12.2026"], `${date}: retained at actual auto-sync commit timestamp`);
+  assert.deepEqual(boundaryRows(fields, "2026-12-31T20:59:59.999Z"), ["31.12.2026", "31.12.2026"], `${date}: active through end of Moscow day`);
+  assert.deepEqual(boundaryRows(fields, "2026-12-31T21:00:00.000Z"), [], `${date}: expired at next Moscow day`);
+}
+// Do not treat actual timestamp midnight as a date-only value.
+assert.deepEqual(boundaryRows({ date_end: "2026-12-31T00:00:00Z" }, "2026-12-31T00:00:00.001Z"), []);
+assert.deepEqual(boundaryRows({ date_end: "2026-12-31 00:00:00+03:00" }, "2026-12-30T21:00:00.001Z"), []);
+assert.deepEqual(boundaryRows({ date_end: "2026-12-31T12:15:00+03:00" }, "2026-12-31T09:15:00.000Z"), ["31.12.2026", "31.12.2026"]);
+assert.deepEqual(boundaryRows({ date_end: "2026-12-31T12:15:00+03:00" }, "2026-12-31T09:15:00.001Z"), []);
+assert.deepEqual(boundaryRows({ date_start: "2026-12-31T12:15:00+03:00" }, "2026-12-31T09:14:59.999Z"), []);
+for (const invalid of ["2026-02-29", "31.02.2026", "2026-13-01", "00.12.2026"]) {
+  assert.deepEqual(boundaryRows({ date_end: invalid }, "2026-01-01T00:00:00Z"), [], `invalid expiry must not become undated: ${invalid}`);
+  assert.deepEqual(boundaryRows({ date_start: invalid }, "2026-12-31T00:00:00Z"), [], `invalid start must not become active: ${invalid}`);
+}
+assert.deepEqual(boundaryRows({}, "2026-12-31T07:52:22.175Z"), ["", undefined], "missing dates retain prior policy");
+console.log("PASS: CPA Moscow calendar-date boundaries, exact timed expiry, and invalid-date handling");
