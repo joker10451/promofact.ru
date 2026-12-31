@@ -56,7 +56,7 @@ export default function NewsletterBox({ source = "home" }: NewsletterBoxProps) {
             Подборки промокодов на почту
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-ink/70 leading-relaxed max-w-xl">
-            Оставьте почту — пришлём подборку новых промокодов и акций. Новые коды также выходят в Telegram-канале.
+            Оставьте почту — пришлём подборку новых промокодов и акций. Актуальные промокоды и условия — на сайте. В Telegram — новости проекта и общение.
           </p>
         </div>
 
