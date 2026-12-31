@@ -3,6 +3,7 @@ import {
   DEC31_REVIEW_START, reviewedDec30WebsiteOffers,
   exactDec30WebsiteOffer, supersededByDec30WebsiteOffer,
 } from "../src/lib/perfluenceDec30Website.ts";
+import { withDec16SitePlacement } from "../src/lib/perfluenceDec16SitePlacements.ts";
 import { expiryTimestamp } from "../src/lib/couponExpiry.ts";
 import { refineOffer } from "../src/lib/offerRefiner.ts";
 
@@ -64,6 +65,26 @@ try {
   const previous = await getCombinedCoupons();
   Date.now = () => start;
   const updated = await getCombinedCoupons();
+  // The real store page invokes this legacy adapter after the catalog merge.
+  // It must never overwrite the signed Dec31 row with the older Dec16 marker.
+  const mkRows = updated.filter(c => c.store.slug === "m-kosmetik");
+  const mkStore = { ...mkRows[0].store, coupons: mkRows };
+  const pageStore = withDec16SitePlacement(mkStore, start);
+  assert.deepEqual(pageStore, mkStore);
+  for (const e of expected.filter(e => e.slug === "m-kosmetik")) {
+    const list = pageStore.coupons.filter(c => c.promocode.code.toUpperCase() === e.code.toUpperCase());
+    assert.equal(list.length, 1, "store page: " + e.code);
+    assert.equal(list[0].id, e.id);
+    assert.equal(list[0].affiliate.link, e.link);
+    assert.equal(list[0].affiliate.ordMarker, e.marker);
+  }
+  const oldStore = withDec16SitePlacement(mkStore, start - 1);
+  const old = oldStore.coupons.find(c => c.promocode.code === "MKDFPXX17");
+  assert.equal(old.id, 17595105);
+  assert.equal(old.affiliate.ordMarker, "2RanynojeWp");
+  assert.ok(supersededByDec30WebsiteOffer(old, start));
+  assert.deepEqual(withDec16SitePlacement({...mkStore,coupons:[old,...mkRows]}, start), mkStore);
+
   for (const [label, rows] of [["merged",updated],["snapshot",await getPerfluenceCoupons()],["catalog",(await (await catalog()).json()).coupons]]) {
     for (const e of expected) {
       const row = rows.filter(c => c.store.slug === e.slug && c.promocode.code.toUpperCase()===e.code.toUpperCase());

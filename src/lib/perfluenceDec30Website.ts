@@ -98,6 +98,7 @@ offers.push({
   expires: end("2026-12-31"), audience: "first", minimum: 1500, region: "RU",
 }, {
   ...mk31, id: 1764022517788,
+  previousPaths: [...mk31.previousPaths, "https://mgntksm1.prfl.me/sites/8xgeqd"],
   code: "MKDFPXX17", title: 'Скидка 41% на один любой заказ от 2500 ₽ в М.Косметик в приложении "Магнит Доставка"',
   terms: "максимальная сумма скидки 1100 р",
   expires: end("2026-12-31"), audience: "unknown", audienceLabel: "Повторный заказ возможен", minimum: 2500, region: "RU",
