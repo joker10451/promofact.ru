@@ -1,0 +1,214 @@
+name: One-shot CityDrive nginx cache diagnostic
+
+on:
+  push:
+    branches: [diag/nginx-citydrive-cache-20261231]
+    paths: ['.github/workflows/diagnose-nginx-citydrive-20261231.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nginx-citydrive-readonly-20261231
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Configure existing VPS SSH connection
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [ -n "$VPS_SSH_KEY" ] && [ -n "$VPS_KNOWN_HOSTS" ] || { echo "DIAG_BLOCKED: existing connection unavailable"; exit 1; }
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Read sanitized cache directives for fixed target only
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          set -euo pipefail
+          [ -n "$VPS_HOST" ] || { echo "DIAG_BLOCKED: existing connection unavailable"; exit 1; }
+          ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes app@"$VPS_HOST" 'python3 -' 2>/dev/null <<'PYTHON' || { echo "DIAG_BLOCKED: existing read-only probe did not complete"; exit 1; }
+          import fnmatch
+          import hashlib
+          import posixpath
+          import re
+          import subprocess
+          import sys
+          
+          # A bounded, read-only snapshot; never forward raw config or stderr.
+          TARGET = '/store/citydrive'
+          HOSTS = {'promofact.ru', 'www.promofact.ru'}
+          CACHE = {'proxy_cache', 'proxy_cache_key', 'proxy_cache_valid', 'proxy_cache_bypass', 'proxy_no_cache'}
+          SAFE_VARS = {'scheme', 'host', 'server_name', 'request_uri', 'uri', 'is_args', 'args', 'request_method', 'proxy_host', 'http_host', 'https', 'http_cache_control', 'http_pragma', 'http_upgrade'}
+          DURATION = re.compile(r'\d+[smhdwMy]?')
+          SIZE = re.compile(r'\d+[kKmMgG]?')
+          
+          def digest(value):
+              return 'sha256:' + hashlib.sha256(value.encode()).hexdigest()[:16]
+          
+          def tokenize(text):
+              # Nginx quoted/escaped strings, comments, and ${variable} interpolation.
+              pattern = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\{[^}]*\}|\\.|[{};]|\#[^\n]*|[^\s{};#"'\\$]+|\$[^\s{};#"'\\]*'''
+              # Quoted and unquoted fragments may be adjacent within one argument.
+              tokens, pos, word = [], 0, ''
+              for match in re.finditer(pattern, text):
+                  part = match.group()
+                  if match.start() > pos and word:
+                      tokens.append(word); word = ''
+                  pos = match.end()
+                  if part.startswith('#'):
+                      if word: tokens.append(word); word = ''
+                      continue
+                  if part in '{};' and len(part) == 1:
+                      if word: tokens.append(word); word = ''
+                      tokens.append(part)
+                  else:
+                      if len(part) >= 2 and part[0] == part[-1] and part[0] in "\"'": part = part[1:-1]
+                      word += part
+              if word: tokens.append(word)
+              return tokens
+          
+          def parse(text):
+              root, stack, words = [], [], []
+              stack.append(root)
+              for token in tokenize(text):
+                  if token == ';':
+                      if words: stack[-1].append((words, []))
+                      words = []
+                  elif token == '{':
+                      child = []
+                      stack[-1].append((words, child)); stack.append(child); words = []
+                  elif token == '}':
+                      if words or len(stack) < 2: raise ValueError('unbalanced')
+                      stack.pop()
+                  else: words.append(token)
+              if words or len(stack) != 1: raise ValueError('unbalanced')
+              return root
+          
+          def safe_expr(args):
+              # Only known nginx variables and URI separators; no literal hosts, cookies,
+              # keys, arbitrary headers, regex conditions, or configured secret strings.
+              value = ' '.join(args)
+              rest = value
+              for var in re.findall(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)', value):
+                  if (var[0] or var[1]) not in SAFE_VARS: return '<redacted>'
+              rest = re.sub(r'\$\{[A-Za-z_][A-Za-z0-9_]*\}|\$[A-Za-z_][A-Za-z0-9_]*', '', rest)
+              return value if re.fullmatch(r'[ /:?&=|_\-]*', rest) else '<redacted>'
+          
+          def display_cache(scope, nodes, zones):
+              for words, _ in nodes:
+                  if not words or words[0] not in CACHE: continue
+                  name, args = words[0], words[1:]
+                  if name == 'proxy_cache':
+                      if args == ['off']: value = 'off'
+                      elif len(args) == 1 and re.fullmatch(r'[A-Za-z0-9_-]+', args[0]):
+                          zones.add(args[0]); value = digest(args[0])
+                      else: value = '<redacted>'
+                  elif name == 'proxy_cache_valid':
+                      value = ' '.join(args) if args and DURATION.fullmatch(args[-1]) and all(x == 'any' or re.fullmatch(r'[1-5]\d\d', x) for x in args[:-1]) else '<redacted>'
+                  else: value = safe_expr(args)
+                  print(f'{scope} {name}={value}')
+          
+          def classify(words):
+              if len(words) < 2: return None
+              a = words[1:]
+              if a[0] == '=':
+                  return ('exact-target', len(TARGET)) if a[1:] == [TARGET] else None
+              if a[0] in ('~','~*'):
+                  if len(a) != 2: return None
+                  try:
+                      return ('regex-target-' + digest(a[1]), 0) if re.search(a[1], TARGET, re.I if a[0]=='~*' else 0) else None
+                  except re.error: return ('regex-indeterminate-' + digest(a[1]), 0)
+              prefix = a[1] if a[0] == '^~' and len(a) == 2 else a[0] if len(a) == 1 else ''
+              if not prefix.startswith('/') or not TARGET.startswith(prefix): return None
+              # Only literal prefixes of the fixed public target can be forwarded.
+              return (('prefix-priority:' if a[0] == '^~' else 'prefix:') + prefix, len(prefix))
+          
+          def audit(raw):
+              sections = re.split(r'^# configuration file (.+):\s*$', raw, flags=re.M)
+              files = {posixpath.normpath(sections[i]): parse(sections[i+1]) for i in range(1,len(sections)-1,2)}
+              if not files: raise ValueError('no file sections')
+              # nginx -T includes its principal config first, then expanded files.
+              main = next(iter(files)); base = posixpath.dirname(main)
+              unresolved = 0
+              def expand(nodes, seen):
+                  nonlocal unresolved
+                  result = []
+                  for words, children in nodes:
+                      if words and words[0] == 'include' and len(words)==2:
+                          glob = posixpath.normpath(words[1] if words[1].startswith('/') else posixpath.join(base,words[1]))
+                          matches = sorted(x for x in files if fnmatch.fnmatchcase(x,glob))
+                          if not matches: unresolved += 1
+                          for filename in matches:
+                              if filename not in seen: result += expand(files[filename],seen|{filename})
+                      else: result.append((words,expand(children,seen)))
+                  return result
+              tree = expand(files[main],{main})
+              zones = set(); cache_paths = []; matched = 0
+              for words, http in tree:
+                  if words != ['http']: continue
+                  servers = [(w,b) for w,b in http if w==['server'] and any(n and n[0]=='server_name' and HOSTS.intersection(n[1:]) for n,_ in b)]
+                  if not servers: continue
+                  display_cache('http-inherited',http,zones)
+                  cache_paths += [w for w,_ in http if w and w[0]=='proxy_cache_path']
+                  for _, body in servers:
+                      matched += 1
+                      scope=f'promofact-server-{matched}'
+                      display_cache(scope,body,zones)
+                      count=0
+                      def locations(nodes, parent):
+                          nonlocal count
+                          for w,b in nodes:
+                              if not w or w[0]!='location': continue
+                              match=classify(w)
+                              if match is None: continue
+                              count+=1
+                              label=f'{parent}/location-{count}:{match[0]}'
+                              print(f'{label} relevant=yes')
+                              display_cache(label,b,zones)
+                              locations(b,label)
+                      locations(body,scope)
+                      print(f'{scope} matching-location-count={count}')
+              print(f'promofact-server-count={matched} unresolved-include-count={unresolved}')
+              for w in cache_paths:
+                  zone_arg=next((x for x in w[2:] if x.startswith('keys_zone=')), '')
+                  zone=zone_arg.removeprefix('keys_zone=').split(':',1)[0]
+                  if zone not in zones: continue
+                  safe=[f'path={digest(w[1])}',f'zone={digest(zone)}']
+                  for a in w[2:]:
+                      k,sep,v=a.partition('=')
+                      ok=(k=='levels' and re.fullmatch(r'[12](?::[12]){0,2}',v)) or (k=='inactive' and DURATION.fullmatch(v)) or (k=='max_size' and SIZE.fullmatch(v)) or (k=='keys_zone' and ':' in v and SIZE.fullmatch(v.split(':',1)[1]))
+                      if ok: safe.append(k+'='+ (v.split(':',1)[1] if k=='keys_zone' else v))
+                  print('matched-cache-path ' + ' '.join(safe))
+              return matched > 0 and unresolved == 0
+          
+          def main():
+              try:
+                  # Ordinary app account only. Existing deploy sudo permission covers
+                  # systemctl restart, not nginx; do not attempt sudo or modify anything.
+                  proc=subprocess.run(['nginx','-T'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=15,check=False)
+                  if proc.returncode != 0:
+                      print('DIAG_BLOCKED: nginx -T failed as existing app account; no sudo attempted')
+                      return 2
+                  if len(proc.stdout)>4_000_000:
+                      print('DIAG_BLOCKED: configuration exceeds bounded diagnostic size')
+                      return 2
+                  ok=audit(proc.stdout.decode('utf-8','replace'))
+                  print('DIAG_OK' if ok else 'DIAG_INCOMPLETE: no exact vhost or unresolved include; no cache action authorized')
+                  return 0 if ok else 2
+              except Exception:
+                  print('DIAG_BLOCKED: read-only parser/permission failure; no configuration text emitted')
+                  return 2
+          
+          if __name__=='__main__': sys.exit(main())
+          PYTHON
