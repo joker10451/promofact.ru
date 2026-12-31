@@ -131,7 +131,12 @@ for (const coupon of sberStore.coupons) {
     coupon.id === 17597329 * 100000 + 14533 && coupon.affiliate.link === "https://docdoc.prfl.me/sites/9nubve?erid=2RanynhJ95v" &&
     coupon.affiliate.ordMarker === "2RanynhJ95v" && coupon.promocode.expires === "2027-01-14T23:59:59.999+03:00" &&
     coupon.promocode.isFirstOrderOnly && /ПРОТИВОПОКАЗАНИЯ/.test(coupon.affiliate.ordText);
-  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation ||
+  const reviewedDec31 = new Map([["SH40284BF",17669111001],["SH40351A7",17669111002]]).get(coupon.promocode.code) === coupon.id &&
+    coupon.store.id === 2332 && coupon.affiliate.link === "https://sberanalizy.prfl.me/sites/9lro3f?erid=2RanymAWygx" &&
+    coupon.affiliate.ordMarker === "2RanymAWygx" && coupon.promocode.expires === "2026-12-31T23:59:59.999+03:00" &&
+    /противопоказания/iu.test(coupon.affiliate.ordText) && !coupon.promocode.isFirstOrderOnly && !coupon.promocode.isUniversal &&
+    Date.now() >= Date.parse("2026-12-31T08:39:00+03:00") && Date.now() <= Date.parse("2026-12-31T23:59:59.999+03:00");
+  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation || reviewedDec31 ||
     (isReviewedDentalSitePlacement(coupon) && isDentalPlacementLive()), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
   assert.match(coupon.affiliate.ordText, /erid:\s*[A-Za-z0-9]+/i,
     `Medical ad ${coupon.promocode.code} must carry an erid disclosure`);
@@ -168,6 +173,10 @@ const curated = withoutForbiddenSberAnalizyCreditCardCoPromotion([...SBER_ANALIZ
 assert.ok(curated.some(c => c.store.slug === "kreditnaya-sberkarta"));
 assert.equal(curated.some(c => ["PERPREGA309361", "SHD56E28", "SH40NOV0I6VB"].includes(c.promocode.code) && c.store.slug === "sberzdorovie"), false);
 assert.equal(withoutForbiddenSberAnalizyCreditCardCoPromotion(SBER_ANALIZY_OCT29_OFFERS).length, SBER_ANALIZY_OCT29_OFFERS.length);
+const dec31Advent = sberStore.coupons.filter(c=>["SH40284BF","SH40351A7"].includes(c.promocode.code));
+assert.equal(withoutForbiddenSberAnalizyCreditCardCoPromotion(dec31Advent).length,dec31Advent.length);
+assert.deepEqual(withoutForbiddenSberAnalizyCreditCardCoPromotion([...dec31Advent,fakeCredit]),[fakeCredit]);
+
 console.log("✓ Три согласованных промокода с разными ссылками, проверкой маркировки и ограничением совместной рекламы");
 
 const codes = new Map(sberStore.coupons.map(c => [c.promocode.code, c]));
@@ -196,6 +205,14 @@ const article = buildStoreArticle({
   todayRu: "29 октября 2026",
 }, "sberzdorovie").join("\n");
 for (const code of expectedSberCodes) assert.ok(article.includes(code), `SEO must mention live code ${code}`);
+for(const c of dec31Advent){
+  const analyses=article.split("\n").find(line=>line.startsWith("Промокоды на анализы:"))||"";
+  const online=article.split("\n").find(line=>line.startsWith("Промокоды на онлайн-консультации:"))||"";
+  assert.ok(analyses.includes(c.promocode.code),"Advent code must be classified as analyses");
+  assert.ok(!online.includes(c.promocode.code),"Advent code is not an online-consultation coupon");
+}
+assert.doesNotMatch(article,/Гемотест|KDL|Хеликс|Ситилаб|Инвитро/iu);
+
 assert.doesNotMatch(article, /витамины|БАДов|уменьшает сумму чека|вставьте код в корзину/iu);
 assert.match(article, /медицинские анализы и онлайн-консультации/iu);
 assert.match(article, /Имеются противопоказания, необходима консультация специалиста/);

@@ -3,12 +3,13 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { STABLE_STORES } from "@/lib/stableStores";
-import type { Coupon } from "@/lib/types";
+import type { Coupon, Store } from "@/lib/types";
 
 // Signed promofact.ru account 3074542 audit, 30 December 2026. This is a
 // bounded reconciliation of the exact approved site placements, not a new
 // store-wide allowlist. Historical raw data is left available in diagnostics.
 export const DEC30_REVIEW_START = Date.parse("2026-12-30T13:50:04+03:00");
+export const DEC31_REVIEW_START = Date.parse("2026-12-31T08:39:00+03:00");
 const end = (date: string) => `${date}T23:59:59.999+03:00`;
 const normalized = (c: Coupon) => c.promocode.code.trim().toUpperCase();
 const exactStore = (c: Coupon, project: number, slug: string) => c.store.id === project && c.store.slug === slug;
@@ -30,10 +31,10 @@ type Audience = "first" | "repeat" | "all" | "unknown";
 type ReviewedOffer = {
   id: number; slug: string; projectId?: number; code: string; title: string; terms: string | null; expires: string;
   audience: Audience; audienceLabel?: string; href: string; marker: string; legal: string; region: string | null;
-  minimum?: number; previousPaths?: string[]; barcode?: string;
+  minimum?: number; previousPaths?: string[]; barcode?: string; starts?: number; store?: Store;
 };
 function make(r: ReviewedOffer): Coupon {
-  const store = STABLE_STORES[r.slug];
+  const store = r.store ?? STABLE_STORES[r.slug];
   const link = `${r.href}?erid=${r.marker}`;
   return { id: r.id, store: { ...store, id: r.projectId ?? store.id, activeBloggers: store.activeBloggers ?? 0 },
     promocode: { id: r.id, code: r.code, bonusName: r.title, terms: r.terms, expires: r.expires,
@@ -84,13 +85,83 @@ const offers: ReviewedOffer[] = [
   { slug: "podruzhka", projectId: 2657, id: 17666208001, code: "2921156763794", barcode: "https://barcode.tec-it.com/barcode.ashx?data=2921156763794&code=EAN13", title: "Скидка 30% на первый и все повторные заказы онлайн и в розничных магазинах", terms: "На сайте и в магазине «Подружка».", expires: end("2027-01-12"), audience: "all", region: "RU", href: "https://podrygka.prfl.me/sites/vg4vw4", marker: "2RanykM63ZN", legal: "Реклама. ООО «Табер Трейд», ИНН 7709505477, ОГРН 1037739861851. Адрес места нахождения (Юридический адрес): 115280, г.Москва, ул.Ленинская Слобода, д.19, комн. 21В" },
   { slug: "librederm", id: 17666261001, code: "A1743DE22433", title: "Скидка 20% на первый и все повторные заказы линеек Librederm на Ozon из подборки по ссылке", terms: "Только на товары Librederm из подборки по ссылке на Ozon.", expires: end("2027-01-31"), audience: "all", region: "RU", href: "https://librederm2.prfl.me/sites/7dyonu", marker: "2RanymuXdEL", legal: 'Реклама. ООО "БИОФАРМРУС" ИНН 5036098060', previousPaths: ["https://librederm2.prfl.me/sites/bb8e2b"] },
 ];
+// All three codes reissued under the exact signed SITE publication #17669106.
+// Preserve the two existing public identities, conditions and deadlines.
+const mk31 = { starts: DEC31_REVIEW_START, slug: "m-kosmetik", projectId: 2548,
+  href: "https://mgntksm1.prfl.me/sites/k46g86", marker: "2Ranym1d3zt",
+  legal: 'Реклама. АО "Тандер", ИНН 2310031475.',
+  previousPaths: ["https://mgntksm1.prfl.me/sites/2ykolz", "https://mgntksm1.prfl.me/sites/6i3lek"] };
+offers.push({
+  ...mk31, id: 1764022514884,
+  code: "PK4GMWJUK", title: 'Скидка 51% на первый заказ от 1500 ₽ в приложении "Магнит Доставка"',
+  terms: "Предложение не распространяется на товары из раздела «Аптека», на товары с отметкой «Финальная цена». Максимальный размер скидки - 1500 ₽.",
+  expires: end("2026-12-31"), audience: "first", minimum: 1500, region: "RU",
+}, {
+  ...mk31, id: 1764022517788,
+  previousPaths: [...mk31.previousPaths, "https://mgntksm1.prfl.me/sites/8xgeqd"],
+  code: "MKDFPXX17", title: 'Скидка 41% на один любой заказ от 2500 ₽ в М.Косметик в приложении "Магнит Доставка"',
+  terms: "максимальная сумма скидки 1100 р",
+  expires: end("2026-12-31"), audience: "unknown", audienceLabel: "Повторный заказ возможен", minimum: 2500, region: "RU",
+}, {
+  ...mk31, id: 17669106001,
+  code: "Санта", title: "Скидка 41% на любой заказ товаров из подборки М.Косметик от 1 500 ₽",
+  terms: "На товары из специальной подборки «Магнит». Действует на первый и повторные заказы от 1 500 ₽. Суммируется с действующими скидками.",
+  expires: end("2027-01-05"), audience: "all", minimum: 1500, region: null,
+});
+// Exact same-day Advent bonus: Perfluence news #118918 and SITE post #17669111.
+const sberAdvent31 = {
+  starts: DEC31_REVIEW_START, slug: "sberzdorovie", projectId: 2332,
+  title: "Скидка до 40% на анализы и бесплатная расшифровка результатов с врачом",
+  terms: "31 декабря 2026 года: скидка до 40% (зависит от лаборатории; для одной из лабораторий — 10%) и бесплатная расшифровка результатов врачом. Перед применением промокода необходимо авторизоваться. Имеются противопоказания, необходима консультация специалиста.",
+  expires: end("2026-12-31"), audience: "unknown" as const, region: null,
+  href: "https://sberanalizy.prfl.me/sites/9lro3f", marker: "2RanymAWygx",
+  legal: "Реклама. ООО Инновационная медицина, 115432, г.Москва, вн.тер.г. муниципальный округ Даниловский, пр-кт Андропова, д. 10, помещ. 115, ОГРН 1197746310618. Имеются противопоказания, необходима консультация специалиста.",
+};
+offers.push(
+  { ...sberAdvent31, id: 17669111001, code: "SH40284BF" },
+  { ...sberAdvent31, id: 17669111002, code: "SH40351A7" },
+);
+// SITE reissue #17669115 keeps the existing observed Yandex Pharmacy coupon
+// identity, benefit and expiration, with exact newly signed attribution.
+offers.push({
+  starts: DEC31_REVIEW_START, slug: "yandeks-apteki", projectId: 2004, id: 1764280517605,
+  code: "NOV2HWT", title: "Скидка 350 ₽ от 1000 ₽ на первый заказ в приложении",
+  terms: null, expires: end("2026-12-31"), audience: "first", minimum: 1000, region: null,
+  href: "https://yaapteki.prfl.me/sites/gpodfg", marker: "2RanymKQuP2",
+  legal: 'Реклама. ООО "ЯНДЕКС.ЕДА", ИНН 9705114405. Имеются противопоказания, необходима консультация специалиста.',
+  previousPaths: ["https://yaapteki.prfl.me/sites/we9wee"],
+  store: { id: 2004, name: "Яндекс Аптеки", slug: "yandeks-apteki",
+    logo: "/media/p/b/2/8/b2800671-d27c-4e0f-84be-8aa526fda055.jpeg",
+    category: "Аптека и здоровье", categorySlug: "zdorove-i-vitaminy",
+    about: "Яндекс Аптеки — это приложение, которое помогает искать и заказывать лекарства, а также другие товары для здоровья: витамины, БАДы, медицинскую косметику.",
+    conditions: null, site: "https://eda.yandex.ru/", activeBloggers: 4308 },
+});
 const rows = offers.map(make);
-const reviewedProjects = new Set([1483, 2657, 1623, ...rows.map(c => c.store.id)]);
+const reviewedProjects = new Set([1483, 2657, 1623, 4835, ...rows.map(c => c.store.id)]);
+// Official news #119303: these are independent merchant gifts, not new
+// affiliate placements or new codes. Remove each note when its own offer
+// expires and never imply it stacks with an expired 30% barcode.
+function withPodruzhkaGifts(c: Coupon, now: number): Coupon {
+  const base = "На сайте и в магазине «Подружка».";
+  if (now < DEC31_REVIEW_START || c.promocode.bonusName !== "Скидка 30% на первый и все повторные заказы онлайн и в розничных магазинах" ||
+      !source(c, 2657, "podruzhka", 17666208001, "2921156763794", "https://podrygka.prfl.me/sites/vg4vw4", "2RanykM63ZN", "7709505477")) return c;
+  const note = " С действующим промокодом 30% можно совместить один из подарков, но не несколько подарков между собой:";
+  const p = c.promocode;
+  if (p.terms !== base && !p.terms?.startsWith(base + note)) return c;
+  const gifts = [
+    { date: "2027-01-15", terms: "онлайн от 1 300 ₽ на бренды VIVIENNE SABO, STELLARY, INFLUENCE BEAUTY, LOVE GENERATION, STELLARY SKIN STUDIO, BEAUTY BOMB — до 15 января" },
+    { date: "2027-01-03", terms: "онлайн от 2 000 ₽ — до 3 января" },
+    { date: "2027-01-18", terms: "подарок VT при покупке товаров из акции от 1 990 ₽ онлайн и в магазине — до 18 января" },
+  ].filter(g => isCouponActive(end(g.date), now));
+  const terms = isCouponActive(p.expires, now) && gifts.length ? base + note + " " + gifts.map(g => g.terms).join("; ") + "." : base;
+  return p.terms === terms ? c : { ...c, promocode: { ...p, terms } };
+}
+
 
 export function reviewedDec30WebsiteOffers(now = Date.now()): Coupon[] {
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START) return [];
-  return rows.filter(c => isCouponActive(c.promocode.expires, now) && !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
-    !carriesOverduePlacement(c) && !isExhaustedCode(c) && perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));
+  return rows.filter((c, i) => now >= (offers[i].starts ?? DEC30_REVIEW_START) && isCouponActive(c.promocode.expires, now) && !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
+    !carriesOverduePlacement(c) && !isExhaustedCode(c) && perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c)).map(c => withPodruzhkaGifts(c, now));
 }
 export function exactDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
   const r = reviewedDec30WebsiteOffers(now).find(x => x.id === c.id && exactStore(c, x.store.id, x.store.slug));
@@ -104,6 +175,11 @@ export function exactDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
 export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START || !reviewedProjects.has(c.store.id) || !isPerfluencePartnerLink(c.affiliate.link)) return false;
   const code = normalized(c), path = sitePath(c.affiliate.link);
+  // The approved #17669109 creative is published exclusively on the isolated
+  // /partner/soyuzmultfilm route. The live widget now contains this exact raw
+  // copy; exclude it from the generic catalog and mixed-store promotions.
+  if (now >= DEC31_REVIEW_START && source(c, 4835, "novogodnee-shou-tayna-vselennoy-soyuzmul-tfil-m",
+      1766910917952, "MULT20", "https://sberbank1.prfl.me/sites/487xge", "2Ranym651qv", "9715471340")) return true;
   if (exactStore(c, 1483, "citydrive") && ["POEHALI92", "BACK163"].includes(code)) return true; // notice #119285
   // Signed #17665774 contains four separate generic variants with different
   // attribution from the website-labelled offers. Retire only that exact
@@ -113,7 +189,7 @@ export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): bool
       ["AGAIN18", "EXTRA87", "TRIP87", "RIDE87"].includes(code)) return true;
   if (exactStore(c, 2657, "podruzhka") && code === "2921060875255" && path === "https://podrygka.prfl.me/sites/jsodcb") return true;
   if (exactStore(c, 1623, "start-ru") && c.id === 17625624 && !code && path === "https://start.prfl.me/sites/ihw0ul") return true;
-  return offers.some((o, i) => exactStore(c, rows[i].store.id, o.slug) && code === o.code.toUpperCase() &&
+  return offers.some((o, i) => now >= (o.starts ?? DEC30_REVIEW_START) && exactStore(c, rows[i].store.id, o.slug) && code === o.code.toUpperCase() &&
     ([o.href, ...(o.previousPaths ?? [])].includes(path) || perfluencePlacementChannel(c.affiliate.link) === "telegram"));
 }
 
@@ -121,6 +197,7 @@ export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): bool
  * without synthesizing absent widget coupons or extending shortened dates. */
 export function applyDec30WebsiteMetadata(c: Coupon, now = Date.now()): Coupon {
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START) return c;
+  c = withPodruzhkaGifts(c, now);
   const p = c.promocode;
   const appendTerms = (reviewed: string) => p.terms?.includes(reviewed) ? p.terms : [p.terms, reviewed].filter(Boolean).join(" ");
   if (source(c, 3622, "detskaya-sberkarta-sertifikat-na-vybor", 17600900, "", "https://sberbank1.prfl.me/sites/dul2yh", "2RanynSv8MA", "7707083893") &&
@@ -131,6 +208,10 @@ export function applyDec30WebsiteMetadata(c: Coupon, now = Date.now()): Coupon {
   if (source(c, 3161, "avito-puteshestviya", 17624989, "", "https://avito.prfl.me/sites/3hsuor", "2RanykW7ge8", "7710668349") &&
       ["Забронировать жильё на сайте или в приложении со скидкой 10%", avitoTitle].includes(p.bonusName || "")) {
     return { ...c, promocode: { ...p, bonusName: avitoTitle, terms: appendTerms("С 30 декабря 2026 до 10 января 2027 включительно. Скидка на первое или одно повторное оплаченное бронирование жилья на сайте или в приложении применяется автоматически, промокод не нужен. Если скидка не отобразилась, обратитесь в чат поддержки Авито."), expires: earlierExpiry(p.expires, end("2027-01-10")), isFirstOrderOnly: false, isUniversal: false, customerTypeLabel: "Одно первое или повторное бронирование" } };
+  }
+  if (now >= DEC31_REVIEW_START && source(c, 3611, "megamarket", 17546706, "", "https://megamarket1.prfl.me/sites/hmdtuf", "2RanykfD1e4", "1167746803180") &&
+      p.bonusName === "Заказать бытовую технику от бренда Kitfort с повышенным списанием бонусов (до 31.12)") {
+    return { ...c, promocode: { ...p, expires: earlierExpiry(p.expires, end("2026-12-31")) } };
   }
   const poizonTitle = "Скидка 12,5% на два заказа товаров из подборки парфюмерии, максимум 2 000 ₽";
   if (source(c, 4176, "poizon", 1765650817904, "AROMAK2ZRO6", "https://poizon.prfl.me/sites/qpnd9j", "2Ranymz5dWt", "9909735626") &&

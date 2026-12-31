@@ -28,7 +28,11 @@ for (const c of rows) {
   assert.ok(c.affiliate.ordText.includes(`erid: ${marker}`)); assert.ok(isPublicPerfluenceWidgetCoupon(c));
   assert.equal(c.promocode.expires.slice(0, 10), day);
   assert.ok(exactDec30WebsiteOffer(c, start));
-  assert.ok(exactDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)));
+  // Dec31 verified gift notes can legitimately change the terms while the
+  // exact Podruzhka identity and original expiry remain the same.
+  const finalTimestamp = expiryTimestamp(c.promocode.expires);
+  const finalRow = reviewedDec30WebsiteOffers(finalTimestamp).find(x=>x.id===c.id);
+  assert.ok(exactDec30WebsiteOffer(c.promocode.code==="2921156763794" ? finalRow : c, finalTimestamp));
   assert.ok(!exactDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)+1));
   assert.ok(supersededByDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)+1));
   assert.ok(!exactDec30WebsiteOffer({...c, affiliate:{...c.affiliate, ordMarker:"2Ranybad12"}}, start));
@@ -120,7 +124,10 @@ try {
       const avito=current.find(c=>c.store.id===3161&&c.id===17624989);assert.match(avito?.promocode.bonusName,/3 000 ₽/);assert.equal(avito?.promocode.expires,"2027-01-10T23:59:59.999+03:00");
       assert.ok(current.some(c=>c.store.slug==="citydrive"&&c.promocode.code==="SAVE1480"));assert.ok(current.some(c=>c.store.slug==="citydrive"&&c.promocode.code==="1500DRIVE202"));
       assert.ok(current.some(c=>c.store.slug==="tanukifamily"&&c.promocode.code==="KH1371"));
-      assert.ok(current.some(c=>c.store.slug==="librederm"&&c.promocode.code==="A558ECE1C433"&&c.promocode.expires.slice(0,10)==="2026-12-30"));
+      const independentFlash = c => c.store.slug==="librederm" && c.promocode.code==="A558ECE1C433" && c.promocode.expires.slice(0,10)==="2026-12-30";
+      // The Dec31 feed removed the naturally expired flash. The review must
+      // preserve its presence/absence across the historical boundary, not revive it.
+      assert.equal(current.some(independentFlash), old.some(independentFlash), "Independent Librederm flash unchanged");
     }
     if(surface==="combined"){
       const unrelated=x=>x.filter(c=>!touched.has(c.store.slug)).sort((a,b)=>a.id-b.id);

@@ -1024,9 +1024,20 @@ async function run() {
             }
             assert.ok(await cards.count() >= active.length,
               "M.Kosmetik must keep its non-expired approved coupons");
-            const publisherDisclosure = page.getByText(/2Ranymz3211|2RanynNVHR5|2Ranynmu9Ba|2RanymwWofA/);
-            assert.ok(await publisherDisclosure.count() >= active.length,
-              "Active M.Kosmetik offers must display approved Perfluence ERID");
+            const dec31Review = Date.parse("2026-12-31T08:39:00+03:00");
+            if (now >= dec31Review) {
+              // Exact signed website post #17669106 renewed attribution for three
+              // independent codes; verify card-specific ERID, dates and no duplicate.
+              for (const [code, endsAt] of [["PK4GMWJUK", "2026-12-31T23:59:59.999+03:00"], ["MKDFPXX17", "2026-12-31T23:59:59.999+03:00"], ["Санта", "2027-01-05T23:59:59.999+03:00"]]) {
+                const matches = texts.filter(content => content.includes(code));
+                assert.equal(matches.length, now <= Date.parse(endsAt) ? 1 : 0, `M.Kosmetik ${code} current site expiry/uniqueness at ${res.width}px`);
+                if (matches.length) assert.match(matches[0], /erid:\s*2Ranym1d3zt\b/, `M.Kosmetik ${code} exact renewed ERID`);
+              }
+            } else {
+              const publisherDisclosure = page.getByText(/2Ranymz3211|2RanynNVHR5|2Ranynmu9Ba|2RanymwWofA/);
+              assert.ok(await publisherDisclosure.count() >= active.length,
+                "Active M.Kosmetik offers must display approved Perfluence ERID");
+            }
           }
           if (pathUrl === "/store/podruzhka") {
             const retailCard = page.locator("#coupon-50042");

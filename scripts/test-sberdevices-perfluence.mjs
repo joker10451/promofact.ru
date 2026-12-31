@@ -78,13 +78,25 @@ if (Date.now() <= cutoff) {
   assert.ok(sberStore && sberStore.coupons.length >= 2, "SberDevices must carry live Perfluence feed codes");
   const codes = sberStore.coupons.map((c) => c.promocode.code).filter(Boolean);
   assert.equal(codes.length, sberStore.coupons.length, "All SberDevices feed entries must carry promo codes");
-  assert.ok(codes.includes("PFNWB1") && codes.includes("Sberdv71"), "Expected current Perfluence feed codes must be present");
+  // Dec 31 auto-refresh rotated the old Wildberries code. Its exact source
+  // and every-order correction are still covered by the fixed fixture above.
   const livePfnwb1 = sberStore.coupons.find(c => c.promocode.code === "PFNWB1");
-  assert.equal(getCouponAudience(livePfnwb1.promocode), "universal");
-  assert.equal(livePfnwb1.promocode.isUniversal, true);
-  assert.equal(livePfnwb1.promocode.isFirstOrderOnly, false);
-  assert.equal(livePfnwb1.affiliate.link, expectedLink);
-  assert.equal(livePfnwb1.affiliate.ordMarker, marker);
+  if (livePfnwb1) {
+    assert.equal(getCouponAudience(livePfnwb1.promocode), "universal");
+    assert.equal(livePfnwb1.promocode.isUniversal, true);
+    assert.equal(livePfnwb1.promocode.isFirstOrderOnly, false);
+    assert.equal(livePfnwb1.affiliate.link, expectedLink);
+    assert.equal(livePfnwb1.affiliate.ordMarker, marker);
+    assert.ok(codes.includes("Sberdv71"));
+  } else {
+    assert.ok(codes.includes("Sberdv71") && codes.includes("Sberdv171"), "Exact current replacement feed codes must be present");
+    for (const code of ["Sberdv71", "Sberdv171"]) {
+      const current = sberStore.coupons.find(c => c.promocode.code === code);
+      assert.equal(current.promocode.isFirstOrderOnly, false);
+      assert.equal(current.affiliate.link, "https://sberdevaysy1.prfl.me/sites/yi57d8?erid=2Ranym23uZN");
+      assert.equal(current.affiliate.ordMarker, "2Ranym23uZN");
+    }
+  }
   assert.deepEqual(getStoreHeadlineOfferCounts(sberStore.coupons), {
     offers: sberStore.coupons.length,
     codes: codes.length,

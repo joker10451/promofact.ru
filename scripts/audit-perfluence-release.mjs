@@ -190,18 +190,27 @@ const dec30Groups = [
   [2657,"podruzhka","https://podrygka.prfl.me/sites/vg4vw4","2RanykM63ZN","7709505477",[[17666208001,"2921156763794","2027-01-12"]]],
   [3807,"librederm","https://librederm2.prfl.me/sites/7dyonu","2RanymuXdEL","5036098060",[[17666261001,"A1743DE22433","2027-01-31"]]],
 ];
-const dec30ReviewedExpected = dec30Groups.flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
+const dec31Start = Date.parse("2026-12-31T08:39:00+03:00");
+const dec31Groups = now >= dec31Start ? [
+  [2548,"m-kosmetik","https://mgntksm1.prfl.me/sites/k46g86","2Ranym1d3zt","2310031475",[[1764022514884,"PK4GMWJUK","2026-12-31"],[1764022517788,"MKDFPXX17","2026-12-31"],[17669106001,"Санта","2027-01-05"]]],
+  [2332,"sberzdorovie","https://sberanalizy.prfl.me/sites/9lro3f","2RanymAWygx","1197746310618",[[17669111001,"SH40284BF","2026-12-31"],[17669111002,"SH40351A7","2026-12-31"]]],
+  [2004,"yandeks-apteki","https://yaapteki.prfl.me/sites/gpodfg","2RanymKQuP2","9705114405",[[1764280517605,"NOV2HWT","2026-12-31"]]],
+] : [];
+const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups].flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
   const link=url+"?erid="+marker;
   return {id,store:{id:project,slug},promocode:{code,expires:date.length===10 ? date+"T23:59:59.999+03:00" : date},
     affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization};
 }));
-assert.equal(dec30ReviewedExpected.length,20);
-assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20);
+const expectedDec31Count = now >= dec31Start ? 6 : 0;
+assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count);
+assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count);
 // Old source placements must not revive after the new signed card expires.
 // Identify the source by reviewed project, code and exact old/new paths,
 // independently of the production suppression helper. Separate later site
 // placements with a different path and unrelated advertisers stay in parity.
 const dec30PreviousPaths = [
+  ...(now >= dec31Start ? [[2548,"m-kosmetik",["PK4GMWJUK","MKDFPXX17","САНТА"],["https://mgntksm1.prfl.me/sites/2ykolz","https://mgntksm1.prfl.me/sites/6i3lek"]],
+    [2004,"yandeks-apteki",["NOV2HWT"],["https://yaapteki.prfl.me/sites/we9wee"]]] : []),
   [602,"tanukifamily",["KH1371"],["https://tanukifamily.prfl.me/sites/qhrix2"]],
   [3690,"flowwow",["FLLDLHM"],["https://fwow.prfl.me/sites/imm0k1"]],
   [4575,"carely",["A08BD5E96F49"],["https://carely.prfl.me/sites/bv0l2e"]],
@@ -226,7 +235,7 @@ function isKnownDec30SourceCopy(c) {
       ["AGAIN18","EXTRA87","TRIP87","RIDE87"].includes(code)) return true;
     if(exact(2657,"podruzhka")&&code==="2921060875255"&&path==="https://podrygka.prfl.me/sites/jsodcb") return true;
     if(exact(1623,"start-ru")&&c.id===17625624&&!code&&path==="https://start.prfl.me/sites/ihw0ul") return true;
-    return dec30Groups.some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
+    return [...dec30Groups,...dec31Groups].some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
       dec30PreviousPaths.some(([id,slug,codes,paths])=>exact(id,slug)&&codes.includes(code)&&paths.includes(path));
   } catch { return false; }
 }
@@ -238,6 +247,9 @@ const dec30MetadataDeadlines = [
   [4176,"poizon",1765650817904,"AROMAK2ZRO6","https://poizon.prfl.me/sites/qpnd9j?erid=2Ranymz5dWt","9909735626","Скидка 12,5% (максимум 2 000 ₽) на любой заказ товаров из подборки парфюмерии на сайте и в приложении по промокоду","2027-12-15"],
 ];
 function pastDec30MetadataDeadline(c) {
+  if(now>=dec31Start&&c.store.id===3611&&c.store.slug==="megamarket"&&c.id===17546706&&c.promocode.code===""&&
+    c.promocode.bonusName==="Заказать бытовую технику от бренда Kitfort с повышенным списанием бонусов (до 31.12)"&&
+    c.affiliate.link==="https://megamarket1.prfl.me/sites/hmdtuf?erid=2RanykfD1e4"&&c.affiliate.ordText.includes("1167746803180")&&!isCouponActive("2026-12-31",now)) return true;
   return now>=dec30Start&&dec30MetadataDeadlines.some(([project,slug,id,code,link,advertiser,title,date])=>
     c.store.id===project&&c.store.slug===slug&&c.id===id&&c.promocode.code.trim().toUpperCase()===code&&c.promocode.bonusName===title&&
     c.affiliate.link===link&&c.affiliate.ordText.includes(advertiser)&&!isCouponActive(date,now));
@@ -262,7 +274,7 @@ const selected = withoutPausedPublisherOffers(verified)
   .filter(isApprovedOct18WebsitePlacement)
   .filter(isApprovedPublicCouponPlacement)
   .filter((c) => !isDec19GrantOnly(c) && !isKnownDec25SourceCopy(c) && !isKnownRecoveryCopy(c) && !isKnownSamokatRenewalCopy(c))
-  .filter(c=>!isKnownDec30SourceCopy(c)&&!pastDec30MetadataDeadline(c));
+  .filter(c=>!isKnownDec30SourceCopy(c)&&!pastDec30MetadataDeadline(c)&&!isPausedWebsitePerfluenceOffer(c));
 
 const publicSnapshot = await getPerfluenceCoupons();
 assert(!publicSnapshot.some(c => c.store.id === 2417 && c.promocode.code.toUpperCase() === "DVL351" &&

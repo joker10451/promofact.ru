@@ -1,5 +1,5 @@
 import type { Coupon } from "@/lib/types";
-import { isPerfluencePartnerLink } from "@/lib/perfluenceAffiliateSafety";
+import { isPerfluencePartnerLink, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import dynamicPausedProjects from "@/data/dynamic-paused-projects.json";
 
 /**
@@ -42,8 +42,16 @@ const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028, ...DY
 // Perfluence notice 118488 (17 Dec 2026): project 4328 paused. No restart date.
 // Keep this gate in website publishing only: the store URL and Telegram
 // workflows are not part of this stop. Retire only after confirmation.
-export function isPausedWebsitePerfluenceOffer(coupon: Pick<Coupon, "store" | "affiliate">): boolean {
-  return coupon.store.id === 4328 && isPerfluencePartnerLink(coupon.affiliate.link);
+// Perfluence notices #118882 (Samokat), #118847 (SberPrime), #118880
+// (Megamarket): temporary publisher pause at 18:00 Moscow on Dec 31.
+// The notices promise Jan 1 resumption, not an exact time. Keep closed until
+// the signed publisher confirms resumption. Coupon redemption dates stay intact.
+export const DEC31_WEBSITE_PAUSE_FROM = Date.parse("2026-12-31T18:00:00+03:00");
+const DEC31_WEBSITE_PAUSED_PROJECTS = new Set([305, 2576, 3611]);
+export function isPausedWebsitePerfluenceOffer(coupon: Pick<Coupon, "store" | "affiliate">, now = Date.now()): boolean {
+  if (coupon.store.id === 4328 && isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+  return now >= DEC31_WEBSITE_PAUSE_FROM && DEC31_WEBSITE_PAUSED_PROJECTS.has(coupon.store.id) &&
+    perfluencePlacementChannel(coupon.affiliate.link) === "website";
 }
 
 export function isPausedPublisherProject(projectId: number): boolean {

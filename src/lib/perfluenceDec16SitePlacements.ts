@@ -5,6 +5,7 @@ import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publishe
 import type { Affiliate, Coupon, Store } from "@/lib/types";
 import { KASSIR_DEC28_REVIEW_FROM, KASSIR_DEC28_EXPIRES, KASSIR_DEC28_PLACEMENTS } from "@/lib/kassirDec28Renewal";
 import { getCouponAudience } from "@/lib/storeCouponAudience";
+import { DEC31_REVIEW_START } from "@/lib/perfluenceDec30Website";
 
 const from = Date.parse("2026-12-16T00:00:00+03:00");
 const expires = "2026-12-31T23:59:59+03:00";
@@ -144,6 +145,18 @@ function withReviewedKassirRepeatSitePlacement<T extends Store & { coupons: Coup
 // These freshly issued placements run on the two standalone store pages.
 // Prefer the confirmed site record for this exact code until its published expiry.
 export function withDec16SitePlacement<T extends Store & { coupons: Coupon[] }>(store: T, now = Date.now()): T {
+  // The 31 Dec signed SITE renewal supersedes only the legacy M.Kosmetik
+  // fallback. The merged catalog owns the renewed terms and attribution.
+  if (store.slug === "m-kosmetik" && now >= DEC31_REVIEW_START) {
+    const old = placements["m-kosmetik"];
+    const coupons = store.coupons.filter(c => !(
+      c.store.id === old.project && c.store.slug === "m-kosmetik" &&
+      c.promocode.code.trim().toUpperCase() === old.code &&
+      (c.id === old.id || c.promocode.id === old.id ||
+        /^https:\/\/mgntksm1\.prfl\.me\/sites\/8xgeqd(?:[/?#]|$)/i.test(c.affiliate.link))
+    ));
+    return coupons.length === store.coupons.length ? store : { ...store, coupons };
+  }
   if (store.slug === "kassir-ru" && now >= KASSIR_DEC26_REVIEW_FROM) {
     return withKassirDec26ReviewedOffers(store, now);
   }
