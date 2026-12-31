@@ -28,7 +28,11 @@ for (const c of rows) {
   assert.ok(c.affiliate.ordText.includes(`erid: ${marker}`)); assert.ok(isPublicPerfluenceWidgetCoupon(c));
   assert.equal(c.promocode.expires.slice(0, 10), day);
   assert.ok(exactDec30WebsiteOffer(c, start));
-  assert.ok(exactDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)));
+  // Dec31 verified gift notes can legitimately change the terms while the
+  // exact Podruzhka identity and original expiry remain the same.
+  const finalTimestamp = expiryTimestamp(c.promocode.expires);
+  const finalRow = reviewedDec30WebsiteOffers(finalTimestamp).find(x=>x.id===c.id);
+  assert.ok(exactDec30WebsiteOffer(c.promocode.code==="2921156763794" ? finalRow : c, finalTimestamp));
   assert.ok(!exactDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)+1));
   assert.ok(supersededByDec30WebsiteOffer(c, expiryTimestamp(c.promocode.expires)+1));
   assert.ok(!exactDec30WebsiteOffer({...c, affiliate:{...c.affiliate, ordMarker:"2Ranybad12"}}, start));

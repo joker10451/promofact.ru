@@ -3,6 +3,7 @@ import { getAllStores } from "../src/lib/perfluence.ts";
 import { LEGACY_STORE_REDIRECTS } from "../src/lib/legacyRedirects.ts";
 import { carriesOverduePlacement } from "../src/lib/overduePlacements.ts";
 import { isCouponActive } from "../src/lib/couponExpiry.ts";
+import { CUSTOM_COUPONS } from "../src/lib/customCoupons.ts";
 
 assert.equal(LEGACY_STORE_REDIRECTS.sberbank, "/store/debetovaya-sberkarta",
   "Duplicate /store/sberbank must 301-redirect to canonical /store/debetovaya-sberkarta");
@@ -32,14 +33,16 @@ for (const c of premierStore.coupons) {
   assert.ok(c.affiliate.ordMarker && c.affiliate.ordText.includes(`erid: ${c.affiliate.ordMarker}`));
   assert.ok(c.affiliate.link.includes("/sites/"), `PREMIER site offer must use /sites/ link, got ${c.affiliate.link}`);
 }
-assert.ok(
-  premierStore.coupons.some((c) => c.promocode.code === "yrgm69y3" && c.affiliate.ordMarker === "2RanymRJo7A"),
-  "PREMIER must expose promofact.ru code yrgm69y3 with erid 2RanymRJo7A",
-);
-assert.ok(
-  premierStore.coupons.some((c) => c.promocode.code === "" && c.affiliate.ordMarker === "2RanynPoPjz"),
-  "PREMIER must expose promofact.ru 70-day link offer with erid 2RanynPoPjz",
-);
+for (const [id, code, marker] of [[81202611271, "yrgm69y3", "2RanymRJo7A"], [81202611272, "", "2RanynPoPjz"]]) {
+  const historical = CUSTOM_COUPONS.find(c => c.id === id);
+  assert.ok(historical, "Historical approved source fixture exists");
+  assert.equal(historical.promocode.code, code);
+  assert.equal(historical.affiliate.ordMarker, marker);
+  assert.ok(isCouponActive(historical.promocode.expires, Date.parse("2026-11-28T12:00:00+03:00")));
+  const visible = premierStore.coupons.some(c => c.promocode.code === code && c.affiliate.ordMarker === marker);
+  // The actual current overdue list is authoritative, even under the historical clock.
+  assert.equal(visible, !carriesOverduePlacement(historical), "Historical approved offer visible only if not now overdue");
+}
 
 const currentStores = await getAllStores();
 for (const coupon of currentStores.find((store) => store.slug === "premier")?.coupons || []) {

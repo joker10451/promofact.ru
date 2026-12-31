@@ -546,7 +546,12 @@ try {
     assert.equal(res.status, 403);
   }
   assert.equal(mockRequests.length, 0, "Restricted request must not execute Telegram deletion or send");
-  const codeRes = await telegramPost(new Request("https://promofact.ru/api/telegram/post?code=PFNWB1&dryRun=false&deletePrev=123", { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
+  // The widget feed rotates these codes; exercise an actual bundled SberDevices
+  // identity at the historical policy boundary, never a removed code.
+  const { getCoupons } = await import("../src/lib/perfluence.ts");
+  const activeSberCode = (await getCoupons()).find(c => c.store.id === 3716 && c.promocode.code.trim())?.promocode.code;
+  assert.ok(activeSberCode, "SberDevices test requires an actual bundled code");
+  const codeRes = await telegramPost(new Request(`https://promofact.ru/api/telegram/post?code=${encodeURIComponent(activeSberCode)}&dryRun=false&deletePrev=123`, { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
   assert.equal(codeRes.status, 403, "Actual bundled SberDevices code is blocked even without store slug");
   assert.equal(mockRequests.length, 0);
   await dispatchBotWebhookResult("fixture", { chatId: 1001, reply: oldReply });

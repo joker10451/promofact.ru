@@ -166,7 +166,8 @@ try {
   Date.now = () => start;
   for (const c of newRows) assert.ok(isApprovedPublicCouponPlacement(c));
   for (const c of old) assert.equal(isApprovedPublicCouponPlacement(c), false);
-  for (const [ts, count] of [[start - 1, 2], [start, 4], [end, 4], [end + 1, 0]]) {
+  const websitePause = Date.parse("2026-12-31T18:00:00+03:00");
+  for (const [ts, count] of [[start - 1, 2], [start, 4], [websitePause - 1, 4], [websitePause, 0], [end, 0], [end + 1, 0]]) {
     Date.now = () => ts;
     for (const [surface, load] of [
       ["merged", getCombinedCoupons], ["snapshot", getPerfluenceCoupons],

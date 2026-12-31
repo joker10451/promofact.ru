@@ -569,6 +569,20 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Одобренная отдельная рекламная страница имеет точный срок действия.
+      // Общий HTML Cache-Control выше перезаписывает заголовок Route Handler.
+      {
+        source: "/partner/soyuzmultfilm",
+        headers: [
+          { key: "Cache-Control", value: "no-store, max-age=0, must-revalidate" },
+          { key: "CDN-Cache-Control", value: "no-store" },
+          { key: "Cloudflare-CDN-Cache-Control", value: "no-store" },
+        ],
+      },
+      {
+        source: "/partner/soyuzmultfilm/approved-mult20.png",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       // 4. Базовые security-заголовки для всех маршрутов
       {
         source: "/:path*",
