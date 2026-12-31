@@ -13,6 +13,7 @@
 import { isRealPromoCode } from "@/lib/dedupe";
 import { formatStoreOfferCounts } from "@/lib/storeOfferHeadline";
 import { getStoreBuyerGuide } from "@/lib/storeBuyerGuides";
+import { withoutProtectedStoreCode } from "@/lib/storeCodeVisibility";
 
 export interface StoreArticleInput {
   name: string;
@@ -22,7 +23,7 @@ export interface StoreArticleInput {
   about?: string | null;
   conditions?: string | null;
   /** Активные купоны: только коды/названия. */
-  coupons: { code: string; bonusName: string | null; isBarcode?: boolean; group?: string | null; productType?: string | null }[];
+  coupons: { code: string; bonusName: string | null; isBarcode?: boolean; group?: string | null; productType?: string | null; protectedCode?: boolean }[];
   couponCount: number;
   maxDiscount: string | null;
   hasGiftOffer?: boolean;
@@ -185,7 +186,7 @@ function codesSentence(input: StoreArticleInput, neutralFinance = false): string
   }
   const tops = active
     .slice(0, active.length <= 4 ? 4 : 3)
-    .map((c) => `«${c.code}»${c.bonusName ? " — " + c.bonusName : ""}`)
+    .map((c) => c.protectedCode ? withoutProtectedStoreCode(c.bonusName || "Условия указаны в карточке", c) : `«${c.code}»${c.bonusName ? " — " + c.bonusName : ""}`)
     .join(", ");
   const countWord =
     active.length === 1
@@ -193,7 +194,7 @@ function codesSentence(input: StoreArticleInput, neutralFinance = false): string
       : active.length >= 2 && active.length <= 4
         ? "промокода"
         : "промокодов";
-  return `Сейчас у ${input.name} действует ${active.length} ${countWord}${tops ? `: ${tops}` : ""}.${barcodes.length ? ` Для покупки в магазине предусмотрено ${barcodes.length} ${barcodes.length === 1 ? "отдельный штрихкод" : "отдельных штрихкодов"} для предъявления на кассе.` : ""}`;
+  return `Сейчас у ${input.name} действует ${active.length} ${countWord}${tops ? `: ${tops}` : ""}.${active.some(c => c.protectedCode) ? " Откройте нужный промокод кнопкой в карточке предложения." : ""}${barcodes.length ? ` Для покупки в магазине предусмотрено ${barcodes.length} ${barcodes.length === 1 ? "отдельный штрихкод" : "отдельных штрихкодов"} для предъявления на кассе.` : ""}`;
 }
 
 function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
@@ -224,6 +225,17 @@ function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
       : `На странице ${input.name} собраны актуальные предложения на ${monthRu}. ${input.hasGiftOffer ? "Доступны подарки к заказу при выполнении условий" : "Условия указаны в карточках"}; доступно ${offerCounts}.`;
   } else {
     lead = `Страница «Промокоды ${input.name}» по категории «${input.category}». Сейчас действующих купонов нет, но подборку обновляем по мере старта партнёрских акций — новые коды появляются в день запуска.`;
+  }
+
+  if (slug === "citydrive") {
+    return [
+      input.couponCount > 0
+        ? `Ситидрайв — сервис каршеринга. На странице собраны действующие предложения на поездки: ${offerCounts}.`
+        : "Ситидрайв — сервис каршеринга. Сейчас на странице нет подтверждённых действующих предложений на поездки.",
+      codesSentence(input),
+      "Откройте подходящую карточку, перейдите по партнёрской ссылке в Ситидрайв и введите промокод в приложении перед поездкой. Сравните условия по истории поездок, городу и максимальной сумме скидки; проверьте применение бонуса до начала аренды.",
+      "Предложения с указанной датой проверяются на истечение срока. ПромоФакт может получать партнёрскую комиссию; пользоваться предложениями бесплатно.",
+    ];
   }
 
   if (slug === "yandeks-tsvety") {
@@ -359,7 +371,7 @@ function buildParagraphs(input: StoreArticleInput, slug: string): string[] {
 }
 
 export function buildStoreArticle(input: StoreArticleInput, slug: string): string[] {
-  return buildParagraphs(input, slug);
+  return buildParagraphs(input, slug).map(paragraph => input.coupons.reduce(withoutProtectedStoreCode, paragraph));
 }
 
 /**
@@ -379,7 +391,7 @@ export function buildStoreDescription(input: StoreArticleInput): string {
     : "Акции";
   // Короткое «−30%» ничего не добавляет к «скидка до 30%» — берём развёрнутое.
   const best = input.coupons
-    .map((c) => (c.bonusName || "").replace(/[.\s]+$/, ""))
+    .map((c) => withoutProtectedStoreCode(c.bonusName || "", c).replace(/[.\s]+$/, ""))
     .find((b) => b.length >= 15);
   const discount = input.maxDiscount ? `, скидка ${input.maxDiscount}` : "";
   const head =
@@ -399,11 +411,11 @@ export function buildStoreDescription(input: StoreArticleInput): string {
   }
   const tail = ` Актуально на ${input.monthRu}.`;
   const full = `${head}${input.hasGiftOffer && !input.maxDiscount ? " Подарки к заказу при выполнении условий." : ""}${best ? ` ${best}.` : ""}${tail}`;
-  // Code names are what people type ("промокод набери летуаль"); they are already visible on the page.
+  // Keep public code names for ordinary offers, not signed reveal-and-copy codes.
   const codeNames = [
     ...new Set(
       input.coupons
-        .filter((c) => !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code))
+        .filter((c) => !c.protectedCode && !isFinanceCardOffer(c) && !c.isBarcode && isRealPromoCode(c.code))
         .map((c) => c.code.trim()),
     ),
   ].slice(0, 3);

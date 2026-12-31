@@ -1,15 +1,17 @@
 import { isRealPromoCode } from "./dedupe";
+import { withoutProtectedStoreCode } from "./storeCodeVisibility";
 
 export type OfferSchemaInput = {
   code?: string | null;
   bonusName?: string | null;
   expires?: string | null;
+  protectedCode?: boolean;
 };
 
 export function getOfferDisplayName(storeName: string, offer: OfferSchemaInput): string {
-  if (offer.bonusName?.trim()) return offer.bonusName.trim();
+  if (offer.bonusName?.trim()) return withoutProtectedStoreCode(offer.bonusName.trim(), offer);
   const code = offer.code?.trim() || "";
-  return isRealPromoCode(code) ? `Промокод ${code}` : `Акция ${storeName}`;
+  return isRealPromoCode(code) ? (offer.protectedCode ? `Промокод ${storeName}` : `Промокод ${code}`) : `Акция ${storeName}`;
 }
 
 export function getOfferSchema(storeName: string, href: string, offer: OfferSchemaInput, verifiedLogo?: string | null): Record<string, unknown> {
@@ -20,7 +22,7 @@ export function getOfferSchema(storeName: string, href: string, offer: OfferSche
     "@context": "https://schema.org",
     "@type": valid ? "Coupon" : "Offer",
     name: getOfferDisplayName(storeName, offer),
-    description: offer.bonusName?.trim() || storeName,
+    description: withoutProtectedStoreCode(offer.bonusName?.trim() || storeName, offer),
     url: href,
     seller: { "@type": "Organization", name: storeName, ...(verifiedLogo ? { logo: verifiedLogo } : {}) },
   };
@@ -32,7 +34,7 @@ export function getOfferSchema(storeName: string, href: string, offer: OfferSche
   };
   return {
     ...base,
-    discountCode: code,
+    ...(offer.protectedCode ? {} : { discountCode: code }),
     category: "Промокод",
     ...(expires ? { validThrough: expires } : {}),
     offers: {
