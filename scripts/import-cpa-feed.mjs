@@ -32,9 +32,21 @@ function getTag(block, tag) {
   return m ? decodeXml(m[1]) : "";
 }
 
-function parseDateMs(raw) {
+function parseDateMs(raw, dateBoundary = "end") {
   if (!raw) return null;
   const s = String(raw).trim();
+  // Date-only partner fields are Moscow calendar dates, not UTC midnight.
+  // Start dates are inclusive from 00:00; expiry dates include the entire day.
+  // Strictly recognize date-only values so explicit timestamps retain their time.
+  const isoDate = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const ruDate = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  const date = isoDate ? s : ruDate ? `${ruDate[3]}-${ruDate[2]}-${ruDate[1]}` : null;
+  if (date) {
+    const calendarCheck = Date.parse(`${date}T00:00:00Z`);
+    // Distinguish invalid explicit calendar dates from an absent/unknown date.
+    if (!Number.isFinite(calendarCheck) || new Date(calendarCheck).toISOString().slice(0, 10) !== date) return NaN;
+    return Date.parse(`${date}T${dateBoundary === "start" ? "00:00:00.000" : "23:59:59.999"}+03:00`);
+  }
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
     const ts = Date.parse(s.replace(" ", "T"));
     return Number.isFinite(ts) ? ts : null;
@@ -151,8 +163,8 @@ export function parseCpaFeed(rawText, options = {}) {
     for (const it of extractItemsFromJson(json)) {
       if (!it || typeof it !== "object") continue;
       if (it.active === false || (it.status && String(it.status).toLowerCase() !== "active")) continue;
-      const startTs = parseDateMs(it.date_start || it.start_date);
-      if (startTs !== null && startTs > nowMs) continue;
+      const startTs = parseDateMs(it.date_start || it.start_date, "start");
+      if (Number.isNaN(startTs) || (startTs !== null && startTs > nowMs)) continue;
 
       const offerObj = it.offer && typeof it.offer === "object" ? it.offer : {};
       const brandObj = it.brand && typeof it.brand === "object" ? it.brand : {};
@@ -244,8 +256,8 @@ export function parseCpaFeed(rawText, options = {}) {
       if (seenPromotionIds.has(String(p.id))) continue;
       if (p.has_disposable_promocodes || (Array.isArray(p.promocodes) && p.promocodes.length > 0)) continue;
 
-      const startTs = parseDateMs(p.date_start || p.start_date);
-      if (startTs !== null && startTs > nowMs) continue;
+      const startTs = parseDateMs(p.date_start || p.start_date, "start");
+      if (Number.isNaN(startTs) || (startTs !== null && startTs > nowMs)) continue;
 
       const campaignId = String(p.offer_id || "");
       const offerMeta = offerMetaById.get(campaignId);
@@ -342,7 +354,7 @@ export function parseCpaFeed(rawText, options = {}) {
     const regStr = Array.isArray(item.regions) ? item.regions.join(",") : String(item.regions || "");
     if (regStr && !/\bRU\b|росси/i.test(regStr)) continue;
     const endTs = parseDateMs(item.dateEnd);
-    if (endTs !== null && endTs < nowMs) continue;
+    if (Number.isNaN(endTs) || (endTs !== null && endTs < nowMs)) continue;
 
     const key = `${source}:${item.campaignId}`;
     if (!buckets.has(key)) {

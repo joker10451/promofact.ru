@@ -35,6 +35,9 @@ jobs:
       - name: Unit & Regression Tests
         run: npm test
 
+      - name: CPA importer date-boundary regression
+        run: node scripts/test-cpa-feed-import.mjs
+
       - name: Revenue recovery eligibility and catalog order
         run: |
           npm run test:revenue-recovery
