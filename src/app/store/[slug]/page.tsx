@@ -22,6 +22,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllStores, getUsesStats } from "@/lib/perfluence";
 import { withDec16SitePlacement, withReviewedAshanSitePlacement, withReviewedVkusVillSitePlacement } from "@/lib/perfluenceDec16SitePlacements";
 import { buildStoreArticle, buildStoreDescription } from "@/lib/storeSeoContent";
+import { isProtectedStoreCode, toStoreSeoOffer, withoutProtectedStoreCode } from "@/lib/storeCodeVisibility";
 import { getStoreBuyerGuide } from "@/lib/storeBuyerGuides";
 import { getMaxVerifiedDiscount, hasGiftOffer } from "@/lib/storeDiscount";
 import { getStoreExtra, hasActiveRequiredCoupons } from "@/lib/storeExtras";
@@ -134,7 +135,7 @@ export async function generateMetadata({
     slug, month: monthRu, codes: realCodeCount, codeFree: codeFreeCount,
   });
   const dodoTitle = getDodoPromoTitle(slug, store.coupons);
-  const title = dodoTitle ?? (useCustomMetadata && storeExtra?.customTitle
+  const rawTitle = dodoTitle ?? (useCustomMetadata && storeExtra?.customTitle
     ? storeExtra.customTitle(monthRu, monthYear)
     : priorityTitle) ?? (n > 0
       ? formatStoreOfferTitle({
@@ -147,8 +148,10 @@ export async function generateMetadata({
           searchBrandPromo: slug === "tasty-coffee",
         })
       : `Скидки и акции ${store.name} на ${monthYear}`);
+  const seoOffers = store.coupons.map(toStoreSeoOffer);
+  const title = seoOffers.reduce(withoutProtectedStoreCode, rawTitle);
   const titleWithBrand = `${title} | ${SITE_NAME}`;
-  const description =
+  const rawDescription =
     n === 1 && isReviewedSokolovOfflineBarcode(store.coupons[0]) ? "Бесплатная подвеска SOKOLOV по штрихкоду на кассе магазина. Один подарок на человека. Сохраните штрихкод и проверьте срок действия." : dodoTitle ? DODO_OFFER_HELP : useCustomMetadata && storeExtra?.customDescription
       ? storeExtra.customDescription(monthRu, monthYear)
       : buildStoreDescription({
@@ -157,7 +160,7 @@ export async function generateMetadata({
           categorySlug: store.categorySlug,
           about: store.about,
           conditions: store.conditions,
-          coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group, productType: c.promocode.productType ?? null })),
+          coupons: store.coupons.map(toStoreSeoOffer),
           couponCount: n,
           maxDiscount: maxDisc,
            hasGiftOffer: hasGift,
@@ -167,6 +170,8 @@ export async function generateMetadata({
           monthRu,
           todayRu: TODAY_RU,
         });
+
+  const description = seoOffers.reduce(withoutProtectedStoreCode, rawDescription);
 
   // Безопасное усечение Description по границе предложения или слова без обрезания на полуслове
   const safeOgDescription = (() => {
@@ -259,7 +264,7 @@ export default async function StorePage({
       categorySlug: store.categorySlug,
       about: store.about,
       conditions: store.conditions,
-      coupons: store.coupons.map((c) => ({ code: c.promocode.code, bonusName: c.promocode.bonusName, isBarcode: c.promocode.isBarcode, group: c.promocode.group, productType: c.promocode.productType ?? null })),
+      coupons: store.coupons.map(toStoreSeoOffer),
       couponCount: store.coupons.length,
       maxDiscount: maxDisc,
       hasGiftOffer: hasGift,
@@ -288,12 +293,12 @@ export default async function StorePage({
   };
 
   const couponsJsonLd: Record<string, unknown>[] = store.coupons.map((c) =>
-    getOfferSchema(store.name, pageUrl, c.promocode, store.logo),
+    getOfferSchema(store.name, pageUrl, toStoreSeoOffer(c), store.logo),
   );
   const aggregateOfferJsonLd = getStoreAggregateOfferSchema(
     store.name,
     pageUrl,
-    store.coupons.map((c) => c.promocode),
+    store.coupons.map(toStoreSeoOffer),
     store.logo,
   );
 
@@ -385,7 +390,7 @@ export default async function StorePage({
     },
   ];
 
-  const faqItems = sokolovOnly ? [
+  const publicFaqItems = sokolovOnly ? [
     { q: "Как получить бесплатную подвеску SOKOLOV?", a: "Сохраните штрихкод или сделайте скриншот карточки и предъявите его на кассе розничного магазина SOKOLOV." },
     { q: "Сколько подарков можно получить?", a: "Один подарок на человека по этой акции; не более одного подарка в день при одновременном участии в других акциях организатора." },
     { q: "Где действует штрихкод?", a: "В розничном магазине, а не в корзине интернет-магазина. Срок указан в карточке." },
@@ -404,6 +409,31 @@ export default async function StorePage({
     {
       q: "Будет ли списание после пробного периода?",
       a: "Возможность автоматического продления и будущую стоимость показывает Яндекс при оформлении. Проверьте эти условия и настройки подписки до подтверждения.",
+    },
+  ] : slug === "citydrive" ? [
+    {
+      q: "Как применить промокод Ситидрайв?",
+      a: realCodeCount > 0
+        ? "Нажмите «Показать промокод» в нужной карточке, перейдите по партнёрской ссылке в Ситидрайв и введите код в приложении перед поездкой. Проверьте применение бонуса до начала аренды."
+        : "Сейчас подтверждённых действующих кодов в каталоге нет. Проверьте доступные условия в приложении Ситидрайв.",
+    },
+    {
+      q: "Есть ли промокод на первую поездку?",
+      a: firstOrderPromo
+        ? `Да! ${withoutProtectedStoreCode(firstOrderPromo.promocode.bonusName || "Есть предложение для первой поездки", toStoreSeoOffer(firstOrderPromo))}. Откройте код в карточке и проверьте условия для нового пользователя.`
+        : "Сейчас подтверждённого предложения для первой поездки нет. Смотрите условия других действующих акций в карточках.",
+    },
+    {
+      q: "Можно ли получить скидку на повторную поездку?",
+      a: "Условия зависят от истории поездок и конкретного предложения. Проверьте ограничения по времени последней поездки, городу и максимальной сумме скидки в карточке и приложении.",
+    },
+    {
+      q: "Почему промокод Ситидрайв может не сработать?",
+      a: "Проверьте срок действия, историю поездок, ограничения конкретной акции и применение бонуса в приложении до начала аренды.",
+    },
+    {
+      q: "Бесплатны ли промокоды Ситидрайв на ПромоФакт?",
+      a: "Да. ПромоФакт может получать партнёрскую комиссию; просмотр предложений и получение кода бесплатны.",
     },
   ] : [
     ...customFaqItems,
@@ -430,7 +460,9 @@ export default async function StorePage({
     {
       q: `Есть ли промокод ${store.name} на первый заказ в ${monthRu.replace(/ь\b/, "е")}?`,
       a: firstOrderPromo
-        ? `Да! Сейчас действует промокод «${firstOrderPromo.promocode.code}» — ${firstOrderPromo.promocode.bonusName || "скидка на первый заказ"}. Скопируйте его на этой странице и примените при оформлении первого заказа.`
+        ? isProtectedStoreCode(firstOrderPromo)
+          ? `Да! ${withoutProtectedStoreCode(firstOrderPromo.promocode.bonusName || "Есть скидка на первый заказ", toStoreSeoOffer(firstOrderPromo))}. Откройте промокод в карточке предложения и примените при оформлении первого заказа.`
+          : `Да! Сейчас действует промокод «${firstOrderPromo.promocode.code}» — ${firstOrderPromo.promocode.bonusName || "скидка на первый заказ"}. Скопируйте его на этой странице и примените при оформлении первого заказа.`
         : `Подтверждённого предложения специально для первого заказа сейчас нет. Наличие других действующих предложений и их условия указаны в карточках выше.`,
     },
     {
@@ -453,6 +485,12 @@ export default async function StorePage({
       a: `Да, абсолютно все купоны бесплатны для пользователей. Мы зарабатываем на партнерских комиссиях магазинов, что никак не увеличивает стоимость ваших покупок.`,
     },
   ];
+
+  const seoOffers = store.coupons.map(toStoreSeoOffer);
+  const faqItems = publicFaqItems.map(item => ({
+    q: seoOffers.reduce(withoutProtectedStoreCode, item.q),
+    a: seoOffers.reduce(withoutProtectedStoreCode, item.a),
+  }));
 
   const faqJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -478,6 +516,10 @@ export default async function StorePage({
       { "@type": "HowToStep", name: "Выберите медицинскую услугу", text: "Определите, нужен ли промокод на анализы или на онлайн-консультацию." },
       { "@type": "HowToStep", name: "Откройте предложение", text: "Скопируйте соответствующий код и перейдите по ссылке его карточки." },
       { "@type": "HowToStep", name: "Проверьте условия", text: "При необходимости введите код и проверьте применимость, цену и ограничения до подтверждения." },
+    ] : slug === "citydrive" ? [
+      { "@type": "HowToStep", name: "Откройте промокод", text: "Выберите подходящую поездку и нажмите «Показать промокод» в карточке." },
+      { "@type": "HowToStep", name: "Перейдите в Ситидрайв", text: "Откройте приложение по партнёрской ссылке из карточки и войдите в аккаунт." },
+      { "@type": "HowToStep", name: "Проверьте применение бонуса", text: "Введите код в приложении и убедитесь, что бонус доступен, до начала аренды." },
     ] : avitoByLink ? [
       { "@type": "HowToStep", name: "Откройте предложение", text: "Перейдите по партнёрской ссылке предложения для жилья или отеля." },
       { "@type": "HowToStep", name: "Проверьте способ активации", text: "Авторизуйтесь в Авито и выполните условия акции. Если сервис требует персональный код, найдите его в доступных уведомлениях." },
@@ -532,8 +574,8 @@ export default async function StorePage({
       position: i + 1,
       item: {
         "@type": "Offer",
-        name: getOfferDisplayName(store.name, c.promocode),
-        description: c.promocode.bonusName || store.name,
+        name: getOfferDisplayName(store.name, toStoreSeoOffer(c)),
+        description: withoutProtectedStoreCode(c.promocode.bonusName || store.name, toStoreSeoOffer(c)),
         url: pageUrl,
         priceValidUntil: c.promocode.expires,
         availability: "https://schema.org/InStock",
@@ -859,7 +901,7 @@ export default async function StorePage({
           </section>
         )}
 
-        <HowToApply variant={sokolovOnly ? "sokolov-offline" : slug === "sberzdorovie" ? "sber-medical" : slug === "magnit-dostavka" ? "magnit-app" : slug === "yandex-plus" ? "subscription" : avitoByLink ? "avito-links" : "code"} />
+        <HowToApply variant={sokolovOnly ? "sokolov-offline" : slug === "sberzdorovie" ? "sber-medical" : slug === "magnit-dostavka" ? "magnit-app" : slug === "yandex-plus" ? "subscription" : slug === "citydrive" ? "carsharing" : avitoByLink ? "avito-links" : "code"} />
 
         <article className="mt-12 max-w-3xl">
           <h2 className="font-display text-xl font-extrabold">

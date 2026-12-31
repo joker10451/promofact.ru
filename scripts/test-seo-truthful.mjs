@@ -31,7 +31,7 @@ assert.ok(!("logo" in withoutLogo.seller), "No invented logo on stores without t
 
 const store = fs.readFileSync("src/app/store/[slug]/page.tsx", "utf8");
 assert.ok(store.includes("getOfferSchema(store.name"));
-assert.ok(store.includes("c.promocode, store.logo"), "Existing store logo is passed to Offer/Coupon JSON-LD");
+assert.ok(store.includes("toStoreSeoOffer(c), store.logo"), "Existing store logo is passed to Offer/Coupon JSON-LD");
 assert.ok(store.includes("...(store.site ? { url: store.site } : {})"), "Merchant schema URL must be the merchant's site, not our own store landing");
 assert.ok(store.includes("...(store.logo ? { logo: store.logo } : {})"), "Merchant logo must use an existing source only");
 
@@ -152,3 +152,69 @@ console.log("Reviewed START/PREMIER/Dodo guide copy and exact placement scope PA
 
 // Article bylines and section navigation are part of the ordinary SEO CI gate.
 await import("./test-article-presentation.mjs");
+
+// Signed website codes must not be repeated in generic SEO/crawler content;
+// the actual coupon data, reveal, attribution and public/barcode behavior stay.
+const { isProtectedStoreCode, toStoreSeoOffer, withoutProtectedStoreCode } = await import("../src/lib/storeCodeVisibility.ts");
+const { reviewedDec30WebsiteOffers } = await import("../src/lib/perfluenceDec30Website.ts");
+const { buildStoreArticle, buildStoreDescription } = await import("../src/lib/storeSeoContent.ts");
+const { getStoreAggregateOfferSchema } = await import("../src/lib/seoOfferSchema.ts");
+const { createElement } = await import("react");
+const { renderToStaticMarkup } = await import("react-dom/server");
+const { default: HowToApply } = await import("../src/components/HowToApply.tsx");
+const citydrive = reviewedDec30WebsiteOffers(Date.parse("2026-12-31T20:12:00+03:00"))
+  .filter(c => c.store.slug === "citydrive");
+assert.deepEqual(citydrive.map(c => [c.id, c.promocode.code]), [
+  [1766577417919, "BOOST13"], [1766577417920, "TURBO13"], [1766577417921, "ROAD13"], [1766577417947, "MISS18"],
+]);
+const signedUrl = "https://citydrive.prfl.me/sites/mp6yqf?erid=2RanynPe2ma";
+const input = {
+  name: "Ситидрайв", category: "Сервисы и подписки", categorySlug: "servisy-i-podpiski",
+  coupons: citydrive.map(toStoreSeoOffer), couponCount: citydrive.length,
+  maxDiscount: "до 100%", isFirstOrder: true, activeBloggers: 0,
+  monthYear: "Декабрь 2026", monthRu: "декабрь 2026", todayRu: "31 декабря 2026",
+};
+const canonical = "https://promofact.ru/store/citydrive";
+const articleText = buildStoreArticle(input, "citydrive").join(" ");
+const metadataText = buildStoreDescription(input);
+const genericArticle = buildStoreArticle(input, "other-signed-store").join(" ");
+const aggregate = getStoreAggregateOfferSchema(input.name, canonical, input.coupons);
+const guide = renderToStaticMarkup(createElement(HowToApply, { variant: "carsharing" }));
+assert.match(articleText, /каршеринг.*поездки/iu);
+assert.match(articleText, /1 500 ₽ на первые 5 поездок/iu);
+assert.match(articleText, /500 ₽ на одну повторную поездку/iu);
+assert.match(guide, /Показать промокод/iu);
+assert.match(guide, /до начала аренды/iu);
+assert.doesNotMatch([articleText, metadataText, guide].join(" "), /продлени|корзин/iu);
+assert.equal(aggregate.offerCount, 4);
+assert.equal(aggregate.url, canonical);
+for (const c of citydrive) {
+  assert.equal(isProtectedStoreCode(c), true);
+  assert.equal(c.affiliate.link, signedUrl);
+  assert.equal(c.affiliate.landingLink, signedUrl);
+  assert.equal(c.affiliate.ordMarker, "2RanynPe2ma");
+  assert.equal(toStoreSeoOffer(c).code, c.promocode.code, "Reveal payload keeps each exact code");
+  for (const publicText of [articleText, metadataText, genericArticle, guide, JSON.stringify(aggregate)]) {
+    assert.ok(!publicText.includes(c.promocode.code), `${c.id}: no full signed code in pre-reveal SEO/script`);
+  }
+  const schema = getOfferSchema(input.name, canonical, toStoreSeoOffer(c));
+  assert.equal(schema["@type"], "Coupon");
+  assert.equal(schema.url, canonical);
+  assert.equal(schema.validThrough, c.promocode.expires);
+  assert.ok(!("discountCode" in schema));
+}
+const ordinary = { ...citydrive[0], affiliate: { ...citydrive[0].affiliate, link: "https://merchant.example/offer" } };
+const barcode = { ...citydrive[0], promocode: { ...citydrive[0].promocode, isBarcode: true } };
+assert.equal(isProtectedStoreCode(ordinary), false);
+assert.equal(isProtectedStoreCode(barcode), false);
+assert.equal(getOfferSchema("Магазин", canonical, toStoreSeoOffer(ordinary)).discountCode, ordinary.promocode.code);
+assert.equal(getOfferSchema("Магазин", canonical, toStoreSeoOffer(barcode)).discountCode, barcode.promocode.code);
+assert.equal(withoutProtectedStoreCode("Скидка по коду «BOOST13» на поездку", toStoreSeoOffer(citydrive[0])), "Скидка по коду из карточки на поездку");
+assert.equal(withoutProtectedStoreCode("SAVE10 — скидка", {code:"SAVE10",protectedCode:false}), "SAVE10 — скидка");
+assert.match(store, /slug === "citydrive" \? \[\s*\{\s*q: "Как применить промокод Ситидрайв\?"/u);
+assert.match(store, /slug === "citydrive" \? "carsharing"/u);
+assert.match(store, /isProtectedStoreCode\(firstOrderPromo\)/u);
+const ticketSource = fs.readFileSync("src/components/CouponTicket.tsx", "utf8");
+assert.match(ticketSource, /copyAndOpen\(e, promocode\.code\)/u);
+assert.match(ticketSource, /promocode\.code\.slice\(0, 2\)/u);
+console.log("Protected signed codes: CityDrive exact benefits, carsharing context, canonical schemas and unchanged reveal payload PASS");
