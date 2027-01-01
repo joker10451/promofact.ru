@@ -604,7 +604,9 @@ async function main() {
         ? process.env.ADVCAKE_FEED_URL
         : source === "getblogger"
           ? process.env.GETBLOGGER_FEED_URL
-          : "";
+          : source === "gdeslon"
+            ? process.env.GDESLON_FEED_URL
+            : "";
   const feedUrl = String(rawFeedUrl || "")
     .replace(/^\uFEFF/, "")
     .trim()
@@ -656,7 +658,7 @@ async function main() {
   }
   const perfluencePath = path.resolve("src/data/perfluence-feed.json");
   const suppPath = path.resolve("src/data/supplemental-projects.json");
-  const baseOffset = source === "getblogger" ? 7000000 : 8000000;
+  const baseOffset = source === "getblogger" ? 7000000 : source === "gdeslon" ? 10000000 : 8000000;
   const { names: perfluenceNames, hosts: perfluenceHosts, rootHosts: existingRootHosts } =
     collectActiveExistingRoots(perfluencePath, suppPath, baseOffset);
 
@@ -688,7 +690,7 @@ async function main() {
     if (
       perfluenceNames.has(normName) ||
       (host && perfluenceHosts.has(host)) ||
-      (source === "advcake" && root && existingRootHosts.has(root))
+      ((source === "advcake" || source === "gdeslon") && root && existingRootHosts.has(root))
     ) {
       skippedExisting++;
       continue;

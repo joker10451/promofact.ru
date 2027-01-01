@@ -419,6 +419,7 @@ export default function CouponTicket({
     // растягивало её шире экрана телефона (горизонтальный скролл страницы).
     <article
       id={`coupon-${coupon.id}`}
+      data-coupon-id={coupon.id}
       className="group relative flex h-full min-w-0 flex-col rounded-xl border border-line bg-white p-4 transition-colors duration-200 hover:border-ink/30 scroll-mt-24 sm:p-5"
     >
       {/* 1. Верхняя строка: Логотип + Название + Бейджи */}

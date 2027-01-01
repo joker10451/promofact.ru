@@ -43,6 +43,22 @@ export function isGetBloggerPartnerLink(link: string): boolean {
   }
 }
 
+export function isGdeSlonPartnerLink(link: string): boolean {
+  try {
+    const url = new URL(link);
+    const h = url.hostname.toLowerCase();
+    return (
+      (url.protocol === "https:" || url.protocol === "http:") &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      (h === "gdeslon.ru" || h.endsWith(".gdeslon.ru") || h === "trckcp.com" || h.endsWith(".trckcp.com"))
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Валидация купонов из внешних XML/CPA-фидов (Admitad XML 9M+, Adv.Cake 8M+, GetBlogger 7M+):
  * строго требует HTTPS-ссылку и совпадающий ERID-токен в URL и поле ordMarker.

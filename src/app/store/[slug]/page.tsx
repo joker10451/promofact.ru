@@ -11,6 +11,8 @@ import PromoBanner from "@/components/PromoBanner";
 import { getActivePromoBanners } from "@/lib/promoBanners";
 import HowToApply from "@/components/HowToApply";
 import JsonLd from "@/components/JsonLd";
+import OfferImpressionTracker from "@/components/OfferImpressionTracker";
+import { getStoreVerifiedRating } from "@/lib/offerTelemetry";
 import OtherStores from "@/components/OtherStores";
 import YandexAdBlock from "@/components/YandexAdBlock";
 import { isAdAllowedOnPath } from "@/lib/adPlacements";
@@ -495,6 +497,7 @@ export default async function StorePage({
   const faqJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: "ru-RU",
     mainEntity: faqItems.map((it) => ({
       "@type": "Question",
       name: it.q,
@@ -547,6 +550,7 @@ export default async function StorePage({
   // отзывов и рейтинга Google помечал её ошибками («нет review/aggregateRating»).
   // Подставлять выдуманный рейтинг нельзя — его уже убирали по аудиту.
 
+  const verifiedRating = getStoreVerifiedRating(store.coupons.map((c) => c.id));
   const storeJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -554,6 +558,17 @@ export default async function StorePage({
     url: pageUrl,
     ...(store.logo ? { image: store.logo } : {}),
     ...(store.site ? { sameAs: store.site } : {}),
+    ...(verifiedRating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: verifiedRating.ratingValue,
+            ratingCount: verifiedRating.ratingCount,
+            bestRating: verifiedRating.bestRating,
+            worstRating: verifiedRating.worstRating,
+          },
+        }
+      : {}),
   };
 
   const organizationJsonLd: Record<string, unknown> = {
@@ -589,6 +604,7 @@ export default async function StorePage({
       <Header />
       <main className="overflow-x-clip">
       <JsonLd data={breadcrumb} />
+      <OfferImpressionTracker />
       <JsonLd data={storeJsonLd} />
       <JsonLd data={faqJsonLd} />
       {realCodeCount > 0 && <JsonLd data={howToJsonLd} />}
