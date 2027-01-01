@@ -38,12 +38,6 @@ export default function ContactsPage() {
         <h2>Мы в соцсетях</h2>
         <ul>
           <li>
-            Telegram-канал со скидками:{" "}
-            <a href={CHANNELS.telegram} target="_blank" rel="noopener nofollow">
-              @smart_zakupka
-            </a>
-          </li>
-          <li>
             ВКонтакте:{" "}
             <a href={CHANNELS.vk} target="_blank" rel="noopener nofollow">
               vk.com/promofact

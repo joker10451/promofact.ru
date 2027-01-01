@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { CHANNELS, OPERATOR, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OPERATOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "О проекте",
@@ -55,8 +55,7 @@ export default function AboutPage() {
         <h2>Кто ведёт сайт</h2>
         <p>
           Сайт ведёт {OPERATOR.name}. Если код не сработал или акция уже закончилась, напишите —
-          почта и контакты на <Link href="/contacts">странице контактов</Link>. Подборки скидок
-          также выходят в <a href={CHANNELS.telegram} target="_blank" rel="noopener nofollow">Telegram-канале</a>.
+          почта и контакты на <Link href="/contacts">странице контактов</Link>.
         </p>
       </section>
     </LegalPage>

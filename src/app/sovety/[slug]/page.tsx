@@ -26,7 +26,7 @@ import { SUNLIGHT_GUIDE_SLUG } from "@/lib/sunlightGuideOffers";
 import {
   articlePublicationDate, formatArticlePublicationDate, articleReadingMinutes, articleSections,
 } from "@/lib/articlePresentation";
-import { SITE_NAME, SITE_URL, CHANNELS } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = false;
 
@@ -511,33 +511,6 @@ export default async function ArticlePage({
               </div>
             )}
 
-            {/* Призыв подписаться в Telegram */}
-            <div className="mt-8 border-y border-line py-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line text-[#0077b3]">
-                    <Icon name="send" size={18} />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-sm sm:text-base font-extrabold text-ink">
-                      Свежие промокоды моментально — в Telegram
-                    </h3>
-                    <p className="mt-0.5 text-xs text-ink/70 leading-relaxed">
-                      Горячие скидки, промокоды с суммированием и закрытые акции выкладываем в канале @smart_zakupka
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href="https://t.me/smart_zakupka"
-                  target="_blank"
-                  rel="noopener nofollow"
-                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#0077b3] hover:bg-[#00649a] px-5 py-2 text-xs font-extrabold text-white transition-colors shrink-0"
-                >
-                  Подписаться →
-                </a>
-              </div>
-            </div>
-
             {/* Внутренние ссылки на промокоды */}
             {related.length > 0 && (
               <div className="mt-8 border-y border-line py-5">
@@ -592,26 +565,6 @@ export default async function ArticlePage({
                 </Link>
               ))}
             </div>
-          </section>
-
-          {/* Соцсети */}
-          <section className="mt-6 border-y border-line py-6 text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-4">
-            <div>
-              <h2 className="font-display text-base font-bold text-ink">
-                Свежие промокоды в Telegram
-              </h2>
-              <p className="mt-1 text-xs text-ink/60">
-                Новые промокоды и акции магазинов
-              </p>
-            </div>
-            <a
-              href={CHANNELS.telegram}
-              target="_blank"
-              rel="noopener nofollow"
-              className="mt-3 sm:mt-0 inline-flex items-center justify-center gap-1.5 shrink-0 rounded-lg bg-ink px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-ink-soft"
-            >
-              Подписаться на канал →
-            </a>
           </section>
 
           {/* Email дайджест лучших скидок */}

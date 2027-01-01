@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Golos_Text, Unbounded } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import YandexMetrika from "@/components/YandexMetrika";
 import YandexAds from "@/components/YandexAds";
 import ChatHelper from "@/components/ChatHelper";
 import PwaInstallBanner from "@/components/PwaInstallBanner";
-import TelegramWebAppInit from "@/components/TelegramWebAppInit";
 import CookieBanner from "@/components/CookieBanner";
 import ScrollProgress from "@/components/ScrollProgress";
 import MobileBottomNav from "@/components/MobileBottomNav";
@@ -144,12 +142,7 @@ export default function RootLayout({
         {/* Yandex Distribution verification token. Only valid in <body>: a <div> in <head>
             is moved by the parser and breaks hydration of the whole page. */}
         <div style={{ display: "none" }} aria-hidden="true">8d1qy6ygiotilnuj</div>
-        <Script
-          src="https://telegram.org/js/telegram-web-app.js"
-          strategy="lazyOnload"
-        />
         <ScrollProgress />
-        <TelegramWebAppInit />
         <YandexMetrika />
         <YandexAds />
         <ChatHelper />

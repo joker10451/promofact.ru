@@ -10,7 +10,6 @@ import StoreLogo from "@/components/StoreLogo";
 import { formatExpires, nbspMoney } from "@/lib/format";
 import { isCouponActive } from "@/lib/couponExpiry";
 import { ymReachGoal } from "@/components/YandexMetrika";
-import { CHANNELS, telegramBotLink } from "@/lib/site";
 import { CheckIcon } from "@/components/CheckIcon";
 import { refineOffer } from "@/lib/offerRefiner";
 import type { CatalogCoupon } from "@/lib/catalogCoupon";
@@ -725,23 +724,6 @@ export default function CouponTicket({
                       : `Код скопирован! Перейти в ${store.name} →`}
                   </span>
                 </a>
-                <a
-                  href={CHANNELS.telegram}
-                  target="_blank"
-                  rel="noopener nofollow"
-                  onClick={() => ymReachGoal("tg_subscribe_click", { source: "card_copied", store: store.name })}
-                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-2 flex items-center justify-between gap-2 border-t border-line/60 pt-2 text-xs transition-colors hover:text-ink"
-                >
-                  <span className="flex items-center gap-2 text-ink/80 text-[11px] font-medium min-w-0">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0088cc] text-white">
-                      <Icon name="send" size={10} />
-                    </span>
-                    <span className="truncate">Новые коды {store.name} — в Telegram</span>
-                  </span>
-                  <span className="shrink-0 text-[11px] font-bold text-[#0077b3]">
-                    Канал →
-                  </span>
-                </a>
               </>
             ) : copyError ? (
               <button
@@ -1007,18 +989,6 @@ export default function CouponTicket({
                       </div>
                     </div>
                   )}
-                  {!isFinanceOffer && (
-                    <a
-                      href={CHANNELS.telegram}
-                      target="_blank"
-                      rel="noopener nofollow"
-                      onClick={() => ymReachGoal("tg_post_copy_click")}
-                      className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-[#0088cc]/25 bg-white px-3 py-2 text-[11px] font-semibold text-ink/80 transition-colors hover:border-[#0088cc] hover:text-[#0077b3]"
-                    >
-                      <span>Коды {store.name} на повторный заказ</span>
-                      <span className="shrink-0 font-bold text-[#0077b3]">В ТГ @smart_zakupka →</span>
-                    </a>
-                  )}
                 </div>
               )}
 
@@ -1171,25 +1141,6 @@ export default function CouponTicket({
                 ? `Покажите штрихкод на кассе или вставьте номер в поле промокода в ${store.name}.`
                 : `Вставьте промокод в поле купона при оплате в ${store.name}.`}
             </div>
-            <a
-              href={telegramBotLink(`repeat_${store.slug}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                ymReachGoal("tg_subscribe_click", { source: "copy_toast", store: store.name });
-                setToast(false);
-              }}
-              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red mt-3 flex items-center justify-between gap-3 rounded-xl bg-white/10 px-3 py-2.5 text-xs transition-colors hover:bg-white/15"
-            >
-              <span className="flex items-center gap-2">
-                <Icon name="send" size={14} />
-                <span>
-                  <span className="block font-bold text-white">Ждёте скидку на повторный заказ?</span>
-                  <span className="block text-white/60">Уведомим в ТГ о новых кодах {store.name}</span>
-                </span>
-              </span>
-              <span className="shrink-0 rounded-lg bg-yellow px-2.5 py-1 font-bold text-ink">Уведомить →</span>
-            </a>
           </div>,
           document.body
         )}

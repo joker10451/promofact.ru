@@ -94,34 +94,22 @@ export default function MobileCatalogMenu({
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2">
-              {/* Быстрый доступ: текущая распродажа (как в шапке) и Telegram */}
-              <div className="mb-3 grid grid-cols-2 gap-2 px-1">
-                {seasonal && (
-                <Link
-                  href={seasonal.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-xl bg-red/10 border border-red/20 px-3 py-2 text-xs font-bold text-red hover:bg-red/15 transition-all"
-                >
-                  <Icon name="flame" size={16} className="shrink-0" />
-                  <div className="min-w-0">
-                    <span className="block truncate text-ink font-extrabold text-[12px]">{seasonal.navLabel}</span>
-                    <span className="block truncate text-[10px] text-red font-medium">Распродажа</span>
-                  </div>
-                </Link>
-                )}
-                <a
-                  href="https://t.me/smart_zakupka"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-[#2AABEE]/10 border border-[#2AABEE]/25 px-3 py-2 text-xs font-bold text-[#1d8fc8] hover:bg-[#2AABEE]/15 transition-all"
-                >
-                  <Icon name="send" size={16} className="shrink-0" />
-                  <div className="min-w-0">
-                    <span className="block truncate text-ink font-extrabold text-[12px]">TG-канал</span>
-                    <span className="block truncate text-[10px] text-[#1d8fc8] font-medium">Скидки и новости</span>
-                  </div>
-                </a>
-              </div>
+              {/* Быстрый доступ: текущая распродажа (как в шапке) */}
+              {seasonal && (
+                <div className="mb-3 px-1">
+                  <Link
+                    href={seasonal.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2 rounded-xl bg-red/10 border border-red/20 px-3 py-2 text-xs font-bold text-red hover:bg-red/15 transition-all"
+                  >
+                    <Icon name="flame" size={16} className="shrink-0" />
+                    <div className="min-w-0">
+                      <span className="block truncate text-ink font-extrabold text-[12px]">{seasonal.navLabel}</span>
+                      <span className="block truncate text-[10px] text-red font-medium">Распродажа</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
 
               {groups.map((g) => {
                 const isOpen = expanded === g.id;
