@@ -615,8 +615,42 @@ function collectActiveExistingRoots(perfluencePath, suppPath, currentBaseOffset)
   const names = new Set();
   const hosts = new Set();
   const rootHosts = new Set();
+  const existingByName = new Map();
+  const existingByRootHost = new Map();
   const hasOffers = (item) =>
     (item?.groups || []).some((g) => (g.promocodes?.length || 0) > 0 || (g.links_for_subscribers?.length || 0) > 0);
+
+  const registerItem = (item, includeInPrimary) => {
+    const p = item?.project || {};
+    const name = String(p.name || "").trim();
+    const normName = name.toLowerCase();
+    const host = normalizeHost(p.site || "");
+    const root = rootHost(p.site || "");
+    const codes = new Set(
+      (item?.groups || [])
+        .flatMap((g) => g.promocodes || [])
+        .map((c) => String(c?.code || "").trim().toUpperCase())
+        .filter(Boolean),
+    );
+    if (includeInPrimary) {
+      if (normName) names.add(normName);
+      if (host) hosts.add(host);
+    }
+    if (root) rootHosts.add(root);
+
+    const mergeRecord = (map, key) => {
+      if (!key) return;
+      const prev = map.get(key);
+      if (!prev) {
+        map.set(key, { name, site: p.site || "", category: p.category_name || "", codes: new Set(codes) });
+      } else {
+        for (const c of codes) prev.codes.add(c);
+        if (!prev.name && name) prev.name = name;
+      }
+    };
+    mergeRecord(existingByName, normName);
+    mergeRecord(existingByRootHost, root);
+  };
 
   if (fs.existsSync(perfluencePath)) {
     const pf = JSON.parse(fs.readFileSync(perfluencePath, "utf8"));
@@ -624,12 +658,7 @@ function collectActiveExistingRoots(perfluencePath, suppPath, currentBaseOffset)
       const id = item?.project?.id || 0;
       if (!hasOffers(item)) continue;
       if (id >= currentBaseOffset && id < currentBaseOffset + 1_000_000) continue;
-      const name = item?.project?.name?.toLowerCase().trim();
-      if (name && id < 7_000_000) names.add(name);
-      const host = normalizeHost(item?.project?.site || "");
-      const root = rootHost(item?.project?.site || "");
-      if (host && id < 7_000_000) hosts.add(host);
-      if (root) rootHosts.add(root);
+      registerItem(item, id < 7_000_000);
     }
   }
 
@@ -639,8 +668,7 @@ function collectActiveExistingRoots(perfluencePath, suppPath, currentBaseOffset)
       const id = item?.project?.id || item?.project_id || 0;
       if (!hasOffers(item)) continue;
       if (id >= currentBaseOffset && id < currentBaseOffset + 1_000_000) continue;
-      const root = rootHost(item?.project?.site || "");
-      if (root) rootHosts.add(root);
+      registerItem(item, false);
     }
   }
 
@@ -653,7 +681,7 @@ function collectActiveExistingRoots(perfluencePath, suppPath, currentBaseOffset)
     }
   }
 
-  return { names, hosts, rootHosts };
+  return { names, hosts, rootHosts, existingByName, existingByRootHost };
 }
 
 async function main() {
@@ -729,7 +757,7 @@ async function main() {
   const perfluencePath = path.resolve("src/data/perfluence-feed.json");
   const suppPath = path.resolve("src/data/supplemental-projects.json");
   const baseOffset = source === "getblogger" ? 7000000 : source === "gdeslon" ? 10000000 : 8000000;
-  const { names: perfluenceNames, hosts: perfluenceHosts, rootHosts: existingRootHosts } =
+  const { names: perfluenceNames, hosts: perfluenceHosts, rootHosts: existingRootHosts, existingByName, existingByRootHost } =
     collectActiveExistingRoots(perfluencePath, suppPath, baseOffset);
 
   const existingSupp = fs.existsSync(suppPath) ? JSON.parse(fs.readFileSync(suppPath, "utf8")) : [];
@@ -757,23 +785,43 @@ async function main() {
       skippedBlocked++;
       continue;
     }
-    if (
+    const isExistingStore =
       perfluenceNames.has(normName) ||
       (host && perfluenceHosts.has(host)) ||
-      ((source === "advcake" || source === "gdeslon") && root && existingRootHosts.has(root))
-    ) {
-      skippedExisting++;
-      continue;
+      ((source === "advcake" || source === "gdeslon") && root && existingRootHosts.has(root));
+
+    let effectivePromocodes = camp.promocodes;
+    let effectiveLinks = camp.links;
+    let matchedExisting = null;
+
+    if (isExistingStore) {
+      matchedExisting = existingByName.get(normName) || (root ? existingByRootHost.get(root) : null);
+      if ((source === "gdeslon" || source === "advcake") && matchedExisting && matchedExisting.name) {
+        // Supplement existing store ONLY with unique real promo codes not yet in catalog.
+        effectivePromocodes = camp.promocodes.filter((p) => {
+          const normCode = String(p.code || "").trim().toUpperCase();
+          return normCode.length >= 3 && !matchedExisting.codes.has(normCode);
+        });
+        effectiveLinks = [];
+        if (effectivePromocodes.length === 0) {
+          skippedExisting++;
+          continue;
+        }
+      } else {
+        skippedExisting++;
+        continue;
+      }
     }
 
-    const displayName = (root && CANONICAL_HOST_DISPLAY_NAMES[root]) || camp.campaignName;
+    const displayName =
+      matchedExisting?.name || (root && CANONICAL_HOST_DISPLAY_NAMES[root]) || camp.campaignName;
     const syntheticId = baseOffset + (Number(camp.campaignId) || stableNumericHash(camp.campaignName));
-    codes += camp.promocodes.length;
-    links += camp.links.length;
+    codes += effectivePromocodes.length;
+    links += effectiveLinks.length;
 
     if (!suppById.has(String(syntheticId))) added++;
     const groups = [
-      ...camp.promocodes.map((p) => ({
+      ...effectivePromocodes.map((p) => ({
         links_for_subscribers: [
           {
             id: p.bonus_id,
@@ -788,7 +836,7 @@ async function main() {
         widget_subscribers_codes_count: 0,
         widget_subscriber_codes: [],
       })),
-      ...camp.links.map((l) => ({
+      ...effectiveLinks.map((l) => ({
         links_for_subscribers: [l],
         landing: [],
         promocodes: [
@@ -827,9 +875,9 @@ async function main() {
         id: syntheticId,
         logo: camp.logo || "",
         name: displayName,
-        category_name: camp.category || "Магазины и сервисы",
+        category_name: matchedExisting?.category || camp.category || "Магазины и сервисы",
         product_info: camp.about || camp.legal || "",
-        site: camp.site || "",
+        site: matchedExisting?.site || camp.site || "",
         regions: ["Россия"],
       },
       groups,

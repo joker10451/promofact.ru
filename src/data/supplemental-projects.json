@@ -58455,6 +58455,118 @@
   },
   {
     "project": {
+      "id": 10112781,
+      "logo": "https://www.gdeslon.ru/uploads/users/112781/logos/big.jpg",
+      "name": "IRNBY RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель АЙРОНБАЙ ООО ИНН 7810941545, https://irnby.com/. erid: 2SDnjdLbCRD",
+      "site": "https://irnby.com/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 430685,
+            "title": "Скидка 1000 ₽ при заказе от 3500 ₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/430685?kc=GDESLON&erid=2SDnjdLbCRD",
+            "landing_terms": "Скидка в размере 1000 ₽ по промокоду. Применяется при покупке выше 3500 ₽. Не распространяется на категории: белье, ART, а также стоимость доставки. Использовать можно не более одного раза для одного клиента."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112781,
+            "code": "GDESLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка в размере 1000 ₽ по промокоду. Применяется при покупке выше 3500 ₽. Не распространяется на категории: белье, ART, а также стоимость доставки. Использовать можно не более одного раза для одного клиента.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 430685,
+            "is_universal": false,
+            "name": "Скидка 1000 ₽ при заказе от 3500 ₽",
+            "promo_terms": "Скидка в размере 1000 ₽ по промокоду. Применяется при покупке выше 3500 ₽. Не распространяется на категории: белье, ART, а также стоимость доставки. Использовать можно не более одного раза для одного клиента.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 430685,
+            "ord_marker": "2SDnjdLbCRD",
+            "ord_custom_text": "Реклама. Рекламодатель АЙРОНБАЙ ООО ИНН 7810941545, https://irnby.com/. erid: 2SDnjdLbCRD",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/430685?kc=GDESLON&erid=2SDnjdLbCRD"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10111588,
+      "logo": "https://www.gdeslon.ru/uploads/users/111588/logos/big.png",
+      "name": "beauty-shop.ru",
+      "category_name": "Аптека и здоровье",
+      "product_info": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://www.beauty-shop.ru/. erid: 2SDnjdhUmCc",
+      "site": "https://www.beauty-shop.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468910,
+            "title": "При покупке на сумму 3000 ₽ скидка 500 ₽, 6000 ₽ скидка 1100 ₽, 10000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468910?kc=walletance&erid=2SDnjda6pTw",
+            "landing_terms": "При покупке на сумму 3000 ₽ скидка 500 ₽, 6000 ₽ скидка 1100 ₽, 10000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 111588,
+            "code": "walletance",
+            "is_barcode": false,
+            "image": "",
+            "comment": "При покупке на сумму 3000 ₽ скидка 500 ₽, 6000 ₽ скидка 1100 ₽, 10000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne.",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468910,
+            "is_universal": false,
+            "name": "При покупке на сумму 3000 ₽ скидка 500 ₽, 6000 ₽ скидка 1100 ₽, 10000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne.",
+            "promo_terms": "При покупке на сумму 3000 ₽ скидка 500 ₽, 6000 ₽ скидка 1100 ₽, 10000 ₽ скидка 2000 ₽ Бренды gezatone, beauty style, kativa, meoli, happy anne.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468910,
+            "ord_marker": "2SDnjda6pTw",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://www.beauty-shop.ru/. erid: 2SDnjda6pTw",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468910?kc=walletance&erid=2SDnjda6pTw"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10106430,
       "logo": "https://www.gdeslon.ru/uploads/users/106430/logos/big.png",
       "name": "voishe.ru",
@@ -58511,6 +58623,472 @@
   },
   {
     "project": {
+      "id": 10099272,
+      "logo": "https://www.gdeslon.ru/uploads/users/99272/logos/big.png",
+      "name": "tvoydom.ru",
+      "category_name": "Всё для дома",
+      "product_info": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjcknkBa",
+      "site": "https://tvoydom.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 441980,
+            "title": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441980?kc=gs5000&erid=2SDnjcokikG",
+            "landing_terms": "Скидка 5000 рублей при покупке от 50000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "gs5000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 441980,
+            "is_universal": false,
+            "name": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "promo_terms": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 441980,
+            "ord_marker": "2SDnjcokikG",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjcokikG",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441980?kc=gs5000&erid=2SDnjcokikG"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 441984,
+            "title": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441984?kc=GDESLON5000&erid=2SDnjcwAf9z",
+            "landing_terms": "Скидка 5000 рублей при покупке от 50000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON5000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 441984,
+            "is_universal": false,
+            "name": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "promo_terms": "Скидка 5000 рублей при покупке от 50000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 441984,
+            "ord_marker": "2SDnjcwAf9z",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjcwAf9z",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441984?kc=GDESLON5000&erid=2SDnjcwAf9z"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 441985,
+            "title": "Скидка 500 рублей при покупке от 5000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441985?kc=gs500&erid=2SDnjcxeeSL",
+            "landing_terms": "Скидка 500 рублей при покупке от 5000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "gs500",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 5000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 441985,
+            "is_universal": false,
+            "name": "Скидка 500 рублей при покупке от 5000 рублей",
+            "promo_terms": "Скидка 500 рублей при покупке от 5000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 441985,
+            "ord_marker": "2SDnjcxeeSL",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjcxeeSL",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441985?kc=gs500&erid=2SDnjcxeeSL"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 441987,
+            "title": "Скидка 500 рублей при покупке от 5000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441987?kc=GDESLON500&erid=2SDnjd1cd12",
+            "landing_terms": "Скидка 500 рублей при покупке от 5000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON500",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 5000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 441987,
+            "is_universal": false,
+            "name": "Скидка 500 рублей при покупке от 5000 рублей",
+            "promo_terms": "Скидка 500 рублей при покупке от 5000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 441987,
+            "ord_marker": "2SDnjd1cd12",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjd1cd12",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/441987?kc=GDESLON500&erid=2SDnjd1cd12"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467824,
+            "title": "Скидки до 40% на текстиль!",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467824?kc=GDESLON&erid=2SDnjbuRUv1",
+            "landing_terms": "Скидка до 40%. Для всех пользователей. Без ограничений на количество покупок\r\nСтавка: стандартная.\r\nАтрибуция по ссылке.\r\nДоступна для типов трафика: все разрешенные на оффере"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 40%. Для всех пользователей. Без ограничений на количество покупок\r\nСтавка: стандартная.\r\nАтрибуция по ссылке.\r\nДоступна для типов трафика: все разрешенные на оффере",
+            "date": "19.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467824,
+            "is_universal": false,
+            "name": "Скидки до 40% на текстиль!",
+            "promo_terms": "Скидка до 40%. Для всех пользователей. Без ограничений на количество покупок\r\nСтавка: стандартная.\r\nАтрибуция по ссылке.\r\nДоступна для типов трафика: все разрешенные на оффере",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467824,
+            "ord_marker": "2SDnjbuRUv1",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjbuRUv1",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467824?kc=GDESLON&erid=2SDnjbuRUv1"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467967,
+            "title": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467967?kc=gs2000&erid=2SDnjexB9u7",
+            "landing_terms": "Скидка 2000 рублей при покупке от 20000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "gs2000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467967,
+            "is_universal": false,
+            "name": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "promo_terms": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467967,
+            "ord_marker": "2SDnjexB9u7",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjexB9u7",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467967?kc=gs2000&erid=2SDnjexB9u7"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467969,
+            "title": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467969?kc=GDESLON2000&erid=2SDnjf198To",
+            "landing_terms": "Скидка 2000 рублей при покупке от 20000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON2000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467969,
+            "is_universal": false,
+            "name": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "promo_terms": "Скидка 2000 рублей при покупке от 20000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467969,
+            "ord_marker": "2SDnjf198To",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjf198To",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467969?kc=GDESLON2000&erid=2SDnjf198To"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467972,
+            "title": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467972?kc=gs10000&erid=2SDnjf2d7k9",
+            "landing_terms": "Скидка 10000 рублей при покупке от 100000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "gs10000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467972,
+            "is_universal": false,
+            "name": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "promo_terms": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467972,
+            "ord_marker": "2SDnjf2d7k9",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjf2d7k9",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467972?kc=gs10000&erid=2SDnjf2d7k9"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467974,
+            "title": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467974?kc=gs1000&erid=2SDnjbrnzHK",
+            "landing_terms": "Скидка 1000 рублей при покупке от 10000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "gs1000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467974,
+            "is_universal": false,
+            "name": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "promo_terms": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467974,
+            "ord_marker": "2SDnjbrnzHK",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjbrnzHK",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467974?kc=gs1000&erid=2SDnjbrnzHK"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467975,
+            "title": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467975?kc=GDESLON10000&erid=2SDnjbtGyZf",
+            "landing_terms": "Скидка 10000 рублей при покупке от 100000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON10000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467975,
+            "is_universal": false,
+            "name": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "promo_terms": "Скидка 10000 рублей при покупке от 100000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467975,
+            "ord_marker": "2SDnjbtGyZf",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjbtGyZf",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467975?kc=GDESLON10000&erid=2SDnjbtGyZf"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467978,
+            "title": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467978?kc=GDESLON1000&erid=2SDnjbzCvh3",
+            "landing_terms": "Скидка 1000 рублей при покупке от 10000 рублей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99272,
+            "code": "GDESLON1000",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467978,
+            "is_universal": false,
+            "name": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "promo_terms": "Скидка 1000 рублей при покупке от 10000 рублей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467978,
+            "ord_marker": "2SDnjbzCvh3",
+            "ord_custom_text": "Реклама. Рекламодатель Мытищинский филиал \"Твой Дом\" АО \"КРОКУС\" ИНН 7728115183, https://tvoydom.ru/. erid: 2SDnjbzCvh3",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467978?kc=GDESLON1000&erid=2SDnjbzCvh3"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10104478,
       "logo": "https://www.gdeslon.ru/uploads/users/104478/logos/big.png",
       "name": "tsvetomania.ru",
@@ -58557,6 +59135,144 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/444045?kc=gdeslon&erid=2SDnjcA4Lsb"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10116986,
+      "logo": "https://www.gdeslon.ru/uploads/users/116986/logos/big.png",
+      "name": "Инглекс",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://englex.ru/. erid: 2SDnjdsc1Xf",
+      "site": "https://englex.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 445613,
+            "title": "Скидка 40% на первую покупку уроков с русскоязычным преподавателем",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/445613?kc=gdeslon&erid=2SDnjdsc1Xf",
+            "landing_terms": "Скидка 40% на первую покупку уроков с русскоязычным преподавателем. Распространяется только на индивидуальные уроки и не суммируется с другими предложениями"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 116986,
+            "code": "gdeslon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 40% на первую покупку уроков с русскоязычным преподавателем. Распространяется только на индивидуальные уроки и не суммируется с другими предложениями",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 445613,
+            "is_universal": false,
+            "name": "Скидка 40% на первую покупку уроков с русскоязычным преподавателем",
+            "promo_terms": "Скидка 40% на первую покупку уроков с русскоязычным преподавателем. Распространяется только на индивидуальные уроки и не суммируется с другими предложениями",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 445613,
+            "ord_marker": "2SDnjdsc1Xf",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://englex.ru/. erid: 2SDnjdsc1Xf",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/445613?kc=gdeslon&erid=2SDnjdsc1Xf"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 445614,
+            "title": "3 урока английского с преподавателем в подарок!",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/445614?kc=START&erid=2SDnjetuWoT",
+            "landing_terms": "3 урока английского с преподавателем в подарок по промокоду"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 116986,
+            "code": "START",
+            "is_barcode": false,
+            "image": "",
+            "comment": "3 урока английского с преподавателем в подарок по промокоду",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 445614,
+            "is_universal": false,
+            "name": "3 урока английского с преподавателем в подарок!",
+            "promo_terms": "3 урока английского с преподавателем в подарок по промокоду",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 445614,
+            "ord_marker": "2SDnjetuWoT",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://englex.ru/. erid: 2SDnjetuWoT",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/445614?kc=START&erid=2SDnjetuWoT"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465728,
+            "title": "Скидка до 50%* на английский в онлайн-школе «Инглекс»",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465728?kc=FROST&erid=2SDnjefHpVS",
+            "landing_terms": "Подключайтесь к акции и зарабатывайте больше в праздничный сезон! Комиссия до 20% с каждой покупки курса. *Акция действует на первую покупку уроков с русскоязычным преподавателем и не суммируется с другими предложениями."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 116986,
+            "code": "FROST",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Подключайтесь к акции и зарабатывайте больше в праздничный сезон! Комиссия до 20% с каждой покупки курса. *Акция действует на первую покупку уроков с русскоязычным преподавателем и не суммируется с другими предложениями.",
+            "date": "04.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465728,
+            "is_universal": false,
+            "name": "Скидка до 50%* на английский в онлайн-школе «Инглекс»",
+            "promo_terms": "Подключайтесь к акции и зарабатывайте больше в праздничный сезон! Комиссия до 20% с каждой покупки курса. *Акция действует на первую покупку уроков с русскоязычным преподавателем и не суммируется с другими предложениями.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465728,
+            "ord_marker": "2SDnjefHpVS",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://englex.ru/. erid: 2SDnjefHpVS",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465728?kc=FROST&erid=2SDnjefHpVS"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -58903,6 +59619,62 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467552?erid=2SDnjeo6eA8"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10099157,
+      "logo": "https://www.gdeslon.ru/uploads/users/99157/logos/big.png",
+      "name": "Elementaree",
+      "category_name": "Доставка продуктов",
+      "product_info": "Реклама. Рекламодатель ООО \"ОЛИМП\" ИНН 7724417578, https://elementaree.ru/5x2b. erid: 2SDnjc8wXcf",
+      "site": "https://elementaree.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 456232,
+            "title": "−42% на первый заказ по мотивам «Одиссеи»",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/456232?kc=ODISSEYA&erid=2SDnjc8wXcf",
+            "landing_terms": "Скидка −42%  для новых пользователей на тематическую подборку по мотивам «Одиссеи»."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 99157,
+            "code": "ODISSEYA",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка −42%  для новых пользователей на тематическую подборку по мотивам «Одиссеи».",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 456232,
+            "is_universal": false,
+            "name": "−42% на первый заказ по мотивам «Одиссеи»",
+            "promo_terms": "Скидка −42%  для новых пользователей на тематическую подборку по мотивам «Одиссеи».",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 456232,
+            "ord_marker": "2SDnjc8wXcf",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ОЛИМП\" ИНН 7724417578, https://elementaree.ru/5x2b. erid: 2SDnjc8wXcf",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/456232?kc=ODISSEYA&erid=2SDnjc8wXcf"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -60166,6 +60938,200 @@
   },
   {
     "project": {
+      "id": 10106456,
+      "logo": "https://www.gdeslon.ru/uploads/users/106456/logos/big.png",
+      "name": "Круиз.онлайн RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО «Круиз.онлайн» ИНН 6315008371, https://kruiz.online/. erid: 2SDnjbxg2zx",
+      "site": "https://kruiz.online/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 462567,
+            "title": "1000 миль в программе лояльности Круиз Онлайн.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/462567?kc=GDESLON3&erid=2SDnjcdDiKv",
+            "landing_terms": "1000 миль в программе лояльности Круиз Онлайн на любой круиз. Ограничений нет - действуют на все круизы, теплоходы и лайнеры."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 106456,
+            "code": "GDESLON3",
+            "is_barcode": false,
+            "image": "",
+            "comment": "1000 миль в программе лояльности Круиз Онлайн на любой круиз. Ограничений нет - действуют на все круизы, теплоходы и лайнеры.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 462567,
+            "is_universal": false,
+            "name": "1000 миль в программе лояльности Круиз Онлайн.",
+            "promo_terms": "1000 миль в программе лояльности Круиз Онлайн на любой круиз. Ограничений нет - действуют на все круизы, теплоходы и лайнеры.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 462567,
+            "ord_marker": "2SDnjcdDiKv",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «Круиз.онлайн» ИНН 6315008371, https://kruiz.online/. erid: 2SDnjcdDiKv",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/462567?kc=GDESLON3&erid=2SDnjcdDiKv"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10109446,
+      "logo": "https://www.gdeslon.ru/uploads/users/109446/logos/big.png",
+      "name": "Kaspersky",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ЛАБОРАТОРИЯ КАСПЕРСКОГО АО ИНН 7713140469, https://kaspersky.ru/. erid: 2SDnjcVgJTD",
+      "site": "https://www.kaspersky.ru/home-security",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 457668,
+            "title": "Скидка -20% на Kaspersky Standard, Plus или Premium",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/457668?kc=GSPromo10&erid=2SDnjcVgJTD",
+            "landing_terms": "Скидка -20% на Kaspersky Standard, Plus или Premium"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 109446,
+            "code": "GSPromo10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка -20% на Kaspersky Standard, Plus или Premium",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 457668,
+            "is_universal": false,
+            "name": "Скидка -20% на Kaspersky Standard, Plus или Premium",
+            "promo_terms": "Скидка -20% на Kaspersky Standard, Plus или Premium",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 457668,
+            "ord_marker": "2SDnjcVgJTD",
+            "ord_custom_text": "Реклама. Рекламодатель ЛАБОРАТОРИЯ КАСПЕРСКОГО АО ИНН 7713140469, https://kaspersky.ru/. erid: 2SDnjcVgJTD",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/457668?kc=GSPromo10&erid=2SDnjcVgJTD"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467469,
+            "title": "Скидка 20% off on Premium, Plus, Standard",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467469?kc=pikabugs&erid=2SDnjeTd3Qp",
+            "landing_terms": "Скидка 20% off on Premium, Plus, Standard"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 109446,
+            "code": "pikabugs",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% off on Premium, Plus, Standard",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467469,
+            "is_universal": false,
+            "name": "Скидка 20% off on Premium, Plus, Standard",
+            "promo_terms": "Скидка 20% off on Premium, Plus, Standard",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467469,
+            "ord_marker": "2SDnjeTd3Qp",
+            "ord_custom_text": "Реклама. Рекламодатель ЛАБОРАТОРИЯ КАСПЕРСКОГО АО ИНН 7713140469, https://kaspersky.ru/. erid: 2SDnjeTd3Qp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467469?kc=pikabugs&erid=2SDnjeTd3Qp"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467470,
+            "title": "Скидка 20% off on Premium, Plus, Standard",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467470?kc=citytelecom&erid=2SDnjeWb1yW",
+            "landing_terms": "Скидка 20% off on Premium, Plus, Standard"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 109446,
+            "code": "citytelecom",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% off on Premium, Plus, Standard",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467470,
+            "is_universal": false,
+            "name": "Скидка 20% off on Premium, Plus, Standard",
+            "promo_terms": "Скидка 20% off on Premium, Plus, Standard",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467470,
+            "ord_marker": "2SDnjeWb1yW",
+            "ord_custom_text": "Реклама. Рекламодатель ЛАБОРАТОРИЯ КАСПЕРСКОГО АО ИНН 7713140469, https://kaspersky.ru/. erid: 2SDnjeWb1yW",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467470?kc=citytelecom&erid=2SDnjeWb1yW"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10117431,
       "logo": "https://www.gdeslon.ru/uploads/users/117431/logos/big.png",
       "name": "budu.ru",
@@ -60212,6 +61178,62 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/458582?kc=gdeslon&erid=2SDnjeWeHK1"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10110632,
+      "logo": "https://www.gdeslon.ru/uploads/users/110632/logos/big.png",
+      "name": "mircli.ru",
+      "category_name": "Интернет-магазин",
+      "product_info": "Реклама. Рекламодатель ООО \"МИРКЛИ\" ИНН 7743250099, https://mircli.ru/. erid: 2SDnjbpioP1",
+      "site": "https://mircli.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 458749,
+            "title": "Скидка 5% на все товары",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/458749?kc=GDESLON&erid=2SDnjbpioP1",
+            "landing_terms": "Скидка 5% на все товары"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 110632,
+            "code": "GDESLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5% на все товары",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 458749,
+            "is_universal": false,
+            "name": "Скидка 5% на все товары",
+            "promo_terms": "Скидка 5% на все товары",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 458749,
+            "ord_marker": "2SDnjbpioP1",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"МИРКЛИ\" ИНН 7743250099, https://mircli.ru/. erid: 2SDnjbpioP1",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/458749?kc=GDESLON&erid=2SDnjbpioP1"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -60783,6 +61805,62 @@
   },
   {
     "project": {
+      "id": 10101491,
+      "logo": "https://www.gdeslon.ru/uploads/users/101491/logos/big.png",
+      "name": "KANZLER",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"ЯНТАРЬ\" ИНН 7751068816, https://kanzler-style.ru/. erid: 2SDnjd5PwdV",
+      "site": "https://kanzler-style.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 461725,
+            "title": "Скидка -10% на весь ассортимент",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/461725?kc=gdeslon&erid=2SDnjd5PwdV",
+            "landing_terms": "Промокод дает 10% скидку на весь ассортимент кроме: подарочных карт. Нельзя одновременно применить два промокода. Действует только в интернет-магазине"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 101491,
+            "code": "gdeslon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Промокод дает 10% скидку на весь ассортимент кроме: подарочных карт. Нельзя одновременно применить два промокода. Действует только в интернет-магазине",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 461725,
+            "is_universal": false,
+            "name": "Скидка -10% на весь ассортимент",
+            "promo_terms": "Промокод дает 10% скидку на весь ассортимент кроме: подарочных карт. Нельзя одновременно применить два промокода. Действует только в интернет-магазине",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 461725,
+            "ord_marker": "2SDnjd5PwdV",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ЯНТАРЬ\" ИНН 7751068816, https://kanzler-style.ru/. erid: 2SDnjd5PwdV",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/461725?kc=gdeslon&erid=2SDnjd5PwdV"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10118488,
       "logo": "https://www.gdeslon.ru/uploads/users/118488/logos/big.png",
       "name": "odnajdy.ru",
@@ -60829,6 +61907,200 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/461992?kc=GdeSlonAntiq&erid=2SDnjdGCPkF"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10113390,
+      "logo": "https://www.gdeslon.ru/uploads/users/113390/logos/big.jpg",
+      "name": "Сберздоровье (Запись к врачу)",
+      "category_name": "Здоровый образ жизни",
+      "product_info": "Реклама. Рекламодатель ООО ИННОВАЦИОННАЯ МЕДИЦИНА ИНН 9706000111, https://lk.sberhealth.ru/laboratory-analyses. erid: 2SDnje1BYzQ",
+      "site": "https://sberhealth.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 462399,
+            "title": "Скидка до -20% на любые анализы",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/462399?kc=SKIDKA20SH&erid=2SDnje1BYzQ",
+            "landing_terms": "Скидка до 20% на любые анализы, а также бесплатная расшифровка результатов анализов с врачом. Скидка 20% распространяется на Гемотест, KDL, Хеликс и Ситилаб. На Инвитро действует скидка 10%."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 113390,
+            "code": "SKIDKA20SH",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 20% на любые анализы, а также бесплатная расшифровка результатов анализов с врачом. Скидка 20% распространяется на Гемотест, KDL, Хеликс и Ситилаб. На Инвитро действует скидка 10%.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 462399,
+            "is_universal": false,
+            "name": "Скидка до -20% на любые анализы",
+            "promo_terms": "Скидка до 20% на любые анализы, а также бесплатная расшифровка результатов анализов с врачом. Скидка 20% распространяется на Гемотест, KDL, Хеликс и Ситилаб. На Инвитро действует скидка 10%.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 462399,
+            "ord_marker": "2SDnje1BYzQ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО ИННОВАЦИОННАЯ МЕДИЦИНА ИНН 9706000111, https://lk.sberhealth.ru/laboratory-analyses. erid: 2SDnje1BYzQ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/462399?kc=SKIDKA20SH&erid=2SDnje1BYzQ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10111533,
+      "logo": "https://www.gdeslon.ru/uploads/users/111533/logos/big.jpg",
+      "name": "Яндекс Путешествия",
+      "category_name": "Путешествия и туризм",
+      "product_info": "Реклама. Рекламодатель ООО «ЯНДЕКС» ИНН 7736207543, https://360.yandex.ru/premium-plans/. erid: 2SDnjdvu8hJ",
+      "site": "https://travel.yandex.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 463551,
+            "title": "Скидка 30% на первые 3 месяца от Яндекс 360 для бизнеса.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/463551?kc=RAFINAD30B&erid=2SDnjdvu8hJ",
+            "landing_terms": "Скидка 30% на первые 3 месяца от Яндекс 360 для бизнеса. Почта, Диск, Телемост и еще другие бизнес сервисы доступны со скидкой 30% первые три месяца. Предложение доступно в Казахстане, Беларуси и Узбекистане новым организациям и организациям, до 250 сотрудников."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 111533,
+            "code": "RAFINAD30B",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 30% на первые 3 месяца от Яндекс 360 для бизнеса. Почта, Диск, Телемост и еще другие бизнес сервисы доступны со скидкой 30% первые три месяца. Предложение доступно в Казахстане, Беларуси и Узбекистане новым организациям и организациям, до 250 сотрудников.",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 463551,
+            "is_universal": false,
+            "name": "Скидка 30% на первые 3 месяца от Яндекс 360 для бизнеса.",
+            "promo_terms": "Скидка 30% на первые 3 месяца от Яндекс 360 для бизнеса. Почта, Диск, Телемост и еще другие бизнес сервисы доступны со скидкой 30% первые три месяца. Предложение доступно в Казахстане, Беларуси и Узбекистане новым организациям и организациям, до 250 сотрудников.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 463551,
+            "ord_marker": "2SDnjdvu8hJ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «ЯНДЕКС» ИНН 7736207543, https://360.yandex.ru/premium-plans/. erid: 2SDnjdvu8hJ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/463551?kc=RAFINAD30B&erid=2SDnjdvu8hJ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465531,
+            "title": "Яндекс Диск со скидкой 30%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465531?kc=GDESLON360YA&erid=2SDnjdLoRDN",
+            "landing_terms": "Скидка 30% на тарифы 200 ГБ/1ТБ/2ТБ, Семейный 1 ТБ на месяц/год. Гео: Россия, Казахстан, Беларусь. Предложение доступно для всех, кроме пользователей с действующей Лицензией. Автопродление по стандартной цене."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 111533,
+            "code": "GDESLON360YA",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 30% на тарифы 200 ГБ/1ТБ/2ТБ, Семейный 1 ТБ на месяц/год. Гео: Россия, Казахстан, Беларусь. Предложение доступно для всех, кроме пользователей с действующей Лицензией. Автопродление по стандартной цене.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465531,
+            "is_universal": false,
+            "name": "Яндекс Диск со скидкой 30%",
+            "promo_terms": "Скидка 30% на тарифы 200 ГБ/1ТБ/2ТБ, Семейный 1 ТБ на месяц/год. Гео: Россия, Казахстан, Беларусь. Предложение доступно для всех, кроме пользователей с действующей Лицензией. Автопродление по стандартной цене.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465531,
+            "ord_marker": "2SDnjdLoRDN",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «ЯНДЕКС» ИНН 7736207543, https://360.yandex.ru/premium-plans/. erid: 2SDnjdLoRDN",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465531?kc=GDESLON360YA&erid=2SDnjdLoRDN"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466996,
+            "title": "Новогодние Подарки от Яндекс 360! Скидка 45% на 1 ТБ",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466996?kc=RAFINADNY45&erid=2SDnjc9A1rk",
+            "landing_terms": "Скидка 45 % на годовой тариф «Для семьи» на 1 ТБ доступна по промокоду, при оплате сразу за год пользователям без активного тарифа Яндекс 360."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 111533,
+            "code": "RAFINADNY45",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 45 % на годовой тариф «Для семьи» на 1 ТБ доступна по промокоду, при оплате сразу за год пользователям без активного тарифа Яндекс 360.",
+            "date": "11.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466996,
+            "is_universal": false,
+            "name": "Новогодние Подарки от Яндекс 360! Скидка 45% на 1 ТБ",
+            "promo_terms": "Скидка 45 % на годовой тариф «Для семьи» на 1 ТБ доступна по промокоду, при оплате сразу за год пользователям без активного тарифа Яндекс 360.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466996,
+            "ord_marker": "2SDnjc9A1rk",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «ЯНДЕКС» ИНН 7736207543, https://360.yandex.ru/premium-plans/. erid: 2SDnjc9A1rk",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466996?kc=RAFINADNY45&erid=2SDnjc9A1rk"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -61549,6 +62821,282 @@
   },
   {
     "project": {
+      "id": 10104769,
+      "logo": "https://www.gdeslon.ru/uploads/users/104769/logos/big.jpg",
+      "name": "DoctorSlon",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"ДОКТОРСЛОН.РУ\" ИНН 7813215573, https://doctorslon.ru/. erid: 2SDnjf4EEdS",
+      "site": "https://doctorslon.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 464403,
+            "title": "Скидка 12%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464403?kc=RAFINADBF&erid=2SDnjf4EEdS",
+            "landing_terms": "Скидка 12% без ограничений для авторизованных пользователей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 104769,
+            "code": "RAFINADBF",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 12% без ограничений для авторизованных пользователей",
+            "date": "02.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 464403,
+            "is_universal": false,
+            "name": "Скидка 12%",
+            "promo_terms": "Скидка 12% без ограничений для авторизованных пользователей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 464403,
+            "ord_marker": "2SDnjf4EEdS",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ДОКТОРСЛОН.РУ\" ИНН 7813215573, https://doctorslon.ru/. erid: 2SDnjf4EEdS",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464403?kc=RAFINADBF&erid=2SDnjf4EEdS"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 464404,
+            "title": "Скидка 12%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464404?kc=RAFINADNY&erid=2SDnjbtQ7Ac",
+            "landing_terms": "Скидка 12% без ограничений для авторизованных пользователей"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 104769,
+            "code": "RAFINADNY",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 12% без ограничений для авторизованных пользователей",
+            "date": "27.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 464404,
+            "is_universal": false,
+            "name": "Скидка 12%",
+            "promo_terms": "Скидка 12% без ограничений для авторизованных пользователей",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 464404,
+            "ord_marker": "2SDnjbtQ7Ac",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ДОКТОРСЛОН.РУ\" ИНН 7813215573, https://doctorslon.ru/. erid: 2SDnjbtQ7Ac",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464404?kc=RAFINADNY&erid=2SDnjbtQ7Ac"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10084715,
+      "logo": "https://www.gdeslon.ru/uploads/users/84715/logos/big.png",
+      "name": "Xiaomi",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://mi-shop.com/ru/. erid: 2SDnjeatBBz",
+      "site": "https://mi-shop.com",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467755,
+            "title": "Скидка 10% на смартфоны/умные устройства/аксессуары. ​Смартфоны от 20 000₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467755?kc=MISHOP10&erid=2SDnjdeGpQL",
+            "landing_terms": "Скидка 10% на смартфоны/умные устройства/аксессуары. ​Смартфоны от 20 000₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 84715,
+            "code": "MISHOP10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на смартфоны/умные устройства/аксессуары. ​Смартфоны от 20 000₽",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467755,
+            "is_universal": false,
+            "name": "Скидка 10% на смартфоны/умные устройства/аксессуары. ​Смартфоны от 20 000₽",
+            "promo_terms": "Скидка 10% на смартфоны/умные устройства/аксессуары. ​Смартфоны от 20 000₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467755,
+            "ord_marker": "2SDnjdeGpQL",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://mi-shop.com/ru/. erid: 2SDnjdeGpQL",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467755?kc=MISHOP10&erid=2SDnjdeGpQL"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467756,
+            "title": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467756?kc=promkodgs18&erid=2SDnjdbJqqe",
+            "landing_terms": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 84715,
+            "code": "promkodgs18",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467756,
+            "is_universal": false,
+            "name": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "promo_terms": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467756,
+            "ord_marker": "2SDnjdbJqqe",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://mi-shop.com/ru/. erid: 2SDnjdbJqqe",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467756?kc=promkodgs18&erid=2SDnjdbJqqe"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467757,
+            "title": "Скидка до 3500 рублей на стиральные машины серии Mijia Front Load Washer Dryer",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467757?kc=WASH26&erid=2SDnjdfkogg",
+            "landing_terms": "Скидка до 3500 рублей на стиральные машины серии Mijia Front Load Washer Dryer"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 84715,
+            "code": "WASH26",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка до 3500 рублей на стиральные машины серии Mijia Front Load Washer Dryer",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467757,
+            "is_universal": false,
+            "name": "Скидка до 3500 рублей на стиральные машины серии Mijia Front Load Washer Dryer",
+            "promo_terms": "Скидка до 3500 рублей на стиральные машины серии Mijia Front Load Washer Dryer",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467757,
+            "ord_marker": "2SDnjdfkogg",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://mi-shop.com/ru/. erid: 2SDnjdfkogg",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467757?kc=WASH26&erid=2SDnjdfkogg"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467758,
+            "title": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467758?kc=MISHOP18&erid=2SDnjdcnq7z",
+            "landing_terms": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 84715,
+            "code": "MISHOP18",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467758,
+            "is_universal": false,
+            "name": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "promo_terms": "Скидка 2 000₽ при покупке смартфона Xaiomi 18 Pro/18 Pro Max.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467758,
+            "ord_marker": "2SDnjdcnq7z",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://mi-shop.com/ru/. erid: 2SDnjdcnq7z",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467758?kc=MISHOP18&erid=2SDnjdcnq7z"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10117508,
       "logo": "https://www.gdeslon.ru/uploads/users/117508/logos/big.jpg",
       "name": "iledebeaute.ru",
@@ -61605,6 +63153,62 @@
   },
   {
     "project": {
+      "id": 10102317,
+      "logo": "https://www.gdeslon.ru/uploads/users/102317/logos/big.png",
+      "name": "eduson.academy",
+      "category_name": "Образование",
+      "product_info": "Реклама. Рекламодатель ООО Эдюсон ИНН 7729779476, https://eduson.academy. erid: 2SDnjezhhRE",
+      "site": "https://eduson.academy/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 464914,
+            "title": "Скидка -5% на все курсы",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464914?kc=GDESLON&erid=2SDnjezhhRE",
+            "landing_terms": "Скидка -5% на все курсы"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 102317,
+            "code": "GDESLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка -5% на все курсы",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 464914,
+            "is_universal": false,
+            "name": "Скидка -5% на все курсы",
+            "promo_terms": "Скидка -5% на все курсы",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 464914,
+            "ord_marker": "2SDnjezhhRE",
+            "ord_custom_text": "Реклама. Рекламодатель ООО Эдюсон ИНН 7729779476, https://eduson.academy. erid: 2SDnjezhhRE",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464914?kc=GDESLON&erid=2SDnjezhhRE"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10111218,
       "logo": "https://www.gdeslon.ru/uploads/users/111218/logos/big.jpg",
       "name": "lingualeo.com/ru",
@@ -61651,6 +63255,62 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/464958?kc=rafinad&erid=2SDnjc3D1hW"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10111158,
+      "logo": "https://www.gdeslon.ru/uploads/users/111158/logos/big.png",
+      "name": "baon.ru",
+      "category_name": "Одежда и обувь",
+      "product_info": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://baon.ru/. erid: 2SDnjdK9KMW",
+      "site": "https://baon.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465154,
+            "title": "Скидка -10% на заказ",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465154?kc=GDESLON&erid=2SDnjdK9KMW",
+            "landing_terms": "Скидка -10% на заказ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 111158,
+            "code": "GDESLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка -10% на заказ",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465154,
+            "is_universal": false,
+            "name": "Скидка -10% на заказ",
+            "promo_terms": "Скидка -10% на заказ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465154,
+            "ord_marker": "2SDnjdK9KMW",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://baon.ru/. erid: 2SDnjdK9KMW",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465154?kc=GDESLON&erid=2SDnjdK9KMW"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -61840,6 +63500,256 @@
   },
   {
     "project": {
+      "id": 10117590,
+      "logo": "https://www.gdeslon.ru/uploads/users/117590/logos/big.png",
+      "name": "Максавит RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"УК \"МАКСАВИТ\" ИНН 5262333239, https://maksavit.ru/. erid: 2SDnjeuMgYC",
+      "site": "https://maksavit.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465264,
+            "title": "Скидка 5% при заказе от 1500 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465264?kc=%D0%A2%D0%90%D0%97%D0%94%D0%9E%D0%A0%D0%9E%D0%92%D0%AC%D0%95&erid=2SDnjeuMgYC",
+            "landing_terms": "Скидка 5% при одном заказе от 1500 руб. Не суммируется с действующими скидками и списанием бонусов. Экономия до 200 руб."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 117590,
+            "code": "ТАЗДОРОВЬЕ",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5% при одном заказе от 1500 руб. Не суммируется с действующими скидками и списанием бонусов. Экономия до 200 руб.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465264,
+            "is_universal": false,
+            "name": "Скидка 5% при заказе от 1500 рублей",
+            "promo_terms": "Скидка 5% при одном заказе от 1500 руб. Не суммируется с действующими скидками и списанием бонусов. Экономия до 200 руб.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465264,
+            "ord_marker": "2SDnjeuMgYC",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"УК \"МАКСАВИТ\" ИНН 5262333239, https://maksavit.ru/. erid: 2SDnjeuMgYC",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465264?kc=%D0%A2%D0%90%D0%97%D0%94%D0%9E%D0%A0%D0%9E%D0%92%D0%AC%D0%95&erid=2SDnjeuMgYC"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10112098,
+      "logo": "https://www.gdeslon.ru/uploads/users/112098/logos/big.png",
+      "name": "gipfel.ru",
+      "category_name": "Всё для дома",
+      "product_info": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://gipfel.ru/. erid: 2SDnjdZdiUC",
+      "site": "https://gipfel.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466863,
+            "title": "скидка 11%, на товары со скидкой не выше 30%, сумма заказа от 6000",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466863?kc=gdeslon11&erid=2SDnjegoWQ4",
+            "landing_terms": "скидка 11%, на товары со скидкой не выше 30%, сумма заказа от 6000"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112098,
+            "code": "gdeslon11",
+            "is_barcode": false,
+            "image": "",
+            "comment": "скидка 11%, на товары со скидкой не выше 30%, сумма заказа от 6000",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466863,
+            "is_universal": false,
+            "name": "скидка 11%, на товары со скидкой не выше 30%, сумма заказа от 6000",
+            "promo_terms": "скидка 11%, на товары со скидкой не выше 30%, сумма заказа от 6000",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466863,
+            "ord_marker": "2SDnjegoWQ4",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://gipfel.ru/. erid: 2SDnjegoWQ4",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466863?kc=gdeslon11&erid=2SDnjegoWQ4"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466864,
+            "title": "скидка 13%, на товары со скидкой не выше 30%, сумма заказа от 8000",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466864?kc=gdeslon13&erid=2SDnjefKX7i",
+            "landing_terms": "скидка 13%, на товары со скидкой не выше 30%, сумма заказа от 8000"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112098,
+            "code": "gdeslon13",
+            "is_barcode": false,
+            "image": "",
+            "comment": "скидка 13%, на товары со скидкой не выше 30%, сумма заказа от 8000",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466864,
+            "is_universal": false,
+            "name": "скидка 13%, на товары со скидкой не выше 30%, сумма заказа от 8000",
+            "promo_terms": "скидка 13%, на товары со скидкой не выше 30%, сумма заказа от 8000",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466864,
+            "ord_marker": "2SDnjefKX7i",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://gipfel.ru/. erid: 2SDnjefKX7i",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466864?kc=gdeslon13&erid=2SDnjefKX7i"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466865,
+            "title": "скидка 15%, на товары со скидкой не выше 30%, сумма заказа от 10000",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466865?kc=gdeslon15&erid=2SDnjeiHVgQ",
+            "landing_terms": "скидка 15%, на товары со скидкой не выше 30%, сумма заказа от 10000"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112098,
+            "code": "gdeslon15",
+            "is_barcode": false,
+            "image": "",
+            "comment": "скидка 15%, на товары со скидкой не выше 30%, сумма заказа от 10000",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466865,
+            "is_universal": false,
+            "name": "скидка 15%, на товары со скидкой не выше 30%, сумма заказа от 10000",
+            "promo_terms": "скидка 15%, на товары со скидкой не выше 30%, сумма заказа от 10000",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466865,
+            "ord_marker": "2SDnjeiHVgQ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"АДВ-КЕЙК\" ИНН 9705066208, https://gipfel.ru/. erid: 2SDnjeiHVgQ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466865?kc=gdeslon15&erid=2SDnjeiHVgQ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10110293,
+      "logo": "https://www.gdeslon.ru/uploads/users/110293/logos/big.png",
+      "name": "z51.ru",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"БИЗНЕС-ФАБРИКА\" ИНН 7714631170, https://z51.ru/. erid: 2SDnjcNSXD6",
+      "site": "https://z51.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465614,
+            "title": "Скидка 10% на все кресла, столы и девайсы",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465614?kc=GS10&erid=2SDnjcNSXD6",
+            "landing_terms": "Скидка 10% на все кресла, столы и девайсы"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 110293,
+            "code": "GS10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на все кресла, столы и девайсы",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465614,
+            "is_universal": false,
+            "name": "Скидка 10% на все кресла, столы и девайсы",
+            "promo_terms": "Скидка 10% на все кресла, столы и девайсы",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465614,
+            "ord_marker": "2SDnjcNSXD6",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"БИЗНЕС-ФАБРИКА\" ИНН 7714631170, https://z51.ru/. erid: 2SDnjcNSXD6",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465614?kc=GS10&erid=2SDnjcNSXD6"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10118026,
       "logo": "https://www.gdeslon.ru/uploads/users/118026/logos/big.png",
       "name": "nethouse.ru",
@@ -61886,6 +63796,144 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465730?kc=nhgdeslon500&erid=2SDnjeJeiFe"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10118669,
+      "logo": "https://www.gdeslon.ru/uploads/users/118669/logos/big.png",
+      "name": "Remington RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО «Ремингтон СВ» ИНН 4400014580, https://remingtonsw.ru/. erid: 2SDnjdNLkAp",
+      "site": "https://remingtonsw.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465836,
+            "title": "Скидка 5% на первый заказ, не действует на товары со скидкой",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465836?kc=GdeSlon&erid=2SDnjdNLkAp",
+            "landing_terms": "Скидка 5% на первый заказ, не действует на товары со скидкой"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 118669,
+            "code": "GdeSlon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5% на первый заказ, не действует на товары со скидкой",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465836,
+            "is_universal": false,
+            "name": "Скидка 5% на первый заказ, не действует на товары со скидкой",
+            "promo_terms": "Скидка 5% на первый заказ, не действует на товары со скидкой",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465836,
+            "ord_marker": "2SDnjdNLkAp",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «Ремингтон СВ» ИНН 4400014580, https://remingtonsw.ru/. erid: 2SDnjdNLkAp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465836?kc=GdeSlon&erid=2SDnjdNLkAp"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 465948,
+            "title": "Скидка 35% на одну любую онлайн-консультацию",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465948?kc=TELEMED35SH&erid=2SDnjbq3fvc",
+            "landing_terms": "Скидка 35% на одну любую онлайн-консультацию. Промокод вводится на сайте, после его применения цены автоматически изменятся. Не действует на консультацию психолога и пакеты услуг."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 118669,
+            "code": "TELEMED35SH",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 35% на одну любую онлайн-консультацию. Промокод вводится на сайте, после его применения цены автоматически изменятся. Не действует на консультацию психолога и пакеты услуг.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 465948,
+            "is_universal": false,
+            "name": "Скидка 35% на одну любую онлайн-консультацию",
+            "promo_terms": "Скидка 35% на одну любую онлайн-консультацию. Промокод вводится на сайте, после его применения цены автоматически изменятся. Не действует на консультацию психолога и пакеты услуг.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 465948,
+            "ord_marker": "2SDnjbq3fvc",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «Ремингтон СВ» ИНН 4400014580, https://remingtonsw.ru/. erid: 2SDnjbq3fvc",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/465948?kc=TELEMED35SH&erid=2SDnjbq3fvc"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466290,
+            "title": "Скидка 6% на первый заказ, не действует на товары со скидкой",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466290?kc=GdeSlonNY&erid=2SDnjd4MpCc",
+            "landing_terms": "Скидка 6% на первый заказ, не действует на товары со скидкой"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 118669,
+            "code": "GdeSlonNY",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 6% на первый заказ, не действует на товары со скидкой",
+            "date": "01.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466290,
+            "is_universal": false,
+            "name": "Скидка 6% на первый заказ, не действует на товары со скидкой",
+            "promo_terms": "Скидка 6% на первый заказ, не действует на товары со скидкой",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466290,
+            "ord_marker": "2SDnjd4MpCc",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «Ремингтон СВ» ИНН 4400014580, https://remingtonsw.ru/. erid: 2SDnjd4MpCc",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466290?kc=GdeSlonNY&erid=2SDnjd4MpCc"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -62378,6 +64426,159 @@
   },
   {
     "project": {
+      "id": 10086276,
+      "logo": "https://www.gdeslon.ru/uploads/users/86276/logos/big.jpg",
+      "name": "leomax.ru",
+      "category_name": "Аптека и здоровье",
+      "product_info": "Реклама. Рекламодатель ООО \"ШОП ТВ\" ИНН 7723823400, https://www.leomax.ru/. erid: 2SDnjd4TCWp",
+      "site": "https://www.leomax.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466757,
+            "title": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466757?kc=KOD15&erid=2SDnjd4TCWp",
+            "landing_terms": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 86276,
+            "code": "KOD15",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы.",
+            "date": "30.04.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466757,
+            "is_universal": false,
+            "name": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров",
+            "promo_terms": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466757,
+            "ord_marker": "2SDnjd4TCWp",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ШОП ТВ\" ИНН 7723823400, https://www.leomax.ru/. erid: 2SDnjd4TCWp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466757?kc=KOD15&erid=2SDnjd4TCWp"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 466758,
+            "title": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466758?kc=KODNEW&erid=2SDnjd1VDx8",
+            "landing_terms": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 86276,
+            "code": "KODNEW",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы.",
+            "date": "30.04.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 466758,
+            "is_universal": false,
+            "name": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров",
+            "promo_terms": "Скидка 15% на покупку от 3999 руб. на весь ассортимент сайта, кроме ликвидационных товаров. Промокод действует один раз для одного клиента. Действует на первые и повторные заказы.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 466758,
+            "ord_marker": "2SDnjd1VDx8",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ШОП ТВ\" ИНН 7723823400, https://www.leomax.ru/. erid: 2SDnjd1VDx8",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/466758?kc=KODNEW&erid=2SDnjd1VDx8"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10114667,
+      "logo": "https://www.gdeslon.ru/uploads/users/114667/logos/big.jpg",
+      "name": "mnogomebeli.com",
+      "category_name": "Всё для дома",
+      "product_info": "Реклама. Рекламодатель ООО \"ДЕЛЬТА-ПЛАН\" ИНН 6662126172, https://mnogomebeli.com/. erid: 2SDnjdDRVTz",
+      "site": "https://mnogomebeli.com",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468936,
+            "title": "Скидка до 5000 рублей.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468936?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD&erid=2SDnjdAU4BP",
+            "landing_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.,скидка 2 000 при покупке от 60 000 до 79 999 руб.,Скидка 3 000 при покупке от 80 000 до 99 999 руб., скидка 5 000 при покупке от 100 000 руб."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 114667,
+            "code": "гдеслон",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.,скидка 2 000 при покупке от 60 000 до 79 999 руб.,Скидка 3 000 при покупке от 80 000 до 99 999 руб., скидка 5 000 при покупке от 100 000 руб.",
+            "date": "12.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468936,
+            "is_universal": false,
+            "name": "Скидка до 5000 рублей.",
+            "promo_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.,скидка 2 000 при покупке от 60 000 до 79 999 руб.,Скидка 3 000 при покупке от 80 000 до 99 999 руб., скидка 5 000 при покупке от 100 000 руб.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468936,
+            "ord_marker": "2SDnjdAU4BP",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ДЕЛЬТА-ПЛАН\" ИНН 6662126172, https://mnogomebeli.com/. erid: 2SDnjdAU4BP",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468936?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD&erid=2SDnjdAU4BP"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10115307,
       "logo": "https://www.gdeslon.ru/uploads/users/115307/logos/big.jpg",
       "name": "ollis.ru",
@@ -62766,6 +64967,62 @@
   },
   {
     "project": {
+      "id": 10114082,
+      "logo": "https://www.gdeslon.ru/uploads/users/114082/logos/big.png",
+      "name": "divanboss.ru",
+      "category_name": "Всё для дома",
+      "product_info": "Реклама. Рекламодатель КОММУНИКАЦИОННОЕ АГЕНТСТВО ЭД МАРК ООО ИНН 6671376813, https://divanboss.ru/. erid: 2SDnjcNMrg4",
+      "site": "https://divanboss.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467300,
+            "title": "Скидка до 5000 рублей",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467300?kc=%D0%93%D0%94%D0%95%D0%A1%D0%9B%D0%9E%D0%9D&erid=2SDnjcNMrg4",
+            "landing_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.Скидка 2 000 рублей при покупке от 60 000 до 79 999 руб.Скидка 3 000 рублей при покупке от 80 000 до 99 999 руб.Скидка 5 000 рублей при покупке от 100 000 руб."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 114082,
+            "code": "ГДЕСЛОН",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.Скидка 2 000 рублей при покупке от 60 000 до 79 999 руб.Скидка 3 000 рублей при покупке от 80 000 до 99 999 руб.Скидка 5 000 рублей при покупке от 100 000 руб.",
+            "date": "28.02.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467300,
+            "is_universal": false,
+            "name": "Скидка до 5000 рублей",
+            "promo_terms": "Скидка 500 рублей при покупке от 20 000 до 59 999 руб.Скидка 2 000 рублей при покупке от 60 000 до 79 999 руб.Скидка 3 000 рублей при покупке от 80 000 до 99 999 руб.Скидка 5 000 рублей при покупке от 100 000 руб.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467300,
+            "ord_marker": "2SDnjcNMrg4",
+            "ord_custom_text": "Реклама. Рекламодатель КОММУНИКАЦИОННОЕ АГЕНТСТВО ЭД МАРК ООО ИНН 6671376813, https://divanboss.ru/. erid: 2SDnjcNMrg4",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467300?kc=%D0%93%D0%94%D0%95%D0%A1%D0%9B%D0%9E%D0%9D&erid=2SDnjcNMrg4"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10104092,
       "logo": "https://www.gdeslon.ru/uploads/users/104092/logos/big.png",
       "name": "medi-salon.ru",
@@ -62822,6 +65079,62 @@
   },
   {
     "project": {
+      "id": 10105078,
+      "logo": "https://www.gdeslon.ru/uploads/users/105078/logos/big.png",
+      "name": "alter.ru",
+      "category_name": "Услуги",
+      "product_info": "Реклама. Рекламодатель ООО \"ЭД.ПАРТНЕРС\" ИНН 7714482874, https://alter.ru/. erid: 2SDnjeNzfnk",
+      "site": "https://alter.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467523,
+            "title": "Скидка 20% на первую сессию",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467523?kc=SLON20&erid=2SDnjeNzfnk",
+            "landing_terms": "Скидка 20% на первую сессию"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 105078,
+            "code": "SLON20",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% на первую сессию",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467523,
+            "is_universal": false,
+            "name": "Скидка 20% на первую сессию",
+            "promo_terms": "Скидка 20% на первую сессию",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467523,
+            "ord_marker": "2SDnjeNzfnk",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"ЭД.ПАРТНЕРС\" ИНН 7714482874, https://alter.ru/. erid: 2SDnjeNzfnk",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467523?kc=SLON20&erid=2SDnjeNzfnk"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10110295,
       "logo": "https://www.gdeslon.ru/uploads/users/110295/logos/big.png",
       "name": "aimclo.ru",
@@ -62868,6 +65181,979 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467524?kc=gdeslon1&erid=2SDnjeps5xg"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10094588,
+      "logo": "https://www.gdeslon.ru/uploads/users/94588/logos/big.jpg",
+      "name": "Netology",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель Нетология ООО ИНН 7726464125, https://netology.ru/. erid: 2SDnjc8fpha",
+      "site": "https://netology.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469028,
+            "title": "Скидка 20 000 руб. на программы с ВУЗами",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469028?kc=DPOVOCPA&erid=2SDnjeZRnbf",
+            "landing_terms": "Скидка 20 000 руб. на программы с ВУЗами"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 94588,
+            "code": "DPOVOCPA",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20 000 руб. на программы с ВУЗами",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469028,
+            "is_universal": false,
+            "name": "Скидка 20 000 руб. на программы с ВУЗами",
+            "promo_terms": "Скидка 20 000 руб. на программы с ВУЗами",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469028,
+            "ord_marker": "2SDnjeZRnbf",
+            "ord_custom_text": "Реклама. Рекламодатель Нетология ООО ИНН 7726464125, https://netology.ru/. erid: 2SDnjeZRnbf",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469028?kc=DPOVOCPA&erid=2SDnjeZRnbf"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469029,
+            "title": "Скидка 30 000 руб. на новую программу «ИИ для инженеров»",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469029?kc=AIENGCPA&erid=2SDnjeWTp2y",
+            "landing_terms": "Скидка 30 000 руб. на новую программу «ИИ для инженеров»"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 94588,
+            "code": "AIENGCPA",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 30 000 руб. на новую программу «ИИ для инженеров»",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469029,
+            "is_universal": false,
+            "name": "Скидка 30 000 руб. на новую программу «ИИ для инженеров»",
+            "promo_terms": "Скидка 30 000 руб. на новую программу «ИИ для инженеров»",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469029,
+            "ord_marker": "2SDnjeWTp2y",
+            "ord_custom_text": "Реклама. Рекламодатель Нетология ООО ИНН 7726464125, https://netology.ru/. erid: 2SDnjeWTp2y",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469029?kc=AIENGCPA&erid=2SDnjeWTp2y"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10112586,
+      "logo": "https://www.gdeslon.ru/uploads/users/112586/logos/big.jpg",
+      "name": "СберДевайсы",
+      "category_name": "Всё для дома",
+      "product_info": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjcphVJt",
+      "site": "https://sberdevices.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467686,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467686?kc=bestbenefits5&erid=2SDnjcphVJt",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "bestbenefits5",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467686,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467686,
+            "ord_marker": "2SDnjcphVJt",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjcphVJt",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467686?kc=bestbenefits5&erid=2SDnjcphVJt"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467687,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467687?kc=BONUSGS&erid=2SDnjcrBUbE",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "BONUSGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467687,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467687,
+            "ord_marker": "2SDnjcrBUbE",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjcrBUbE",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467687?kc=BONUSGS&erid=2SDnjcrBUbE"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467689,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467689?kc=GDESLON5&erid=2SDnjcu9T9v",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "GDESLON5",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467689,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467689,
+            "ord_marker": "2SDnjcu9T9v",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjcu9T9v",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467689?kc=GDESLON5&erid=2SDnjcu9T9v"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467690,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467690?kc=GDESLON6&erid=2SDnjcx7Ric",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "GDESLON6",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467690,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467690,
+            "ord_marker": "2SDnjcx7Ric",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjcx7Ric",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467690?kc=GDESLON6&erid=2SDnjcx7Ric"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467692,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467692?kc=KODEXGS&erid=2SDnjd15QHJ",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "KODEXGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467692,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467692,
+            "ord_marker": "2SDnjd15QHJ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd15QHJ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467692?kc=KODEXGS&erid=2SDnjd15QHJ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467694,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467694?kc=KODIOGS&erid=2SDnjd2ZPZe",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "KODIOGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467694,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467694,
+            "ord_marker": "2SDnjd2ZPZe",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd2ZPZe",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467694?kc=KODIOGS&erid=2SDnjd2ZPZe"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467695,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467695?kc=KUPONGS&erid=2SDnjd43Nqz",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "KUPONGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467695,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467695,
+            "ord_marker": "2SDnjd43Nqz",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd43Nqz",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467695?kc=KUPONGS&erid=2SDnjd43Nqz"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467696,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467696?kc=LIFEHGS&erid=2SDnjd71MQg",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "LIFEHGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467696,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467696,
+            "ord_marker": "2SDnjd71MQg",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd71MQg",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467696?kc=LIFEHGS&erid=2SDnjd71MQg"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467697,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467697?kc=PHELPGS&erid=2SDnjd5XN8L",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "PHELPGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467697,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467697,
+            "ord_marker": "2SDnjd5XN8L",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd5XN8L",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467697?kc=PHELPGS&erid=2SDnjd5XN8L"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467699,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467699?kc=PIKABUGS&erid=2SDnjd9yKyN",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "PIKABUGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467699,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467699,
+            "ord_marker": "2SDnjd9yKyN",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjd9yKyN",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467699?kc=PIKABUGS&erid=2SDnjd9yKyN"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467701,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467701?kc=PKODMEGS&erid=2SDnjdCwJY4",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "PKODMEGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467701,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467701,
+            "ord_marker": "2SDnjdCwJY4",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdCwJY4",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467701?kc=PKODMEGS&erid=2SDnjdCwJY4"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467702,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467702?kc=PROMKODGS&erid=2SDnjdERHpQ",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "PROMKODGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467702,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467702,
+            "ord_marker": "2SDnjdERHpQ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdERHpQ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467702?kc=PROMKODGS&erid=2SDnjdERHpQ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467703,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467703?kc=PROMOGS&erid=2SDnjdFuH6k",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "PROMOGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467703,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467703,
+            "ord_marker": "2SDnjdFuH6k",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdFuH6k",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467703?kc=PROMOGS&erid=2SDnjdFuH6k"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467704,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467704?kc=RUKODIGS&erid=2SDnjdHPGP6",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "RUKODIGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467704,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467704,
+            "ord_marker": "2SDnjdHPGP6",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdHPGP6",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467704?kc=RUKODIGS&erid=2SDnjdHPGP6"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467705,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467705?kc=RUPRMKGS&erid=2SDnjdJsFfS",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "RUPRMKGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467705,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467705,
+            "ord_marker": "2SDnjdJsFfS",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdJsFfS",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467705?kc=RUPRMKGS&erid=2SDnjdJsFfS"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467706,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467706?kc=SHOPGS&erid=2SDnjdLMEwn",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "SHOPGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467706,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467706,
+            "ord_marker": "2SDnjdLMEwn",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdLMEwn",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467706?kc=SHOPGS&erid=2SDnjdLMEwn"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467707,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467707?kc=SKIDKVGS&erid=2SDnjdMqEE8",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "SKIDKVGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467707,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467707,
+            "ord_marker": "2SDnjdMqEE8",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdMqEE8",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467707?kc=SKIDKVGS&erid=2SDnjdMqEE8"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467708,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467708?kc=SPORTSGS&erid=2SDnjdPKDWU",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "SPORTSGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467708,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467708,
+            "ord_marker": "2SDnjdPKDWU",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdPKDWU",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467708?kc=SPORTSGS&erid=2SDnjdPKDWU"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467709,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467709?kc=TONKOGS&erid=2SDnjdQoCnp",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "TONKOGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467709,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467709,
+            "ord_marker": "2SDnjdQoCnp",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdQoCnp",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467709?kc=TONKOGS&erid=2SDnjdQoCnp"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467710,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467710?kc=VPALTOGS&erid=2SDnjdSHC5A",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "VPALTOGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467710,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467710,
+            "ord_marker": "2SDnjdSHC5A",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdSHC5A",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467710?kc=VPALTOGS&erid=2SDnjdSHC5A"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 467711,
+            "title": "Скидка 5%",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467711?kc=ZENGS&erid=2SDnjdVFAdr",
+            "landing_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 112586,
+            "code": "ZENGS",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 467711,
+            "is_universal": false,
+            "name": "Скидка 5%",
+            "promo_terms": "Скидка  5%.Скидка суммируется с акциями на сайте. Действует на все категории, кроме Умное кольцо и ЭУИ",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 467711,
+            "ord_marker": "2SDnjdVFAdr",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"С-МАРКЕТИНГ\" ИНН 7736319695, https://sberdevices.ru/. erid: 2SDnjdVFAdr",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/467711?kc=ZENGS&erid=2SDnjdVFAdr"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -63098,6 +66384,144 @@
   },
   {
     "project": {
+      "id": 10114574,
+      "logo": "https://www.gdeslon.ru/uploads/users/114574/logos/big.jpg",
+      "name": "Яндекс Путешествия",
+      "category_name": "Путешествия и туризм",
+      "product_info": "Реклама. Рекламодатель ЯНДЕКС.ВЕРТИКАЛИ ООО ИНН 7704340327, https://travel.yandex.ru. erid: 2SDnjeZTTvu",
+      "site": "https://travel.yandex.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468776,
+            "title": "Скидка 5%, но не более 50 000 ₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468776?kc=GS-WORLD5&erid=2SDnjeZTTvu",
+            "landing_terms": "Скидка 5%, но не более 50 000 ₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 114574,
+            "code": "GS-WORLD5",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 5%, но не более 50 000 ₽",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468776,
+            "is_universal": false,
+            "name": "Скидка 5%, но не более 50 000 ₽",
+            "promo_terms": "Скидка 5%, но не более 50 000 ₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468776,
+            "ord_marker": "2SDnjeZTTvu",
+            "ord_custom_text": "Реклама. Рекламодатель ЯНДЕКС.ВЕРТИКАЛИ ООО ИНН 7704340327, https://travel.yandex.ru. erid: 2SDnjeZTTvu",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468776?kc=GS-WORLD5&erid=2SDnjeZTTvu"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468987,
+            "title": "Скидка 2500 от 25000 р.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468987?kc=DI-PRO2O27&erid=2SDnjeH5EeR",
+            "landing_terms": "Скидка 2500 от 25000 р. с проживанием 01.01.2027–31.12.2027 на отели со страницы https://special.travel.yandex.ru/promo/rekomenduem/ Одно применение на аккаунт. Баллы Плюса не начисляются. Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 114574,
+            "code": "DI-PRO2O27",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 2500 от 25000 р. с проживанием 01.01.2027–31.12.2027 на отели со страницы https://special.travel.yandex.ru/promo/rekomenduem/ Одно применение на аккаунт. Баллы Плюса не начисляются. Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468987,
+            "is_universal": false,
+            "name": "Скидка 2500 от 25000 р.",
+            "promo_terms": "Скидка 2500 от 25000 р. с проживанием 01.01.2027–31.12.2027 на отели со страницы https://special.travel.yandex.ru/promo/rekomenduem/ Одно применение на аккаунт. Баллы Плюса не начисляются. Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468987,
+            "ord_marker": "2SDnjeH5EeR",
+            "ord_custom_text": "Реклама. Рекламодатель ЯНДЕКС.ВЕРТИКАЛИ ООО ИНН 7704340327, https://travel.yandex.ru. erid: 2SDnjeH5EeR",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468987?kc=DI-PRO2O27&erid=2SDnjeH5EeR"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468988,
+            "title": "Скидка 1000 ₽ от 10 000 ₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468988?kc=GS-ALL2O27&erid=2SDnjeJZDvm",
+            "landing_terms": "Скидка 1000 ₽ от 10 000 ₽ с проживанием 01.01.2027–31.12.2027.Одно применение на аккаунт. Баллы Плюса не начисляются.Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 114574,
+            "code": "GS-ALL2O27",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 1000 ₽ от 10 000 ₽ с проживанием 01.01.2027–31.12.2027.Одно применение на аккаунт. Баллы Плюса не начисляются.Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/",
+            "date": "31.12.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468988,
+            "is_universal": false,
+            "name": "Скидка 1000 ₽ от 10 000 ₽",
+            "promo_terms": "Скидка 1000 ₽ от 10 000 ₽ с проживанием 01.01.2027–31.12.2027.Одно применение на аккаунт. Баллы Плюса не начисляются.Условия промокодов, ограничения https://yandex.ru/legal/travel_promocode/ru/",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468988,
+            "ord_marker": "2SDnjeJZDvm",
+            "ord_custom_text": "Реклама. Рекламодатель ЯНДЕКС.ВЕРТИКАЛИ ООО ИНН 7704340327, https://travel.yandex.ru. erid: 2SDnjeJZDvm",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468988?kc=GS-ALL2O27&erid=2SDnjeJZDvm"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10115800,
       "logo": "https://www.gdeslon.ru/uploads/users/115800/logos/big.png",
       "name": "tez-tour.com",
@@ -63154,6 +66578,118 @@
   },
   {
     "project": {
+      "id": 10091024,
+      "logo": "https://www.gdeslon.ru/uploads/users/91024/logos/big.png",
+      "name": "TefalRU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель ООО \"БРЕНДФОРМАНС\" ИНН 7810984370, https://tefal.ru/. erid: 2SDnjd78FKB",
+      "site": "https://tefal.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468923,
+            "title": "Скидка 10% на  заказ!",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468923?kc=AF_gdeslon10&erid=2SDnjeGBqtZ",
+            "landing_terms": "Скидка 10% на  заказ!"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 91024,
+            "code": "AF_gdeslon10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на  заказ!",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468923,
+            "is_universal": false,
+            "name": "Скидка 10% на  заказ!",
+            "promo_terms": "Скидка 10% на  заказ!",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468923,
+            "ord_marker": "2SDnjeGBqtZ",
+            "ord_custom_text": "Реклама. Рекламодатель ООО \"БРЕНДФОРМАНС\" ИНН 7810984370, https://tefal.ru/. erid: 2SDnjeGBqtZ",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468923?kc=AF_gdeslon10&erid=2SDnjeGBqtZ"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10108864,
+      "logo": "https://www.gdeslon.ru/uploads/users/108864/logos/big.png",
+      "name": "Zdravcity RU",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель АО ЦЕНТР ВНЕДРЕНИЯ ПРОТЕК ИНН 7724053916, https://zdravcity.ru/. erid: 2SDnjc7STQ9",
+      "site": "https://zdravcity.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 468863,
+            "title": "Скидка 10% на первый заказ",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468863?kc=gdeslon017&erid=2SDnjc7STQ9",
+            "landing_terms": "Скидка 10% на первый заказ на сайте Здравсити (минимальная сумма заказа от 1000 руб., максимальный размер скидки 500руб). Прокомод не действует в мобильном приложении, а также на заказы бронирования."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 108864,
+            "code": "gdeslon017",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на первый заказ на сайте Здравсити (минимальная сумма заказа от 1000 руб., максимальный размер скидки 500руб). Прокомод не действует в мобильном приложении, а также на заказы бронирования.",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 468863,
+            "is_universal": false,
+            "name": "Скидка 10% на первый заказ",
+            "promo_terms": "Скидка 10% на первый заказ на сайте Здравсити (минимальная сумма заказа от 1000 руб., максимальный размер скидки 500руб). Прокомод не действует в мобильном приложении, а также на заказы бронирования.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 468863,
+            "ord_marker": "2SDnjc7STQ9",
+            "ord_custom_text": "Реклама. Рекламодатель АО ЦЕНТР ВНЕДРЕНИЯ ПРОТЕК ИНН 7724053916, https://zdravcity.ru/. erid: 2SDnjc7STQ9",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/468863?kc=gdeslon017&erid=2SDnjc7STQ9"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
       "id": 10115625,
       "logo": "https://www.gdeslon.ru/uploads/users/115625/logos/big.png",
       "name": "mitu.institute",
@@ -63200,6 +66736,103 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469011?kc=GDESLON&erid=2SDnjeXunRj"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10113964,
+      "logo": "https://www.gdeslon.ru/uploads/users/113964/logos/big.png",
+      "name": "STREET BEAT",
+      "category_name": "Магазины и сервисы",
+      "product_info": "Реклама. Рекламодатель РЕИНВЕНТ ООО ИНН 7701402303, https://street-beat.ru. erid: 2SDnjc5yUnq",
+      "site": "https://street-beat.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469126,
+            "title": "Скидка 7% для всех покупателей на сайте",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469126?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD7&erid=2SDnjc5yUnq",
+            "landing_terms": "Скидка 7% для всех покупателей на сайте"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 113964,
+            "code": "гдеслон7",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 7% для всех покупателей на сайте",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469126,
+            "is_universal": false,
+            "name": "Скидка 7% для всех покупателей на сайте",
+            "promo_terms": "Скидка 7% для всех покупателей на сайте",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469126,
+            "ord_marker": "2SDnjc5yUnq",
+            "ord_custom_text": "Реклама. Рекламодатель РЕИНВЕНТ ООО ИНН 7701402303, https://street-beat.ru. erid: 2SDnjc5yUnq",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469126?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD7&erid=2SDnjc5yUnq"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469133,
+            "title": "Скидка 10% на первую покупку на сайте",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469133?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD10&erid=2SDnjcGMPmF",
+            "landing_terms": "Скидка 10% на первую покупку на сайте"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 113964,
+            "code": "гдеслон10",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% на первую покупку на сайте",
+            "date": "31.01.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469133,
+            "is_universal": false,
+            "name": "Скидка 10% на первую покупку на сайте",
+            "promo_terms": "Скидка 10% на первую покупку на сайте",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469133,
+            "ord_marker": "2SDnjcGMPmF",
+            "ord_custom_text": "Реклама. Рекламодатель РЕИНВЕНТ ООО ИНН 7701402303, https://street-beat.ru. erid: 2SDnjcGMPmF",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469133?kc=%D0%B3%D0%B4%D0%B5%D1%81%D0%BB%D0%BE%D0%BD10&erid=2SDnjcGMPmF"
           }
         ],
         "has_widget_subscribers_promo": false,
@@ -63379,6 +67012,323 @@
             "discount": null,
             "btn_text": null,
             "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469214?kc=bagot&erid=2SDnjeTrKzu"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10108133,
+      "logo": "https://www.gdeslon.ru/uploads/users/108133/logos/big.png",
+      "name": "Важная Рыба",
+      "category_name": "Доставка из ресторанов",
+      "product_info": "Реклама. Рекламодатель ООО «КЕЙТЕРИНГ-РЕНТ» ИНН 7804597213, https://vipfish.ru. erid: 2SDnjca9adK",
+      "site": "https://vipfish.ru/",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469267,
+            "title": "Ролл Калифорния в подарок при заказе от 4099р",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469267?kc=Slon&erid=2SDnjca9adK",
+            "landing_terms": "Ролл Калифорния в подарок при заказе от 4099р"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 108133,
+            "code": "Slon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Ролл Калифорния в подарок при заказе от 4099р",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469267,
+            "is_universal": false,
+            "name": "Ролл Калифорния в подарок при заказе от 4099р",
+            "promo_terms": "Ролл Калифорния в подарок при заказе от 4099р",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469267,
+            "ord_marker": "2SDnjca9adK",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «КЕЙТЕРИНГ-РЕНТ» ИНН 7804597213, https://vipfish.ru. erid: 2SDnjca9adK",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469267?kc=Slon&erid=2SDnjca9adK"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469298,
+            "title": "Ролл Филадельфия (8 штук) при заказе от 3599р. Только на первый заказ.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469298?kc=FILASLON&erid=2SDnjdPbBeM",
+            "landing_terms": "Ролл Филадельфия (8 штук) при заказе от 3599р. Только на первый заказ."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 108133,
+            "code": "FILASLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Ролл Филадельфия (8 штук) при заказе от 3599р. Только на первый заказ.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469298,
+            "is_universal": false,
+            "name": "Ролл Филадельфия (8 штук) при заказе от 3599р. Только на первый заказ.",
+            "promo_terms": "Ролл Филадельфия (8 штук) при заказе от 3599р. Только на первый заказ.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469298,
+            "ord_marker": "2SDnjdPbBeM",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «КЕЙТЕРИНГ-РЕНТ» ИНН 7804597213, https://vipfish.ru. erid: 2SDnjdPbBeM",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469298?kc=FILASLON&erid=2SDnjdPbBeM"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469299,
+            "title": "Ролл Филадельфия (12 шт) при заказе от 4999. Только на первый заказ.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469299?kc=BFILASLON&erid=2SDnjdR5Avh",
+            "landing_terms": "Ролл Филадельфия (12 шт) при заказе от 4999. Только на первый заказ."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 108133,
+            "code": "BFILASLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Ролл Филадельфия (12 шт) при заказе от 4999. Только на первый заказ.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469299,
+            "is_universal": false,
+            "name": "Ролл Филадельфия (12 шт) при заказе от 4999. Только на первый заказ.",
+            "promo_terms": "Ролл Филадельфия (12 шт) при заказе от 4999. Только на первый заказ.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469299,
+            "ord_marker": "2SDnjdR5Avh",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «КЕЙТЕРИНГ-РЕНТ» ИНН 7804597213, https://vipfish.ru. erid: 2SDnjdR5Avh",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469299?kc=BFILASLON&erid=2SDnjdR5Avh"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469300,
+            "title": "Скидка 10% при заказе от 4799.",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469300?kc=BSTSLON&erid=2SDnjdU39VP",
+            "landing_terms": "Скидка 10% при заказе от 4799."
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 108133,
+            "code": "BSTSLON",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 10% при заказе от 4799.",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469300,
+            "is_universal": false,
+            "name": "Скидка 10% при заказе от 4799.",
+            "promo_terms": "Скидка 10% при заказе от 4799.",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469300,
+            "ord_marker": "2SDnjdU39VP",
+            "ord_custom_text": "Реклама. Рекламодатель ООО «КЕЙТЕРИНГ-РЕНТ» ИНН 7804597213, https://vipfish.ru. erid: 2SDnjdU39VP",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469300?kc=BSTSLON&erid=2SDnjdU39VP"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      }
+    ]
+  },
+  {
+    "project": {
+      "id": 10104606,
+      "logo": "https://www.gdeslon.ru/uploads/users/104606/logos/big.png",
+      "name": "ГЛОБУС",
+      "category_name": "Доставка продуктов",
+      "product_info": "Реклама. Рекламодатель ООО Гиперглобус ИНН 7743543761, https://www.globus.ru/. erid: 2SDnjdxCuqw",
+      "site": "https://online.globus.ru",
+      "regions": [
+        "Россия"
+      ]
+    },
+    "groups": [
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469318,
+            "title": "Скидка 20% на Собственное производство при покупке от 8590₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469318?kc=gdeslon227h&erid=2SDnjdxCuqw",
+            "landing_terms": "Скидка 20% при заказе от 8590₽ на товары хиты продаж из подборки Собственное производство. Суммируется с акциями. Максимальная скидка по промокоду 2000₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 104606,
+            "code": "gdeslon227h",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 20% при заказе от 8590₽ на товары хиты продаж из подборки Собственное производство. Суммируется с акциями. Максимальная скидка по промокоду 2000₽",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469318,
+            "is_universal": false,
+            "name": "Скидка 20% на Собственное производство при покупке от 8590₽",
+            "promo_terms": "Скидка 20% при заказе от 8590₽ на товары хиты продаж из подборки Собственное производство. Суммируется с акциями. Максимальная скидка по промокоду 2000₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469318,
+            "ord_marker": "2SDnjdxCuqw",
+            "ord_custom_text": "Реклама. Рекламодатель ООО Гиперглобус ИНН 7743543761, https://www.globus.ru/. erid: 2SDnjdxCuqw",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469318?kc=gdeslon227h&erid=2SDnjdxCuqw"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469322,
+            "title": "Скидка 8% при покупке от 6670₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469322?kc=827gdeslon&erid=2SDnje48ryK",
+            "landing_terms": "Скидка 8% на один заказ от 6670 ₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 2000₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 104606,
+            "code": "827gdeslon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 8% на один заказ от 6670 ₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 2000₽",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469322,
+            "is_universal": false,
+            "name": "Скидка 8% при покупке от 6670₽",
+            "promo_terms": "Скидка 8% на один заказ от 6670 ₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 2000₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469322,
+            "ord_marker": "2SDnje48ryK",
+            "ord_custom_text": "Реклама. Рекламодатель ООО Гиперглобус ИНН 7743543761, https://www.globus.ru/. erid: 2SDnje48ryK",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469322?kc=827gdeslon&erid=2SDnje48ryK"
+          }
+        ],
+        "has_widget_subscribers_promo": false,
+        "widget_subscribers_codes_count": 0,
+        "widget_subscriber_codes": []
+      },
+      {
+        "links_for_subscribers": [
+          {
+            "id": 469326,
+            "title": "Скидка 12% при первой покупке от 5290₽",
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469326?kc=127gdeslon&erid=2SDnjeA4p6h",
+            "landing_terms": "Скидка 12% на первую покупку от 5290₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 1000₽"
+          }
+        ],
+        "landing": [],
+        "promocodes": [
+          {
+            "project_id": 104606,
+            "code": "127gdeslon",
+            "is_barcode": false,
+            "image": "",
+            "comment": "Скидка 12% на первую покупку от 5290₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 1000₽",
+            "date": "31.03.2027",
+            "group": "",
+            "is_hit": false,
+            "is_hiting": false,
+            "bonus_id": 469326,
+            "is_universal": false,
+            "name": "Скидка 12% при первой покупке от 5290₽",
+            "promo_terms": "Скидка 12% на первую покупку от 5290₽. Не суммируется с акциями, электроникой и бытовой техникой. Максимальная скидка по промокоду 1000₽",
+            "region_promo": [
+              "RU"
+            ],
+            "repeat_order": null,
+            "post_id": 469326,
+            "ord_marker": "2SDnjeA4p6h",
+            "ord_custom_text": "Реклама. Рекламодатель ООО Гиперглобус ИНН 7743543761, https://www.globus.ru/. erid: 2SDnjeA4p6h",
+            "discount": null,
+            "btn_text": null,
+            "link": "https://xf.gdeslon.ru/ck/15804177d8e36ef670b06bb0a502d7fca04b23fb/469326?kc=127gdeslon&erid=2SDnjeA4p6h"
           }
         ],
         "has_widget_subscribers_promo": false,
