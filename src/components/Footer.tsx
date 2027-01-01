@@ -67,6 +67,11 @@ export default async function Footer() {
           </div>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
+              <Link href="/nahodki" prefetch={false} className={footerLink}>
+                Находки и товары со скидкой
+              </Link>
+            </li>
+            <li>
               <Link href="/promokody/segodnya" prefetch={false} className={footerLink}>
                 Промокоды на сегодня
               </Link>

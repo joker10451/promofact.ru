@@ -13,6 +13,8 @@ import TrackedAffiliateLink from "@/components/TrackedAffiliateLink";
 import CouponTicket from "@/components/CouponTicket";
 import SunlightGuideOffers from "@/components/SunlightGuideOffers";
 import NewsletterBox from "@/components/NewsletterBox";
+import ProductDealsShelf from "@/components/ProductDealsShelf";
+import { getProductDeals } from "@/lib/productDeals";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import YandexAdBlock from "@/components/YandexAdBlock";
 import { getArticlesNewestFirst, getArticle } from "@/lib/articles";
@@ -566,6 +568,13 @@ export default async function ArticlePage({
               ))}
             </div>
           </section>
+
+          {/* Товарные находки со скидкой (Веб-Шопсы) */}
+          <ProductDealsShelf
+            items={getProductDeals(4)}
+            title="Находки и товары со скидкой"
+            subtitle="Популярные товары из партнёрских магазинов с актуальными ценами"
+          />
 
           {/* Email дайджест лучших скидок */}
           <div className="mt-6">

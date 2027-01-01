@@ -81,7 +81,10 @@ jobs:
           if [ -n "$GDESLON_FEED_URL" ] || [ -n "$GDESLON_API_TOKEN" ]; then
             node scripts/import-cpa-feed.mjs --source gdeslon || echo "⚠️ GdeSlon feed skipped due to network/geo restriction"
           fi
-          if git diff --quiet -- src/data/supplemental-projects.json; then
+          if [ -n "$GDESLON_API_TOKEN" ]; then
+            node scripts/sync-product-deals.mjs || echo "⚠️ GdeSlon product deals sync skipped"
+          fi
+          if git diff --quiet -- src/data/supplemental-projects.json src/data/product-deals.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -209,7 +212,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/perfluence-feed.json src/data/supplemental-projects.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
+          git add src/data/perfluence-feed.json src/data/supplemental-projects.json src/data/product-deals.json src/data/sync-meta.json src/data/earnings-rank.json src/data/dynamic-overdue-erids.json src/data/dynamic-paused-projects.json
           git commit -m "chore(catalog): регулярное автообновление каталога партнерских предложений"
           git pull --rebase origin main
           git push origin main

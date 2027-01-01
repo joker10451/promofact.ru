@@ -12,6 +12,8 @@ import { getActivePromoBanners } from "@/lib/promoBanners";
 import HowToApply from "@/components/HowToApply";
 import JsonLd from "@/components/JsonLd";
 import OfferImpressionTracker from "@/components/OfferImpressionTracker";
+import ProductDealsShelf from "@/components/ProductDealsShelf";
+import { getProductDealsForCategory } from "@/lib/productDeals";
 import { getStoreVerifiedRating } from "@/lib/offerTelemetry";
 import OtherStores from "@/components/OtherStores";
 import YandexAdBlock from "@/components/YandexAdBlock";
@@ -945,6 +947,14 @@ export default async function StorePage({
             ))}
           </div>
         </section>
+
+        {!sokolovOnly && (
+          <ProductDealsShelf
+            items={getProductDealsForCategory(canonicalCategorySlug(store.categorySlug), 4)}
+            title="Находки и товары со скидкой"
+            subtitle="Подборка товаров из партнёрских магазинов в похожей категории"
+          />
+        )}
 
         {/* Ссылки на статьи блога по теме магазина (Двунаправленный граф перелинковки) */}
         {(() => {

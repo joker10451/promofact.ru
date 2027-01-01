@@ -40,6 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/nahodki`,
+      ...(CATALOG_SYNC_DATE ? { lastModified: CATALOG_SYNC_DATE } : {}),
+      changeFrequency: "daily",
+      priority: 0.85,
+    },
   ];
 
   // Магазины: в sitemap включаются ТОЛЬКО страницы, которые сама страница отдаёт индексируемыми
