@@ -124,6 +124,8 @@ jobs:
         id: earnings
         env:
           PERFLUENCE_RESULTS_URL: ${{ secrets.PERFLUENCE_RESULTS_URL }}
+          GDESLON_PARTNER_ID: ${{ secrets.GDESLON_PARTNER_ID }}
+          GDESLON_ORDERS_API_KEY: ${{ secrets.GDESLON_ORDERS_API_KEY }}
         run: |
           node scripts/sync-earnings-rank.mjs
           if git diff --quiet -- src/data/earnings-rank.json; then

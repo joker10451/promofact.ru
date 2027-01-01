@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { aggregateGdeSlonEarnings, fetchGdeSlonOrders } from "./gdeslon-orders.mjs";
 
 export const WINDOW_DAYS = 30;
 const OUT = path.resolve("src/data/earnings-rank.json");
@@ -63,6 +64,19 @@ async function main() {
     return;
   }
   const rank = rankEarnings(payload);
+  try {
+    const gs = await fetchGdeSlonOrders({ periodDays: WINDOW_DAYS, states: [0, 2, 3, 4] });
+    if (gs.configured && gs.orders.length > 0) {
+      const gsAgg = aggregateGdeSlonEarnings(gs.orders);
+      const gsProjects = [...gsAgg.byProject.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+        .map(([id]) => id)
+        .filter((id) => !rank.projects.includes(id));
+      rank.projects.push(...gsProjects);
+    }
+  } catch (e) {
+    console.warn("⚠️ GdeSlon orders недоступны, используем только Perfluence:", e instanceof Error ? e.message.slice(0, 80) : "error");
+  }
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {};
   if (JSON.stringify(prev.projects) === JSON.stringify(rank.projects) &&
       JSON.stringify(prev.codes) === JSON.stringify(rank.codes)) {
