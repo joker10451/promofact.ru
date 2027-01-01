@@ -17,6 +17,12 @@ assert.equal(isPausedWebsitePerfluenceOffer(witness(2548),pause),false);
 for(const slug of ["samokat","sberprime","megamarket"])assert.equal(isPausedPublisherStore(slug),false);
 
 process.env.E2E_FIXTURES="true";
+const {default: historicalDec31}=await import("./fixtures/perfluence-dec30-31-historical-projects.json",{with:{type:"json"}});
+const {default: testFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+const historicalProjectIds=new Set([2548,3611,305,2576]);
+const archivedProjects=historicalDec31.data.filter(x=>historicalProjectIds.has(x.project.id));
+assert.equal(archivedProjects.length,historicalProjectIds.size);
+testFeed.data=testFeed.data.filter(x=>!historicalProjectIds.has(x.project.id)).concat(structuredClone(archivedProjects));
 const {getCombinedCoupons,getPerfluenceCoupons,getPerfluenceAuditCoupons,getStore} = await import("../src/lib/perfluence.ts");
 const {GET:catalog}=await import("../src/app/api/catalog/route.ts");
 const {GET:search}=await import("../src/app/api/search/route.ts");

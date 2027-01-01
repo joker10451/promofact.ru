@@ -205,14 +205,18 @@ const jan01SberStart = Date.parse("2027-01-01T00:00:00+03:00");
 const jan01SberGroups = now >= jan01SberStart ? [
   [2332,"sberzdorovie","https://sberanalizy.prfl.me/sites/c4cti2","2RanykUvAsN","1197746310618",[[1767257517951,"SH405EC542","2027-01-10"],[17672575002,"SH40AD3338","2027-01-10"]]],
 ] : [];
-const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups, ...jan01SberGroups].flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
+const jan01SunlightStart = Date.parse("2027-01-01T11:04:09+03:00");
+const jan01SunlightGroups = now >= jan01SunlightStart ? [
+  [1100,"sunlight-ru","https://sunlight.prfl.me/sites/nn17yn","2RanykxeQdA","7731316845",[[1767102517412,"pfjn45253","2027-01-11"],[1767102517413,"pfnj63573","2027-01-11"],[1767102517415,"pfj88566","2027-01-11"],[1767102515523,"pfjr90798","2027-01-11"]]],
+] : [];
+const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups, ...jan01SberGroups, ...jan01SunlightGroups].flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
   const link=url+"?erid="+marker;
   return {id,store:{id:project,slug},promocode:{code,expires:date.length===10 ? date+"T23:59:59.999+03:00" : date},
     affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization};
 }));
 const expectedDec31Count = now >= dec31Start ? 6 : 0;
-assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0));
-assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0));
+assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
+assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
 // Old source placements must not revive after the new signed card expires.
 // Identify the source by reviewed project, code and exact old/new paths,
 // independently of the production suppression helper. Separate later site
@@ -244,7 +248,7 @@ function isKnownDec30SourceCopy(c) {
       ["AGAIN18","EXTRA87","TRIP87","RIDE87"].includes(code)) return true;
     if(exact(2657,"podruzhka")&&code==="2921060875255"&&path==="https://podrygka.prfl.me/sites/jsodcb") return true;
     if(exact(1623,"start-ru")&&c.id===17625624&&!code&&path==="https://start.prfl.me/sites/ihw0ul") return true;
-    return [...dec30Groups,...dec31Groups,...jan01SberGroups].some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
+    return [...dec30Groups,...dec31Groups,...jan01SberGroups,...jan01SunlightGroups].some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
       dec30PreviousPaths.some(([id,slug,codes,paths])=>exact(id,slug)&&codes.includes(code)&&paths.includes(path));
   } catch { return false; }
 }

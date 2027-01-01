@@ -135,6 +135,29 @@ offers.push(
   { ...sberAnalizyJan01, id: 1767257517951, code: "SH405EC542" },
   { ...sberAnalizyJan01, id: 17672575002, code: "SH40AD3338" },
 );
+// Authenticated Published SITE post #17671025 (publisher 3074542): updated
+// 1 Jan at 11:04:09 MSK. Keep existing raw identities, exact signed attribution,
+// current tooltips and official SKU exclusions; do not extend historical rows.
+const SUNLIGHT_JAN01_REVIEW_START = Date.parse("2027-01-01T11:04:09+03:00");
+const sunlightJan01 = {
+  starts: SUNLIGHT_JAN01_REVIEW_START, slug: "sunlight-ru", projectId: 1100,
+  href: "https://sunlight.prfl.me/sites/nn17yn", marker: "2RanykxeQdA",
+  legal: 'Реклама. ООО "Солнечный Свет", ИНН 7731316845.', region: null,
+  expires: end("2027-01-11"),
+};
+const sunlightJan01Rows = [
+  [1767102517412, "pfjn45253", 1500, 5000, "first"],
+  [1767102517413, "pfnj63573", 5000, 30000, "first"],
+  [1767102517415, "pfj88566", 8000, 80000, "all"],
+  [1767102515523, "pfjr90798", 1500, 15000, "all"],
+] as const;
+const sunlightRub = (n: number) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+for (const [id, code, discount, minimum, audience] of sunlightJan01Rows) {
+  const audienceLabel = audience === "first" ? "Для новых пользователей" : "Для всех пользователей";
+  offers.push({ ...sunlightJan01, id, code, audience, audienceLabel, minimum,
+    title: `Скидка ${sunlightRub(discount)} от ${sunlightRub(minimum)}`,
+    terms: `На весь ассортимент. ${audienceLabel}. Суммируется со скидками и бонусными баллами. Не действует на товары с пометкой «Хит-цена».` });
+}
 // SITE reissue #17669115 keeps the existing observed Yandex Pharmacy coupon
 // identity, benefit and expiration, with exact newly signed attribution.
 offers.push({
@@ -187,6 +210,11 @@ export function exactDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
  * raw copies of reviewed rows. A separate verified later website link may
  * still use the normal public policy; unrelated network rows are unchanged. */
 export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
+  // The archived current widget is also used by historical API tests. Never
+  // expose this exact January source before review, after expiry or with
+  // modified terms/marker. The canonical reviewed copy alone may publish.
+  if (exactStore(c, 1100, "sunlight-ru") &&
+      (c.affiliate.ordMarker === sunlightJan01.marker || sunlightJan01Rows.some(([id, code]) => c.id === id || normalized(c) === code.toUpperCase()))) return true;
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START || !reviewedProjects.has(c.store.id) || !isPerfluencePartnerLink(c.affiliate.link)) return false;
   const code = normalized(c), path = sitePath(c.affiliate.link);
   // The approved #17669109 creative is published exclusively on the isolated

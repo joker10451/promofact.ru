@@ -84,6 +84,13 @@ assert.ok(!supersededByDec30WebsiteOffer({...oldGeltek,affiliate:{...oldGeltek.a
 // Exercise entry points against bundled fallback, not an external affiliate
 // URL. Known unrelated records must stay byte-identical across the boundary.
 process.env.E2E_FIXTURES="true";
+const {default: historicalDec31}=await import("./fixtures/perfluence-dec30-31-historical-projects.json",{with:{type:"json"}});
+const {default: testFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+const historicalSber=historicalDec31.data.find(x=>x.project.id===3622);
+assert.equal(historicalSber.groups.length,1);
+const currentSber=testFeed.data.find(x=>x.project.id===3622);
+assert.ok(currentSber);
+if(!currentSber.groups.some(g=>g.landing?.post_id===17600900))currentSber.groups.push(structuredClone(historicalSber.groups[0]));
 const { getCombinedCoupons, getPerfluenceCoupons, getStore, getCoupons, isApprovedPublicCouponPlacement } = await import("../src/lib/perfluence.ts");
 const { GET: catalog } = await import("../src/app/api/catalog/route.ts");
 const { GET: search } = await import("../src/app/api/search/route.ts");

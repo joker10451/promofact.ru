@@ -66,6 +66,45 @@ try {
   assert.deepEqual(sunlightGuideOffers(old,end+1), []);
   const after = await read(end+1);
   assert.deepEqual(sunlightGuideOffers(after,end+1), []);
+  // New independently authenticated Published SITE post #17671025. Its
+  // four rows may not leak into December from a newer bundled feed.
+  const startJan = Date.parse("2027-01-01T11:04:09+03:00");
+  const endJan = Date.parse("2027-01-11T23:59:59.999+03:00");
+  const linkJan = "https://sunlight.prfl.me/sites/nn17yn?erid=2RanykxeQdA";
+  const january = new Map([
+    ["pfjn45253", [1767102517412,1500,5000,true]], ["pfnj63573", [1767102517413,5000,30000,true]],
+    ["pfj88566", [1767102517415,8000,80000,false]], ["pfjr90798", [1767102515523,1500,15000,false]],
+  ]);
+  const janRows = (rows, now) => sunlightGuideOffers(rows, now).filter(c => c.affiliate.link === linkJan);
+  assert.deepEqual(janRows(await read(startJan-1),startJan-1), []);
+  const current = await read(startJan);
+  const selectedJan = janRows(current,startJan);
+  assert.equal(selectedJan.length,4);
+  assert.deepEqual(new Set(selectedJan.map(c=>c.promocode.code)),new Set(january.keys()));
+  const { getCoupons, getPerfluenceCoupons, isApprovedPublicCouponPlacement, isPublishableWidgetOffer } = await import("../src/lib/perfluence.ts");
+  for(const rows of [await getCoupons(),await getPerfluenceCoupons()]){
+    const group = rows.filter(c=>c.affiliate.link===linkJan);
+    assert.equal(group.length,4);
+    for(const c of group){
+      assert.ok(january.has(c.promocode.code));
+      const [id,discount,minimum,first] = january.get(c.promocode.code);
+      assert.equal(c.id,id); assert.equal(c.promocode.id,id);
+      assert.equal(c.promocode.minimumOrder.value,minimum); assert.equal(c.promocode.isFirstOrderOnly,first);
+      assert.equal(c.promocode.isUniversal,!first); assert.equal(c.promocode.expires,"2027-01-11T23:59:59.999+03:00");
+      assert.equal(c.affiliate.ordMarker,"2RanykxeQdA"); assert.match(c.affiliate.ordText,/7731316845/);
+      assert.equal(c.affiliate.landingLink,linkJan);
+      assert.match(c.promocode.bonusName,new RegExp(`^Скидка ${String(discount).replace(/\B(?=(\d{3})+(?!\d))/g," ")} ₽`));
+      assert.match(c.promocode.terms,/бонусными баллами.*Хит-цена/); assert.doesNotMatch(c.promocode.terms,/подарочные карты|первого уровня/i);
+      assert.ok(isApprovedPublicCouponPlacement(c)); assert.ok(isPublishableWidgetOffer(c));
+      const altered={...c,promocode:{...c.promocode,terms:"Непроверенные условия"}};
+      assert.ok(!isApprovedPublicCouponPlacement(altered)); assert.ok(!isPublishableWidgetOffer(altered));
+    }
+  }
+  assert.ok(!sunlightGuideOffers(current,startJan).some(c=>c.affiliate.link.includes("/0r45r7?")||c.affiliate.link.includes("/pb18wl?")));
+  assert.equal(janRows(await read(endJan),endJan).length,4);
+  assert.equal(sunlightGuideNextExpiry(selectedJan,endJan),endJan+1);
+  assert.deepEqual(janRows(selectedJan,endJan+1),[]);
+  assert.deepEqual(janRows(await read(endJan+1),endJan+1),[]);
 } finally {
   Date.now = savedNow;
   if (savedEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = savedEnv;
