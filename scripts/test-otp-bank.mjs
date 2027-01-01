@@ -3,6 +3,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { getActivePromoBanners } from "../src/lib/promoBanners.ts";
 import { getCoupons, getAllStores } from "../src/lib/perfluence.ts";
+import { isCouponActive } from "../src/lib/couponExpiry.ts";
 
 console.log("=== Тестирование оффера и баннера ОТП Банк (Дебетовая ОТП Карта) ===");
 
@@ -52,19 +53,30 @@ assert(banner.exactCopy.includes("7708001614"), "exactCopy должен соде
 assert(banner.ordText && banner.ordText.includes("2RanynrNE1y"), "ordText должен содержать erid 2RanynrNE1y");
 console.log("✓ Подтверждено: баннер активен, creativeOnly=true, exactCopy и маркировка ОРД корректны");
 
-// 3. Проверка магазина и оффера в каталоге
-const stores = await getAllStores();
-const store = stores.find((s) => s.slug === "otp-bank");
-assert(store, "Магазин otp-bank должен присутствовать в каталоге");
-
-const coupons = await getCoupons();
-const otpCoupons = coupons.filter((c) => c.store.slug === "otp-bank");
-assert(otpCoupons.length > 0, "Магазин otp-bank должен иметь активные предложения в каталоге");
-for (const coupon of otpCoupons) {
+// 3. Проверка исторического каталога на дату макета, без продления офферов.
+const currentNow = Date.now;
+let historicalCoupons;
+try {
+  Date.now = () => promoWindowMs;
+  const stores = await getAllStores();
+  assert(stores.some((s) => s.slug === "otp-bank"), "Магазин otp-bank должен присутствовать в историческом каталоге");
+  historicalCoupons = (await getCoupons()).filter((c) => c.store.slug === "otp-bank");
+  assert(historicalCoupons.length > 0, "В период акции должны быть активные предложения otp-bank");
+} finally {
+  Date.now = currentNow;
+}
+const currentStores = await getAllStores();
+assert(currentStores.some((s) => s.slug === "otp-bank"), "Страница otp-bank сохраняется после завершения акций");
+const currentCoupons = (await getCoupons()).filter((c) => c.store.slug === "otp-bank");
+const expiredHistorical = historicalCoupons.filter(c => !isCouponActive(c.promocode.expires));
+assert(currentCoupons.every(c => isCouponActive(c.promocode.expires)), "В каталоге должны оставаться только действующие предложения");
+assert(currentCoupons.every(c => !expiredHistorical.some(old => old.id === c.id && old.promocode.expires === c.promocode.expires)), "Истёкшие исторические предложения не должны возвращаться без подтверждённого продления");
+assert(currentCoupons.every(c => c.id !== 147 || c.affiliate.ordMarker), "Неопознанный OTP виджет не должен публиковаться без маркировки");
+for (const coupon of [...historicalCoupons, ...currentCoupons]) {
   assert(coupon.affiliate?.ordMarker, `У оффера otp-bank (${coupon.id}) должен быть ordMarker`);
   assert(coupon.affiliate?.ordText?.includes(coupon.affiliate.ordMarker), `ordText otp-bank должен содержать erid ${coupon.affiliate.ordMarker}`);
   assert(coupon.affiliate?.link.includes(coupon.affiliate.ordMarker), "Партнерская ссылка купона должна содержать erid");
 }
-console.log("✓ Подтверждено: магазин и оффер доступны в каталоге и привязаны к партнерской ссылке");
+console.log("✓ Подтверждено: исторический оффер имел маркировку, завершённые предложения не возвращаются");
 
 console.log("🎉 Все проверки оффера ОТП Банк успешно пройдены!");

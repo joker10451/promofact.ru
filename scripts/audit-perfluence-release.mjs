@@ -96,17 +96,22 @@ assert.equal(reviewedExpected.length, now >= reviewedDec26Start ? 23 : now >= re
 // Four previously Published site placements recovered on 25 Dec after the
 // Telegram queue cleanup; Avito has a genuine no-code landing with its original post ID.
 const recoveryStart = Date.parse("2026-12-25T15:27:00+03:00");
+const jan01ReReview = Date.parse("2027-01-01T18:33:00+03:00");
+const fishReviewedEnd = now >= jan01ReReview ? "2027-01-02" : "2026-12-31";
 const recoveredRows = [
   [17626795,3161,"avito-puteshestviya","", "2026-12-29", "https://avito.prfl.me/sites/sh1ilg", "2RanynQ1BRW", 'ООО "КЕХ еКоммерц", ИНН 7710668349, ОГРН 5077746422859'],
-  [17540776001,1977,"vazhnaya-ryba","SPTB1068", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
-  [17540776002,1977,"vazhnaya-ryba","УГОРЬ549", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
-  [17540776003,1977,"vazhnaya-ryba","ТЕМПУРА291", "2026-12-31", "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776001,1977,"vazhnaya-ryba","SPTB1068", fishReviewedEnd, "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776002,1977,"vazhnaya-ryba","УГОРЬ549", fishReviewedEnd, "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
+  [17540776003,1977,"vazhnaya-ryba","ТЕМПУРА291", fishReviewedEnd, "https://vipfish1.prfl.me/sites/uhb8g1", "2RanykqA4ya", "ООО «КЕЙТЕРИНГ-РЕНТ», ИНН 7804597213."],
 ];
 if (now >= recoveryStart) reviewedExpected.push(...recoveredRows.map(([id, project, slug, code, date, path, marker, organization]) => {
   const link=path+"?erid="+marker;
   return { id, store:{ id:project,slug }, promocode:{ code,expires:date+"T23:59:59.999+03:00" },
     affiliate:{ link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker }, organization };
 }));
+if (now >= jan01ReReview) reviewedExpected.push({ id:17536324002, store:{ id:1341,slug:"vkusvill-dostavka" },
+  promocode:{ code:"35VEM5EY",expires:"2027-01-02T23:59:59.999+03:00" },
+  affiliate:{ link:"https://vksvl.prfl.me/sites/2q5xu9?erid=2RanyoADg4k",landingLink:"https://vksvl.prfl.me/sites/2q5xu9?erid=2RanyoADg4k",ordMarker:"2RanyoADg4k",ordText:"Реклама. АО ВкусВилл, ОГРН 1217700253671. Подробности на сайте vkusvill.ru. erid: 2RanyoADg4k" },organization:"1217700253671" });
 function isKnownRecoveryCopy(c) {
   if (now < recoveryStart) return false;
   const row = recoveredRows.find(([id, project, slug, code]) => c.store.id===project && c.store.slug===slug &&
@@ -196,14 +201,22 @@ const dec31Groups = now >= dec31Start ? [
   [2332,"sberzdorovie","https://sberanalizy.prfl.me/sites/9lro3f","2RanymAWygx","1197746310618",[[17669111001,"SH40284BF","2026-12-31"],[17669111002,"SH40351A7","2026-12-31"]]],
   [2004,"yandeks-apteki","https://yaapteki.prfl.me/sites/gpodfg","2RanymKQuP2","9705114405",[[1764280517605,"NOV2HWT","2026-12-31"]]],
 ] : [];
-const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups].flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
+const jan01SberStart = Date.parse("2027-01-01T00:00:00+03:00");
+const jan01SberGroups = now >= jan01SberStart ? [
+  [2332,"sberzdorovie","https://sberanalizy.prfl.me/sites/c4cti2","2RanykUvAsN","1197746310618",[[1767257517951,"SH405EC542","2027-01-10"],[17672575002,"SH40AD3338","2027-01-10"]]],
+] : [];
+const jan01SunlightStart = Date.parse("2027-01-01T11:04:09+03:00");
+const jan01SunlightGroups = now >= jan01SunlightStart ? [
+  [1100,"sunlight-ru","https://sunlight.prfl.me/sites/nn17yn","2RanykxeQdA","7731316845",[[1767102517412,"pfjn45253","2027-01-11"],[1767102517413,"pfnj63573","2027-01-11"],[1767102517415,"pfj88566","2027-01-11"],[1767102515523,"pfjr90798","2027-01-11"]]],
+] : [];
+const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups, ...jan01SberGroups, ...jan01SunlightGroups].flatMap(([project,slug,url,marker,organization,rows])=>rows.map(([id,code,date])=>{
   const link=url+"?erid="+marker;
   return {id,store:{id:project,slug},promocode:{code,expires:date.length===10 ? date+"T23:59:59.999+03:00" : date},
     affiliate:{link,landingLink:link,ordMarker:marker,ordText:"Реклама. "+organization+" erid: "+marker},organization};
 }));
 const expectedDec31Count = now >= dec31Start ? 6 : 0;
-assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count);
-assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count);
+assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
+assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
 // Old source placements must not revive after the new signed card expires.
 // Identify the source by reviewed project, code and exact old/new paths,
 // independently of the production suppression helper. Separate later site
@@ -235,7 +248,7 @@ function isKnownDec30SourceCopy(c) {
       ["AGAIN18","EXTRA87","TRIP87","RIDE87"].includes(code)) return true;
     if(exact(2657,"podruzhka")&&code==="2921060875255"&&path==="https://podrygka.prfl.me/sites/jsodcb") return true;
     if(exact(1623,"start-ru")&&c.id===17625624&&!code&&path==="https://start.prfl.me/sites/ihw0ul") return true;
-    return [...dec30Groups,...dec31Groups].some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
+    return [...dec30Groups,...dec31Groups,...jan01SberGroups,...jan01SunlightGroups].some(([id,slug,current,, ,rows])=>exact(id,slug)&&rows.some(([,x])=>x.toUpperCase()===code)&&(path===current||channel==="smart_zakupka"))||
       dec30PreviousPaths.some(([id,slug,codes,paths])=>exact(id,slug)&&codes.includes(code)&&paths.includes(path));
   } catch { return false; }
 }

@@ -146,6 +146,10 @@ const archivedSamokatGroup = {
   "widget_subscriber_codes": []
 };
 const {default: historicalFeed}=await import("../src/data/perfluence-feed.json",{with:{type:"json"}});
+const {default: historicalDec31}=await import("./fixtures/perfluence-dec30-31-historical-projects.json",{with:{type:"json"}});
+const archivedProject=historicalDec31.data.find(item=>item.project?.id===305);
+assert.ok(archivedProject,"Exact historical Samokat source project");
+historicalFeed.data=historicalFeed.data.filter(item=>item.project?.id!==305).concat(structuredClone(archivedProject));
 const samokatProject=historicalFeed.data.find(item=>item.project?.id===305);
 assert.ok(samokatProject,"Samokat publisher project must exist in the fixture");
 const missingArchivedRows=archivedSamokatGroup.promocodes.filter(archived=>

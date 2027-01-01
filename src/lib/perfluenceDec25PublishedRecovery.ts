@@ -10,6 +10,10 @@ import type { Coupon } from "@/lib/types";
 // tracking through 22 Jan. Fish #17540776, notice #118500: corrected
 // SPTB1068 minimum. Code expiry 31 Jan but tracking ends 3 Jan; retain only
 // through 31 Dec 23:59 MSK, as for the other two codes of this same placement.
+// Rechecked 1 Jan 2027: SITE account 3074542 approved, same published post,
+// exact three codes active until 31 Jan, tracking DATE-only 3 Jan. Restore
+// the same identities only from the new review until 2 Jan 23:59:59.999 MSK.
+const fishJan01ReviewStart = Date.parse("2027-01-01T18:33:00+03:00");
 const reviewedFrom = Date.parse("2026-12-25T15:27:00+03:00");
 const avitoLink = "https://avito.prfl.me/sites/sh1ilg?erid=2RanynQ1BRW";
 const fishLink = "https://vipfish1.prfl.me/sites/uhb8g1?erid=2RanykqA4ya";
@@ -69,7 +73,8 @@ export function getReviewedPublishedRecovery(raw: readonly Coupon[] = [], now = 
     const ts = expiryTimestamp(c.promocode.expires);
     if ((!Number.isFinite(ts) && ts !== Infinity) || ts < expiryTimestamp(expires)) expires = c.promocode.expires;
   }
-  const rows = [{ ...avito, promocode: { ...avito.promocode, expires } }, ...fish];
+  const reviewedFish = now >= fishJan01ReviewStart ? fish.map(c => ({ ...c, promocode: { ...c.promocode, expires: end("2027-01-02") } })) : fish;
+  const rows = [{ ...avito, promocode: { ...avito.promocode, expires } }, ...reviewedFish];
   return rows.filter(c => now >= reviewedFrom && isCouponActive(c.promocode.expires, now) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
     !carriesOverduePlacement(c) && !isExhaustedCode(c) && perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c));
