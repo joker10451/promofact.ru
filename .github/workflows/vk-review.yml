@@ -1,0 +1,56 @@
+name: VK — публичный безопасный статус очереди (только чтение)
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Read-only inspect or list'
+        type: choice
+        options:
+          - inspect
+          - list
+        default: inspect
+      kind:
+        description: 'Тип записи'
+        type: choice
+        options:
+          - offer
+          - information
+        default: offer
+      coupon_id:
+        description: 'Только числовой публичный ID карточки (не промокод, не секрет)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+concurrency:
+  group: vk-editorial-posts
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Безопасный публичный статус (без текста и секретов)
+        env:
+          VK_PUBLIC_OUTPUT: '1'
+          VK_OWNER_ID: ${{ secrets.VK_OWNER_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPERATION: ${{ inputs.operation }}
+          KIND: ${{ inputs.kind }}
+          COUPON_ID: ${{ inputs.coupon_id }}
+        run: |
+          if [ "$OPERATION" = "inspect" ] && [ "$KIND" = "offer" ]; then
+            if ! [[ "$COUPON_ID" =~ ^[1-9][0-9]{0,15}$ ]]; then exit 1; fi
+            export VK_REVIEW_JSON="{\"couponId\":$COUPON_ID}"
+          else
+            export VK_REVIEW_JSON='{}'
+          fi
+          node --loader ./scripts/ts-loader.mjs scripts/vk-review-operator.mjs "--operation=$OPERATION" "--kind=$KIND"
