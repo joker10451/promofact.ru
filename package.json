@@ -78,7 +78,7 @@
     "test:admitad-erid": "node --loader ./scripts/ts-loader.mjs scripts/test-admitad-erid-diagnostic.mjs",
     "test:admitad-teleport": "node --loader ./scripts/ts-loader.mjs scripts/test-admitad-teleport.mjs",
     "test:release-budget": "node scripts/test-release-budget.mjs",
-    "test:seo-truthful": "node --loader ./scripts/ts-loader.mjs scripts/test-seo-truthful.mjs",
+    "test:seo-truthful": "node --loader ./scripts/ts-loader.mjs scripts/test-seo-truthful.mjs && node --loader ./scripts/ts-loader.mjs scripts/test-kassir-seo-copy.mjs",
     "test:sberdevices-perfluence": "node --loader ./scripts/ts-loader.mjs scripts/test-sberdevices-perfluence.mjs",
     "test:ulybatl-campaign": "node scripts/test-ulybatl-campaign.mjs",
     "test:sber-kids-campaign": "node scripts/test-sber-kids-campaign.mjs",
