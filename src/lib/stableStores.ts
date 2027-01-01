@@ -1222,5 +1222,17 @@ export const STABLE_STORES: Record<string, StableStoreMeta> = {
     "conditions": "Промокод действует при оформлении подписки Okko по специальной ссылке для пользователей без платных покупок.",
     "site": "https://okko.tv",
     "activeBloggers": 1100
+  },
+  "ddx-fitness": {
+    "id": 7700005,
+    "slug": "ddx-fitness",
+    "name": "DDX Fitness",
+    "logo": null,
+    "category": "Спорт и отдых",
+    "categorySlug": "sport-i-otdyh",
+    "about": "DDX Action от DDX Fitness — сервис авторских видеотренировок для дома и зала: 22 программы и более 130 тренировок (кардио, пилатес, йога, силовые, фейспластика, гибкость) и видеолекции по питанию.",
+    "conditions": "Перейдите по ссылке, выберите тариф на 1 месяц, оставьте заявку и примените промокод. Скидка не суммируется с другими акциями.",
+    "site": "https://action.ddxfitness.ru/",
+    "activeBloggers": 300
   }
 };

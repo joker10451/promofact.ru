@@ -120,6 +120,33 @@ const GETBLOGGER_COUPONS: Coupon[] = [
     },
     extraLinks: [],
   },
+  {
+    id: 7700005,
+    promocode: {
+      id: 7700005,
+      code: "GBACK6EUZI",
+      bonusName: "Скидка 33% на подписку DDX Action — первый месяц за 199 ₽ вместо 299 ₽",
+      terms:
+        "Авторские видеотренировки DDX Action для дома и зала: 22 программы, более 130 тренировок (кардио, пилатес, йога, силовые, фейспластика, гибкость) и лекции по питанию. Перейдите по ссылке, выберите тариф на 1 месяц и примените промокод GBACK6EUZI. Действует для новых клиентов, не суммируется с другими акциями.",
+      expires: "2027-01-31T23:59:59+03:00",
+      isHit: true,
+      isUniversal: false,
+      isFirstOrderOnly: true,
+      customerTypeLabel: "Первый заказ",
+      region: "RU",
+      isBarcode: false,
+      barcodeImage: null,
+      group: "getblogger",
+    },
+    store: { ...STABLE_STORES["ddx-fitness"], activeBloggers: STABLE_STORES["ddx-fitness"].activeBloggers ?? 300 },
+    affiliate: {
+      link: "https://gtblg.ru/M3ou4",
+      landingLink: "https://gtblg.ru/M3ou4",
+      ordMarker: "",
+      ordText: "Реклама. ООО «ДиДиИкс ТЕХ», ИНН 9728077580",
+    },
+    extraLinks: [],
+  },
 ];
 
 export const CUSTOM_COUPONS: Coupon[] = [
