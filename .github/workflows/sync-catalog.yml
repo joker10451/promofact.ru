@@ -70,6 +70,7 @@ jobs:
           ADVCAKE_FEED_URL: ${{ secrets.ADVCAKE_FEED_URL }}
           GETBLOGGER_FEED_URL: ${{ secrets.GETBLOGGER_FEED_URL }}
           GDESLON_FEED_URL: ${{ secrets.GDESLON_FEED_URL }}
+          GDESLON_API_TOKEN: ${{ secrets.GDESLON_API_TOKEN }}
         run: |
           if [ -n "$ADVCAKE_FEED_URL" ]; then
             node scripts/import-cpa-feed.mjs --source advcake --url "$ADVCAKE_FEED_URL" || echo "⚠️ Adv.Cake feed skipped due to network/geo restriction"
@@ -77,8 +78,8 @@ jobs:
           if [ -n "$GETBLOGGER_FEED_URL" ]; then
             node scripts/import-cpa-feed.mjs --source getblogger --url "$GETBLOGGER_FEED_URL" || echo "⚠️ GetBlogger feed skipped due to network/geo restriction"
           fi
-          if [ -n "$GDESLON_FEED_URL" ]; then
-            node scripts/import-cpa-feed.mjs --source gdeslon --url "$GDESLON_FEED_URL" || echo "⚠️ GdeSlon feed skipped due to network/geo restriction"
+          if [ -n "$GDESLON_FEED_URL" ] || [ -n "$GDESLON_API_TOKEN" ]; then
+            node scripts/import-cpa-feed.mjs --source gdeslon || echo "⚠️ GdeSlon feed skipped due to network/geo restriction"
           fi
           if git diff --quiet -- src/data/supplemental-projects.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

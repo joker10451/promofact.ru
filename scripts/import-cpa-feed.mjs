@@ -299,6 +299,73 @@ export function parseCpaFeed(rawText, options = {}) {
         requireStrictErid: true,
       });
     }
+  } else if (/<gdeslon-coupons\b/i.test(trimmed)) {
+    const categoryById = new Map();
+    const catsBlock = trimmed.match(/<coupon-categories>([\s\S]*?)<\/coupon-categories>/i)?.[1] || "";
+    for (const cm of catsBlock.matchAll(/<coupon-category>([\s\S]*?)<\/coupon-category>/gi)) {
+      const cid = getTag(cm[1], "id");
+      const cname = getTag(cm[1], "name");
+      if (cid && cname) categoryById.set(cid, cname);
+    }
+
+    const merchantById = new Map();
+    for (const mm of trimmed.matchAll(/<merchant>([\s\S]*?)<\/merchant>/gi)) {
+      const mbody = mm[1];
+      const mbodyNoCats = mbody.replace(/<categories>[\s\S]*?<\/categories>/gi, "");
+      const mid = getTag(mbodyNoCats, "id");
+      if (!mid) continue;
+      const murl = getTag(mbodyNoCats, "url");
+      const mname = getTag(mbodyNoCats, "name") || normalizeHost(murl);
+      const rawLogo = getTag(mbody, "big") || getTag(mbody, "regular") || getTag(mbody, "small");
+      const logo = rawLogo
+        ? rawLogo.startsWith("http")
+          ? rawLogo
+          : `https://www.gdeslon.ru${rawLogo.startsWith("/") ? "" : "/"}${rawLogo}`
+        : "";
+      merchantById.set(mid, { id: mid, name: mname, site: murl, logo });
+    }
+
+    for (const m of trimmed.matchAll(/<coupon>([\s\S]*?)<\/coupon>/gi)) {
+      const body = m[1];
+      const bodyNoCats = body.replace(/<coupon-categories>[\s\S]*?<\/coupon-categories>/gi, "");
+      const id = getTag(bodyNoCats, "id");
+      const merchantId = getTag(bodyNoCats, "merchant-id");
+      const merchant = merchantById.get(merchantId);
+      if (!merchant) continue;
+      const rawCode = getTag(body, "code");
+      const code = rawCode && !/не\s*требуетс|без\s*промокод|none/i.test(rawCode) ? rawCode.trim() : "";
+      const rawLink = (code ? getTag(body, "url-with-code") : "") || getTag(body, "url");
+      const link = rawLink.replace(/^http:\/\//i, "https://");
+      const erid = (link.match(/[?&]erid=([A-Za-z0-9_-]+)/i) || [])[1] || "";
+      const rawLegal = getTag(body, "tagging_ads");
+      const legal = rawLegal.replace(/\berid\s+([a-z0-9]{8,40})\b/i, "erid: $1");
+      const title = getTag(body, "name") || getTag(body, "description");
+      const desc = getTag(body, "instruction") || getTag(body, "description") || title;
+      const dateEnd = getTag(body, "finish-at");
+      const catId = getTag(body, "coupon-categories").match(/<id>(\d+)<\/id>/i)?.[1] || "";
+      const rawCat = categoryById.get(catId) || "";
+
+      rawItems.push({
+        id: id || String(stableNumericHash(`${merchantId}:${title}:${code}`)),
+        campaignId: merchantId,
+        campaignName: merchant.name,
+        site: merchant.site,
+        logo: merchant.logo,
+        category: inferAdvCakeCategory(rawCat, `${title} ${desc}`),
+        about: "",
+        legal,
+        title,
+        desc,
+        code,
+        link,
+        dateEnd,
+        erid,
+        discount: "",
+        repeatOrder: null,
+        regions: "",
+        requireStrictErid: true,
+      });
+    }
   } else {
     // XML (<promocode> or <coupon>)
     for (const m of trimmed.matchAll(/<(?:promocode|coupon)\b([^>]*)>([\s\S]*?)<\/(?:promocode|coupon)>/gi)) {
@@ -605,7 +672,10 @@ async function main() {
         : source === "getblogger"
           ? process.env.GETBLOGGER_FEED_URL
           : source === "gdeslon"
-            ? process.env.GDESLON_FEED_URL
+            ? process.env.GDESLON_FEED_URL ||
+              (process.env.GDESLON_API_TOKEN
+                ? `https://www.gdeslon.ru/api/coupons.xml?api_token=${process.env.GDESLON_API_TOKEN.trim()}`
+                : "")
             : "";
   const feedUrl = String(rawFeedUrl || "")
     .replace(/^\uFEFF/, "")
