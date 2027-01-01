@@ -69,7 +69,7 @@
     "test:otp-bank": "node --loader ./scripts/ts-loader.mjs scripts/test-otp-bank.mjs",
     "test:megamarket": "node scripts/test-megamarket.mjs",
     "test:seo": "node scripts/audit-seo-inventory.mjs",
-    "test:e2e": "node scripts/test-e2e-scenarios.mjs",
+    "test:e2e": "node --loader ./scripts/ts-loader.mjs scripts/test-home-finance-showcase.mjs && node scripts/test-e2e-scenarios.mjs",
     "health:feeds": "node scripts/feed-healthcheck.mjs",
     "test:store-discount": "node --loader ./scripts/ts-loader.mjs scripts/test-store-discount.mjs",
     "test:catalog-qa": "node --loader ./scripts/ts-loader.mjs scripts/test-catalog-qa.mjs && node --loader ./scripts/ts-loader.mjs scripts/test-catalog-quality-audit.mjs && npm run catalog:quality:audit",

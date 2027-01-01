@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert";
 import { chromium, firefox, webkit } from "playwright";
+import { isCouponActive } from "../src/lib/couponExpiry.ts";
 
 const PORT = 3456;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -873,6 +874,7 @@ async function run() {
         "/akcii/detskaya-sberkarta-10000-500",
       ];
 
+      const financeInventory = JSON.parse(fs.readFileSync("src/data/pampadu-offers.json", "utf8")).offers;
       for (const res of resolutions) {
         const context = await browser.newContext({
           viewport: { width: res.width, height: res.height },
@@ -1150,16 +1152,33 @@ async function run() {
               "Brand headline must remain prominent");
             assert.ok(await page.getByPlaceholder("Магазин или промокод").count(),
               "Mobile-friendly search must remain available");
+            // No empty finance placeholder when the signed inventory expires.
+            // Assert actual source-driven presence, not merely DOM existence.
+            const activeFinance = financeInventory.filter(c =>
+              ["credit", "debit", "installment"].includes(c.productType) && isCouponActive(c.expires));
+            const finance = page.locator('section[aria-labelledby="home-finance-heading"]');
+            assert.equal(await finance.count(), activeFinance.length ? 1 : 0,
+              "Finance showcase appears exactly when active card inventory exists");
+            if (activeFinance.length) {
+              const expectedCards = Math.min(4, new Set(activeFinance.map(c => c.storeSlug)).size);
+              assert.equal(await finance.locator("article").count(), expectedCards);
+              assert.equal(await finance.getByRole("link", { name: /Оформить карту/ }).count(), expectedCards,
+                "Every active finance card keeps its partner CTA");
+              assert.equal(await finance.locator('a[href="/category/finansy"]').count(), 1);
+            }
             if (res.width <= 390) {
               const offerBounds = await page.locator('section[aria-labelledby="home-offers-heading"]').boundingBox();
               const shopBounds = await page.locator('section[aria-label="Популярные магазины"]').boundingBox();
               const expiringBounds = await page.locator('#expiring').boundingBox();
               const priorityBounds = await page.locator('section[aria-labelledby="priority-stores-heading"]').boundingBox();
-              const financeBounds = await page.locator('section[aria-labelledby="home-finance-heading"]').boundingBox();
-              assert.ok(shopBounds && expiringBounds && offerBounds && priorityBounds && financeBounds &&
-                offerBounds.y < shopBounds.y && shopBounds.y < expiringBounds.y && priorityBounds.y < financeBounds.y && expiringBounds.y < financeBounds.y,
-                "Promotion-first home: offer preview, merchant shortcuts and expiring deals before finance");
-
+              assert.ok(shopBounds && expiringBounds && offerBounds && priorityBounds &&
+                offerBounds.y < shopBounds.y && shopBounds.y < priorityBounds.y && priorityBounds.y < expiringBounds.y,
+                "Promotion-first home: offer preview, merchant shortcuts and expiring deals remain in order");
+              if (activeFinance.length) {
+                const financeBounds = await finance.boundingBox();
+                assert.ok(financeBounds && priorityBounds.y < financeBounds.y && expiringBounds.y < financeBounds.y,
+                  "Active finance showcase remains below priority and expiring promotions");
+              }
             }
           }
           // Store visual references for a human mobile/design review; no Vercel Preview needed.
