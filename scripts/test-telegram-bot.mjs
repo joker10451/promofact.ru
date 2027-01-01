@@ -3,7 +3,7 @@ import { telegramBotLink, SITE_URL } from "../src/lib/site.ts";
 import { sendCustomPostToTelegram, sendCouponToTelegram } from "../src/lib/telegram.ts";
 import { isSberDevicesTelegramRestricted, mentionsRestrictedTelegramSberDevices, SBERDEVICES_TELEGRAM_RESTRICTED_FROM } from "../src/lib/telegramPublicationPolicy.mjs";
 import { isProjectAllowed, WEBSITE_ACCOUNT_ID, TELEGRAM_ACCOUNT_ID } from "../src/lib/perfluenceAutopilot.ts";
-import { POST as telegramPost } from "../src/app/api/telegram/post/route.ts";
+import { GET as telegramGet, POST as telegramPost } from "../src/app/api/telegram/post/route.ts";
 import {
   buildStoreReplyPayload,
   buildRepeatDigestPayload,
@@ -541,9 +541,22 @@ try {
     mockRequests.length = 0;
   }
   process.env.TELEGRAM_POSTING_SECRET = "fixture_secret";
+  // The retired HTTP endpoint is permanently gone, independent of the historical
+  // clock used by the lower-level publication policy tests.
+  const retiredBody = { ok: false, disabled: true, error: "Telegram autoposting is disabled as of 2027-01-01." };
   for (const dryRun of ["true", "false"]) {
     const res = await telegramPost(new Request(`https://promofact.ru/api/telegram/post?store=sberdevaysy&dryRun=${dryRun}&deletePrev=123`, { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
-    assert.equal(res.status, 403);
+    assert.equal(res.status, 410);
+    assert.deepEqual(await res.json(), retiredBody);
+  }
+  for (const [method, handler] of [["GET", telegramGet], ["POST", telegramPost]]) {
+    const url = "https://promofact.ru/api/telegram/post?store=yandeks-lavka&dryRun=false&deletePrev=123";
+    const unauthorized = await handler(new Request(url, { method }));
+    assert.equal(unauthorized.status, 401);
+    assert.deepEqual(await unauthorized.json(), { error: "Unauthorized" });
+    const retired = await handler(new Request(url, { method, headers: { Authorization: "Bearer fixture_secret" } }));
+    assert.equal(retired.status, 410);
+    assert.deepEqual(await retired.json(), retiredBody);
   }
   assert.equal(mockRequests.length, 0, "Restricted request must not execute Telegram deletion or send");
   // The widget feed rotates these codes; exercise an actual bundled SberDevices
@@ -552,7 +565,8 @@ try {
   const activeSberCode = (await getCoupons()).find(c => c.store.id === 3716 && c.promocode.code.trim())?.promocode.code;
   assert.ok(activeSberCode, "SberDevices test requires an actual bundled code");
   const codeRes = await telegramPost(new Request(`https://promofact.ru/api/telegram/post?code=${encodeURIComponent(activeSberCode)}&dryRun=false&deletePrev=123`, { method: "POST", headers: { Authorization: "Bearer fixture_secret" } }));
-  assert.equal(codeRes.status, 403, "Actual bundled SberDevices code is blocked even without store slug");
+  assert.equal(codeRes.status, 410, "Actual bundled SberDevices code cannot use the retired endpoint even without store slug");
+  assert.deepEqual(await codeRes.json(), retiredBody);
   assert.equal(mockRequests.length, 0);
   await dispatchBotWebhookResult("fixture", { chatId: 1001, reply: oldReply });
   assert.equal(mockRequests.length, 1);
@@ -678,7 +692,8 @@ try {
   process.env.TELEGRAM_POSTING_SECRET = 'fixture-global-cutoff';
   try {
     const routeRes = await telegramPost(new Request('https://promofact.ru/api/telegram/post?store=zolotoe-yabloko&dryRun=false&deletePrev=123', {method:'POST',headers:{Authorization:'Bearer fixture-global-cutoff'}}));
-    assert.ok([403,404].includes(routeRes.status), 'Forbidden legacy multi-code advertisement must not post');
+    assert.equal(routeRes.status, 410, 'Retired route must not post a legacy multi-code advertisement');
+    assert.deepEqual(await routeRes.json(), { ok: false, disabled: true, error: "Telegram autoposting is disabled as of 2027-01-01." });
     assert.equal(globalCalls.length,4);
   } finally {
     if (priorRouteSecret === undefined) delete process.env.TELEGRAM_POSTING_SECRET;

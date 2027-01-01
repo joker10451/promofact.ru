@@ -10,6 +10,7 @@ import type { Coupon, Store } from "@/lib/types";
 // store-wide allowlist. Historical raw data is left available in diagnostics.
 export const DEC30_REVIEW_START = Date.parse("2026-12-30T13:50:04+03:00");
 export const DEC31_REVIEW_START = Date.parse("2026-12-31T08:39:00+03:00");
+export const JAN01_REVIEW_START = Date.parse("2027-01-01T00:00:00+03:00");
 const end = (date: string) => `${date}T23:59:59.999+03:00`;
 const normalized = (c: Coupon) => c.promocode.code.trim().toUpperCase();
 const exactStore = (c: Coupon, project: number, slug: string) => c.store.id === project && c.store.slug === slug;
@@ -120,6 +121,19 @@ const sberAdvent31 = {
 offers.push(
   { ...sberAdvent31, id: 17669111001, code: "SH40284BF" },
   { ...sberAdvent31, id: 17669111002, code: "SH40351A7" },
+);
+// Authenticated published SITE account 3074542, post #17672575, project 2332.
+// Both codes are separately issued under the same source post/bonus pair.
+// Preserve the previously visible code's ID and assign a stable local second ID.
+const sberAnalizyJan01 = {
+  ...sberAdvent31, starts: JAN01_REVIEW_START,
+  title: "Скидка до 40% на анализы и бесплатная расшифровка результатов с врачом",
+  terms: "Скидка до 40% (зависит от лаборатории; для одной из лабораторий — 10%) и бесплатная расшифровка результатов врачом. Имеются противопоказания, необходима консультация специалиста.",
+  expires: end("2027-01-10"), href: "https://sberanalizy.prfl.me/sites/c4cti2", marker: "2RanykUvAsN",
+};
+offers.push(
+  { ...sberAnalizyJan01, id: 1767257517951, code: "SH405EC542" },
+  { ...sberAnalizyJan01, id: 17672575002, code: "SH40AD3338" },
 );
 // SITE reissue #17669115 keeps the existing observed Yandex Pharmacy coupon
 // identity, benefit and expiration, with exact newly signed attribution.

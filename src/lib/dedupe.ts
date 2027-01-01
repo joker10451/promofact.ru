@@ -294,6 +294,11 @@ function sameConditionChannelKey(c: Coupon): string | null {
       ["SH40284BF", "SH40351A7"].includes(normalizeCode(c.promocode.code)) &&
       c.affiliate.link === "https://sberanalizy.prfl.me/sites/9lro3f?erid=2RanymAWygx" &&
       c.affiliate.ordMarker === "2RanymAWygx") return null;
+  // Signed January SITE post #17672575 issued two valid codes with the same benefit.
+  if (c.store.id === 2332 && c.store.slug === "sberzdorovie" &&
+      ["SH405EC542", "SH40AD3338"].includes(normalizeCode(c.promocode.code)) &&
+      c.affiliate.link === "https://sberanalizy.prfl.me/sites/c4cti2?erid=2RanykUvAsN" &&
+      c.affiliate.ordMarker === "2RanykUvAsN") return null;
   const bonus = (c.promocode?.bonusName || "").trim().toLowerCase().replace(/\s+/g, " ");
   if (!bonus) return null;
   const firstOnly = c.promocode?.isFirstOrderOnly ? "1" : "0";

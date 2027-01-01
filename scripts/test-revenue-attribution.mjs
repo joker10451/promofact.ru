@@ -218,7 +218,13 @@ assert.equal(classify(8_000_753), "advcake");
 assert.equal(classify(9_017_220), "admitad");
 assert.equal(classify(1, "admitad"), "admitad");
 assert.equal(classify(-100_033, "pampadu"), "pampadu");
-assert.equal(classify(7_000_753), undefined); // GetBlogger, not AdvCake.
+assert.equal(classify(7_000_753), "getblogger"); // Dedicated external feed band, not AdvCake.
+assert.equal(classify(10_000_753), "gdeslon");
+assert.equal(classify(1, "getblogger"), "getblogger");
+assert.equal(classify(1, "gdeslon"), "gdeslon");
+assert.equal(classify(7_000_000), undefined); // Offset, not a campaign.
+assert.equal(classify(10_000_000), undefined);
+assert.equal(classify(11_000_000), undefined);
 assert.equal(classify(2333), undefined); // Unknown to this attribution rollout.
 assert.equal(classify(8_000_000), undefined); // Offset, not a campaign.
 const context = { coupon_id: 123, placement: "store_coupon", code: "never-send", affiliate_network: "forged" };
@@ -230,12 +236,14 @@ const prior = ymCalls.length;
 ymReachGoal("affiliate_click", context, "advcake");
 assert.equal(ymCalls.length, prior);
 consent = "accepted";
-for (const network of ["advcake", "admitad", "pampadu", undefined, "invalid"]) {
+for (const network of ["advcake", "admitad", "pampadu", "getblogger", "gdeslon", undefined, "invalid"]) {
   ymReachGoal("affiliate_click", context, network);
   const [, method, goal, params] = ymCalls.at(-1);
   assert.equal(method, "reachGoal");
   assert.equal(goal, "affiliate_click");
-  assert.equal(params.affiliate_network, network === "invalid" ? undefined : network);
+  // Only the three explicitly rolled-out network labels are dispatched today,
+  // even when a new catalog provenance classifier identifies another network.
+  assert.equal(params.affiliate_network, ["advcake", "admitad", "pampadu"].includes(network) ? network : undefined);
   assert.equal(params.coupon_id, 123);
   assert.equal(params.placement, "store_coupon");
   assert.equal(params.code, undefined);

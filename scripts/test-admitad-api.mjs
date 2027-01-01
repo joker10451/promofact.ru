@@ -261,6 +261,9 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
   passed++;
 }
 
+const geoFixtureNow = Date.now;
+try {
+  Date.now = () => Date.parse("2026-12-30T12:00:00+03:00");
 // Тест 6: coupon regions ["RU"] -> pass
 {
   const coupon = {
@@ -282,6 +285,11 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
 
   const qGate = evaluateQualityGate(coupon, camp);
   assert.strictEqual(qGate.passed, true);
+  Date.now = () => Date.parse("2027-01-01T00:00:00+03:00");
+  const expired = evaluateQualityGate(coupon, camp);
+  assert.strictEqual(expired.passed, false);
+  assert.ok(expired.reasons.some((r) => r.includes("Оффер истёк")));
+  Date.now = () => Date.parse("2026-12-30T12:00:00+03:00");
   console.log("✓ Тест 6: coupon regions ['RU'] -> pass Quality Gate (PASS)");
   passed++;
 }
@@ -404,6 +412,10 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
   passed++;
 }
 
+} finally {
+  Date.now = geoFixtureNow;
+}
+
 // Тест 11: unverified numeric campaign mapping absent
 {
   assert.strictEqual(EXPLICIT_STORE_MAPPINGS["812"], undefined);
@@ -478,6 +490,8 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
   passed++;
 }
 
+try {
+  Date.now = () => Date.parse("2026-12-30T12:00:00+03:00");
 // Тест 14: Преобразование API JSON в модель PromoFact и валидация нормализатора
 {
   const raw = mapApiCouponToRaw(fixture.coupons[0]);
@@ -485,6 +499,11 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
   assert.ok(norm !== null);
   assert.strictEqual(norm.store.slug, "tutu");
   assert.strictEqual(validateOffer(norm), true);
+  Date.now = () => Date.parse("2027-01-02T00:00:00+03:00");
+  const expired = normalizeAdmitadCoupon(raw);
+  assert.strictEqual(expired.status, "expired");
+  assert.strictEqual(validateOffer(expired), false);
+  Date.now = () => Date.parse("2026-12-30T12:00:00+03:00");
   console.log("✓ Тест 14: Преобразование API JSON в модель PromoFact и нормализатор (PASS)");
   passed++;
 }
@@ -515,6 +534,10 @@ process.env.ADMITAD_CLIENT_SECRET = "test_client_secret";
   assert.ok(scoreUnique > 50);
   console.log("✓ Тест 15: Калькулятор скоринга кандидатов корректно ранжирует уникальные офферы (PASS)");
   passed++;
+}
+
+} finally {
+  Date.now = geoFixtureNow;
 }
 
 // Тест 16: client credentials form body & Basic Authorization формируются корректно

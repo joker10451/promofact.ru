@@ -9,6 +9,7 @@ import { SBER_ANALIZY_OCT29_OFFERS, isApprovedOct29SberAnalizyPlacement } from "
 import { withoutForbiddenSberAnalizyCreditCardCoPromotion } from "../src/lib/publisherPlacementRules.ts";
 import { getCouponAudience } from "../src/lib/storeCouponAudience.ts";
 import { buildStoreArticle } from "../src/lib/storeSeoContent.ts";
+import { JAN01_REVIEW_START, reviewedDec30WebsiteOffers, exactDec30WebsiteOffer } from "../src/lib/perfluenceDec30Website.ts";
 
 console.log("=== Тестирование акции СберЗдоровье (Беременность 30%) ===");
 
@@ -125,6 +126,44 @@ if (sourceDental && isReviewedDentalSitePlacement(sourceDental) && !isDentalPlac
   assert.equal(isPublishableWidgetOffer(sourceDental), false);
   assert.equal(isApprovedPublicCouponPlacement(sourceDental), false);
 }
+// Authenticated SITE post #17672575 contains both codes. Raw copies and mutated
+// affiliate/terms/expiry identities are never a substitute for reviewed rows.
+const januaryIds = new Map([["SH405EC542",1767257517951],["SH40AD3338",17672575002]]);
+const januaryRows = reviewedDec30WebsiteOffers(JAN01_REVIEW_START)
+  .filter(c => januaryIds.has(c.promocode.code));
+assert.equal(januaryRows.length, 2);
+assert.equal(new Set(januaryRows.map(c => c.id)).size, 2);
+const januaryExpiry = "2027-01-10T23:59:59.999+03:00";
+const rawJanuaryPost = parsePayload(fs.readFileSync("src/data/perfluence-feed.json", "utf8"))
+  .filter(c => c.store.id === 2332 && januaryIds.has(c.promocode.code));
+for (const coupon of rawJanuaryPost) {
+  assert.equal(isPublishableWidgetOffer(coupon), false);
+  assert.equal(isApprovedPublicCouponPlacement(coupon), false);
+}
+for (const row of januaryRows) {
+  assert.equal(row.id, januaryIds.get(row.promocode.code));
+  assert.equal(row.store.id, 2332);
+  assert.equal(row.affiliate.link, "https://sberanalizy.prfl.me/sites/c4cti2?erid=2RanykUvAsN");
+  assert.equal(row.affiliate.ordMarker, "2RanykUvAsN");
+  assert.equal(row.promocode.expires, januaryExpiry);
+  assert.equal(row.promocode.minimumOrder, null);
+  assert.equal(row.promocode.isFirstOrderOnly, false);
+  assert.equal(row.promocode.isUniversal, false);
+  assert.match(row.affiliate.ordText, /противопоказания/iu);
+  assert.doesNotMatch(JSON.stringify(row.promocode), /Гемотест|KDL|Хеликс|Ситилаб|Инвитро/iu);
+  assert.ok(exactDec30WebsiteOffer(row, JAN01_REVIEW_START));
+  assert.ok(!exactDec30WebsiteOffer(row, JAN01_REVIEW_START - 1));
+  assert.ok(!exactDec30WebsiteOffer(row, Date.parse(januaryExpiry) + 1));
+  const mutated = { ...row, promocode: { ...row.promocode, terms: "Unreviewed terms" } };
+  assert.equal(isPublishableWidgetOffer(mutated), false);
+  assert.equal(isApprovedPublicCouponPlacement(mutated), false);
+  const wrongMarker = { ...row, affiliate: { ...row.affiliate, ordMarker: "WRONG" } };
+  assert.equal(isPublishableWidgetOffer(wrongMarker), false);
+  assert.equal(isApprovedPublicCouponPlacement(wrongMarker), false);
+  if (Date.now() >= JAN01_REVIEW_START && Date.now() <= Date.parse(januaryExpiry)) {
+    assert.ok(shownSberCodes.includes(row.promocode.code), `Reviewed January code missing: ${row.promocode.code}`);
+  }
+}
 const knownSberCodes = new Set(["PERE7A4E5", "PERPREGT259702", "PERPREGA309361", "SHD56E28", "SH40NOV0I6VB", "SH403216B6"]);
 for (const coupon of sberStore.coupons) {
   const reviewedConsultation = coupon.promocode.code === "SH500perf-sale434" && coupon.store.id === 2451 &&
@@ -136,7 +175,8 @@ for (const coupon of sberStore.coupons) {
     coupon.affiliate.ordMarker === "2RanymAWygx" && coupon.promocode.expires === "2026-12-31T23:59:59.999+03:00" &&
     /противопоказания/iu.test(coupon.affiliate.ordText) && !coupon.promocode.isFirstOrderOnly && !coupon.promocode.isUniversal &&
     Date.now() >= Date.parse("2026-12-31T08:39:00+03:00") && Date.now() <= Date.parse("2026-12-31T23:59:59.999+03:00");
-  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation || reviewedDec31 ||
+  const reviewedJanuary = januaryIds.get(coupon.promocode.code) === coupon.id && exactDec30WebsiteOffer(coupon);
+  assert.ok(knownSberCodes.has(coupon.promocode.code) || reviewedConsultation || reviewedDec31 || reviewedJanuary ||
     (isReviewedDentalSitePlacement(coupon) && isDentalPlacementLive()), `Unreviewed SberHealth code shown: ${coupon.promocode.code}`);
   assert.match(coupon.affiliate.ordText, /erid:\s*[A-Za-z0-9]+/i,
     `Medical ad ${coupon.promocode.code} must carry an erid disclosure`);

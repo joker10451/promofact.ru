@@ -9,6 +9,7 @@ import type { Coupon } from "@/lib/types";
 // Only the exact confirmed codes below are restored from website posts;
 // the widget's Telegram grouping is not a site-placement authorization.
 const reviewStart = Date.parse("2026-12-24T00:00:00+03:00");
+const vkusJan01ReviewStart = Date.parse("2027-01-01T18:33:00+03:00");
 const end = (date: string) => date + "T23:59:59.999+03:00";
 const food: Coupon["store"] = {
   id: 2417, slug: "food-band", name: "Food Band", site: "https://foodband.ru",
@@ -85,10 +86,16 @@ add(vkusSite, 1, "VSTCLCZ", "Скидка 600 ₽ на первую покупк
 add(vkusSite, 2, "VSYGG5G", "Скидка 250 ₽ на первую покупку от 1 250 ₽", "На первую покупку.", jan31, true, 1250);
 add(vkusSite, 3, "VSDJR76", "Скидка 200 ₽ на первую покупку от 1 000 ₽", "На первую покупку.", jan31, true, 1000);
 add(vkusOldSite, 1, "30V8RX3X", "Скидка 300 ₽ на первую покупку от 1 500 ₽", "На первую покупку.", jan31, true, 1500);
+// Rechecked 1 Jan: this distinct code is absent from the newer 30 Dec SITE
+// placement, but exact #17536324 remains approved/published and tracks
+// through DATE-only 3 Jan. Do not copy it to the newer placement.
+add(vkusOldSite, 2, "35VEM5EY", "Скидка 350 ₽ на первую покупку от 2 500 ₽", "На первую покупку. Суммируется с акциями магазина.", jan31, true, 2500);
+const vkusJan01CodeId = vkusOldSite.post * 1000 + 2;
 
 // DVL351 is deliberately not restored: both checked website posts have a
 // contradictory minimum (table 1790, detail 1590). The two exact placements
-// are held below, pending clarification. 50VBJY4H and 35VEM5EY stay untouched.
+// are held below, pending clarification. 50VBJY4H stays untouched.
+// 35VEM5EY is independently re-reviewed above, effective 1 Jan only.
 const key = (c: Coupon) => c.store.id + ":" + c.promocode.code.trim().toUpperCase();
 const byCode = new Map(rows.map(c => [key(c), c]));
 // Verified historical placements for this exact VkusVill project. October
@@ -119,7 +126,8 @@ export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boole
   }
   const k = key(c);
   const reviewed = byCode.get(k);
-  if (!reviewed || c.store.slug !== reviewed.store.slug) return false;
+  if (!reviewed || c.store.slug !== reviewed.store.slug ||
+      (reviewed.id === vkusJan01CodeId && now < vkusJan01ReviewStart)) return false;
   const channel = perfluencePlacementChannel(c.affiliate.link);
   if (channel === "telegram") return true;
   if (channel !== "website") return false;
@@ -131,7 +139,7 @@ export function supersededByDec24Attribution(c: Coupon, now = Date.now()): boole
 }
 
 export function getReviewedDec24Attribution(now = Date.now()): Coupon[] {
-  return rows.filter(c => now >= reviewStart &&
+  return rows.filter(c => now >= reviewStart && (c.id !== vkusJan01CodeId || now >= vkusJan01ReviewStart) &&
     (c.store.id !== food.id || c.affiliate.link === (now < foodRotationStart ? foodSite : foodLatestSite).affiliate.link) &&
     isCouponActive(c.promocode.expires, now) &&
     !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
@@ -146,5 +154,6 @@ export function isReviewedDec24Attribution(c: Coupon, now = Date.now()): boolean
   return Boolean(match && c.store.slug === match.store.slug && c.id === match.id &&
     c.affiliate.link === match.affiliate.link && c.affiliate.landingLink === match.affiliate.landingLink &&
     c.affiliate.ordMarker === match.affiliate.ordMarker && c.affiliate.ordText === match.affiliate.ordText &&
-    c.promocode.expires === match.promocode.expires);
+    c.promocode.expires === match.promocode.expires &&
+    (c.id !== vkusJan01CodeId || JSON.stringify(c.promocode) === JSON.stringify(match.promocode)));
 }

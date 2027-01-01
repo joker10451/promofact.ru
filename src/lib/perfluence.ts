@@ -540,11 +540,16 @@ async function fetchSnapshot(): Promise<Coupon[]> {
 }
 
 
-// The SberHealth consultation placement is in the widget but not reviewed
-// for this catalog. Keep it available in diagnostics, not on public surfaces.
+// Keep unreviewed SberHealth placements visible in diagnostics, not public catalog
+// or snapshot. The reviewed January SITE post has two widget codes sharing one
+// post/bonus ID; only exact curated rows with safe terms may publish.
 function isQuarantinedSberHealthPlacement(c: Coupon): boolean {
-  return isQuarantinedDentalSitePlacement(c) || (c.store.slug === "sberzdorovie" &&
-    c.promocode.code.trim().toUpperCase() === "SH500PERF-SALE434" && !exactDec26Offer(c));
+  const code = c.promocode.code.trim().toUpperCase();
+  const januaryPost = c.store.id === 2332 && (
+    c.id === 1767257517951 || c.affiliate.ordMarker === "2RanykUvAsN" ||
+    code === "SH405EC542" || code === "SH40AD3338");
+  return (januaryPost && !exactDec30WebsiteOffer(c)) || isQuarantinedDentalSitePlacement(c) || (c.store.slug === "sberzdorovie" &&
+    code === "SH500PERF-SALE434" && !exactDec26Offer(c));
 }
 
 /**
