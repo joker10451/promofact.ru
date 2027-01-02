@@ -217,6 +217,28 @@ const dec30ReviewedExpected = [...dec30Groups, ...dec31Groups, ...jan01SberGroup
 const expectedDec31Count = now >= dec31Start ? 6 : 0;
 assert.equal(dec30ReviewedExpected.length,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
 assert.equal(new Set(dec30ReviewedExpected.map(c=>c.id)).size,20 + expectedDec31Count + (now >= jan01SberStart ? 2 : 0) + (now >= jan01SunlightStart ? 4 : 0));
+// Explicit independent expectation for the signed SITE report #17671019.
+// Preserve every field required by the narrow exception; do not import the
+// production recovery rows or relax the full public-snapshot equality gate.
+const jan02PerekrestokStart=Date.parse("2027-01-02T12:00:00+03:00");
+const jan02PerekrestokCodes=[
+  [17671019001,"229kjx3au","2027-01-17",1000,"Скидка 99% на товары из категории «Готовая еда» при первом заказе от 1 000 ₽ в приложении Перекрёсток Доставка",null,"Скидка только на товары категории «Готовая еда». "],
+  [17671019002,"227wwe79a","2027-01-31",1500,"Скидка 650 ₽ на первый заказ от 1 500 ₽ в приложении Перекрёсток Доставка","Волгоград, Сочи, Екатеринбург, Самара, Нижний Новгород, Тула, Курск","Только в городах: Волгоград, Сочи, Екатеринбург, Самара, Нижний Новгород, Тула, Курск. "],
+  [17671019003,"226qubzbd","2027-01-31",1500,"Скидка 40% на первый заказ от 1 500 ₽ в приложении Перекрёсток Доставка",null,""],
+  [17671019004,"2280f5gge","2027-01-31",1200,"Скидка 300 ₽ на первый заказ от 1 200 ₽ в приложении Перекрёсток Доставка",null,""],
+];
+const jan02PerekrestokExpected=now>=jan02PerekrestokStart ? jan02PerekrestokCodes.map(([id,code,date,minimum,bonusName,region,extra])=>{
+  const link="https://perekrestok.prfl.me/sites/nmpewc?erid=2RanykwARLp";
+  return {id,store:{id:4328,slug:"perekrestok-dostavka"},
+    promocode:{id,code,bonusName,terms:extra+"Также действует для пользователей, которые не заказывали в доставке более года.",
+      expires:date+"T23:59:59.999+03:00",isHit:false,isUniversal:false,isFirstOrderOnly:false,
+      customerTypeLabel:"Первый заказ или не заказывали более года",
+      minimumOrder:{value:minimum,currency:"RUB"},region,isBarcode:false,barcodeImage:null,group:"perfluence"},
+    affiliate:{link,landingLink:link,ordMarker:"2RanykwARLp",ordText:'Реклама. ООО "ИКС 5 ДИДЖИТАЛ", ИНН 9722010808 erid: 2RanykwARLp'},
+    extraLinks:[],organization:"9722010808"};
+}) : [];
+assert.equal(jan02PerekrestokExpected.length, now>=jan02PerekrestokStart ? 4 : 0);
+assert.equal(new Set(jan02PerekrestokExpected.map(c=>c.id)).size, jan02PerekrestokExpected.length);
 // Old source placements must not revive after the new signed card expires.
 // Identify the source by reviewed project, code and exact old/new paths,
 // independently of the production suppression helper. Separate later site
@@ -306,7 +328,7 @@ if (!isPerfluenceConfigured()) {
   // Without a live widget URL, the server uses this bundled feed. Check
   // the actual output, not only the gate's implementation.
   const identity = (c) => [c.store.slug, c.promocode.code, c.id, c.affiliate.link].join("|");
-  const expectedActiveReviewed = withoutPausedPublisherOffers([...reviewedExpected.filter(c=>!isKnownDec30SourceCopy(c)), ...(now>=dec30Start ? dec30ReviewedExpected : [])])
+  const expectedActiveReviewed = withoutPausedPublisherOffers([...reviewedExpected.filter(c=>!isKnownDec30SourceCopy(c)), ...(now>=dec30Start ? dec30ReviewedExpected : []), ...jan02PerekrestokExpected])
     .filter(c => now >= reviewedStart && isCouponActive(c.promocode.expires, now))
     .filter(c => !carriesOverduePlacement(c) && !isExhaustedCode(c) && !isPausedWebsitePerfluenceOffer(c));
 
