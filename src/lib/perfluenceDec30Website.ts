@@ -3,6 +3,7 @@ import { carriesOverduePlacement, isExhaustedCode } from "@/lib/overduePlacement
 import { isPerfluencePartnerLink, isPublicPerfluenceWidgetCoupon, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
 import { isPausedPublisherProject, isPausedPublisherStore } from "@/lib/publisherPauses";
 import { STABLE_STORES } from "@/lib/stableStores";
+import { getPerekrestokJan02Offers, isPerekrestokJan02Candidate } from "@/lib/perfluencePerekrestokJan02";
 import type { Coupon, Store } from "@/lib/types";
 
 // Signed promofact.ru account 3074542 audit, 30 December 2026. This is a
@@ -197,8 +198,8 @@ function withPodruzhkaGifts(c: Coupon, now: number): Coupon {
 
 export function reviewedDec30WebsiteOffers(now = Date.now()): Coupon[] {
   if (!Number.isFinite(now) || now < DEC30_REVIEW_START) return [];
-  return rows.filter((c, i) => now >= (offers[i].starts ?? DEC30_REVIEW_START) && isCouponActive(c.promocode.expires, now) && !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
-    !carriesOverduePlacement(c) && !isExhaustedCode(c) && perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c)).map(c => withPodruzhkaGifts(c, now));
+  return [...rows.filter((c, i) => now >= (offers[i].starts ?? DEC30_REVIEW_START) && isCouponActive(c.promocode.expires, now) && !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) &&
+    !carriesOverduePlacement(c) && !isExhaustedCode(c) && perfluencePlacementChannel(c.affiliate.link) === "website" && isPublicPerfluenceWidgetCoupon(c)).map(c => withPodruzhkaGifts(c, now)), ...getPerekrestokJan02Offers(now).filter(c => !isPausedPublisherStore(c.store.slug) && !isPausedPublisherProject(c.store.id) && !carriesOverduePlacement(c) && !isExhaustedCode(c) && isPublicPerfluenceWidgetCoupon(c))];
 }
 export function exactDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
   const r = reviewedDec30WebsiteOffers(now).find(x => x.id === c.id && exactStore(c, x.store.id, x.store.slug));
@@ -210,6 +211,7 @@ export function exactDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
  * raw copies of reviewed rows. A separate verified later website link may
  * still use the normal public policy; unrelated network rows are unchanged. */
 export function supersededByDec30WebsiteOffer(c: Coupon, now = Date.now()): boolean {
+  if (isPerekrestokJan02Candidate(c) && isPerfluencePartnerLink(c.affiliate.link)) return true;
   // The archived current widget is also used by historical API tests. Never
   // expose this exact January source before review, after expiry or with
   // modified terms/marker. The canonical reviewed copy alone may publish.

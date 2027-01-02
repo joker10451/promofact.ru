@@ -1,5 +1,6 @@
 import type { Coupon } from "@/lib/types";
 import { isPerfluencePartnerLink, perfluencePlacementChannel } from "@/lib/perfluenceAffiliateSafety";
+import { isExactPerekrestokJan02Offer } from "@/lib/perfluencePerekrestokJan02";
 import dynamicPausedProjects from "@/data/dynamic-paused-projects.json";
 
 /**
@@ -48,8 +49,10 @@ const PAUSED_PROJECT_IDS: ReadonlySet<number> = new Set([4676, 3791, 4028, ...DY
 // the signed publisher confirms resumption. Coupon redemption dates stay intact.
 export const DEC31_WEBSITE_PAUSE_FROM = Date.parse("2026-12-31T18:00:00+03:00");
 const DEC31_WEBSITE_PAUSED_PROJECTS = new Set([305, 2576, 3611]);
-export function isPausedWebsitePerfluenceOffer(coupon: Pick<Coupon, "store" | "affiliate">, now = Date.now()): boolean {
-  if (coupon.store.id === 4328 && isPerfluencePartnerLink(coupon.affiliate.link)) return true;
+export function isPausedWebsitePerfluenceOffer(coupon: Pick<Coupon, "store" | "affiliate"> & Partial<Pick<Coupon, "id" | "promocode" | "extraLinks">>, now = Date.now()): boolean {
+  // Notice #119325 and scheduled SITE post #17671019 resume only the four
+  // exact reviewed active rows; keep historical and all other links blocked.
+  if (coupon.store.id === 4328 && isPerfluencePartnerLink(coupon.affiliate.link)) return !isExactPerekrestokJan02Offer(coupon, now);
   return now >= DEC31_WEBSITE_PAUSE_FROM && DEC31_WEBSITE_PAUSED_PROJECTS.has(coupon.store.id) &&
     perfluencePlacementChannel(coupon.affiliate.link) === "website";
 }
